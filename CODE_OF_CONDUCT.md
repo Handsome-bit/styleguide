@@ -1,72 +1,46 @@
-# Contributor Covenant Code of Conduct
+# 贡献者公约行为准则
 
-## Our Pledge
+## 我们的承诺
 
-We as members, contributors, and leaders pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body
-size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
-nationality, personal appearance, race, caste, color, religion, or sexual identity
-and orientation.
+作为社区成员、贡献者和负责人，我们承诺让每个人在参与社区活动时都能免受骚扰，无论其年龄、体型、有无明显或隐性残障、族裔、性征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、外貌、种族、种姓、肤色、宗教信仰、性认同或性取向如何。
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+我们承诺通过自己的言行和与他人的互动，共同营造一个开放、友好、多元、包容且健康的社区。
 
-## Our Standards
+## 我们的标准
 
-Examples of behavior that contributes to a positive environment for our
-community include:
+以下行为有助于营造积极的社区氛围。
 
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes,
-  and learning from the experience
-* Focusing on what is best not just for us as individuals, but for the
-  overall community
+* 体谅他人，与人为善。
+* 尊重不同的意见、观点和经历。
+* 提出建设性反馈，并虚心接受他人的反馈。
+* 勇于承担责任，向因自己的错误而受到影响的人道歉，并从中吸取教训。
+* 既考虑个人利益，也着眼于整个社区的最大利益。
 
-Examples of unacceptable behavior include:
+以下行为不可接受。
 
-* The use of sexualized language or imagery, and sexual attention or
-  advances of any kind
-* Trolling, insulting or derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or email
-  address, without their explicit permission
-* Other conduct which could reasonably be considered inappropriate in a
-  professional setting
+* 使用带有性暗示的言语或图像，或以任何形式对他人进行带有性意味的关注或示好。
+* 故意挑衅，发表侮辱或贬低他人的言论，进行人身攻击或政治攻击。
+* 公开或私下骚扰他人。
+* 未经他人明确许可，公布其住址、电子邮箱等私人信息。
+* 其他有合理理由认为不适合在职业场合出现的行为。
 
-## Enforcement Responsibilities
+## 执行责任
 
-Repo maintainers are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in
-response to any behavior that they deem inappropriate, threatening, offensive,
-or harmful.
+仓库维护者负责阐明并执行社区的行为标准。对于他们认定为不当、有威胁性、冒犯性或有害的行为，维护者将采取适当且公正的纠正措施。
 
-Repo maintainers have the right and responsibility to remove, edit, or reject
-comments, commits, code, wiki edits, issues, and other contributions that are
-not aligned to this Code of Conduct, and will communicate reasons for moderation
-decisions when appropriate.
+对于不符合本行为准则的评论、提交、代码、维基编辑、议题及其他贡献，仓库维护者有权也有责任删除、编辑或拒绝，并在适当时说明处理决定的理由。
 
-## Scope
+## 适用范围
 
-This Code of Conduct applies within all community spaces, and also applies when
-an individual is officially representing the community in public spaces.
-Examples of representing our community include using an official e-mail address,
-posting via an official social media account, or acting as an appointed
-representative at an online or offline event.
+本行为准则适用于所有社区空间，也适用于个人在公共场合正式代表社区的情形。代表社区的行为包括使用官方电子邮箱、通过官方社交媒体账号发帖，或受委派作为社区代表参加线上或线下活动。
 
-## Attribution
+## 致谢
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.0, available at
-[https://www.contributor-covenant.org/version/2/0/code_of_conduct.html][v2.0].
+本行为准则改编自[《贡献者公约》][homepage]第 2.0 版，原文见 [https://www.contributor-covenant.org/version/2/0/code_of_conduct.html][v2.0]。
 
-Community Impact Guidelines were inspired by 
-[Mozilla's code of conduct enforcement ladder][Mozilla CoC].
+社区影响指南的灵感来自 [Mozilla 行为准则的分级执行机制][Mozilla CoC]。
 
-For answers to common questions about this code of conduct, see the FAQ at
-[https://www.contributor-covenant.org/faq][FAQ].
+有关本行为准则的常见问题及解答，请参阅 [https://www.contributor-covenant.org/faq][FAQ]。
 
 [homepage]: https://www.contributor-covenant.org
 [v2.0]: https://www.contributor-covenant.org/version/2/0/code_of_conduct.html

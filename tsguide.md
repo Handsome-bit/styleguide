@@ -1,16 +1,10 @@
 <div class="numbered"></div>
 
-# TS/JS Style Guide
+# TS/JS 风格指南
 
-This guide is based on the internal Google TypeScript style guide, but it has
-been slightly adjusted to remove Google-internal sections. Google's internal
-environment has different constraints on TypeScript than you might find outside
-of Google. The advice here is specifically useful for people authoring code they
-intend to import into Google, but otherwise may not apply in your external
-environment.
+本指南以 Google 内部的 TypeScript 风格指南为基础，略作调整，删去了仅适用于 Google 内部的章节。Google 内部环境对 TypeScript 的约束与外部环境可能不同。如果你编写的代码将来要引入 Google，这些建议尤其有用。在其他环境中，它们未必适用。
 
-There is no automatic deployment process for this version as it's pushed
-on-demand by volunteers.
+本版本由志愿者按需推送，没有自动部署流程。
 
 <!-- mdformat off -->
 * TOC
@@ -21,36 +15,29 @@ on-demand by volunteers.
 
 <a id="introduction"></a>
 
-## Introduction
+## 引言
 
 <div class="numbered"></div>
 
 <a id="terminology-notes"></a>
 
-### Terminology notes
+### 术语说明
 
-This Style Guide uses [RFC 2119](https://tools.ietf.org/html/rfc2119)
-terminology when using the phrases *must*, *must not*, *should*, *should not*,
-and *may*. The terms *prefer* and *avoid* correspond to *should* and *should
-not*, respectively. Imperative and declarative statements are prescriptive and
-correspond to *must*.
+本指南中的*必须*、*不得*、*应该*、*不应该*和*可以*采用 [RFC 2119](https://tools.ietf.org/html/rfc2119) 的定义。*优先*和*避免*分别对应*应该*和*不应该*。祈使句和陈述句均为规范性要求，对应*必须*。
 
 <div class="numbered"></div>
 
 <a id="guide-notes"></a>
 
-### Guide notes
+### 指南说明
 
-All examples given are **non-normative** and serve only to illustrate the
-normative language of the style guide. That is, while the examples are in Google
-Style, they may not illustrate the *only* stylish way to represent the code.
-Optional formatting choices made in examples must not be enforced as rules.
+所有示例均**不具有规范效力**，仅用于说明风格指南的规范性条文。也就是说，示例虽然符合 Google 风格，但其写法未必是符合规范的*唯一*写法。不得将示例中可选的格式当作规则强制执行。
 
 <div class="numbered"></div>
 
 <a id="source-file-basics"></a>
 
-## Source file basics
+## 源文件基础
 
 <a id="file-encoding"></a>
 
@@ -58,9 +45,9 @@ Optional formatting choices made in examples must not be enforced as rules.
 
 <a id="file-encoding-utf-8"></a>
 
-### File encoding: UTF-8
+### 文件编码为 UTF-8
 
-Source files are encoded in **UTF-8**.
+源文件采用 **UTF-8** 编码。
 
 <a id="special-characters"></a>
 
@@ -68,33 +55,25 @@ Source files are encoded in **UTF-8**.
 
 <a id="whitespace-characters"></a>
 
-#### Whitespace characters
+#### 空白字符
 
-Aside from the line terminator sequence, the ASCII horizontal space character
-(0x20) is the only whitespace character that appears anywhere in a source file.
-This implies that all other whitespace characters in string literals are
-escaped.
+除行结束符序列外，源文件中任何位置出现的空白字符都只能是 ASCII 水平空格（0x20）。这意味着字符串字面量中的其他所有空白字符都要转义。
 
 <div class="numbered"></div>
 
 <a id="special-escape-sequences"></a>
 
-#### Special escape sequences
+#### 特殊转义序列
 
-For any character that has a special escape sequence (`\'`, `\"`, `\\ `, `\b`,
-`\f`, `\n`, `\r`, `\t`, `\v`), that sequence is used rather than the
-corresponding numeric escape (e.g `\x0a`, `\u000a`, or `\u{a}`). Legacy octal
-escapes are never used.
+凡是有特殊转义序列（`\'`、`\"`、`\\ `、`\b`、`\f`、`\n`、`\r`、`\t`、`\v`）的字符，一律使用该序列，不使用相应的数字转义（如 `\x0a`、`\u000a` 或 `\u{a}`）。一律禁用旧式八进制转义。
 
 <div class="numbered"></div>
 
 <a id="non-ascii-characters"></a>
 
-#### Non-ASCII characters
+#### 非 ASCII 字符
 
-For the remaining non-ASCII characters, use the actual Unicode character (e.g.
-`∞`). For non-printable characters, the equivalent hex or Unicode escapes (e.g.
-`\u221e`) can be used along with an explanatory comment.
+对于其余非 ASCII 字符，直接使用 Unicode 字符（如 `∞`）。对于不可打印的字符，可以使用等效的十六进制或 Unicode 转义（如 `\u221e`），并附上解释性注释。
 
 <div class='goodcode'></div>
 
@@ -123,25 +102,24 @@ const output = '\ufeff' + content;
 
 <a id="source-file-structure"></a>
 
-## Source file structure
+## 源文件结构
 
-Files consist of the following, **in order**:
+文件**按以下顺序**组成。
 
-1.  Copyright information, if present
-2.  JSDoc with `@fileoverview` and/or other file-level JSDoc tags if present.
-3.  Imports, if present
-4.  The file’s implementation
+1.  版权信息（如有）
+2.  含 `@fileoverview` 或其他文件级 JSDoc 标签的 JSDoc（如有，可同时包含两者）。
+3.  导入（如有）
+4.  文件的实现代码
 
-**Exactly one blank line** separates each section that is present.
+实际出现的各部分之间**恰好留一个空行**。
 
 <div class="numbered"></div>
 
 <a id="file-copyright"></a>
 
-### Copyright information
+### 版权信息
 
-If license or copyright information is necessary in a file, add it in a JSDoc at
-the top of the file.
+文件如需许可或版权信息，请将其添加到文件顶部的 JSDoc 中。
 
 <a id="file-fileoverview"></a>
 <a id="jsdoc-top-file-level-comments"></a>
@@ -152,11 +130,9 @@ the top of the file.
 
 ### `@fileoverview` JSDoc
 
-A file may have a top-level `@fileoverview` JSDoc. If present, it may provide a
-description of the file's content, its uses, or information about its
-dependencies. Wrapped lines are not indented.
+文件顶部可以有 `@fileoverview` JSDoc，用于描述文件内容、用途或依赖关系。续行不缩进。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -171,18 +147,18 @@ Example:
 
 <a id="imports"></a>
 
-### Imports
+### 导入
 
-There are four variants of import statements in ES6 and TypeScript:
+ES6 和 TypeScript 有四种导入语句。
 
 <!-- mdformat off -->
 
-| Import type                  | Example                          | Use for            |
+| 导入类型                  | 示例                          | 用途            |
 | ---------------------------- | -------------------------------- | ------------------ |
-| module[^module_import]       | `import * as foo from '...';`    | TypeScript imports |
-| named[^destructuring_import] | `import {SomeThing} from '...';` | TypeScript imports |
-| default                      | `import SomeThing from '...';`   | Only for other external code that requires them |
-| side-effect                  | `import '...';`                  | Only to import libraries for their side-effects on load (such as custom elements) |
+| 模块导入[^module_import]       | `import * as foo from '...';`    | TypeScript 导入 |
+| 具名导入[^destructuring_import] | `import {SomeThing} from '...';` | TypeScript 导入 |
+| 默认导入                      | `import SomeThing from '...';`   | 仅用于要求此形式的其他外部代码 |
+| 副作用导入                  | `import '...';`                  | 仅在导入库的唯一目的是触发加载时的副作用时使用（如注册自定义元素） |
 
 <!-- mdformat on -->
 
@@ -201,26 +177,20 @@ import 'jasmine';
 import '@polymer/paper-button';
 ```
 
-[^module_import]: Namespace imports are often called 'module imports'
-[^destructuring_import]: named imports are sometimes called 'destructuring
-    imports' because they use similar syntax to destructuring assignments.
+[^module_import]: TypeScript 的命名空间导入常称为“模块导入”。
+[^destructuring_import]: TypeScript 的具名导入有时称为“解构导入”，因为它的语法与解构赋值相似。
 
 <div class="numbered"></div>
 
 <a id="import-paths"></a>
 
-#### Import paths
+#### 导入路径
 
-TypeScript code *must* use paths to import other TypeScript code. Paths *may* be
-relative, i.e. starting with `.` or `..`, or rooted at the base directory, e.g.
-`root/path/to/file`.
+TypeScript 代码*必须*通过路径导入其他 TypeScript 代码。路径*可以*是相对路径（即以 `.` 或 `..` 开头），也可以基于根目录（如 `root/path/to/file`）。
 
-Code *should* use relative imports (`./foo`) rather than absolute imports
-`path/to/foo` when referring to files within the same (logical) project as this
-allows to move the project around without introducing changes in these imports.
+引用同一个（逻辑）项目内的文件时，代码*应该*使用相对导入（`./foo`），避免使用绝对导入 `path/to/foo`。这样移动项目时无须修改这些导入。
 
-Consider limiting the number of parent steps (`../../../`) as those can make
-module and path structures hard to understand.
+考虑限制向上回溯父目录（`../../../`）的层数，层数太多会使模块和路径结构难以理解。
 
 <div class='goodcode'></div>
 
@@ -238,21 +208,13 @@ import {Symbol3} from './sibling';
 
 <a id="namespace-versus-named-imports"></a>
 
-#### Namespace versus named imports
+#### 命名空间导入与具名导入
 
-Both namespace and named imports can be used.
+命名空间导入和具名导入均可使用。
 
-Prefer named imports for symbols used frequently in a file or for symbols that
-have clear names, for example Jasmine's `describe` and `it`. Named imports can
-be aliased to clearer names as needed with `as`.
+对于文件中频繁使用的符号或名称含义清晰的符号，如 Jasmine 的 `describe` 和 `it`，优先使用具名导入。必要时可以用 `as` 为具名导入项指定更清晰的别名。
 
-Prefer namespace imports when using many different symbols from large APIs. A
-namespace import, despite using the `*` character, is not comparable to a
-"wildcard" import as seen in other languages. Instead, namespace imports give a
-name to all the exports of a module, and each exported symbol from the module
-becomes a property on the module name. Namespace imports can aid readability for
-exported symbols that have common names like `Model` or `Controller` without the
-need to declare aliases.
+需要使用大型 API 中的许多符号时，优先使用命名空间导入。虽然命名空间导入使用 `*` 字符，其含义却与其他语言的“通配符”导入不同。它为模块的全部导出项赋予一个名称，模块导出的每个符号都成为该名称上的属性。对于名称常见的导出符号（如 `Model` 或 `Controller`），命名空间导入无须声明别名即可提高可读性。
 
 <div class='badcode'></div>
 
@@ -305,16 +267,11 @@ describe('foo', () => {
 
 <a id="jspb-import-by-path"></a>
 
-##### Special case: Apps JSPB protos
+##### 特例：Apps JSPB proto
 
-Apps JSPB protos must use named imports, even when it leads to long import
-lines.
+Apps JSPB proto 必须使用具名导入，即使会让导入语句很长。
 
-This rule exists to aid in build performance and dead code elimination since
-often `.proto` files contain many `message`s that are not all needed together.
-By leveraging destructured imports the build system can create finer grained
-dependencies on Apps JSPB messages while preserving the ergonomics of path based
-imports.
+这条规则有助于提高构建性能、消除无用代码，因为 `.proto` 文件通常包含许多 `message`，而这些内容往往无须全部一起使用。通过解构导入，构建系统能更细致地确定对 Apps JSPB 消息的依赖，同时保留基于路径导入的便利性。
 
 <div class='goodcode'></div>
 
@@ -329,27 +286,23 @@ function copyFooBar(foo: Foo, bar: Bar) {...}
 
 <a id="renaming-imports"></a>
 
-#### Renaming imports
+#### 重命名导入项
 
-Code *should* fix name collisions by using a namespace import or renaming the
-exports themselves. Code *may* rename imports
-(`import {SomeThing as SomeOtherThing}`) if needed.
+代码*应该*通过命名空间导入或重命名导出项本身来解决命名冲突。必要时，*可以*重命名导入项（`import {SomeThing as SomeOtherThing}`）。
 
-Three examples where renaming can be helpful:
+以下是重命名可能有帮助的三种情况。
 
-1.  If it's necessary to avoid collisions with other imported symbols.
-2.  If the imported symbol name is generated.
-3.  If importing symbols whose names are unclear by themselves, renaming can
-    improve code clarity. For example, when using RxJS the `from` function might
-    be more readable when renamed to `observableFrom`.
+1.  需要避免与其他导入符号发生冲突。
+2.  导入的符号名由工具生成。
+3.  导入的符号名称本身含义不清，重命名能使代码更清晰。例如，使用 RxJS 时，将 `from` 函数改名为 `observableFrom` 可能更易读。
 
 <div class="numbered"></div>
 
 <a id="exports"></a>
 
-### Exports
+### 导出
 
-Use named exports in all code:
+所有代码都使用具名导出。
 
 <div class='goodcode'></div>
 
@@ -358,8 +311,7 @@ Use named exports in all code:
 export class Foo { ... }
 ```
 
-Do not use default exports. This ensures that all imports follow a uniform
-pattern.
+不要使用默认导出。这样可以确保所有导入都遵循统一模式。
 
 <div class='badcode'></div>
 
@@ -368,11 +320,9 @@ pattern.
 export default class Foo { ... } // BAD!
 ```
 
-Why?
+为什么？
 
-Default exports provide no canonical name, which makes central maintenance
-difficult with relatively little benefit to code owners, including potentially
-decreased readability:
+默认导出没有统一的名称，给集中维护带来困难，却对代码负责人没多少好处，甚至可能降低可读性。
 
 <div class='badcode'></div>
 
@@ -381,8 +331,7 @@ import Foo from './bar';  // Legal.
 import Bar from './bar';  // Also legal.
 ```
 
-Named exports have the benefit of erroring when import statements try to import
-something that hasn't been declared. In `foo.ts`:
+具名导出有一个好处，即导入语句试图导入未声明的内容时会报错。在 `foo.ts` 中：
 
 <div class='badcode'></div>
 
@@ -391,7 +340,7 @@ const foo = 'blah';
 export default foo;
 ```
 
-And in `bar.ts`:
+再看 `bar.ts` 中的代码：
 
 <div class='badcode'></div>
 
@@ -399,8 +348,7 @@ And in `bar.ts`:
 import {fizz} from './foo';
 ```
 
-Results in `error TS2614: Module '"./foo"' has no exported member 'fizz'.` While
-`bar.ts`:
+结果为 `error TS2614: Module '"./foo"' has no exported member 'fizz'.`。再看另一种 `bar.ts`：
 
 <div class='badcode'></div>
 
@@ -408,10 +356,9 @@ Results in `error TS2614: Module '"./foo"' has no exported member 'fizz'.` While
 import fizz from './foo';
 ```
 
-Results in `fizz === foo`, which is probably unexpected and difficult to debug.
+结果为 `fizz === foo`，这很可能出乎意料，且难以调试。
 
-Additionally, default exports encourage people to put everything into one big
-object to namespace it all together:
+此外，默认导出会鼓励人们把一切都塞进一个大对象，统一放在同一命名空间下。
 
 <div class='badcode'></div>
 
@@ -423,11 +370,9 @@ export default class Foo {
 }
 ```
 
-With the above pattern, we have file scope, which can be used as a namespace. We
-also have a perhaps needless second scope (the class `Foo`) that can be
-ambiguously used as both a type and a value in other files.
+上述模式已有文件作用域，可作为命名空间。它又引入了一个可能多余的作用域（类 `Foo`），在其他文件中既可用作类型也可用作值，容易引起歧义。
 
-Instead, prefer use of file scope for namespacing, as well as named exports:
+优先使用文件作用域提供命名空间，并使用具名导出。
 
 <div class='goodcode'></div>
 
@@ -443,23 +388,17 @@ export class Foo {
 
 <a id="export-visibility"></a>
 
-#### Export visibility
+#### 导出项的可见性
 
-TypeScript does not support restricting the visibility for exported symbols.
-Only export symbols that are used outside of the module. Generally minimize the
-exported API surface of modules. A type that appears in the exported API counts
-as used outside of the module and *should* itself be exported, so that users can
-name it in type annotations.
+TypeScript 不支持限制导出符号的可见性。只导出模块外部使用的符号。一般应尽量缩小模块对外提供的 API 范围。出现在导出 API 中的类型也算在模块外部使用，因此*应该*一并导出，方便用户在类型注解中引用其名称。
 
 <div class="numbered"></div>
 
 <a id="mutable-exports"></a>
 
-#### Mutable exports
+#### 可变导出项
 
-Regardless of technical support, mutable exports can create hard to understand
-and debug code, in particular with re-exports across multiple modules. One way
-to paraphrase this style point is that `export let` is not allowed.
+无论技术上是否支持，可变导出项都可能让代码难以理解和调试，尤其是跨多个模块重新导出时。这条风格规则也可以表述为禁止使用 `export let`。
 
 <div class='badcode'></div>
 
@@ -472,8 +411,7 @@ window.setTimeout(() => {
 }, 1000 /* ms */);
 ```
 
-If one needs to support externally accessible and mutable bindings, they
-*should* instead use explicit getter functions.
+如果需要让外部访问可变绑定，*应该*改用显式的取值函数。
 
 <div class='goodcode'></div>
 
@@ -486,9 +424,7 @@ window.setTimeout(() => {
 export function getFoo(): number { return foo; };
 ```
 
-For the common pattern of conditionally exporting either of two values, first do
-the conditional check, then the export. Make sure that all exports are final
-after the module's body has executed.
+按条件导出两个值之一是常见模式。先判断条件，再执行导出。确保模块主体执行完毕后，所有导出项均已确定，不再改变。
 
 <div class='goodcode'></div>
 
@@ -506,10 +442,9 @@ export const SomeApi: Api = pickApi();
 
 <a id="container-classes"></a>
 
-#### Container classes
+#### 容器类
 
-Do not create container classes with static methods or properties for the sake
-of namespacing.
+不要仅为提供命名空间而创建带静态方法或属性的容器类。
 
 <div class='badcode'></div>
 
@@ -520,7 +455,7 @@ export class Container {
 }
 ```
 
-Instead, export individual constants and functions:
+请分别导出各个常量和函数。
 
 <div class='goodcode'></div>
 
@@ -533,16 +468,15 @@ export function bar() { return 1; }
 
 <a id="import-export-type"></a>
 
-### Import and export type
+### 导入和导出类型
 
 <div class="numbered"></div>
 
 <a id="import-type"></a>
 
-#### Import type
+#### 导入类型
 
-You may use `import type {...}` when you use the imported symbol only as a type.
-Use regular imports for values:
+如果导入的符号仅用作类型，可以使用 `import type {...}`。导入值时使用常规导入。
 
 <div class='goodcode'></div>
 
@@ -553,29 +487,24 @@ import {Bar} from './foo';
 import {type Foo, Bar} from './foo';
 ```
 
-Why?
+为什么？
 
-The TypeScript compiler automatically handles the distinction and does not
-insert runtime loads for type references. So why annotate type imports?
+TypeScript 编译器会自动区分这两种情况，不会为类型引用插入运行时加载代码。那么为什么还要标明类型导入呢？
 
-The TypeScript compiler can run in 2 modes:
+TypeScript 编译器有两种运行模式。
 
--   In development mode, we typically want quick iteration loops. The compiler
-    transpiles to JavaScript without full type information. This is much faster,
-    but requires `import type` in certain cases.
--   In production mode, we want correctness. The compiler type checks everything
-    and ensures `import type` is used correctly.
+-   开发模式下，我们通常希望快速迭代。编译器在没有完整类型信息的情况下将代码转译为 JavaScript。这样快得多，但某些情况下要求使用 `import type`。
+-   生产模式下，我们追求正确性。编译器会全面检查类型，确保 `import type` 的使用正确。
 
-Note: If you need to force a runtime load for side effects, use `import '...';`.
-See [the imports](#imports).
+注意：如果为了利用副作用而需要强制在运行时加载，请使用 `import '...';`。参见[导入](#imports)。
 
 <div class="numbered"></div>
 
 <a id="export-type"></a>
 
-#### Export type
+#### 导出类型
 
-Use `export type` when re-exporting a type, e.g.:
+重新导出类型时使用 `export type`，例如：
 
 <div class='goodcode'></div>
 
@@ -583,26 +512,19 @@ Use `export type` when re-exporting a type, e.g.:
 export type {AnInterface} from './foo';
 ```
 
-Why?
+为什么？
 
-`export type` is useful to allow type re-exports in file-by-file transpilation.
-See
-[`isolatedModules` docs](https://www.typescriptlang.org/tsconfig#exports-of-non-value-identifiers).
+`export type` 使逐文件转译时也能重新导出类型。见 [`isolatedModules` 文档](https://www.typescriptlang.org/tsconfig#exports-of-non-value-identifiers)。
 
-`export type` might also seem useful to avoid ever exporting a value symbol for
-an API. However it does not give guarantees, either: downstream code might still
-import an API through a different path. A better way to split & guarantee type
-vs value usages of an API is to actually split the symbols into e.g.
-`UserService` and `AjaxUserService`. This is less error prone and also better
-communicates intent.
+`export type` 看起来还能避免导出某个 API 的值符号，但也无法提供保证，下游代码仍可能通过其他路径导入该 API。要明确区分并保证 API 分别用作类型和值，更好的方法是实际拆分符号，例如分为 `UserService` 和 `AjaxUserService`。这样更不容易出错，也更能表明意图。
 
 <div class="numbered"></div>
 
 <a id="dynamic-import-type"></a>
 
-#### Dynamic `import()` type
+#### 动态 `import()` 类型
 
-Do not use the `import()` function inside type annotations.
+不要在类型注解中使用 `import()` 函数。
 
 <div class='badcode'></div>
 
@@ -610,8 +532,7 @@ Do not use the `import()` function inside type annotations.
 let f: import('./foo').Foo;
 ```
 
-If you need to ensure that the import is always elided from the generated
-JavaScript, use `import type` instead.
+如果需要确保生成的 JavaScript 一定不含该导入，请改用 `import type`。
 
 <div class='goodcode'></div>
 
@@ -625,18 +546,13 @@ import type {Foo} from './foo';
 
 <a id="use-modules-not-namespaces"></a>
 
-#### Use modules not namespaces
+#### 使用模块，禁用命名空间
 
-TypeScript supports two methods to organize code: *namespaces* and *modules*,
-but namespaces are disallowed. That is, your code *must* refer to code in other
-files using imports and exports of the form `import {foo} from 'bar';`
+TypeScript 支持两种组织代码的方式，即*命名空间*和*模块*，但本指南禁止使用命名空间。也就是说，代码*必须*通过 `import {foo} from 'bar';` 这种形式的导入和导出来引用其他文件中的代码。
 
-Your code *must not* use the `namespace Foo { ... }` construct. `namespace`s
-*may* only be used when required to interface with external, third party code.
-To semantically namespace your code, use separate files.
+代码*不得*使用 `namespace Foo { ... }` 结构。只有在与外部第三方代码对接确有需要时，才*可以*使用 `namespace`。要在语义上给代码划分命名空间，请使用独立的文件。
 
-Code *must not* use `require` (as in `import x = require('...');`) for imports.
-Use ES6 module syntax.
+代码*不得*使用 `require`（如 `import x = require('...');`）导入。使用 ES6 模块语法。
 
 <div class='badcode'></div>
 
@@ -653,9 +569,7 @@ namespace Rocket {
 import x = require('mydep');
 ```
 
-> NB: TypeScript `namespace`s used to be called internal modules and used to use
-> the `module` keyword in the form `module Foo { ... }`. Don't use that either.
-> Always use ES6 imports.
+> 注意：TypeScript 的 `namespace` 过去称为内部模块，曾使用 `module` 关键字，写作 `module Foo { ... }`。这种形式也不要使用。始终使用 ES6 导入。
 
 <a id="language-rules"></a>
 
@@ -663,13 +577,11 @@ import x = require('mydep');
 
 <a id="language-features"></a>
 
-## Language features
+## 语言特性
 
-This section delineates which features may or may not be used, and any
-additional constraints on their use.
+本节明确哪些特性可以使用、哪些不得使用，以及使用时的附加限制。
 
-Language features which are not discussed in this style guide *may* be used with
-no recommendations of their usage.
+本指南未讨论的语言特性均*可以*使用，本指南对其用法不作建议。
 
 <a id="features-local-variable-declarations"></a>
 
@@ -677,7 +589,7 @@ no recommendations of their usage.
 
 <a id="local-variable-declarations"></a>
 
-### Local variable declarations
+### 局部变量声明
 
 <a id="variables"></a>
 <a id="features-use-const-and-let"></a>
@@ -686,10 +598,9 @@ no recommendations of their usage.
 
 <a id="use-const-and-let"></a>
 
-#### Use const and let
+#### 使用 const 和 let
 
-Always use `const` or `let` to declare variables. Use `const` by default, unless
-a variable needs to be reassigned. Never use `var`.
+始终用 `const` 或 `let` 声明变量。除非变量需要重新赋值，否则默认使用 `const`。切勿使用 `var`。
 
 <div class='goodcode'></div>
 
@@ -698,9 +609,7 @@ const foo = otherValue;  // Use if "foo" never changes.
 let bar = someValue;     // Use if "bar" is ever assigned into later on.
 ```
 
-`const` and `let` are block scoped, like variables in most other languages.
-`var` in JavaScript is function scoped, which can cause difficult to understand
-bugs. Don't use it.
+与大多数其他语言的变量一样，`const` 和 `let` 具有块级作用域。JavaScript 中的 `var` 具有函数作用域，可能引发难以理解的错误。不要使用它。
 
 <div class='badcode'></div>
 
@@ -708,7 +617,7 @@ bugs. Don't use it.
 var foo = someValue;     // Don't use - var scoping is complex and causes bugs.
 ```
 
-Variables *must not* be used before their declaration.
+变量在声明之前*不得*使用。
 
 <a id="features-one-variable-per-declaration"></a>
 
@@ -716,10 +625,9 @@ Variables *must not* be used before their declaration.
 
 <a id="one-variable-per-declaration"></a>
 
-#### One variable per declaration
+#### 每次声明一个变量
 
-Every local variable declaration declares only one variable: declarations such
-as <code class="badcode">let a = 1, b = 2;</code> are not used.
+每条局部变量声明只声明一个变量，不使用 <code class="badcode">let a = 1, b = 2;</code> 这样的声明。
 
 <a id="features-array-literals"></a>
 
@@ -727,7 +635,7 @@ as <code class="badcode">let a = 1, b = 2;</code> are not used.
 
 <a id="array-literals"></a>
 
-### Array literals
+### 数组字面量
 
 <a id="features-arrays-ctor"></a>
 
@@ -735,10 +643,9 @@ as <code class="badcode">let a = 1, b = 2;</code> are not used.
 
 <a id="array-constructor"></a>
 
-#### Do not use the `Array` constructor
+#### 不要使用 `Array` 构造函数
 
-*Do not* use the `Array()` constructor, with or without `new`. It has confusing
-and contradictory usage:
+无论是否带 `new`，都*不要*使用 `Array()` 构造函数。其用法令人困惑且相互矛盾。
 
 <!--
 Silencing a CommonTypos warning for incorrect array constructor usage.
@@ -754,8 +661,7 @@ const b = new Array(2, 3); // [2, 3];
 
 <!-- common_typos_enable -->
 
-Instead, always use bracket notation to initialize arrays, or `from` to
-initialize an `Array` with a certain size:
+始终用方括号表示法初始化数组，或用 `from` 初始化指定大小的 `Array`。
 
 <div class='goodcode'></div>
 
@@ -777,10 +683,9 @@ Array.from<number>({length: 5}).fill(0);
 
 <a id="do-not-define-properties-on-arrays"></a>
 
-#### Do not define properties on arrays
+#### 不要在数组上定义属性
 
-Do not define or use non-numeric properties on an array (other than `length`).
-Use a `Map` (or `Object`) instead.
+不要在数组上定义或使用非数字属性（`length` 除外）。请改用 `Map`（或 `Object`）。
 
 <a id="features-arrays-destructuring"></a>
 
@@ -788,12 +693,9 @@ Use a `Map` (or `Object`) instead.
 
 <a id="array-destructuring"></a>
 
-#### Array destructuring
+#### 数组解构
 
-Array literals may be used on the left-hand side of an assignment to perform
-destructuring (such as when unpacking multiple values from a single array or
-iterable). A final "rest" element may be included (with no space between the
-`...` and the variable name). Elements should be omitted if they are unused.
+可以在赋值左侧使用数组字面量进行解构（例如从单个数组或可迭代对象中解包多个值）。末尾可以包含一个“剩余”元素（`...` 与变量名之间没有空格）。未使用的元素应省略。
 
 <div class='goodcode'></div>
 
@@ -802,12 +704,9 @@ const [a, b, c, ...rest] = generateResults();
 let [, b,, d] = someArray;
 ```
 
-Do not export destructured variables (`export const [a, b] = ...`);
-[`isolatedDeclarations`](#isolated-declarations) does not support it.
+不要导出通过解构得到的变量（`export const [a, b] = ...`），因为 [`isolatedDeclarations`](#isolated-declarations) 不支持这种写法。
 
-Destructuring may also be used for function parameters. Always specify `[]` as
-the default value if a destructured array parameter is optional, and provide
-default values on the left hand side:
+函数参数也可以使用解构。如果解构的数组参数可选，务必指定 `[]` 为默认值，并在左侧为元素提供默认值。
 
 <div class='goodcode'></div>
 
@@ -815,7 +714,7 @@ default values on the left hand side:
 function destructured([a = 4, b = 2] = []) { … }
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -823,9 +722,7 @@ Disallowed:
 function badDestructuring([a, b] = [4, 2]) { … }
 ```
 
-Tip: For (un)packing multiple values into a function’s parameter or return,
-prefer object destructuring to array destructuring when possible, as it allows
-naming the individual elements and specifying a different type for each.
+提示：在函数参数或返回值中打包或解包多个值时，尽可能优先使用对象解构，少用数组解构。这样可以为各个元素命名，并分别指定不同的类型。
 
 <a id="features-object-literals"></a>
 
@@ -833,7 +730,7 @@ naming the individual elements and specifying a different type for each.
 
 <a id="object-literals"></a>
 
-### Object literals
+### 对象字面量
 
 <a id="features-objects-ctor"></a>
 
@@ -841,21 +738,19 @@ naming the individual elements and specifying a different type for each.
 
 <a id="object-constructor"></a>
 
-#### Do not use the `Object` constructor
+#### 不要使用 `Object` 构造函数
 
-The `Object` constructor is disallowed. Use an object literal (`{}` or
-`{a: 0, b: 1, c: 2}`) instead.
+禁止使用 `Object` 构造函数。请改用对象字面量（`{}` 或 `{a: 0, b: 1, c: 2}`）。
 
 <div class="numbered"></div>
 
 <a id="iterating-objects"></a>
 
-#### Iterating objects
+#### 遍历对象
 
-Iterating objects with `for (... in ...)` is error prone. It will include
-enumerable properties from the prototype chain.
+用 `for (... in ...)` 遍历对象容易出错，因为它会包含原型链上的可枚举属性。
 
-Do not use unfiltered `for (... in ...)` statements:
+不要使用未经筛选的 `for (... in ...)` 语句。
 
 <div class='badcode'></div>
 
@@ -865,8 +760,7 @@ for (const x in someObj) {
 }
 ```
 
-Either filter values explicitly with an `if` statement, or use
-`for (... of Object.keys(...))`.
+用 `if` 语句显式筛选值，或使用 `for (... of Object.keys(...))`。
 
 <div class='goodcode'></div>
 
@@ -889,11 +783,9 @@ for (const [key, value] of Object.entries(someObj)) { // note: for _of_!
 
 <a id="object-spread-syntax"></a>
 
-#### Using spread syntax
+#### 使用展开语法
 
-Using spread syntax `{...bar}` is a convenient shorthand for creating a shallow
-copy of an object. When using spread syntax in object initialization, later
-values replace earlier values at the same key.
+展开语法 `{...bar}` 是为对象创建浅拷贝的便捷写法。初始化对象时使用展开语法，后面的值会替换前面同一个键对应的值。
 
 <div class='goodcode'></div>
 
@@ -916,9 +808,7 @@ foo2.num === 5;
 foo3.num === 1;
 ```
 
-Avoid spreading objects that have prototypes other than the Object prototype
-(e.g. class definitions, class instances, functions) as the behavior is
-unintuitive (only enumerable non-prototype properties are shallow-copied).
+避免展开原型并非 Object 原型的对象（如类定义、类实例、函数），因为其行为不直观（只有自身的可枚举属性会被浅拷贝）。
 
 <div class='badcode'></div>
 
@@ -941,13 +831,9 @@ const extended = {...options, baz: 3};
 
 <a id="computed-property-names"></a>
 
-#### Computed property names
+#### 计算属性名
 
-Computed property names (e.g. `{['key' + foo()]: 42}`) are allowed, and are
-considered dict-style (quoted) keys (i.e., must not be mixed with non-quoted
-keys) unless the computed property is a
-[symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
-(e.g. `[Symbol.iterator]`).
+允许使用计算属性名（如 `{['key' + foo()]: 42}`）。除非计算出的属性是[符号](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)（如 `[Symbol.iterator]`），否则视为字典式（带引号的）键，即不得与不带引号的键混用。
 
 <a id="features-objects-destructuring"></a>
 
@@ -955,21 +841,13 @@ keys) unless the computed property is a
 
 <a id="object-destructuring"></a>
 
-#### Object destructuring
+#### 对象解构
 
-Object destructuring patterns may be used on the left-hand side of an assignment
-to perform destructuring and unpack multiple values from a single object. As
-with arrays, do not export destructured variables.
+可以在赋值左侧使用对象解构模式，从单个对象中解包多个值。与数组一样，不要导出通过解构得到的变量。
 
-Destructured objects may also be used as function parameters, but should be kept
-as simple as possible: a single level of unquoted shorthand properties. Deeper
-levels of nesting and computed properties may not be used in parameter
-destructuring. Specify any default values in the left-hand-side of the
-destructured parameter (`{str = 'some default'} = {}`, rather than
-<code class="badcode">{str} = {str: 'some default'}</code>), and if a
-destructured object is itself optional, it must default to `{}`.
+函数参数也可以使用对象解构，但应尽量简单，只使用单层、不带引号的简写属性。参数解构中不得使用更深层的嵌套或计算属性。默认值应写在解构参数左侧（用 `{str = 'some default'} = {}`，不用 <code class="badcode">{str} = {str: 'some default'}</code>）。如果被解构的对象本身可选，必须默认设为 `{}`。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -985,7 +863,7 @@ interface Options {
 function destructured({num, str = 'default'}: Options = {}) {}
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1001,15 +879,15 @@ function nontrivialDefault({num, str}: Options = {num: 42, str: 'default'}) {}
 
 <a id="classes"></a>
 
-### Classes
+### 类
 
 <div class="numbered"></div>
 
 <a id="class-declarations"></a>
 
-#### Class declarations
+#### 类声明
 
-Class declarations *must not* be terminated with semicolons:
+类声明*不得*以分号结尾。
 
 <div class='goodcode'></div>
 
@@ -1025,8 +903,7 @@ class Foo {
 }; // Unnecessary semicolon
 ```
 
-In contrast, statements that contain class expressions *must* be terminated with
-a semicolon:
+相应地，包含类表达式的语句*必须*以分号结尾。
 
 <div class='goodcode'></div>
 
@@ -1048,8 +925,7 @@ const Baz = class extends Bar {
 }
 ```
 
-It is neither encouraged nor discouraged to have blank lines separating class
-declaration braces from other class content:
+对于在类声明的花括号与类的其他内容之间留空行的做法，既不鼓励也不反对。
 
 <div class='goodcode'></div>
 
@@ -1075,16 +951,11 @@ class Foo {
 
 <a id="no-ctor-only-members"></a>
 
-#### Don't create member variables only used in constructors
+#### 不要创建仅在构造函数中使用的成员变量
 
-If a variable is only used in the constructor, then it can be migrated to be a
-variable scoped to the constructor body, which will make your class more
-stateless and easier to reason about for future devs.
+如果变量只在构造函数中使用，就可以将其改为作用域限于构造函数体的变量。这样类保存的状态更少，后续开发者也更容易理解。
 
-Some classes have methods that are only called in the constructor and that
-update bits of class state that are only used during class construction. For the
-same reasons as above, these bits of class state should also be migrated to be
-constructor-local variables.
+有些类的方法只在构造函数中调用，更新的那部分状态也只在构造期间使用。基于相同的理由，这部分状态也应改为构造函数的局部变量。
 
 <div class='badcode'></div>
 
@@ -1135,10 +1006,9 @@ class MyClass {
 
 <a id="class-method-declarations"></a>
 
-#### Class method declarations
+#### 类方法声明
 
-Class method declarations *must not* use a semicolon to separate individual
-method declarations:
+类中各个方法声明之间*不得*使用分号分隔。
 
 <div class='goodcode'></div>
 
@@ -1160,8 +1030,7 @@ class Foo {
 }
 ```
 
-Method declarations should be separated from surrounding code by a single blank
-line:
+方法声明与周围代码之间应留一个空行。
 
 <div class='goodcode'></div>
 
@@ -1196,13 +1065,11 @@ class Foo {
 
 <a id="overriding-tostring"></a>
 
-##### Overriding toString
+##### 重写 toString
 
-The `toString` method may be overridden, but must always succeed and never have
-visible side effects.
+可以重写 `toString` 方法，但该方法必须始终成功执行，且绝不能有可见的副作用。
 
-Tip: Beware, in particular, of calling other methods from toString, since
-exceptional conditions could lead to infinite loops.
+提示：尤其要小心在 toString 中调用其他方法，异常情况可能导致无限循环。
 
 <a id="features-classes-static-methods"></a>
 
@@ -1210,31 +1077,25 @@ exceptional conditions could lead to infinite loops.
 
 <a id="static-methods"></a>
 
-#### Static methods
+#### 静态方法
 
 <div class="numbered"></div>
 
 <a id="avoid-private-static-methods"></a>
 
-##### Avoid private static methods
+##### 避免使用私有静态方法
 
-Where it does not interfere with readability, prefer module-local functions over
-private static methods.
+在不影响可读性的前提下，优先使用模块内部函数，少用私有静态方法。
 
 <div class="numbered"></div>
 
 <a id="avoid-static-method-dynamic-dispatch"></a>
 
-##### Do not rely on dynamic dispatch
+##### 不要依赖动态分派
 
-Code *should not* rely on dynamic dispatch of static methods. Static methods
-*should* only be called on the base class itself (which defines it directly).
-Static methods *should not* be called on variables containing a dynamic instance
-that may be either the constructor or a subclass constructor (and *must* be
-defined with `@nocollapse` if this is done), and *must not* be called directly
-on a subclass that doesn’t define the method itself.
+代码*不应该*依赖静态方法的动态分派。静态方法*应该*只在直接定义它的基类本身上调用。如果某变量在运行时的值既可能是该构造函数，也可能是子类构造函数，就*不应该*通过它调用静态方法（若这样做，定义方法时*必须*加上 `@nocollapse`），也*不得*直接在自身未定义该方法的子类上调用它。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1266,12 +1127,11 @@ MyClass.staticField = 1;
 
 <a id="static-this"></a>
 
-##### Avoid static `this` references
+##### 避免在静态上下文中引用 `this`
 
-Code *must not* use `this` in a static context.
+代码*不得*在静态上下文中使用 `this`。
 
-JavaScript allows accessing static fields through `this`. Different from other
-languages, static fields are also inherited.
+JavaScript 允许通过 `this` 访问静态字段。与其他语言不同，静态字段也会被继承。
 
 <div class='badcode'></div>
 
@@ -1290,14 +1150,11 @@ class EmptyShoeStore extends ShoeStore {
 }
 ```
 
-Why?
+为什么？
 
-This code is generally surprising: authors might not expect that static fields
-can be accessed through the this pointer, and might be surprised to find that
-they can be overridden - this feature is not commonly used.
+这种代码通常出人意料。作者可能没想到可以通过 this 指针访问静态字段，也可能惊讶于它们可以被重写，因为这项特性并不常用。
 
-This code also encourages an anti-pattern of having substantial static state,
-which causes problems with testability.
+这种代码还会助长保留大量静态状态的反模式，影响可测试性。
 
 <a id="disallowed-features-omitting-parents-with-new"></a>
 <a id="features-classes-constructors"></a>
@@ -1306,9 +1163,9 @@ which causes problems with testability.
 
 <a id="constructors"></a>
 
-#### Constructors
+#### 构造函数
 
-Constructor calls *must* use parentheses, even when no arguments are passed:
+调用构造函数*必须*使用圆括号，即使不传任何实参也一样。
 
 <div class='badcode'></div>
 
@@ -1322,8 +1179,7 @@ const x = new Foo;
 const x = new Foo();
 ```
 
-Omitting parentheses can lead to subtle mistakes. These two lines are not
-equivalent:
+省略圆括号可能导致难以察觉的错误。下面两行并不等价。
 
 <div class='goodcode'></div>
 
@@ -1332,11 +1188,7 @@ new Foo().Bar();
 new Foo.Bar();
 ```
 
-It is unnecessary to provide an empty constructor or one that simply delegates
-into its parent class because ES2015 provides a default class constructor if one
-is not specified. However constructors with parameter properties, visibility
-modifiers or parameter decorators *should not* be omitted even if the body of
-the constructor is empty.
+无须提供空构造函数或只委托给父类的构造函数，因为未指定构造函数时，ES2015 会提供默认的类构造函数。不过，带有参数属性、可见性修饰符或参数装饰器的构造函数，即使函数体为空也*不应该*省略。
 
 <div class='badcode'></div>
 
@@ -1375,8 +1227,7 @@ class NoInstantiation {
 }
 ```
 
-The constructor should be separated from surrounding code both above and below
-by a single blank line:
+构造函数与上下代码之间应各留一个空行。
 
 <div class='goodcode'></div>
 
@@ -1408,15 +1259,15 @@ class Foo {
 
 <a id="class-members"></a>
 
-#### Class members
+#### 类成员
 
 <div class="numbered"></div>
 
 <a id="private-fields"></a>
 
-##### No #private fields
+##### 禁用 #private 字段
 
-Do not use private fields (also known as private identifiers):
+不要使用私有字段（也称为私有标识符）。
 
 <div class='badcode'></div>
 
@@ -1426,7 +1277,7 @@ class Clazz {
 }
 ```
 
-Instead, use TypeScript's visibility annotations:
+请改用 TypeScript 的可见性标注。
 
 <div class='goodcode'></div>
 
@@ -1436,31 +1287,25 @@ class Clazz {
 }
 ```
 
-Why?
+为什么？
 
-Private identifiers cause substantial emit size and performance regressions when
-down-leveled by TypeScript, and are unsupported before ES2015. They can only be
-downleveled to ES2015, not lower. At the same time, they do not offer
-substantial benefits when static type checking is used to enforce visibility.
+TypeScript 将私有标识符降级编译时，生成的代码体积会明显增大，性能也会显著下降。ES2015 以前的版本不支持私有标识符，最低只能降级编译到 ES2015。同时，如果已用静态类型检查强制执行可见性规则，私有标识符也带不来实质性好处。
 
 <div class="numbered"></div>
 
 <a id="use-readonly"></a>
 
-##### Use readonly
+##### 使用 readonly
 
-Mark properties that are never reassigned outside of the constructor with the
-`readonly` modifier (these need not be deeply immutable).
+在构造函数之外从不重新赋值的属性要加 `readonly` 修饰符（无须深度不可变）。
 
 <div class="numbered"></div>
 
 <a id="parameter-properties"></a>
 
-##### Parameter properties
+##### 参数属性
 
-Rather than plumbing an obvious initializer through to a class member, use a
-TypeScript
-[parameter property](https://www.typescriptlang.org/docs/handbook/2/classes.html#parameter-properties).
+如果只是将显而易见的初始值传给类成员，请使用 TypeScript 的[参数属性](https://www.typescriptlang.org/docs/handbook/2/classes.html#parameter-properties)。
 
 <div class='badcode'></div>
 
@@ -1482,22 +1327,17 @@ class Foo {
 }
 ```
 
-If the parameter property needs documentation,
-[use an `@param` JSDoc tag](#parameter-property-comments).
+如果参数属性需要文档说明，[使用 `@param` JSDoc 标签](#parameter-property-comments)。
 
-In exported classes, [`isolatedDeclarations`](#isolated-declarations) requires
-some optional parameter properties to spell out `|undefined`
-(`opts?: Options|undefined`, but not `name?: string`), even `private` ones.
+在导出的类中，[`isolatedDeclarations`](#isolated-declarations) 要求某些可选参数属性显式写出 `|undefined`（例如应写成 `opts?: Options|undefined`，而 `name?: string` 无须添加），即使是 `private` 属性也不例外。
 
 <div class="numbered"></div>
 
 <a id="field-initializers"></a>
 
-##### Field initializers
+##### 字段初始化表达式
 
-If initializing a class member does not rely on a constructor parameter or a
-parameter property, initialize it where it's declared. This sometimes lets you
-drop the constructor entirely.
+如果类成员的初始化不依赖构造函数参数或参数属性，就在声明处初始化。有时这样就能完全省去构造函数。
 
 <div class='badcode'></div>
 
@@ -1519,11 +1359,7 @@ class Foo {
 }
 ```
 
-It is possible to reference parameter properties from field initializers due to
-the way TypeScript transpiles this pattern to JavaScript. This transpilation is
-changing to match JavaScript language semantics, and referencing a parameter
-property from a field initializer will become a TypeScript compiler error, so
-this pattern should be avoided.
+由于 TypeScript 将这种模式转译为 JavaScript 的方式，目前可以在字段初始化表达式中引用参数属性。转译方式正在改为与 JavaScript 语言语义一致，将来这种引用会导致 TypeScript 编译错误，因此应避免这种模式。
 
 <div class='badcode'></div>
 
@@ -1552,40 +1388,27 @@ class Foo {
 }
 ```
 
-Tip: Properties should never be added to or removed from an instance after the
-constructor is finished, since it significantly hinders VMs’ ability to optimize
-classes' "shape". Optional fields that may be filled in later should be
-explicitly initialized to `undefined` to prevent later shape changes.
+提示：构造函数执行完毕后，切勿给实例添加或删除属性，这会严重妨碍虚拟机优化类的“形状”。稍后可能填充的可选字段应显式初始化为 `undefined`，防止后续改变形状。
 
 <div class="numbered"></div>
 
 <a id="properties-used-outside-of-class-lexical-scope"></a>
 
-##### Properties used outside of class lexical scope
+##### 在类的词法作用域之外使用的属性
 
-Properties used from outside the lexical scope of their containing class, *must
-not* use `private` visibility, as they are used outside of the lexical scope of
-their containing class.
+如果属性的使用位置超出了所属类的词法作用域，就*不得*将其可见性设为 `private`，因为它在该类的词法作用域之外被使用。
 
-Exception: Angular component properties used only from a template are allowed to
-use `private` visibility.
+例外：只在模板中使用的 Angular 组件属性可以使用 `private` 可见性。
 
-Use either `protected` or `public` as appropriate to the property in question.
+根据属性的实际情况，使用 `protected` 或 `public`。
 
-TypeScript code *must not* use `obj['foo']` to bypass the visibility of a
-property.
+TypeScript 代码*不得*使用 `obj['foo']` 绕过属性的可见性限制。
 
-Why?
+为什么？
 
-When a property is `private`, you are declaring to both automated systems and
-humans that the property accesses are scoped to the methods of the declaring
-class, and they will rely on that. For example, a check for unused code will
-flag a private property that appears to be unused, even if some other file
-manages to bypass the visibility restriction.
+当属性标为 `private` 时，你就在向自动化系统和读者声明，只有声明该属性的类的方法会访问它。两者都会依赖这项声明。例如，即使其他文件设法绕过了可见性限制，未使用代码检查仍会将看似未使用的私有属性标记出来。
 
-Though it might appear that `obj['foo']` can bypass visibility in the TypeScript
-compiler, this pattern can be broken by rearranging the build rules, and also
-violates [optimization compatibility](#optimization-compatibility).
+虽然 `obj['foo']` 看起来可以绕过 TypeScript 编译器的可见性检查，但调整构建规则可能使这种写法失效，而且它也不符合[优化兼容性](#optimization-compatibility)要求。
 
 <a id="features-classes-getters-and-setters"></a>
 
@@ -1593,14 +1416,9 @@ violates [optimization compatibility](#optimization-compatibility).
 
 <a id="classes-getters-and-setters"></a>
 
-##### Getters and setters
+##### 取值器与设值器
 
-Getters and setters, also known as accessors, for class members *may* be used.
-The getter method *must* be a
-[pure function](https://en.wikipedia.org/wiki/Pure_function) (i.e., result is
-consistent and has no side effects: getters *must not* change observable state).
-They are also useful as a means of restricting the visibility of internal or
-verbose implementation details (shown below).
+类成员*可以*使用取值器和设值器，二者统称访问器。取值方法*必须*是[纯函数](https://en.wikipedia.org/wiki/Pure_function)（即结果一致且无副作用，取值器*不得*改变可观察状态）。访问器也有助于限制内部实现细节或冗长实现细节的可见性（见下文）。
 
 <div class='goodcode'></div>
 
@@ -1629,13 +1447,7 @@ class Foo {
 }
 ```
 
-If an accessor is used to hide a class property, the hidden property *may* be
-prefixed or suffixed with any whole word, like `internal` or `wrapped`. When
-using these private properties, access the value through the accessor whenever
-possible. At least one accessor for a property *must* be non-trivial: do not
-define "pass-through" accessors only for the purpose of hiding a property.
-Instead, make the property public (or consider making it `readonly` rather than
-just defining a getter with no setter).
+如果用访问器隐藏类属性，被隐藏的属性*可以*加上任何完整单词作为前缀或后缀，如 `internal` 或 `wrapped`。使用这些私有属性时，尽可能通过访问器存取值。一个属性*必须*至少有一个访问器包含实质性逻辑。不要仅为隐藏属性而定义直接转发的访问器。请公开该属性（或考虑将其标为 `readonly`，避免只定义取值器而不定义设值器）。
 
 <div class='goodcode'></div>
 
@@ -1668,8 +1480,7 @@ class Bar {
 }
 ```
 
-Getters and setters *must not* be defined using `Object.defineProperty`, since
-this interferes with property renaming.
+*不得*使用 `Object.defineProperty` 定义取值器和设值器，因为它会妨碍属性重命名。
 
 <a id="features-classes-computed-properties"></a>
 
@@ -1677,33 +1488,23 @@ this interferes with property renaming.
 
 <a id="class-computed-properties"></a>
 
-##### Computed properties
+##### 计算属性
 
-Computed properties may only be used in classes when the property is a symbol.
-Dict-style properties (that is, quoted or computed non-symbol keys) are not
-allowed. A `[Symbol.iterator]` method should be defined for any classes that are
-logically iterable. Beyond this, `Symbol` should be used sparingly.
+类中只有属性为符号时才允许使用计算属性。不允许使用字典式属性（即带引号的键或计算得出的非符号键）。凡是逻辑上可迭代的类，都应定义 `[Symbol.iterator]` 方法。除此之外，谨慎使用 `Symbol`。
 
-Tip: be careful of using any other built-in symbols (e.g.
-`Symbol.isConcatSpreadable`) as they are not polyfilled by the compiler and will
-therefore not work in older browsers.
+提示：使用其他任何内置符号（如 `Symbol.isConcatSpreadable`）时要小心，编译器不会为它们提供兼容实现，因此在旧版浏览器中无法使用。
 
 <div class="numbered"></div>
 
 <a id="visibility"></a>
 
-#### Visibility
+#### 可见性
 
-Restricting visibility of properties, methods, and entire types helps with
-keeping code decoupled.
+限制属性、方法乃至整个类型的可见性，有助于保持代码解耦。
 
-*   Limit symbol visibility as much as possible.
-*   Consider converting private methods to non-exported functions within the
-    same file but outside of any class, and moving private properties into a
-    separate, non-exported class.
-*   TypeScript symbols are public by default. Never use the `public` modifier
-    except when declaring non-readonly public parameter properties (in
-    constructors).
+*   尽可能限制符号的可见性。
+*   考虑将私有方法改为同一文件中位于所有类之外的未导出函数，并将私有属性移入单独的未导出类中。
+*   TypeScript 符号默认公开。除非要在构造函数中声明非只读的公开参数属性，否则绝不要使用 `public` 修饰符。
 
 <div class='badcode'></div>
 
@@ -1725,13 +1526,13 @@ class Foo {
 }
 ```
 
-See also [export visibility](#export-visibility).
+另见[导出项的可见性](#export-visibility)。
 
 <div class="numbered"></div>
 
 <a id="disallowed-class-patterns"></a>
 
-#### Disallowed class patterns
+#### 禁止的类用法
 
 <a id="features-classes-prototypes"></a>
 
@@ -1739,15 +1540,11 @@ See also [export visibility](#export-visibility).
 
 <a id="class-prototypes"></a>
 
-##### Do not manipulate `prototype`s directly
+##### 不要直接操作 `prototype`
 
-The `class` keyword allows clearer and more readable class definitions than
-defining `prototype` properties. Ordinary implementation code has no business
-manipulating these objects. Mixins and modifying the prototypes of built-in
-objects are explicitly forbidden.
+使用 `class` 关键字定义类，比定义 `prototype` 属性更清晰易读。普通实现代码不应操作这些对象。明确禁止使用混入（mixin）和修改内置对象的原型。
 
-**Exception**: Framework code (such as Polymer, or Angular) may need to use
-`prototype`s, and should not resort to even-worse workarounds to avoid doing so.
+**例外**：框架代码（如 Polymer 或 Angular）可能需要使用 `prototype`，不应为了避开它而采用更糟糕的变通方案。
 
 <a id="features-functions"></a>
 
@@ -1755,36 +1552,31 @@ objects are explicitly forbidden.
 
 <a id="functions"></a>
 
-### Functions
+### 函数
 
 <div class="numbered"></div>
 
 <a id="terminology"></a>
 
-#### Terminology
+#### 术语
 
-There are many different types of functions, with subtle distinctions between
-them. This guide uses the following terminology, which aligns with
-[MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions):
+函数有很多种，彼此之间有细微差别。本指南采用以下与 [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions) 一致的术语。
 
-*   "function declaration": a declaration (i.e. not an expression) using the
-    `function` keyword
-*   "function expression": an expression, typically used in an assignment or
-    passed as a parameter, using the `function` keyword
-*   "arrow function": an expression using the `=>` syntax
-*   "block body": right hand side of an arrow function with braces
-*   "concise body": right hand side of an arrow function without braces
+*   “函数声明”：使用 `function` 关键字的声明（不属于表达式）。
+*   “函数表达式”：使用 `function` 关键字的表达式，通常用于赋值或作为参数传递。
+*   “箭头函数”：使用 `=>` 语法的表达式。
+*   “块体”：箭头函数右侧带有花括号的部分。
+*   “简写体”：箭头函数右侧不带花括号的部分。
 
-Methods and classes/constructors are not covered in this section.
+本节不涉及方法和类或构造函数。
 
 <div class="numbered"></div>
 
 <a id="function-declarations"></a>
 
-#### Prefer function declarations for named functions
+#### 具名函数优先采用函数声明
 
-Prefer function declarations over arrow functions or function expressions when
-defining named functions.
+定义具名函数时，优先使用函数声明，少用箭头函数或函数表达式。
 
 <div class='goodcode'></div>
 
@@ -1800,8 +1592,7 @@ function foo() {
 const foo = () => 42;
 ```
 
-Arrow functions *may* be used, for example, when an explicit type annotation is
-required.
+例如，在需要显式类型注解时，*可以*使用箭头函数。
 
 <div class='goodcode'></div>
 
@@ -1819,11 +1610,9 @@ const fooSearch: SearchFunction = (source, subString) => { ... };
 
 <a id="nested-functions"></a>
 
-#### Nested functions
+#### 嵌套函数
 
-Functions nested within other methods or functions *may* use function
-declarations or arrow functions, as appropriate. In method bodies in particular,
-arrow functions are preferred because they have access to the outer `this`.
+嵌套在其他方法或函数中的函数，*可以*视情况使用函数声明或箭头函数。尤其在方法体中，优先使用箭头函数，因为它能访问外部的 `this`。
 
 <a id="use-arrow-functions-in-expressions"></a>
 
@@ -1831,9 +1620,9 @@ arrow functions are preferred because they have access to the outer `this`.
 
 <a id="function-expressions"></a>
 
-#### Do not use function expressions
+#### 不要使用函数表达式
 
-Do not use function expressions. Use arrow functions instead.
+不要使用函数表达式。请改用箭头函数。
 
 <div class='goodcode'></div>
 
@@ -1847,9 +1636,7 @@ bar(() => { this.doSomething(); })
 bar(function() { ... })
 ```
 
-**Exception:** Function expressions *may* be used *only if* code has to
-dynamically rebind `this` (but this is [discouraged](#rebinding-this)), or for
-generator functions (which do not have an arrow syntax).
+**例外：** *只有*在代码必须动态重新绑定 `this`（但[不推荐](#rebinding-this)这样做）或定义生成器函数（没有对应的箭头语法）时，才*可以*使用函数表达式。
 
 <a id="features-functions-arrow-functions"></a>
 <a id="expression-bodies-vs-block-bodies"></a>
@@ -1858,10 +1645,9 @@ generator functions (which do not have an arrow syntax).
 
 <a id="arrow-function-bodies"></a>
 
-#### Arrow function bodies
+#### 箭头函数体
 
-Use arrow functions with concise bodies (i.e. expressions) or block bodies as
-appropriate.
+视情况为箭头函数使用简写体（即表达式）或块体。
 
 <div class='goodcode'></div>
 
@@ -1888,9 +1674,7 @@ function someFunction() {
 }
 ```
 
-Only use a concise body if the return value of the function is actually used.
-The block body makes sure the return type is `void` then and prevents potential
-side effects.
+只有实际使用函数的返回值时才能使用简写体。其他情况下，块体可确保返回类型为 `void`，并防止潜在的副作用。
 
 <div class='badcode'></div>
 
@@ -1919,18 +1703,15 @@ const transformed = [1, 2, 3].map((v) => {
 myPromise.then((v) => void console.log(v));
 ```
 
-Tip: The `void` operator can be used to ensure an arrow function with an
-expression body returns `undefined` when the result is unused.
+提示：不使用结果时，可以用 `void` 运算符确保采用表达式体的箭头函数返回 `undefined`。
 
 <div class="numbered"></div>
 
 <a id="rebinding-this"></a>
 
-#### Rebinding `this`
+#### 重新绑定 `this`
 
-Function expressions and function declarations *must not* use `this` unless they
-specifically exist to rebind the `this` pointer. Rebinding `this` can in most
-cases be avoided by using arrow functions or explicit parameters.
+除非专门用于重新绑定 `this` 指针，否则函数表达式和函数声明*不得*使用 `this`。大多数情况下，用箭头函数或显式参数即可避免重新绑定 `this`。
 
 <div class='badcode'></div>
 
@@ -1953,21 +1734,17 @@ const setTextFn = (e: HTMLElement) => { e.textContent = 'hello'; };
 document.body.onclick = setTextFn.bind(null, document.body);
 ```
 
-Prefer arrow functions over other approaches to binding `this`, such as
-`f.bind(this)`, `goog.bind(f, this)`, or `const self = this`.
+优先使用箭头函数，少用 `f.bind(this)`、`goog.bind(f, this)` 或 `const self = this` 等其他绑定 `this` 的方法。
 
 <div class="numbered"></div>
 
 <a id="functions-as-callbacks"></a>
 
-#### Prefer passing arrow functions as callbacks
+#### 优先传递箭头函数作为回调
 
-Callbacks can be invoked with unexpected arguments that can pass a type check
-but still result in logical errors.
+调用回调函数时，可能传入意料之外的实参。它们虽然能通过类型检查，却仍会导致逻辑错误。
 
-Avoid passing a named callback to a higher-order function, unless you are sure
-of the stability of both functions' call signatures. Beware, in particular, of
-less-commonly-used optional parameters.
+避免将具名回调直接传给高阶函数，除非能确定两个函数的调用签名都很稳定。尤其要留意不常使用的可选参数。
 
 <div class='badcode'></div>
 
@@ -1978,8 +1755,7 @@ const strs = [1.23, 4.56, 7.89].map(googFormat.numericValueToString);
 // > ['1', '4.6', '7.89'];
 ```
 
-Instead, prefer passing an arrow-function that explicitly forwards parameters to
-the named callback.
+优先传入一个箭头函数，将参数显式转发给具名回调。
 
 <div class='goodcode'></div>
 
@@ -2000,22 +1776,11 @@ const days = ['tuesday', undefined, 'juice', 'wednesday'].filter(dayFilter);
 
 <a id="arrow-functions-as-properties"></a>
 
-#### Arrow functions as properties
+#### 将箭头函数用作属性
 
-Classes usually *should not* contain properties initialized to arrow functions.
-Arrow function properties require the calling function to understand that the
-callee's `this` is already bound, which increases confusion about what `this`
-is, and call sites and references using such handlers look broken (i.e. require
-non-local knowledge to determine that they are correct). Code *should* always
-use arrow functions to call instance methods
-(`const handler = (x) => { this.listener(x); };`), and *should not* obtain or
-pass references to instance methods
-(~~`const handler = this.listener; handler(x);`~~).
+类通常*不应该*包含初始化为箭头函数的属性。这种属性要求调用方知道被调用函数的 `this` 已绑定，容易让人更难弄清 `this` 指向什么，使用此类处理器的调用处和引用处看上去也像是有错（即必须了解其他位置的代码才能确认其正确性）。代码*应该*始终通过箭头函数调用实例方法（`const handler = (x) => { this.listener(x); };`），*不应该*获取或传递实例方法的引用（~~`const handler = this.listener; handler(x);`~~）。
 
-> Note: in some specific situations, e.g. when binding functions in a template,
-> arrow functions as properties are useful and create much more readable code.
-> Use judgement with this rule. Also, see the
-> [`Event Handlers`](#event-handlers) section below.
+> 注意：在某些特定情况下，例如在模板中绑定函数时，将箭头函数用作属性很有用，可以使代码更易读。请根据实际情况判断。另见下文的 [`Event Handlers`](#event-handlers) 一节。
 
 <div class='badcode'></div>
 
@@ -2068,13 +1833,9 @@ class DelayHandler {
 
 <a id="event-handlers"></a>
 
-#### Event handlers
+#### 事件处理器
 
-Event handlers *may* use arrow functions when there is no need to uninstall the
-handler (for example, if the event is emitted by the class itself). If the
-handler requires uninstallation, arrow function properties are the right
-approach, because they automatically capture `this` and provide a stable
-reference to uninstall.
+如果无须移除事件处理器（例如事件由类本身发出），*可以*使用箭头函数。如果需要移除处理器，就应使用箭头函数属性，因为它会自动捕获 `this`，并提供一个用于移除处理器的稳定引用。
 
 <div class='goodcode'></div>
 
@@ -2101,8 +1862,7 @@ class Component {
 }
 ```
 
-Do not use `bind` in the expression that installs an event handler, because it
-creates a temporary reference that can't be uninstalled.
+不要在注册事件处理器的表达式中使用 `bind`，因为它会创建临时引用，导致处理器无法移除。
 
 <div class='badcode'></div>
 
@@ -2129,11 +1889,9 @@ class Component {
 
 <a id="parameter-initializers"></a>
 
-#### Parameter initializers
+#### 参数初始化表达式
 
-Optional function parameters *may* be given a default initializer to use when
-the argument is omitted. Initializers *must not* have any observable side
-effects. Initializers *should* be kept as simple as possible.
+可选的函数参数*可以*指定默认初始化表达式，在省略实参时使用。初始化表达式*不得*产生任何可观察的副作用，且*应该*尽量简单。
 
 <div class='goodcode'></div>
 
@@ -2157,10 +1915,7 @@ class Foo {
 }
 ```
 
-Use default parameters sparingly. Prefer
-[destructuring](#features-objects-destructuring) to create readable APIs when
-there are more than a small handful of optional parameters that do not have a
-natural order.
+谨慎使用默认参数。如果可选参数较多且没有自然顺序，优先使用[解构](#features-objects-destructuring)创建易读的 API。
 
 <a id="features-functions-rest-parameters"></a>
 <a id="features-functions-spread-operator"></a>
@@ -2169,10 +1924,9 @@ natural order.
 
 <a id="rest-and-spread"></a>
 
-#### Prefer rest and spread when appropriate
+#### 适当时优先使用剩余参数和展开语法
 
-Use a *rest* parameter instead of accessing `arguments`. Never name a local
-variable or parameter `arguments`, which confusingly shadows the built-in name.
+使用*剩余*参数代替访问 `arguments`。绝不要将局部变量或参数命名为 `arguments`，否则会遮蔽同名的内置标识符，引起混淆。
 
 <div class='goodcode'></div>
 
@@ -2180,7 +1934,7 @@ variable or parameter `arguments`, which confusingly shadows the built-in name.
 function variadic(array: string[], ...numbers: number[]) {}
 ```
 
-Use function spread syntax instead of `Function.prototype.apply`.
+使用函数展开语法代替 `Function.prototype.apply`。
 
 <a id="features-functions-generators"></a>
 
@@ -2188,21 +1942,17 @@ Use function spread syntax instead of `Function.prototype.apply`.
 
 <a id="formatting-functions"></a>
 
-#### Formatting functions
+#### 函数格式
 
-Blank lines at the start or end of the function body are not allowed.
+函数体开头和结尾不得留空行。
 
-A single blank line *may* be used within function bodies sparingly to create
-*logical groupings* of statements.
+函数体内部*可以*酌情插入单个空行，对语句进行*逻辑分组*。
 
-Generators should attach the `*` to the `function` and `yield` keywords, as in
-`function* foo()` and `yield* iter`, rather than ~~`function *foo()`~~ or
-~~`yield *iter`~~.
+生成器应将 `*` 紧接在 `function` 和 `yield` 关键字之后，如 `function* foo()` 和 `yield* iter`，避免 ~~`function *foo()`~~ 或 ~~`yield *iter`~~。
 
-Parentheses around the left-hand side of a single-argument arrow function are
-recommended but not required.
+建议给单参数箭头函数的左侧加上圆括号，但不强制要求。
 
-Do not put a space after the `...` in rest or spread syntax.
+剩余参数和展开语法中的 `...` 后不要加空格。
 
 <div class='goodcode'></div>
 
@@ -2215,28 +1965,20 @@ myFunction(...array, ...iterable, ...generator());
 
 <a id="function-length"></a>
 
-#### Function Length
+#### 函数长度
 
-Write small and focused functions and class methods.
+函数和类方法要短小、职责集中。
 
-Even though no hard limit is placed on function and method length, if it exceeds
-about 40 lines, think about whether it can be broken up without harming the
-structure of the program.
+虽然对函数和方法的长度没有硬性限制，但如果超过约 40 行，就应考虑能否在不破坏程序结构的前提下拆分。
 
-This is not an exact science, but here are some examples of signs that your
-method might be too complex:
+这没有精确的判断方法，但以下迹象可能表明方法过于复杂。
 
-*   It has several levels of nesting.
-*   It consists of several separate blocks of code, that each require a comment
-    to explain what it does.
-*   It has to handle different types of exceptions in different places.
-*   It can't all fit on your screen at once.
+*   存在多层嵌套。
+*   包含多个独立的代码块，每一块都需要注释解释其作用。
+*   必须在不同位置处理不同类型的异常。
+*   一个屏幕无法完整显示。
 
-If working with such a function proves to be difficult, you find that errors are
-hard to debug, or you want to use a piece of it in several different contexts,
-consider breaking up the function into smaller and more manageable pieces. Note
-that there is nothing wrong with a private helper method or class that is used
-only once; these can be a useful tool for making code more readable.
+如果这样的函数难以维护、错误难以调试，或你希望在多种场景中使用其中一部分，就考虑把它拆成更小、更易管理的部分。注意，只用一次的私有辅助方法或类并没有问题，它们可以有效提高代码的可读性。
 
 <div class="numbered"></div>
 
@@ -2244,12 +1986,9 @@ only once; these can be a useful tool for making code more readable.
 
 ### this
 
-Only use `this` in class constructors and methods, functions that have an
-explicit `this` type declared (e.g. `function func(this: ThisType, ...)`), or in
-arrow functions defined in a scope where `this` may be used.
+只在以下位置使用 `this`：类构造函数和方法、显式声明了 `this` 类型的函数（如 `function func(this: ThisType, ...)`），或在允许使用 `this` 的作用域中定义的箭头函数。
 
-Never use `this` to refer to the global object, the context of an `eval`, the
-target of an event, or unnecessarily `call()`ed or `apply()`ed functions.
+切勿用 `this` 指代全局对象、`eval` 的上下文、事件目标，或本无必要却通过 `call()` 或 `apply()` 调用的函数。
 
 <div class='badcode'></div>
 
@@ -2261,7 +2000,7 @@ this.alert('Hello');
 
 <a id="primitive-literals"></a>
 
-### Primitive literals
+### 原始类型字面量
 
 <a id="features-string-literals"></a>
 
@@ -2269,7 +2008,7 @@ this.alert('Hello');
 
 <a id="string-literals"></a>
 
-#### String literals
+#### 字符串字面量
 
 <a id="features-strings-use-single-quotes"></a>
 
@@ -2277,13 +2016,11 @@ this.alert('Hello');
 
 <a id="use-single-quotes"></a>
 
-##### Use single quotes
+##### 使用单引号
 
-Ordinary string literals are delimited with single quotes (`'`), rather than
-double quotes (`"`).
+普通字符串字面量用单引号（`'`）括起，不用双引号（`"`）。
 
-Exception: if a string contains a single quote character, it may be delimited
-with double quotes to avoid having to escape the quote.
+例外：如果字符串中包含单引号，可以使用双引号作为定界符，省去对单引号的转义。
 
 <a id="syntax-no-line-continuations"></a>
 <a id="features-strings-no-line-continuations"></a>
@@ -2292,14 +2029,11 @@ with double quotes to avoid having to escape the quote.
 
 <a id="no-line-continuations"></a>
 
-##### No line continuations
+##### 禁止续行符
 
-Do not use *line continuations* (that is, ending a line inside a string literal
-with a backslash) in either ordinary or template string literals. Even though
-ES5 allows this, it can lead to tricky errors if any trailing whitespace comes
-after the slash, and is less obvious to readers.
+普通字符串字面量和模板字符串字面量中都不要使用*续行符*（即在字符串字面量内用反斜杠结束一行）。虽然 ES5 允许这种写法，但如果反斜杠后有行尾空白，就可能导致棘手的错误，读者也不容易察觉。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2309,7 +2043,7 @@ const LONG_STRING = 'This is a very very very very very very very long string. \
     continued lines are indented.';
 ```
 
-Instead, write
+应改写为
 
 <div class='goodcode'></div>
 
@@ -2327,17 +2061,13 @@ const SINGLE_STRING =
 
 <a id="template-literals"></a>
 
-##### Template literals
+##### 模板字面量
 
-Use template literals (delimited with `` ` ``) over complex string
-concatenation, particularly if multiple string literals are involved. Template
-literals may span multiple lines.
+优先使用模板字面量（以 `` ` `` 为定界符），避免复杂的字符串拼接，尤其是涉及多个字符串字面量时。模板字面量可以跨行。
 
-If a template literal spans multiple lines, it does not need to follow the
-indentation of the enclosing block, though it may if the added whitespace does
-not matter.
+模板字面量跨行时，无须遵循外围块的缩进。如果增加的空白无关紧要，也可以遵循该缩进。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2357,21 +2087,17 @@ ${a} / ${b} = ${a / b}`;
 
 <a id="number-literals"></a>
 
-#### Number literals
+#### 数字字面量
 
-Numbers may be specified in decimal, hex, octal, or binary. Use exactly `0x`,
-`0o`, and `0b` prefixes, with lowercase letters, for hex, octal, and binary,
-respectively. Never include a leading zero unless it is immediately followed by
-`x`, `o`, or `b`.
+数字可以用十进制、十六进制、八进制或二进制表示。十六进制、八进制和二进制必须分别使用小写前缀 `0x`、`0o`、`0b`。除非后面紧跟 `x`、`o` 或 `b`，否则绝不要加前导零。
 
 <div class="numbered"></div>
 
 <a id="type-coercion"></a>
 
-#### Type coercion
+#### 类型强制转换
 
-TypeScript code *may* use the `String()` and `Boolean()` (note: no `new`!)
-functions, string template literals, or `!!` to coerce types.
+TypeScript 代码*可以*使用 `String()` 和 `Boolean()` 函数（注意，不加 `new`！）、字符串模板字面量或 `!!` 来强制转换类型。
 
 <div class='goodcode'></div>
 
@@ -2382,9 +2108,7 @@ const bool2 = !!str;
 const str2 = `result: ${bool2}`;
 ```
 
-Values of enum types (including unions of enum types and other types) *must not*
-be converted to booleans with `Boolean()` or `!!`, and must instead be compared
-explicitly with comparison operators.
+枚举类型的值（包括枚举类型与其他类型的联合类型）*不得*用 `Boolean()` 或 `!!` 转成布尔值，必须用比较运算符显式比较。
 
 <div class='badcode'></div>
 
@@ -2418,44 +2142,23 @@ const maybeLevel: SupportLevel|undefined = ...;
 enabled = maybeLevel !== undefined && maybeLevel !== SupportLevel.NONE;
 ```
 
-Why?
+为什么？
 
-For most purposes, it doesn't matter what number or string value an enum name is
-mapped to at runtime, because values of enum types are referred to by name in
-source code. Consequently, engineers are accustomed to not thinking about this,
-and so situations where it *does* matter are undesirable because they will be
-surprising. Such is the case with conversion of enums to booleans; in
-particular, by default, the first declared enum value is falsy (because it is 0)
-while the others are truthy, which is likely to be unexpected. Readers of code
-that uses an enum value may not even know whether it's the first declared value
-or not.
+在大多数场景中，枚举名在运行时映射到哪个数字或字符串并不重要，因为源代码中按名称引用枚举值。因此，工程师习惯于不去考虑这一点。如果遇到它*确实*重要的场景，结果就会出乎意料，应尽量避免。枚举转布尔值就是一例。尤其是默认情况下，第一个声明的枚举值为假值（因为它是 0），其余均为真值，这很可能出乎意料。读到使用某个枚举值的代码时，读者甚至可能不知道它是否是第一个声明的值。
 
-Using string concatenation to cast to string is discouraged, as we check that
-operands to the plus operator are of matching types.
+不推荐通过拼接字符串将值转成字符串，因为我们会检查加号两侧操作数的类型是否匹配。
 
 <div class="numbered"></div>
 
 <a id="coercing-to-numbers"></a>
 
-##### Coercing to numbers
+##### 强制转换为数字
 
-Number parsing can fail in a wide variety of ways, with many surprising corner
-cases, and the different methods to parse numbers each have different and
-sometimes inconsistent behavior (e.g. whitespace, empty strings, scientific
-notation, overflow to infinity, radix prefixes, etc). Further, parsing at the
-wrong layer can often be a code smell. Code *must* check the output of any
-numeric coercion and explicitly handle any possible non-throwing failure cases
-(e.g. handling any `NaN` results).
+解析数字可能以各种方式失败，边界情况常出人意料，而且不同解析方法的行为互有差异，有时甚至不一致（例如对空白、空字符串、科学记数法、溢出为无穷大、进制前缀等的处理）。此外，在错误的层次执行解析往往意味着代码设计有问题。代码*必须*检查所有数字强制转换的结果，显式处理任何可能出现且不抛出异常的失败情况（例如处理所有 `NaN` 结果）。
 
-Code *must not* use unary plus (e.g. `+str`) or `parseFloat` to coerce strings
-to numbers. The former is too easy to miss in a code review, and the latter
-silently ignores trailing garbage in the input string. In both cases, prefer
-`Number` instead.
+代码*不得*使用一元加号（如 `+str`）或 `parseFloat` 将字符串强制转换为数字。前者在代码审查中很容易被忽略，后者会默默忽略输入字符串末尾的无效内容。两种情况都优先改用 `Number`。
 
-Code *must not* use `parseInt` unless a non-decimal radix is required. In this
-case, the input string *must* be checked for validity (i.e. all characters are
-valid digits) before parsing to ensure trailing garbage is not silently ignored.
-The output *must* also be checked against `NaN`.
+除非需要使用非十进制的基数，否则代码*不得*使用 `parseInt`。此时，在解析前*必须*检查输入字符串的有效性（即所有字符均为有效数位），确保末尾的无效内容不会被悄然忽略。还*必须*检查结果是否为 `NaN`。
 
 <div class='badcode'></div>
 
@@ -2477,11 +2180,9 @@ if (!isFinite(x)) throw new Error(...);
 
 <a id="implicit-coercion"></a>
 
-##### Implicit coercion
+##### 隐式转换
 
-Do not use explicit boolean coercions in conditional clauses that have implicit
-boolean coercion (specifically, the conditions in `if`, `for`, and `while`
-statements).
+在会隐式转换为布尔值的条件子句中（具体指 `if`、`for` 和 `while` 语句中的条件），不要再显式转换为布尔值。
 
 <div class='badcode'></div>
 
@@ -2499,9 +2200,7 @@ if (foo) {...}
 while (foo) {...}
 ```
 
-[As with explicit conversions](#type-coercion), values of enum types (including
-unions of enum types and other types) *must not* be implicitly coerced to
-booleans, and must instead be compared explicitly with comparison operators.
+[与显式转换一样](#type-coercion)，枚举类型的值（包括枚举类型与其他类型的联合类型）*不得*隐式转换为布尔值，必须用比较运算符显式比较。
 
 <div class='badcode'></div>
 
@@ -2535,8 +2234,7 @@ const maybeLevel: SupportLevel|undefined = ...;
 if (maybeLevel !== undefined && maybeLevel !== SupportLevel.NONE) {...}
 ```
 
-Other types of values may be either implicitly coerced to booleans or compared
-explicitly with comparison operators:
+其他类型的值可以隐式转换为布尔值，也可以用比较运算符显式比较。
 
 <div class='goodcode'></div>
 
@@ -2553,7 +2251,7 @@ if (arr.length) {...}
 
 <a id="control-structures"></a>
 
-### Control structures
+### 控制结构
 
 <a id="formatting-braces"></a>
 <a id="formatting-braces-all"></a>
@@ -2562,11 +2260,9 @@ if (arr.length) {...}
 
 <a id="control-flow-statements-blocks"></a>
 
-#### Control flow statements and blocks
+#### 控制流语句和块
 
-Control flow statements (`if`, `else`, `for`, `do`, `while`, etc) always use
-braced blocks for the containing code, even if the body contains only a single
-statement. The first statement of a non-empty block must begin on its own line.
+控制流语句（`if`、`else`、`for`、`do`、`while` 等）始终用花括号将所含代码括成块，即使主体只有一条语句。非空块的第一条语句必须另起一行。
 
 <div class='goodcode'></div>
 
@@ -2589,7 +2285,7 @@ if (x)
 for (let i = 0; i < x; i++) doSomethingWith(i);
 ```
 
-**Exception:** `if` statements fitting on one line *may* elide the block.
+**例外：** 可以写在一行内的 `if` 语句*可以*省略块。
 
 <div class='goodcode'></div>
 
@@ -2601,10 +2297,9 @@ if (x) x.doFoo();
 
 <a id="assignment-in-control-statements"></a>
 
-##### Assignment in control statements
+##### 控制语句中的赋值
 
-Prefer to avoid assignment of variables inside control statements. Assignment
-can be easily mistaken for equality checks inside control statements.
+尽量避免在控制语句内部给变量赋值。在控制语句中，赋值很容易被误认为相等性检查。
 
 <div class='badcode'></div>
 
@@ -2624,8 +2319,7 @@ if (x) {
 }
 ```
 
-In cases where assignment inside the control statement is preferred, enclose the
-assignment in additional parenthesis to indicate it is intentional.
+如果更适合在控制语句中赋值，就在赋值表达式外多加一对圆括号，表明这是有意为之。
 
 ```ts
 while ((x = someFunction())) {
@@ -2640,10 +2334,9 @@ while ((x = someFunction())) {
 
 <a id="iterating-containers"></a>
 
-##### Iterating containers
+##### 遍历容器
 
-Prefer `for (... of someArr)` to iterate over arrays. `Array.prototype.forEach`
-and vanilla `for` loops are also allowed:
+遍历数组时优先使用 `for (... of someArr)`。也允许使用 `Array.prototype.forEach` 和普通的 `for` 循环。
 
 <div class='goodcode'></div>
 
@@ -2662,10 +2355,7 @@ for (const [i, x] of someArr.entries()) {
 }
 ```
 
-`for`-`in` loops may only be used on dict-style objects (see
-[below](#optimization-compatibility-for-property-access) for more info). Do not
-use `for (... in ...)` to iterate over arrays as it will counterintuitively give
-the array's indices (as strings!), not values:
+`for`-`in` 循环只能用于字典式对象（更多信息见[下文](#optimization-compatibility-for-property-access)）。不要使用 `for (... in ...)` 遍历数组，因为它返回的是数组下标（而且是字符串！），并非元素值，这有悖直觉。
 
 <div class='badcode'></div>
 
@@ -2675,9 +2365,7 @@ for (const x in someArray) {
 }
 ```
 
-`Object.prototype.hasOwnProperty` should be used in `for`-`in` loops to exclude
-unwanted prototype properties. Prefer `for`-`of` with `Object.keys`,
-`Object.values`, or `Object.entries` over `for`-`in` when possible.
+在 `for`-`in` 循环中应使用 `Object.prototype.hasOwnProperty` 排除不需要的原型属性。尽可能优先使用 `for`-`of` 配合 `Object.keys`、`Object.values` 或 `Object.entries`，少用 `for`-`in`。
 
 <div class='goodcode'></div>
 
@@ -2703,16 +2391,11 @@ for (const [key, value] of Object.entries(obj)) {
 
 <a id="grouping-parentheses"></a>
 
-#### Grouping parentheses
+#### 分组圆括号
 
-Optional grouping parentheses are omitted only when the author and reviewer
-agree that there is no reasonable chance that the code will be misinterpreted
-without them, nor would they have made the code easier to read. It is *not*
-reasonable to assume that every reader has the entire operator precedence table
-memorized.
+只有作者与审查者一致认为省略圆括号后代码几乎不可能引起合理的误解，且添加圆括号也不会使代码更易读时，才能省略可选的分组圆括号。假设每位读者都背熟了整张运算符优先级表是*不*合理的。
 
-Do not use unnecessary parentheses around the entire expression following
-`delete`, `typeof`, `void`, `return`, `throw`, `case`, `in`, `of`, or `yield`.
+不要在 `delete`、`typeof`、`void`、`return`、`throw`、`case`、`in`、`of` 或 `yield` 后面的整个表达式外加不必要的圆括号。
 
 <a id="exceptions"></a>
 <a id="features-exceptions"></a>
@@ -2721,28 +2404,21 @@ Do not use unnecessary parentheses around the entire expression following
 
 <a id="exception-handling"></a>
 
-#### Exception handling
+#### 异常处理
 
-Exceptions are an important part of the language and should be used whenever
-exceptional cases occur.
+异常是语言的重要组成部分，出现异常情况时就应使用。
 
-Custom exceptions provide a great way to convey additional error information
-from functions. They should be defined and used wherever the native `Error` type
-is insufficient.
+自定义异常是函数传递额外错误信息的好办法。凡是原生 `Error` 类型不足以满足需要时，都应定义并使用自定义异常。
 
-Prefer throwing exceptions over ad-hoc error-handling approaches (such as
-passing an error container reference type, or returning an object with an error
-property).
+优先抛出异常，少用临时设计的错误处理方式（如传递错误容器的引用类型，或返回带有错误属性的对象）。
 
 <div class="numbered"></div>
 
 <a id="instantiate-errors-using-new"></a>
 
-##### Instantiate errors using `new`
+##### 用 `new` 实例化错误对象
 
-Always use `new Error()` when instantiating exceptions, instead of just calling
-`Error()`. Both forms create a new `Error` instance, but using `new` is more
-consistent with how other objects are instantiated.
+实例化异常时始终使用 `new Error()`，不要直接调用 `Error()`。两种方式都会创建新的 `Error` 实例，但使用 `new` 与其他对象的实例化方式更一致。
 
 <div class='goodcode'></div>
 
@@ -2760,14 +2436,9 @@ throw Error('Foo is not a valid bar.');
 
 <a id="only-throw-errors"></a>
 
-##### Only throw errors
+##### 只抛出错误对象
 
-Although JavaScript allows throwing arbitrary values, stack traces are only
-populated if the thrown value is an `Error`. **Do not** throw primitives
-(including strings, numbers, null or undefined) or objects that are not
-instances of `Error` or a subclass. This restriction also extends to all APIs
-that may throw their arguments, including `Promise.reject` or `AbortSignal`'s
-various `abort` methods.
+虽然 JavaScript 允许抛出任意值，但只有抛出的值是 `Error` 时才会填充堆栈跟踪信息。**不要**抛出原始值（包括字符串、数字、null 或 undefined），也不要抛出不属于 `Error` 或其子类实例的对象。这一限制也适用于所有可能抛出其参数的 API，包括 `Promise.reject` 和 `AbortSignal` 的各种 `abort` 方法。
 
 <div class='badcode'></div>
 
@@ -2783,7 +2454,7 @@ new AbortController().abort('my custom abort error');
 AbortSignal.abort('my other custom abort error');
 ```
 
-Instead, only throw (subclasses of) `Error`:
+只抛出 `Error` 或其子类的实例。
 
 <div class='goodcode'></div>
 
@@ -2804,19 +2475,15 @@ new AbortController().abort(new Error('my custom abort error'));
 AbortSignal.abort(new Error('my other custom abort error'));
 ```
 
-Note: Calling `AbortController#abort` or `AbortSignal.abort` with no arguments
-is valid because a new "AbortError" `DOMException` will be created by default
-and assigned as the `AbortSignal#reason` (see
-[MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort#reason)).
+注意：调用 `AbortController#abort` 或 `AbortSignal.abort` 时不传实参是合法的，因为默认会创建一个新的“AbortError”`DOMException`，并将其赋给 `AbortSignal#reason`（见 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort#reason)）。
 
 <div class="numbered"></div>
 
 <a id="catching-and-rethrowing"></a>
 
-##### Catching and rethrowing
+##### 捕获并重新抛出
 
-When catching errors, code *should* assume that all thrown errors are instances
-of `Error`.
+捕获错误时，代码*应该*假定抛出的所有错误都是 `Error` 的实例。
 
 <div class='goodcode'></div>
 
@@ -2837,10 +2504,7 @@ try {
 }
 ```
 
-Exception handlers *must not* defensively handle non-`Error` types unless the
-called API is conclusively known to throw non-`Error`s in violation of the above
-rule. In that case, a comment should be included to specifically identify where
-the non-`Error`s originate.
+异常处理器*不得*防御性地处理非 `Error` 类型，除非确知被调用的 API 违反上述规则，会抛出非 `Error` 的值。这种情况下应添加注释，明确说明这些非 `Error` 值来自哪里。
 
 <div class='goodcode'></div>
 
@@ -2853,12 +2517,9 @@ try {
 }
 ```
 
-Why?
+为什么？
 
-Avoid
-[overly defensive programming](https://en.wikipedia.org/wiki/Defensive_programming#Offensive_programming).
-Repeating the same defenses against a problem that will not exist in most code
-leads to boiler-plate code that is not useful.
+避免[过度防御式编程](https://en.wikipedia.org/wiki/Defensive_programming#Offensive_programming)。在大部分代码都不会遇到的问题上反复设置同样的防护，只会产生无用的样板代码。
 
 <a id="features-empty-catch-blocks"></a>
 
@@ -2866,11 +2527,9 @@ leads to boiler-plate code that is not useful.
 
 <a id="empty-catch-blocks"></a>
 
-##### Empty catch blocks
+##### 空 catch 块
 
-It is very rarely correct to do nothing in response to a caught exception. When
-it truly is appropriate to take no action whatsoever in a catch block, the
-reason this is justified is explained in a comment.
+捕获异常后什么也不做，极少是正确的处理方式。如果确实适合在 catch 块中不做任何处理，要用注释说明理由。
 
 <div class='goodcode'></div>
 
@@ -2883,7 +2542,7 @@ reason this is justified is explained in a comment.
   return handleTextResponse(response);
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2895,8 +2554,7 @@ Disallowed:
   }
 ```
 
-Tip: Unlike in some other languages, patterns like the above simply don’t work
-since this will catch the error thrown by `fail`. Use `assertThrows()` instead.
+提示：与某些其他语言不同，上述模式在这里根本行不通，因为它会捕获 `fail` 抛出的错误。请改用 `assertThrows()`。
 
 <a id="features-switch-statements"></a>
 <a id="features-switch-default-case"></a>
@@ -2905,11 +2563,9 @@ since this will catch the error thrown by `fail`. Use `assertThrows()` instead.
 
 <a id="error-cause"></a>
 
-##### ErrorOptions cause must be an Error object
+##### ErrorOptions 的 cause 必须是 Error 对象
 
-When passing an argument for the ErrorOptions parameter, the `cause` property
-must be initialized with a subtype of error. This effectively creates a chain of
-error objects with useful stack traces.
+给 ErrorOptions 参数传递实参时，必须用错误类型的子类型实例初始化 `cause` 属性。这样就能形成一条错误对象链，提供有用的堆栈跟踪信息。
 
 <div class='goodcode'></div>
 
@@ -2932,9 +2588,7 @@ if (status !== success) {
 }
 ```
 
-If the `cause` initializer refers to the catch clause variable of type unknown,
-it's ok to omit a type check, since our codebase assumes you cannot throw
-anything other than an `Error` object.
+如果 `cause` 的初始化表达式引用了 catch 子句中类型为 unknown 的变量，可以省略类型检查，因为我们的代码库假设只会抛出 `Error` 对象。
 
 <div class='goodcode'></div>
 
@@ -2947,9 +2601,7 @@ try {
 }
 ```
 
-In TypeScript, type `Error` happens to be assignable to `ErrorOptions`. Thus it
-is possible to pass an error object accidentally as the ErrorOptions parameter,
-which is very likely a bug in the code.
+在 TypeScript 中，`Error` 类型恰好可以赋给 `ErrorOptions`。因此有可能误将错误对象作为 ErrorOptions 参数传入，这很可能是代码中的缺陷。
 
 <div class='badcode'></div>
 
@@ -2967,10 +2619,9 @@ try {
 
 <a id="switch-statements"></a>
 
-#### Switch statements
+#### switch 语句
 
-All `switch` statements *must* contain a `default` statement group, even if it
-contains no code. The `default` statement group must be last.
+所有 `switch` 语句都*必须*包含一个 `default` 语句组，即使其中没有代码。`default` 语句组必须放在最后。
 
 <div class='goodcode'></div>
 
@@ -2984,9 +2635,7 @@ switch (x) {
 }
 ```
 
-Within a switch block, each statement group either terminates abruptly with a
-`break`, a `return` statement, or by throwing an exception. Non-empty statement
-groups (`case ...`) *must not* fall through (enforced by the compiler):
+在 switch 块中，每个语句组通过 `break`、`return` 语句或抛出异常直接结束执行。非空语句组（`case ...`）*不得*贯穿执行到下一组（由编译器强制检查）。
 
 <div class='badcode'></div>
 
@@ -3000,7 +2649,7 @@ switch (x) {
 }
 ```
 
-Empty statement groups are allowed to fall through:
+空语句组允许贯穿执行到下一组。
 
 <div class='goodcode'></div>
 
@@ -3021,12 +2670,9 @@ switch (x) {
 
 <a id="equality-checks"></a>
 
-#### Equality checks
+#### 相等性检查
 
-Always use triple equals (`===`) and not equals (`!==`). The double equality
-operators cause error prone type coercions that are hard to understand and
-slower to implement for JavaScript Virtual Machines. See also the
-[JavaScript equality table](https://dorey.github.io/JavaScript-Equality-Table/).
+始终使用严格相等（`===`）和严格不等（`!==`）运算符。双等号类运算符会引发容易出错的类型强制转换，既难以理解，JavaScript 虚拟机执行起来也更慢。另见 [JavaScript 相等性表](https://dorey.github.io/JavaScript-Equality-Table/)。
 
 <div class='badcode'></div>
 
@@ -3044,8 +2690,7 @@ if (foo === 'bar' || baz !== bam) {
 }
 ```
 
-**Exception:** Comparisons to the literal `null` value *may* use the `==` and
-`!=` operators to cover both `null` and `undefined` values.
+**例外：** 与字面量 `null` 比较时，*可以*使用 `==` 和 `!=` 运算符，同时涵盖 `null` 和 `undefined` 两种值。
 
 <div class='goodcode'></div>
 
@@ -3059,17 +2704,13 @@ if (foo == null) {
 
 <a id="type-and-non-nullability-assertions"></a>
 
-#### Type and non-nullability assertions
+#### 类型断言和非空断言
 
-Type assertions (`x as SomeType`) and non-nullability assertions (`y!`) are
-unsafe. Both only silence the TypeScript compiler, but do not insert any runtime
-checks to match these assertions, so they can cause your program to crash at
-runtime.
+类型断言（`x as SomeType`）和非空断言（`y!`）并不安全。两者只会让 TypeScript 编译器停止报错，却不会为这些断言插入相应的运行时检查，因此程序可能在运行时崩溃。
 
-Because of this, you *should not* use type and non-nullability assertions
-without an obvious or explicit reason for doing so.
+因此，如果没有显而易见或明确说明的理由，就*不应该*使用类型断言和非空断言。
 
-Instead of the following:
+避免以下写法：
 
 <div class='badcode'></div>
 
@@ -3079,8 +2720,7 @@ Instead of the following:
 y!.bar();
 ```
 
-When you want to assert a type or non-nullability the best answer is to
-explicitly write a runtime check that performs that check.
+如果需要断言类型或非空性，最佳做法是显式编写相应的运行时检查。
 
 <div class='goodcode'></div>
 
@@ -3095,9 +2735,7 @@ if (y) {
 }
 ```
 
-Sometimes due to some local property of your code you can be sure that the
-assertion form is safe. In those situations, you *should* add clarification to
-explain why you are ok with the unsafe behavior:
+有时根据代码局部的某个特性，可以确定使用断言是安全的。这时*应该*补充说明，解释为何可以接受这种不安全的行为。
 
 <div class='goodcode'></div>
 
@@ -3109,19 +2747,15 @@ explain why you are ok with the unsafe behavior:
 y!.bar();
 ```
 
-If the reasoning behind a type or non-nullability assertion is obvious, the
-comments *may* not be necessary. For example, generated proto code is always
-nullable, but perhaps it is well-known in the context of the code that certain
-fields are always provided by the backend. Use your judgement.
+如果类型断言或非空断言的理由显而易见，*可以*省略注释。例如，生成的 proto 代码总是可空，但在当前代码的上下文中，大家可能都知道某些字段后端一定会提供。请自行判断。
 
 <div class="numbered"></div>
 
 <a id="type-assertions-syntax"></a>
 
-##### Type assertion syntax
+##### 类型断言语法
 
-Type assertions *must* use the `as` syntax (as opposed to the angle brackets
-syntax). This enforces parentheses around the assertion when accessing a member.
+类型断言*必须*使用 `as` 语法，不用尖括号语法。这样访问成员时就必须用圆括号括起断言。
 
 <div class='badcode'></div>
 
@@ -3141,17 +2775,11 @@ const x = (z as Foo).length;
 
 <a id="double-assertions"></a>
 
-##### Double assertions
+##### 双重断言
 
-From the
-[TypeScript handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions),
-TypeScript only allows type assertions which convert to a *more specific* or
-*less specific* version of a type. Adding a type assertion (`x as Foo`) which
-does not meet this criteria will give the error: "Conversion of type 'X' to type
-'Y' may be a mistake because neither type sufficiently overlaps with the other."
+根据 [TypeScript 手册](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions)，TypeScript 只允许通过类型断言将类型转换为原类型的*更具体*或*更宽泛*的形式。添加不符合这一条件的类型断言（`x as Foo`）会报错：“将类型 ‘X’ 转换为类型 ‘Y’ 可能有误，因为这两种类型没有足够的重叠。”
 
-If you are sure an assertion is safe, you can perform a *double assertion*. This
-involves casting through `unknown` since it is less specific than all types.
+如果确信断言安全，可以执行*双重断言*。这需要先转换为 `unknown`，因为它比所有类型都更宽泛。
 
 <div class='goodcode'></div>
 
@@ -3160,17 +2788,15 @@ involves casting through `unknown` since it is less specific than all types.
 (x as unknown as Foo).fooMethod();
 ```
 
-Use `unknown` (instead of `any` or `{}`) as the intermediate type.
+中间类型使用 `unknown`，不用 `any` 或 `{}`。
 
 <div class="numbered"></div>
 
 <a id="type-assertions-and-object-literals"></a>
 
-##### Type assertions and object literals
+##### 类型断言和对象字面量
 
-Use type annotations (`: Foo`) instead of type assertions (`as Foo`) to specify
-the type of an object literal. This allows detecting refactoring bugs when the
-fields of an interface change over time.
+用类型注解（`: Foo`）代替类型断言（`as Foo`）来指定对象字面量的类型。这样当接口字段随时间变化时，可以发现重构引入的错误。
 
 <div class='badcode'></div>
 
@@ -3218,10 +2844,9 @@ function func(): Foo {
 
 <a id="keep-try-blocks-focused"></a>
 
-#### Keep try blocks focused
+#### 让 try 块职责集中
 
-Limit the amount of code inside a try block, if this can be done without hurting
-readability.
+在不影响可读性的前提下，尽量减少 try 块中的代码。
 
 <div class='badcode'></div>
 
@@ -3246,35 +2871,28 @@ try {
 use(result);
 ```
 
-Moving the non-throwable lines out of the try/catch block helps the reader learn
-which method throws exceptions. Some inline calls that do not throw exceptions
-could stay inside because they might not be worth the extra complication of a
-temporary variable.
+把不会抛出异常的代码移出 try/catch 块，可以帮助读者看出哪个方法会抛出异常。有些不抛出异常的内联调用可以保留在块内，因为可能不值得为它们引入临时变量，增加复杂度。
 
-**Exception:** There may be performance issues if try blocks are inside a loop.
-Widening try blocks to cover a whole loop is ok.
+**例外：** 循环内部的 try 块可能引起性能问题。可以扩大 try 块的范围，让它包含整个循环。
 
 <div class="numbered"></div>
 
 <a id="decorators"></a>
 
-### Decorators
+### 装饰器
 
-Decorators are syntax with an `@` prefix, like `@MyDecorator`.
+装饰器是带 `@` 前缀的语法，如 `@MyDecorator`。
 
-Do not define new decorators. Only use the decorators defined by frameworks:
+不要定义新装饰器。只使用以下框架定义的装饰器。
 
--   Angular (e.g. `@Component`, `@NgModule`, etc.)
--   Polymer (e.g. `@property`)
+-   Angular（如 `@Component`、`@NgModule` 等）
+-   Polymer（如 `@property`）
 
-Why?
+为什么？
 
-We generally want to avoid decorators, because they were an experimental feature
-that have since diverged from the TC39 proposal and have known bugs that won't
-be fixed.
+我们通常希望避免使用装饰器，因为它们原本是一项实验性特性，后来已经偏离 TC39 提案，而且存在已知且不会修复的缺陷。
 
-When using decorators, the decorator *must* immediately precede the symbol it
-decorates, with no empty lines between:
+使用装饰器时，装饰器*必须*紧贴在被装饰的符号之前，中间没有空行。
 
 ```ts
 /** JSDoc comments go before decorators */
@@ -3291,7 +2909,7 @@ class MyComp {
 
 <a id="disallowed-features"></a>
 
-### Disallowed features
+### 禁用特性
 
 <a id="disallowed-features-wrapper-objects"></a>
 
@@ -3299,11 +2917,9 @@ class MyComp {
 
 <a id="primitive-types-wrapper-classes"></a>
 
-#### Wrapper objects for primitive types
+#### 原始类型的包装对象
 
-TypeScript code *must not* instantiate the wrapper classes for the primitive
-types `String`, `Boolean`, and `Number`. Wrapper classes have surprising
-behavior, such as `new Boolean(false)` evaluating to `true`.
+TypeScript 代码*不得*实例化原始类型 `String`、`Boolean` 和 `Number` 的包装类。包装类的行为可能出人意料，例如在布尔上下文中，`new Boolean(false)` 的求值结果为 `true`。
 
 <div class='badcode'></div>
 
@@ -3313,9 +2929,7 @@ const b = new Boolean(false);
 const n = new Number(5);
 ```
 
-The wrappers may be called as functions for coercing (which is preferred over
-using `+` or concatenating the empty string) or creating symbols. See
-[type coercion](#type-coercion) for more information.
+可以将包装器作为函数调用，以强制转换类型（优先于使用 `+` 或拼接空字符串）或创建符号。更多信息见[类型强制转换](#type-coercion)。
 
 <a id="formatting-semicolons-are-required"></a>
 <a id="disallowed-features-automatic-semicolon-insertion"></a>
@@ -3324,33 +2938,29 @@ using `+` or concatenating the empty string) or creating symbols. See
 
 <a id="automatic-semicolon-insertion"></a>
 
-#### Automatic Semicolon Insertion
+#### 自动分号插入
 
-Do not rely on Automatic Semicolon Insertion (ASI). Explicitly end all
-statements using a semicolon. This prevents bugs due to incorrect semicolon
-insertions.
+不要依赖自动分号插入（ASI）。显式使用分号结束所有语句，避免因分号插入错误而产生缺陷。
 
 <div class="numbered"></div>
 
 <a id="enums"></a>
 
-#### Const enums
+#### const 枚举
 
-Code *must not* use `const enum`; use plain `enum` instead.
+代码*不得*使用 `const enum`，请改用普通的 `enum`。
 
-Why?
+为什么？
 
-TypeScript enums already cannot be mutated; `const enum` is a separate language
-feature related to optimization that makes the enum invisible to JavaScript
-users of the module.
+TypeScript 枚举本身就不可修改。`const enum` 是一项单独的优化相关语言特性，会让该模块的 JavaScript 使用者看不到枚举。
 
 <div class="numbered"></div>
 
 <a id="debugger-statements"></a>
 
-#### Debugger statements
+#### debugger 语句
 
-Debugger statements *must not* be included in production code.
+生产代码*不得*包含 debugger 语句。
 
 <div class='badcode'></div>
 
@@ -3368,8 +2978,7 @@ function debugMe() {
 
 #### `with`
 
-Do not use the `with` keyword. It makes your code harder to understand and
-[has been banned in strict mode since ES5](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with).
+不要使用 `with` 关键字。它会使代码更难理解，而且[从 ES5 起在严格模式下已被禁止](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/with)。
 
 <a id="disallowed-features-dynamic-code-evaluation"></a>
 
@@ -3377,12 +2986,9 @@ Do not use the `with` keyword. It makes your code harder to understand and
 
 <a id="dynamic-code-evaluation"></a>
 
-#### Dynamic code evaluation
+#### 动态执行代码
 
-Do not use `eval` or the `Function(...string)` constructor (except for code
-loaders). These features are potentially dangerous and simply do not work in
-environments using strict
-[Content Security Policies](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP).
+不要使用 `eval` 或 `Function(...string)` 构造函数（代码加载器除外）。这些特性存在潜在风险，在使用严格[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的环境中根本无法工作。
 
 <a id="disallowed-features-non-standard-features"></a>
 
@@ -3390,31 +2996,21 @@ environments using strict
 
 <a id="non-standard-features"></a>
 
-#### Non-standard features
+#### 非标准特性
 
-Do not use non-standard ECMAScript or Web Platform features.
+不要使用 ECMAScript 或 Web 平台的非标准特性。
 
-This includes:
+具体包括以下几类。
 
--   Old features that have been marked deprecated or removed entirely from
-    ECMAScript / the Web Platform (see
-    [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features))
--   New ECMAScript features that are not yet standardized
-    -   Avoid using features that are in current TC39 working draft or currently
-        in the [proposal process](https://tc39.es/process-document/)
-    -   Use only ECMAScript features defined in the current ECMA-262
-        specification
--   Proposed but not-yet-complete web standards:
-    -   WHATWG proposals that have not completed the
-        [proposal process](https://whatwg.org/faq#adding-new-features).
--   Non-standard language “extensions” (such as those provided by some external
-    transpilers)
+-   已在 ECMAScript 或 Web 平台上标记为弃用或完全移除的旧特性（见 [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Deprecated_and_obsolete_features)）。
+-   尚未标准化的 ECMAScript 新特性。
+    -   避免使用当前 TC39 工作草案中的特性或仍处于[提案流程](https://tc39.es/process-document/)中的特性。
+    -   只使用当前 ECMA-262 规范定义的 ECMAScript 特性。
+-   已提出但尚未完成的 Web 标准。
+    -   尚未完成[提案流程](https://whatwg.org/faq#adding-new-features)的 WHATWG 提案。
+-   非标准的语言“扩展”（如某些外部转译器提供的扩展）。
 
-Projects targeting specific JavaScript runtimes, such as latest-Chrome-only,
-Chrome extensions, Node.JS, Electron, can obviously use those APIs. Use caution
-when considering an API surface that is proprietary and only implemented in some
-browsers; consider whether there is a common library that can abstract this API
-surface away for you.
+针对特定 JavaScript 运行时的项目，如仅支持最新 Chrome 的项目、Chrome 扩展、Node.JS 和 Electron 项目，当然可以使用相应 API。考虑使用只有部分浏览器实现的专有 API 时要谨慎，先看看是否有通用库可以封装这些 API。
 
 <a id="disallowed-features-modifying-builtin-objects"></a>
 
@@ -3422,13 +3018,11 @@ surface away for you.
 
 <a id="modifying-builtin-objects"></a>
 
-#### Modifying built-in objects
+#### 修改内置对象
 
-Never modify built-in types, either by adding methods to their constructors or
-to their prototypes. Avoid depending on libraries that do this.
+切勿通过给构造函数或原型添加方法来修改内置类型。避免依赖这样做的库。
 
-Do not add symbols to the global object unless absolutely necessary (e.g.
-required by a third-party API).
+除非绝对必要（例如第三方 API 要求），否则不要向全局对象添加符号。
 
 <a id="syntax"></a>
 <a id="naming-rules-common-to-all-identifiers"></a>
@@ -3437,44 +3031,31 @@ required by a third-party API).
 
 <a id="naming"></a>
 
-## Naming
+## 命名
 
 <div class="numbered"></div>
 
 <a id="identifiers"></a>
 
-### Identifiers
+### 标识符
 
-Identifiers *must* use only ASCII letters, digits, underscores (for constants
-and structured test method names), and (rarely) the '$' sign.
+标识符*必须*只使用 ASCII 字母、数字、下划线（用于常量和结构化的测试方法名称），极少数情况下可以使用“$”符号。
 
 <div class="numbered"></div>
 
 <a id="naming-style"></a>
 
-#### Naming style
+#### 命名风格
 
-TypeScript expresses information in types, so names *should not* be decorated
-with information that is included in the type. (See also
-[Testing Blog](https://testing.googleblog.com/2017/10/code-health-identifiernamingpostforworl.html)
-for more about what not to include.)
+TypeScript 通过类型表达信息，因此名称*不应该*附加类型中已经包含的信息。（有关还应省略哪些内容，另见[测试博客](https://testing.googleblog.com/2017/10/code-health-identifiernamingpostforworl.html)。）
 
-Some concrete examples of this rule:
+这条规则有以下具体例子。
 
-*   Do not use trailing or leading underscores for private properties or
-    methods.
-*   Do not use the `opt_` prefix for optional parameters.
-    *   For accessors, see [accessor rules](#classes-getters-and-setters) below.
-*   Do not mark interfaces specially (~~`IMyInterface`~~ or
-    ~~`MyFooInterface`~~) unless it's idiomatic in its environment. When
-    introducing an interface for a class, give it a name that expresses why the
-    interface exists in the first place (e.g. `class TodoItem` and
-    `interface TodoItemStorage` if the interface expresses the format used for
-    storage/serialization in JSON).
-*   Suffixing `Observable`s with `$` is a common external convention and can
-    help resolve confusion regarding observable values vs concrete values.
-    Judgement on whether this is a useful convention is left up to individual
-    teams, but *should* be consistent within projects.
+*   私有属性或方法的名称不要以前导或尾随下划线标记。
+*   可选参数不要使用 `opt_` 前缀。
+    *   访问器参见下文的[访问器规则](#classes-getters-and-setters)。
+*   除非在当前环境中已是惯例，否则不要给接口加特殊标记（~~`IMyInterface`~~ 或 ~~`MyFooInterface`~~）。为类引入接口时，所取名称要体现引入接口的初衷（例如，如果接口表达的是用于 JSON 存储或序列化的格式，可以使用 `class TodoItem` 和 `interface TodoItemStorage`）。
+*   给 `Observable` 加 `$` 后缀是外部常见的约定，有助于区分可观察值与具体值。各团队可自行判断这一约定是否有用，但项目内部*应该*保持一致。
 
 <a id="identifiers-abbreviations"></a>
 
@@ -3482,15 +3063,11 @@ Some concrete examples of this rule:
 
 <a id="descriptive-names"></a>
 
-#### Descriptive names
+#### 描述性名称
 
-Names *must* be descriptive and clear to a new reader. Do not use abbreviations
-that are ambiguous or unfamiliar to readers outside your project, and do not
-abbreviate by deleting letters within a word.
+名称*必须*具有描述性，让初次阅读的人一看就懂。不要使用含义模糊或项目外读者不熟悉的缩写，也不要通过删掉单词中间的字母来缩写。
 
-*   **Exception:** Variables that are in scope for 10 lines or fewer, including
-    arguments that are *not* part of an exported API, *may* use short (e.g.
-    single letter) variable names.
+*   **例外：** 作用域不超过 10 行的变量，包括*不*属于导出 API 的参数，*可以*使用短名称（如单个字母）。
 
 <div class='goodcode'></div>
 
@@ -3522,21 +3099,17 @@ customerID          // Incorrect camelcase of "ID".
 
 <a id="camel-case"></a>
 
-#### Camel case
+#### 驼峰命名法
 
-Treat abbreviations like acronyms in names as whole words, i.e. use
-`loadHttpUrl`, not ~~`loadHTTPURL`~~, unless required by a platform name (e.g.
-`XMLHttpRequest`).
+名称中的缩写（如首字母缩略词）按完整单词处理，即用 `loadHttpUrl`，不用 ~~`loadHTTPURL`~~，除非平台名称另有要求（如 `XMLHttpRequest`）。
 
 <div class="numbered"></div>
 
 <a id="identifiers-dollar-sign"></a>
 
-#### Dollar sign
+#### 美元符号
 
-Identifiers *should not* generally use `$`, except when required by naming
-conventions for third party frameworks. [See above](#naming-style) for more on
-using `$` with `Observable` values.
+标识符通常*不应该*使用 `$`，除非第三方框架的命名约定有此要求。关于在 `Observable` 值上使用 `$` 的更多信息，[见上文](#naming-style)。
 
 <a id="naming-class-names"></a>
 <a id="naming-method-names"></a>
@@ -3550,19 +3123,18 @@ using `$` with `Observable` values.
 
 <a id="naming-rules-by-identifier-type"></a>
 
-### Rules by identifier type
+### 按标识符类型划分的规则
 
-Most identifier names should follow the casing in the table below, based on the
-identifier's type.
+大多数标识符都应根据类型遵循下表中的大小写风格。
 
 <!-- mdformat off -->
 
-| Style            | Category |
+| 风格            | 类别 |
 | ---------------- | -------- |
-| `UpperCamelCase` | class / interface / type / enum / decorator / type parameters / component functions in TSX / JSXElement type parameter |
-| `lowerCamelCase` | variable / parameter / function / method / property / module alias |
-| `CONSTANT_CASE`  | global constant values, including enum values. See [Constants](#identifiers-constants) below. |
-| `#ident`         | private identifiers are never used. |
+| `UpperCamelCase` | 类 / 接口 / 类型 / 枚举 / 装饰器 / 类型参数 / TSX 中的组件函数 / JSXElement 类型参数 |
+| `lowerCamelCase` | 变量 / 参数 / 函数 / 方法 / 属性 / 模块别名 |
+| `CONSTANT_CASE`  | 全局常量值，包括枚举值。见下文[常量](#identifiers-constants)。 |
+| `#ident`         | 禁止使用私有标识符。 |
 
 <!-- mdformat on -->
 
@@ -3572,29 +3144,25 @@ identifier's type.
 
 <a id="identifiers-type-parameters"></a>
 
-#### Type parameters
+#### 类型参数
 
-Type parameters, like in `Array<T>`, *may* use a single upper case character
-(`T`) or `UpperCamelCase`.
+如 `Array<T>` 中的类型参数，*可以*使用单个大写字母（`T`）或 `UpperCamelCase`。
 
 <div class="numbered"></div>
 
 <a id="identifiers-test-names"></a>
 
-#### Test names
+#### 测试名称
 
-Test method names inxUnit-style test frameworks *may* be structured with `_`
-separators, e.g. `testX_whenY_doesZ()`.
+xUnit 风格测试框架中的测试方法名*可以*用 `_` 分隔各组成部分，如 `testX_whenY_doesZ()`。
 
 <div class="numbered"></div>
 
 <a id="identifiers-underscore-prefix-suffix"></a>
 
-#### Underscore (`_`) prefix/suffix
+#### 下划线（`_`）前缀和后缀
 
-An underscore prefix indicates a syntactically-required identifier will not be
-used. It is encouraged to provide a meaningful name after the underscore, but a
-standalone `_` is allowed.
+下划线前缀表示语法要求提供此标识符，但不会使用它。鼓励在下划线后使用有意义的名称，也允许单独使用 `_`。
 
 <div class='goodcode'></div>
 
@@ -3610,10 +3178,9 @@ for await (const _item of getAllTheThings()) {
 using _cleanupFoo = foo();
 ```
 
-Do not use this style for trailing unused parameters, those should be omitted.
+不要对参数列表末尾未使用的参数使用这种风格，应省略这些参数。
 
-Trailing unused parameters are allowed on methods that are specifically intended
-to be overridden.
+专为重写而设计的方法，允许在末尾保留未使用的参数。
 
 <div class='badcode'></div>
 
@@ -3627,11 +3194,9 @@ to be overridden.
 [].filter(element => !element.hasSomeProperty());
 ```
 
-Identifiers must not use `_` as a suffix.
+标识符不得使用 `_` 作为后缀。
 
-> Tip: If you only need some of the elements from an array (or TypeScript
-> tuple), you can insert extra commas in a destructuring statement to ignore
-> in-between elements:
+> 提示：如果只需要数组（或 TypeScript 元组）中的部分元素，可以在解构语句中插入额外的逗号，跳过中间的元素。
 >
 > ```ts
 > const [a, , b] = [1, 5, 10];  // a <- 1, b <- 10
@@ -3641,10 +3206,9 @@ Identifiers must not use `_` as a suffix.
 
 <a id="identifiers-imports"></a>
 
-#### Imports
+#### 导入
 
-Module namespace imports are `lowerCamelCase` while files are `snake_case`,
-which means that imports correctly will not match in casing style, such as
+模块的命名空间导入采用 `lowerCamelCase`，文件名采用 `snake_case`，因此正确的导入写法中两者的大小写风格并不相同，例如：
 
 <div class='goodcode'></div>
 
@@ -3652,24 +3216,18 @@ which means that imports correctly will not match in casing style, such as
 import * as fooBar from './foo_bar';
 ```
 
-Some libraries might commonly use a namespace import prefix that violates this
-naming scheme, but overbearingly common open source use makes the violating
-style more readable. The only libraries that currently fall under this exception
-are:
+有些库惯用的命名空间导入前缀不符合这一规则，但由于开源社区广泛采用，保留这种写法反而更易读。目前只有以下库属于这一例外。
 
-*   [jquery](https://jquery.com/), using the `$` prefix
-*   [threejs](https://threejs.org/), using the `THREE` prefix
+*   [jquery](https://jquery.com/)，使用 `$` 前缀
+*   [threejs](https://threejs.org/)，使用 `THREE` 前缀
 
 <div class="numbered"></div>
 
 <a id="identifiers-constants"></a>
 
-#### Constants
+#### 常量
 
-**Immutable**: `CONSTANT_CASE` indicates that a value is *intended* to not be
-changed, and *may* be used for values that can technically be modified (i.e.
-values that are not deeply frozen) to indicate to users that they must not be
-modified.
+**不可变**：`CONSTANT_CASE` 表示一个值*按设计*不应改变。对于技术上可修改的值（即未深度冻结的值），也*可以*使用这种风格，表明使用者不得修改它们。
 
 <div class='goodcode'></div>
 
@@ -3682,7 +3240,7 @@ const UNIT_SUFFIXES = {
 // mutable, the uppercase shows users to not modify it.
 ```
 
-A constant can also be a `static readonly` property of a class.
+常量也可以是类的 `static readonly` 属性。
 
 <div class='goodcode'></div>
 
@@ -3696,16 +3254,9 @@ class Foo {
 }
 ```
 
-**Global**: Only symbols declared on the module level, static fields of module
-level classes, and values of module level enums, *may* use `CONST_CASE`. If a
-value can be instantiated more than once over the lifetime of the program (e.g.
-a local variable declared within a function, or a static field on a class nested
-in a function) then it *must* use `lowerCamelCase`.
-[Local-scope aliases](#aliases) are excepted and should use the format of the
-existing identifier.
+**全局**：只有模块级声明的符号、模块级类的静态字段和模块级枚举的值才*可以*使用 `CONST_CASE`。如果一个值在程序的生命周期中可以实例化多次（如函数内部声明的局部变量，或嵌套在函数内的类的静态字段），就*必须*使用 `lowerCamelCase`。[局部作用域中的别名](#aliases)除外，它们应沿用原标识符的格式。
 
-If a value is an arrow function that implements an interface, then it *may* be
-declared `lowerCamelCase`.
+如果某个值是实现接口的箭头函数，则*可以*将其声明为 `lowerCamelCase`。
 
 <a id="naming-local-aliases"></a>
 
@@ -3713,16 +3264,11 @@ declared `lowerCamelCase`.
 
 <a id="aliases"></a>
 
-#### Aliases
+#### 别名
 
-When creating a local-scope alias of an existing symbol, use the format of the
-existing identifier. The local alias *must* match the existing naming and format
-of the source. For variables use `const` for your local aliases, and for class
-fields use the `readonly` attribute.
+在局部作用域为已有符号设置别名时，使用已有标识符的格式。局部别名*必须*与源符号原有的命名和格式一致。变量的局部别名用 `const` 声明，类字段则使用 `readonly` 属性。
 
-> Note: If you're creating an alias just to expose it to a template in your
-> framework of choice, remember to also apply the proper
-> [access modifiers](#properties-used-outside-of-class-lexical-scope).
+> 注意：如果创建别名只是为了向所用框架的模板暴露符号，记得同时使用适当的[访问修饰符](#properties-used-outside-of-class-lexical-scope)。
 
 <div class='goodcode'></div>
 
@@ -3740,14 +3286,9 @@ class Teapot {
 
 <a id="overridden-and-implemented-members"></a>
 
-#### Overridden and implemented members
+#### 重写和实现的成员
 
-Properties and methods that override, implement, or narrow a base class or
-interface member, or appear in a contextually typed object literal, must match
-the existing declaration's name and casing to compile. Casing rules therefore
-apply only at a member's original declaration, which *must* follow them unless
-an external contract requires otherwise. Consider fixing the original
-declaration's name if possible.
+如果属性或方法重写、实现或收窄了基类或接口的成员，或出现在通过上下文确定类型的对象字面量中，其名称和大小写就必须与原有声明一致才能通过编译。因此，大小写规则只适用于成员的原始声明。除非外部约定另有要求，原始声明*必须*遵守规则。条件允许时，可考虑修正原始声明中的名称。
 
 <div class='badcode'></div>
 
@@ -3781,17 +3322,15 @@ interface ErrorResponse extends ServerResponse {
 
 <a id="type-system"></a>
 
-## Type system
+## 类型系统
 
 <div class="numbered"></div>
 
 <a id="type-inference"></a>
 
-### Type inference
+### 类型推断
 
-Code *may* rely on type inference as implemented by the TypeScript compiler for
-all type expressions (variables, fields, return types, etc), except where a
-module's [exported API](#isolated-declarations) needs explicit type annotations.
+对于所有类型表达式（变量、字段、返回值类型等），代码*可以*依赖 TypeScript 编译器的类型推断，但模块的[导出 API](#isolated-declarations) 需要显式类型注解的情况除外。
 
 <div class='goodcode'></div>
 
@@ -3799,9 +3338,7 @@ module's [exported API](#isolated-declarations) needs explicit type annotations.
 const x = 15;  // Type inferred.
 ```
 
-Leave out type annotations when types are trivially inferred: unexported
-variables or parameters initialized to a `string`, `number`, or `boolean`
-literal.
+类型显而易见时，省略类型注解。例如，未导出的变量或参数以 `string`、`number` 或 `boolean` 字面量初始化时，就可以省略类型注解。
 
 <div class='badcode'></div>
 
@@ -3815,8 +3352,7 @@ let count: number = 0;  // Bad: type annotation here is redundant
 let count = 0;
 ```
 
-Also leave out explicit generic types where they are redundant with the type
-annotation.
+如果显式泛型类型与类型注解重复，也要省略。
 
 <div class='badcode'></div>
 
@@ -3832,12 +3368,7 @@ const x = new Set<string>();             // Preferred when local
 export const y: Set<string> = new Set(); // Annotation required for exports
 ```
 
-Keep explicit right-hand generic type arguments when constructor or factory
-arguments prevent TypeScript from inferring the annotated type from context.
-TypeScript infers type arguments from call arguments before falling back to the
-declared type annotation. Passing `null`, `[]`, a narrower union member, or
-mixed-type entries can narrow an invariant generic type or break overload
-resolution.
+如果构造函数或工厂函数的实参使 TypeScript 无法从上下文推断出注解指定的类型，请保留赋值右侧显式指定的泛型类型实参。TypeScript 会先根据调用实参推断类型实参，无法推断时才会使用声明中的类型注解。传入 `null`、`[]`、范围较窄的联合类型成员或类型混杂的条目，可能会将不变泛型推断为更窄的类型，或导致重载解析失败。
 
 <div class='goodcode'></div>
 
@@ -3852,8 +3383,7 @@ export const labels: Map<KeyA|KeyB, string> = new Map<KeyA|KeyB, string>([
 ]);
 ```
 
-For more complex expressions, type annotations can help with readability of the
-program:
+对于较复杂的表达式，类型注解有助于提高程序的可读性。
 
 <div class='badcode'></div>
 
@@ -3869,25 +3399,15 @@ const value = await rpc.getSomeValue().transform();
 const value: string[] = await rpc.getSomeValue().transform();
 ```
 
-Beyond the [exported API](#isolated-declarations) requirements below, whether an
-annotation is required is decided by the code reviewer.
+除了下文对[导出 API](#isolated-declarations) 的要求，是否需要添加注解由代码审查者决定。
 
 <div class="numbered"></div>
 
 <a id="isolated-declarations"></a>
 
-#### Exported API
+#### 导出 API
 
-A module's exported API *must* have the explicit type annotations that
-TypeScript's
-[`isolatedDeclarations`](https://www.typescriptlang.org/tsconfig/#isolatedDeclarations)
-compiler option requires, whether or not the option is enabled. This covers
-exported declarations, the non-`private` members of exported classes, and any
-other declarations that their types refer to. `isolatedDeclarations` infers
-types from literals (primitives, and object literals and `as const` arrays of
-them); most other initializers, such as an interpolated template literal,
-`RegExp` literal, `new` expression, call, or reference to another symbol, and
-most return types, including `void`, must be annotated.
+无论是否启用 TypeScript 编译器的 [`isolatedDeclarations`](https://www.typescriptlang.org/tsconfig/#isolatedDeclarations) 选项，模块的导出 API 都*必须*按该选项的要求显式标注类型。这包括导出的声明、导出类的非 `private` 成员，以及它们的类型所引用的其他声明。`isolatedDeclarations` 可以根据字面量推断类型，包括基本类型字面量、由它们组成的对象字面量和 `as const` 数组。使用大多数其他初始值（例如含插值的模板字面量、`RegExp` 字面量、`new` 表达式、调用或对其他符号的引用）时，必须标注类型。大多数返回值类型（包括 `void`）也必须标注。
 
 <div class='badcode'></div>
 
@@ -3918,10 +3438,9 @@ export class Foo {
 
 <a id="return-types"></a>
 
-#### Return types
+#### 返回值类型
 
-A module's exported API *must* declare the return types that
-[`isolatedDeclarations`](#isolated-declarations) requires, including `void`.
+模块的导出 API *必须*按 [`isolatedDeclarations`](#isolated-declarations) 的要求声明返回值类型，包括 `void`。
 
 <div class='goodcode'></div>
 
@@ -3941,18 +3460,12 @@ export class Foo {
 export function logMessage(message: string) { ... }  // Bad: needs `: void`.
 ```
 
-For all other functions and methods, whether to include return type annotations
-is up to the code author. Reviewers *may* ask for annotations to clarify complex
-return types that are hard to understand. Projects *may* have a local policy to
-always require return types, but this is not a general TypeScript style
-requirement.
+对于其他函数和方法，是否添加返回值类型注解由代码作者决定。对于复杂难懂的返回值类型，审查者*可以*要求添加注解加以说明。项目*可以*在内部规定始终要求注明返回值类型，但这并非 TypeScript 的通用风格要求。
 
-There are two benefits to explicitly typing out the implicit return values of
-functions and methods:
+将函数和方法隐式推断的返回值类型显式写出，有两个好处。
 
--   More precise documentation to benefit readers of the code.
--   Surface potential type errors faster in the future if there are code changes
-    that change the return type of the function.
+-   为代码读者提供更精确的说明。
+-   将来若有代码改动改变函数的返回值类型，能更快地暴露潜在的类型错误。
 
 <a id="null-vs-undefined"></a>
 
@@ -3960,33 +3473,21 @@ functions and methods:
 
 <a id="undefined-and-null"></a>
 
-### Undefined and null
+### undefined 和 null
 
-TypeScript supports `undefined` and `null` types. Nullable types can be
-constructed as a union type (`string|null`); similarly with `undefined`. There
-is no special syntax for unions of `undefined` and `null`.
+TypeScript 支持 `undefined` 和 `null` 类型。可空类型可以通过联合类型构造（`string|null`），`undefined` 也类似。`undefined` 和 `null` 的联合没有专门语法。
 
-TypeScript code can use either `undefined` or `null` to denote absence of a
-value, there is no general guidance to prefer one over the other. Many
-JavaScript APIs use `undefined` (e.g. `Map.get`), while many DOM and Google APIs
-use `null` (e.g. `Element.getAttribute`), so the appropriate absent value
-depends on the context.
+TypeScript 代码可以用 `undefined` 或 `null` 表示值缺失，没有统一的优先选择。许多 JavaScript API 使用 `undefined`（如 `Map.get`），而许多 DOM 和 Google API 使用 `null`（如 `Element.getAttribute`），因此具体用哪一个取决于上下文。
 
 <div class="numbered"></div>
 
 <a id="nullableundefined-type-aliases"></a>
 
-#### Nullable/undefined type aliases
+#### 可空或含 undefined 的类型别名
 
-Type aliases *must not* include `|null` or `|undefined` in a union type.
-Nullable aliases typically indicate that null values are being passed around
-through too many layers of an application, and this clouds the source of the
-original issue that resulted in `null`. They also make it unclear when specific
-values on a class or interface might be absent.
+类型别名中的联合类型*不得*包含 `|null` 或 `|undefined`。可空别名通常意味着空值在应用中过多层级之间传递，掩盖了最初导致 `null` 的问题根源。这类别名还会让人看不清类或接口上的特定值何时可能缺失。
 
-Instead, code *must* only add `|null` or `|undefined` when the alias is actually
-used. Code *should* deal with null values close to where they arise, using the
-below techniques.
+代码*必须*只在实际使用别名时才添加 `|null` 或 `|undefined`。*应该*采用下述技巧，在靠近空值产生的位置处理空值。
 
 <div class='badcode'></div>
 
@@ -4016,15 +3517,11 @@ class CoffeeService {
 
 <a id="use-structural-types"></a>
 
-### Use structural types
+### 使用结构类型
 
-TypeScript's type system is structural, not nominal. That is, a value matches a
-type if it has at least all the properties the type requires and the properties'
-types match, recursively.
+TypeScript 采用结构类型系统，而非名义类型系统。也就是说，只要某个值至少具有某类型要求的全部属性，且各属性的类型递归匹配，该值就与此类型匹配。
 
-When providing a structural-based implementation, explicitly include the type at
-the declaration of the symbol (this allows more precise type checking and error
-reporting).
+提供基于结构的实现时，在符号声明处显式注明类型（这样能更精确地检查类型和报告错误）。
 
 <div class='goodcode'></div>
 
@@ -4044,7 +3541,7 @@ const badFoo = {
 }
 ```
 
-Use interfaces to define structural types, not classes
+用接口定义结构类型，不用类
 
 <div class='goodcode'></div>
 
@@ -4074,14 +3571,11 @@ const foo: Foo = {
 }
 ```
 
-Why?
+为什么？
 
-The "badFoo" object above relies on type inference. Additional fields could be
-added to "badFoo" and the type is inferred based on the object itself.
+上面的“badFoo”对象依赖类型推断。可以给“badFoo”添加额外字段，其类型根据对象本身推断。
 
-When passing a "badFoo" to a function that takes a "Foo", the error will be at
-the function call site, rather than at the object declaration site. This is also
-useful when changing the surface of an interface across broad codebases.
+将“badFoo”传给接收“Foo”的函数时，错误会出现在函数调用处，无法在对象声明处发现。显式注明类型也有助于在大型代码库中调整接口对外提供的成员。
 
 ```ts
 interface Animal {
@@ -4128,15 +3622,11 @@ makeSound(horse);
 
 <a id="prefer-interfaces"></a>
 
-### Prefer interfaces over type literal aliases
+### 优先使用接口，少用类型字面量别名
 
-TypeScript supports
-[type aliases](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)
-for naming a type expression. This can be used to name primitives, unions,
-tuples, and any other types.
+TypeScript 支持用[类型别名](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-aliases)给类型表达式命名。它可以给原始类型、联合类型、元组及其他任何类型命名。
 
-However, when declaring types for objects, use interfaces instead of a type
-alias for the object literal expression.
+不过，为对象声明类型时，请使用接口，避免给对象字面量表达式定义类型别名。
 
 <div class='goodcode'></div>
 
@@ -4156,33 +3646,23 @@ type User = {
 }
 ```
 
-Why?
+为什么？
 
-These forms are nearly equivalent, so under the principle of just choosing one
-out of two forms to prevent variation, we should choose one. Additionally, there
-are also
-[interesting technical reasons to prefer interface](https://ncjamieson.com/prefer-interfaces/).
-That page quotes the TypeScript team lead: "Honestly, my take is that it should
-really just be interfaces for anything that they can model. There is no benefit
-to type aliases when there are so many issues around display/perf."
+两种形式几乎等价。为保持一致，我们应选定一种写法并沿用。此外，还有[值得了解的技术理由支持优先使用接口](https://ncjamieson.com/prefer-interfaces/)。该页面引用了 TypeScript 团队负责人的话：“坦率地说，我认为凡是接口能够建模的东西，都应该直接用接口。类型别名在显示和性能方面存在这么多问题，使用它并没有好处。”
 
 <div class="numbered"></div>
 
 <a id="arrayt-type"></a>
 
-### `Array<T>` Type
+### `Array<T>` 类型
 
-For simple types (containing just alphanumeric characters and dot), use the
-syntax sugar for arrays, `T[]` or `readonly T[]`, rather than the longer form
-`Array<T>` or `ReadonlyArray<T>`.
+对于简单类型（只含字母、数字和点号），使用数组语法糖 `T[]` 或 `readonly T[]`，避免较长的 `Array<T>` 或 `ReadonlyArray<T>` 形式。
 
-For multi-dimensional non-`readonly` arrays of simple types, use the syntax
-sugar form (`T[][]`, `T[][][]`, and so on) rather than the longer form.
+对于元素为简单类型且非 `readonly` 的多维数组，使用语法糖形式（`T[][]`、`T[][][]` 等），避免较长的形式。
 
-For anything more complex, use the longer form `Array<T>`.
+更复杂的情况都使用较长的 `Array<T>` 形式。
 
-These rules apply at each level of nesting, i.e. a simple `T[]` nested in a more
-complex type would still be spelled as `T[]`, using the syntax sugar.
+这些规则适用于每一层嵌套。例如，嵌套在较复杂类型中的简单 `T[]` 仍应使用语法糖，写为 `T[]`。
 
 <div class='goodcode'></div>
 
@@ -4218,20 +3698,16 @@ let j: (readonly string[])[];
 
 <a id="indexable-key-string-type"></a>
 
-### Indexable types / index signatures (`{[key: string]: T}`)
+### 可索引类型与索引签名（`{[key: string]: T}`）
 
-In JavaScript, it's common to use an object as an associative array (aka "map",
-"hash", or "dict"). Such objects can be typed using an
-[index signature](https://www.typescriptlang.org/docs/handbook/2/objects.html#index-signatures)
-(`[k: string]: T`) in TypeScript:
+在 JavaScript 中，常用对象作为关联数组（也称为“映射”“哈希表”或“字典”）。在 TypeScript 中，可以用[索引签名](https://www.typescriptlang.org/docs/handbook/2/objects.html#index-signatures)（`[k: string]: T`）为这类对象指定类型。
 
 ```ts
 const fileSizes: {[fileName: string]: number} = {};
 fileSizes['readme.txt'] = 541;
 ```
 
-In TypeScript, provide a meaningful label for the key. (The label only exists
-for documentation; it's unused otherwise.)
+在 TypeScript 中，为键提供有意义的标签。（标签只用于说明，没有其他用途。）
 
 <div class='badcode'></div>
 
@@ -4245,63 +3721,32 @@ const users: {[key: string]: number} = ...;
 const users: {[userName: string]: number} = ...;
 ```
 
-> Rather than using one of these, consider using the ES6 `Map` and `Set` types
-> instead. JavaScript objects have
-> [surprising undesirable behaviors](http://2ality.com/2012/01/objects-as-maps.html)
-> and the ES6 types more explicitly convey your intent. Also, `Map`s can be
-> keyed by—and `Set`s can contain—types other than `string`.
+> 可考虑改用 ES6 的 `Map` 和 `Set` 类型。JavaScript 对象会有[出人意料且不合需要的行为](http://2ality.com/2012/01/objects-as-maps.html)，ES6 的类型也更能明确表达意图。此外，`Map` 的键和 `Set` 的元素都可以使用 `string` 以外的类型。
 
-TypeScript's built-in `Record<Keys, ValueType>` type allows constructing types
-with a defined set of keys. This is distinct from associative arrays in that the
-keys are statically known. See advice on that
-[below](#mapped-conditional-types).
+TypeScript 内置的 `Record<Keys, ValueType>` 类型可以构造具有确定键集合的类型。它与关联数组的区别在于键在静态分析时已知。相关建议见[下文](#mapped-conditional-types)。
 
 <div class="numbered"></div>
 
 <a id="mapped-conditional-types"></a>
 
-### Mapped and conditional types
+### 映射类型和条件类型
 
-TypeScript's
-[mapped types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html)
-and
-[conditional types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html)
-allow specifying new types based on other types. TypeScript's standard library
-includes several type operators based on these (`Record`, `Partial`, `Readonly`
-etc).
+TypeScript 的[映射类型](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html)和[条件类型](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html)允许根据其他类型定义新类型。TypeScript 标准库包含多种基于这些特性的类型运算符（`Record`、`Partial`、`Readonly` 等）。
 
-These type system features allow succinctly specifying types and constructing
-powerful yet type safe abstractions. They come with a number of drawbacks
-though:
+借助这些类型系统特性，可以简洁地指定类型，构建功能强大且类型安全的抽象。不过，它们也有一些缺点。
 
-*   Compared to explicitly specifying properties and type relations (e.g. using
-    interfaces and extension, see below for an example), type operators require
-    the reader to mentally evaluate the type expression. This can make programs
-    substantially harder to read, in particular combined with type inference and
-    expressions crossing file boundaries.
-*   Mapped & conditional types' evaluation model, in particular when combined
-    with type inference, is underspecified, not always well understood, and
-    often subject to change in TypeScript compiler versions. Code can
-    "accidentally" compile or seem to give the right results. This increases
-    future support cost of code using type operators.
-*   Mapped & conditional types are most powerful when deriving types from
-    complex and/or inferred types. On the flip side, this is also when they are
-    most prone to create hard to understand and maintain programs.
-*   Some language tooling does not work well with these type system features.
-    E.g. your IDE's find references (and thus rename property refactoring) will
-    not find properties in a `Pick<T, Keys>` type, and Code Search won't
-    hyperlink them. *
+*   与显式指定属性和类型关系（如使用接口和继承，示例见下文）相比，类型运算符要求读者在脑中计算类型表达式。这可能使程序难读得多，尤其是同时涉及类型推断和跨文件表达式时。
+*   映射类型和条件类型的求值模型缺乏充分的规范说明，尤其是与类型推断结合时。人们未必能充分理解它，该模型也常随 TypeScript 编译器版本而变化。代码可能“碰巧”编译通过，或看起来给出了正确结果。因此，使用类型运算符的代码日后维护起来更费力。
+*   从复杂类型或通过推断得到的类型中派生新类型时，映射类型和条件类型最能发挥威力。反过来，这也是最容易写出难以理解和维护的程序的时候。
+*   一些语言工具对这些类型系统特性的支持并不好。例如，IDE 的查找引用功能（以及依赖它的属性重命名重构）找不到 `Pick<T, Keys>` 类型中的属性，Code Search 也不会为其生成超链接。
 
-The style recommendation is:
+风格建议如下。
 
-*   Always use the simplest type construct that can possibly express your code.
-*   A little bit of repetition or verbosity is often much cheaper than the long
-    term cost of complex type expressions.
-*   Mapped & conditional types may be used, subject to these considerations.
+*   始终采用能表达代码含义的最简单的类型结构。
+*   少量重复或冗长的代价往往远低于复杂类型表达式的长期成本。
+*   在考虑上述因素的前提下，可以使用映射类型和条件类型。
 
-For example, TypeScript's built-in `Pick<T, Keys>` type allows creating a new
-type by subsetting another type `T`, but simple interface extension can often be
-easier to understand.
+例如，TypeScript 内置的 `Pick<T, Keys>` 类型允许取另一类型 `T` 的子集来创建新类型，但简单的接口继承往往更容易理解。
 
 ```ts
 interface User {
@@ -4314,7 +3759,7 @@ interface User {
 type FoodPreferences = Pick<User, 'favoriteIcecream'|'favoriteChocolate'>;
 ```
 
-This is equivalent to spelling out the properties on `FoodPreferences`:
+这等价于在 `FoodPreferences` 上逐一写出各个属性。
 
 ```ts
 interface FoodPreferences {
@@ -4323,8 +3768,7 @@ interface FoodPreferences {
 }
 ```
 
-To reduce duplication, `User` could extend `FoodPreferences`, or (possibly
-better) nest a field for food preferences:
+为减少重复，`User` 可以继承 `FoodPreferences`，或者嵌套一个表示饮食偏好的字段（这或许更好）。
 
 <div class='goodcode'></div>
 
@@ -4336,35 +3780,29 @@ interface User extends FoodPreferences {
 }
 ```
 
-Using interfaces here makes the grouping of properties explicit, improves IDE
-support, allows better optimization, and arguably makes the code easier to
-understand.
+在这里使用接口，可以明确属性的分组，改善 IDE 支持，便于进一步优化，也可以说使代码更易理解。
 
 <div class="numbered"></div>
 
 <a id="any"></a>
 
-### `any` Type
+### `any` 类型
 
-TypeScript's `any` type is a super and subtype of all other types, and allows
-dereferencing all properties. As such, `any` is dangerous - it can mask severe
-programming errors, and its use undermines the value of having static types in
-the first place.
+TypeScript 的 `any` 类型既是其他所有类型的父类型，也是它们的子类型，并且允许访问任意属性。因此 `any` 很危险，它可以掩盖严重的编程错误，削弱使用静态类型原本的价值。
 
-**Consider *not* to use `any`.** In circumstances where you want to use `any`,
-consider one of:
+**考虑*不*使用 `any`。** 想使用 `any` 时，可以考虑以下做法之一。
 
--   [Provide a more specific type](#any-specific)
--   [Use `unknown`](#any-unknown)
--   [Suppress the lint warning and document why](#any-suppress)
+-   [提供更具体的类型](#any-specific)
+-   [使用 `unknown`](#any-unknown)
+-   [抑制代码检查警告并记录原因](#any-suppress)
 
 <div class="numbered"></div>
 
 <a id="any-specific"></a>
 
-#### Providing a more specific type
+#### 提供更具体的类型
 
-Use interfaces , an inline object type, or a type alias:
+使用接口、内联对象类型或类型别名。
 
 <div class='goodcode'></div>
 
@@ -4397,13 +3835,9 @@ function nicestElement<T>(items: T[]): T {
 
 <a id="any-unknown"></a>
 
-#### Using `unknown` over `any`
+#### 用 `unknown` 代替 `any`
 
-The `any` type allows assignment into any other type and dereferencing any
-property off it. Often this behaviour is not necessary or desirable, and code
-just needs to express that a type is unknown. Use the built-in type `unknown` in
-that situation — it expresses the concept and is much safer as it does not allow
-dereferencing arbitrary properties.
+`any` 类型允许将其值赋给其他任意类型，并允许访问其任意属性。很多时候，这种行为既无必要，也不符合预期，代码只需表达类型未知即可。此时使用内置类型 `unknown`，它既能表达这一概念，又因不允许任意访问属性而安全得多。
 
 <div class='goodcode'></div>
 
@@ -4420,18 +3854,15 @@ const danger: any = value /* result of an arbitrary expression */;
 danger.whoops();  // This access is completely unchecked!
 ```
 
-To safely use `unknown` values, narrow the type using a
-[type guard](https://www.typescriptlang.org/docs/handbook/advanced-types.html#type-guards-and-differentiating-types)
+要安全使用 `unknown` 类型的值，请用[类型守卫](https://www.typescriptlang.org/docs/handbook/advanced-types.html#type-guards-and-differentiating-types)收窄类型。
 
 <div class="numbered"></div>
 
 <a id="any-suppress"></a>
 
-#### Suppressing `any` lint warnings
+#### 抑制 `any` 的代码检查警告
 
-Sometimes using `any` is legitimate, for example in tests to construct a mock
-object. In such cases, add a comment that suppresses the lint warning, and
-document why it is legitimate.
+有时使用 `any` 是合理的，例如在测试中构造模拟对象时。此时请添加注释抑制代码检查警告，并说明理由。
 
 <div class='goodcode'></div>
 
@@ -4450,11 +3881,9 @@ const component = new MyComponent(mockBookService, /* unused ShoppingCart */ nul
 
 <a id="empty-interface-type"></a>
 
-### `{}` Type
+### `{}` 类型
 
-The `{}` type, also known as an *empty interface* type, represents an interface
-with no properties. An empty interface type has no specified properties and
-therefore any non-nullish value is assignable to it.
+`{}` 类型也称为*空接口*类型，表示没有属性的接口。空接口类型没有指定任何属性，因此除 null 和 undefined 外的任何值都可以赋给它。
 
 <div class='badcode'></div>
 
@@ -4479,26 +3908,19 @@ takeAnything({});
 takeAnything({ a: 1, b: 2 });
 ```
 
-Google3 code **should not** use `{}` for most use cases. `{}` represents any
-non-nullish primitive or object type, which is rarely appropriate. Prefer one of
-the following more-descriptive types:
+大多数情况下，Google3 代码**不应该**使用 `{}`。`{}` 表示除 null 和 undefined 外的任何原始类型或对象类型，这种含义很少适用。优先选用下列更具描述性的类型之一。
 
-*   `unknown` can hold any value, including `null` or `undefined`, and is
-    generally more appropriate for opaque values.
-*   `Record<string, T>` is better for dictionary-like objects, and provides
-    better type safety by being explicit about the type `T` of contained values
-    (which may itself be `unknown`).
-*   `object` excludes primitives as well, leaving only non-nullish functions and
-    objects, but without any other assumptions about what properties may be
-    available.
+*   `unknown` 可以保存任何值，包括 `null` 或 `undefined`，通常更适合表示内部细节不透明的值。
+*   `Record<string, T>` 更适合字典式对象。它显式指明所含值的类型 `T`（该类型本身可以是 `unknown`），因此能提供更好的类型安全性。
+*   `object` 还排除了原始类型，只保留非 null、非 undefined 的函数和对象，但对可用的属性不作其他假设。
 
 <div class="numbered"></div>
 
 <a id="tuple-types"></a>
 
-### Tuple types
+### 元组类型
 
-If you are tempted to create a Pair type, instead use a tuple type:
+如果想创建一个 Pair 类型，请改用元组类型。
 
 <div class='badcode'></div>
 
@@ -4525,10 +3947,9 @@ function splitInHalf(input: string): [string, string] {
 const [leftHalf, rightHalf] = splitInHalf('my string');
 ```
 
-However, often it's clearer to provide meaningful names for the properties.
+不过，为属性取有意义的名称往往更清晰。
 
-If declaring an `interface` is too heavyweight, you can use an inline object
-literal type:
+如果声明 `interface` 过于繁琐，也可以使用内联的对象字面量类型。
 
 <div class='goodcode'></div>
 
@@ -4549,30 +3970,22 @@ const {host, port} = splitHostPort(userAddress);
 
 <a id="wrapper-types"></a>
 
-### Wrapper types
+### 包装类型
 
-There are a few types related to JavaScript primitives that *should not* ever be
-used:
+有几种与 JavaScript 原始类型相关的类型，任何时候都*不应该*使用。
 
--   `String`, `Boolean`, and `Number` have slightly different meaning from the
-    corresponding primitive types `string`, `boolean`, and `number`. Always use
-    the lowercase version.
--   `Object` has similarities to both `{}` and `object`, but is slightly looser.
-    Use `{}` for a type that include everything except `null` and `undefined`,
-    or lowercase `object` to further exclude the other primitive types (the
-    three mentioned above, plus `symbol` and `bigint`).
+-   `String`、`Boolean` 和 `Number` 的含义与对应的原始类型 `string`、`boolean` 和 `number` 略有不同。始终使用小写形式。
+-   `Object` 与 `{}` 和 `object` 都有相似之处，但略为宽松。若要包含除 `null` 和 `undefined` 以外的所有值，请使用 `{}`。若还需排除其他原始类型（上面提到的三种，再加上 `symbol` 和 `bigint`），请使用小写的 `object`。
 
-Further, never invoke the wrapper types as constructors (with `new`).
+此外，绝不要把包装类型当作构造函数调用（即使用 `new`）。
 
 <div class="numbered"></div>
 
 <a id="return-type-only-generics"></a>
 
-### Return type only generics
+### 仅用于返回值类型的泛型
 
-Avoid creating APIs that have return type only generics. When working with
-existing APIs that have return type only generics always explicitly specify the
-generics.
+避免创建泛型参数仅用于返回值类型的 API。使用已有的这类 API 时，始终显式指定泛型参数。
 
 <a id="appendices-style-related-tools"></a>
 
@@ -4580,9 +3993,9 @@ generics.
 
 <a id="toolchain-requirements"></a>
 
-## Toolchain requirements
+## 工具链要求
 
-Google style requires using a number of tools in specific ways, outlined here.
+Google 风格要求以特定方式使用若干工具，概述如下。
 
 <a id="google-format"></a>
 <a id="use-the-google3-formatter"></a>
@@ -4606,9 +4019,9 @@ Google style requires using a number of tools in specific ways, outlined here.
 
 <a id="typescript-compiler"></a>
 
-### TypeScript compiler
+### TypeScript 编译器
 
-All TypeScript files must pass type checking using the standard tool chain.
+所有 TypeScript 文件都必须通过标准工具链的类型检查。
 
 <div class="numbered"></div>
 
@@ -4616,27 +4029,18 @@ All TypeScript files must pass type checking using the standard tool chain.
 
 #### @ts-ignore
 
-Do not use `@ts-ignore` nor the variants `@ts-expect-error` or `@ts-nocheck`.
+不要使用 `@ts-ignore`，也不要使用其变体 `@ts-expect-error` 或 `@ts-nocheck`。
 
-Why?
+为什么？
 
-They superficially seem to be an easy way to "fix" a compiler error, but in
-practice, a specific compiler error is often caused by a larger problem that can
-be fixed more directly.
+表面上看，它们是“修复”编译器错误的简便方法，但具体的编译错误往往源于更大的问题，而这个问题通常有更直接的修复方式。
 
-For example, if you are using `@ts-ignore` to suppress a type error, then it's
-hard to predict what types the surrounding code will end up seeing. For many
-type errors, the advice in [how to best use `any`](#any) is useful.
+例如，如果用 `@ts-ignore` 抑制类型错误，就很难预测周围代码最终会看到哪些类型。对于许多类型错误，[如何恰当使用 `any`](#any) 中的建议很有帮助。
 
-You may use `@ts-expect-error` in unit tests, though you generally *should not*.
-`@ts-expect-error` suppresses all errors. It's easy to accidentally over-match
-and suppress more serious errors. Consider one of:
+单元测试中可以使用 `@ts-expect-error`，但通常*不应该*这样做。`@ts-expect-error` 会抑制所有错误，很容易意外匹配过多，连更严重的错误也一并抑制。考虑以下做法。
 
--   When testing APIs that need to deal with unchecked values at runtime, add
-    casts to the expected type or to `any` and add an explanatory comment. This
-    limits error suppression to a single expression.
--   Suppress the lint warning and document why, similar to
-    [suppressing `any` lint warnings](#any-suppress).
+-   测试在运行时需要处理未经检查的值的 API 时，将值转换为预期类型或 `any`，并添加解释性注释。这样可以把错误抑制范围限制在单个表达式内。
+-   抑制代码检查警告并说明原因，类似于[抑制 `any` 的代码检查警告](#any-suppress)。
 
 <a id="appendices-conformance-framework"></a>
 
@@ -4644,17 +4048,13 @@ and suppress more serious errors. Consider one of:
 
 <a id="conformance"></a>
 
-### Conformance
+### 合规检查
 
-Google TypeScript includes several *conformance frameworks*,
-[tsetse](https://tsetse.info) and [tsec](https://github.com/google/tsec).
+Google TypeScript 包含多个*合规检查框架*，如 [tsetse](https://tsetse.info) 和 [tsec](https://github.com/google/tsec)。
 
-These rules are commonly used to enforce critical restrictions (such as defining
-globals, which could break the codebase) and security patterns (such as using
-`eval` or assigning to `innerHTML`), or more loosely to improve code quality.
+这些规则常用于落实关键限制（例如限制定义可能破坏代码库的全局变量）和安全规范（例如规范 `eval` 的使用或对 `innerHTML` 的赋值）。也可以采用较宽松的规则来提高代码质量。
 
-Google-style TypeScript must abide by any applicable global or framework-local
-conformance rules.
+符合 Google 风格的 TypeScript 必须遵守所有适用的全局或框架内部合规规则。
 
 <a id="jsdoc"></a>
 <a id="formatting-comments"></a>
@@ -4663,24 +4063,20 @@ conformance rules.
 
 <a id="comments-documentation"></a>
 
-## Comments and documentation
+## 注释和文档
 
 <div class="numbered"></div>
 
 <a id="jsdoc-vs-comments"></a>
 
-#### JSDoc versus comments
+#### JSDoc 与普通注释
 
-There are two types of comments, JSDoc (`/** ... */`) and non-JSDoc ordinary
-comments (`// ...` or `/* ... */`).
+注释分为两类，即 JSDoc（`/** ... */`）和非 JSDoc 的普通注释（`// ...` 或 `/* ... */`）。
 
-*   Use `/** JSDoc */` comments for documentation, i.e. comments a user of the
-    code should read.
-*   Use `// line comments` for implementation comments, i.e. comments that only
-    concern the implementation of the code itself.
+*   使用 `/** JSDoc */` 注释编写文档，即代码使用者应阅读的注释。
+*   使用 `// line comments` 编写实现注释，即只涉及代码本身实现的注释。
 
-JSDoc comments are understood by tools (such as editors and documentation
-generators), while ordinary comments are only for other humans.
+工具（如编辑器和文档生成器）能理解 JSDoc 注释，普通注释则只供其他人阅读。
 
 <a id="formatting-block-comment-style"></a>
 
@@ -4688,11 +4084,9 @@ generators), while ordinary comments are only for other humans.
 
 <a id="multi-line-comments"></a>
 
-#### Multi-line comments
+#### 多行注释
 
-Multi-line comments are indented at the same level as the surrounding code. They
-*must* use multiple single-line comments (`//`-style), not block comment style
-(`/* */`).
+多行注释的缩进与周围代码一致。*必须*使用多条单行注释（`//` 风格），不得使用块注释风格（`/* */`）。
 
 <div class='goodcode'></div>
 
@@ -4713,15 +4107,15 @@ Multi-line comments are indented at the same level as the surrounding code. They
 /* This should use // */
 ```
 
-Comments are not enclosed in boxes drawn with asterisks or other characters.
+不要用星号或其他字符画框围住注释。
 
 <div class="numbered"></div>
 
 <a id="jsdoc-general-form"></a>
 
-### JSDoc general form
+### JSDoc 通用形式
 
-The basic formatting of JSDoc comments is as seen in this example:
+JSDoc 注释的基本格式如下例所示。
 
 <div class='goodcode'></div>
 
@@ -4734,7 +4128,7 @@ The basic formatting of JSDoc comments is as seen in this example:
 function doSomething(arg: number) { … }
 ```
 
-or in this single-line example:
+也可以采用以下单行形式。
 
 <div class='goodcode'></div>
 
@@ -4743,11 +4137,9 @@ or in this single-line example:
 function doSomething(arg: number) { … }
 ```
 
-If a single-line comment overflows into multiple lines, it *must* use the
-multi-line style with `/**` and `*/` on their own lines.
+如果单行注释超长而折成多行，就*必须*使用多行风格，`/**` 和 `*/` 各自独占一行。
 
-Many tools extract metadata from JSDoc comments to perform code validation and
-optimization. As such, these comments *must* be well-formed.
+许多工具会从 JSDoc 注释中提取元数据，进行代码验证和优化。因此这些注释的格式*必须*正确。
 
 <div class="numbered"></div>
 
@@ -4755,10 +4147,9 @@ optimization. As such, these comments *must* be well-formed.
 
 ### Markdown
 
-JSDoc is written in Markdown, though it *may* include HTML when necessary.
+JSDoc 使用 Markdown 编写，必要时*可以*包含 HTML。
 
-This means that tooling parsing JSDoc will ignore plain text formatting, so if
-you did this:
+这意味着解析 JSDoc 的工具会忽略纯文本格式。因此，如果这样写：
 
 <div class='badcode'></div>
 
@@ -4771,13 +4162,13 @@ you did this:
  */
 ```
 
-it will be rendered like this:
+渲染结果会是这样：
 
 ```
 Computes weight based on three factors: items sent items received last timestamp
 ```
 
-Instead, write a Markdown list:
+请改写成 Markdown 列表：
 
 <div class='goodcode'></div>
 
@@ -4795,10 +4186,9 @@ Instead, write a Markdown list:
 
 <a id="jsdoc-tags"></a>
 
-### JSDoc tags
+### JSDoc 标签
 
-Google style allows a subset of JSDoc tags. Most tags must occupy their own
-line, with the tag at the beginning of the line.
+Google 风格允许使用一部分 JSDoc 标签。大多数标签必须独占一行，且位于行首。
 
 <div class='goodcode'></div>
 
@@ -4825,11 +4215,9 @@ function add(left: number, right: number) { ... }
 
 <a id="jsdoc-line-wrapping"></a>
 
-### Line wrapping
+### 折行
 
-Line-wrapped block tags are indented four spaces. Wrapped description text *may*
-be lined up with the description on previous lines, but this horizontal
-alignment is discouraged.
+块标签折行后，续行缩进 4 个空格。折行后的描述文字*可以*与前几行的描述对齐，但不推荐这种水平对齐方式。
 
 <div class='goodcode'></div>
 
@@ -4846,64 +4234,45 @@ exports.method = function(foo) {
 };
 ```
 
-Do not indent when wrapping a `@desc` or `@fileoverview` description.
+`@desc` 或 `@fileoverview` 的描述折行时不要缩进。
 
 <div class="numbered"></div>
 
 <a id="document-all-top-level-exports-of-modules"></a>
 
-### Document all top-level exports of modules
+### 为模块的所有顶层导出项编写文档
 
-Use `/** JSDoc */` comments to communicate information to the users of your
-code. Avoid merely restating the property or parameter name. You *should* also
-document all properties and methods (exported/public or not) whose purpose is
-not immediately obvious from their name, as judged by your reviewer.
+用 `/** JSDoc */` 注释向代码使用者传达信息。避免仅仅重复属性名或参数名。凡是审查者认为无法从名称一眼看出用途的属性和方法，无论是否导出或公开，也都*应该*编写文档。
 
-**Exception:** Symbols that are only exported to be consumed by tooling, such as
-@NgModule classes, do not require comments.
+**例外：** 仅为供工具使用而导出的符号，如 @NgModule 类，无须注释。
 
 <div class="numbered"></div>
 
 <a id="jsdoc-class-comments"></a>
 
-### Class comments
+### 类注释
 
-JSDoc comments for classes should provide the reader with enough information to
-know how and when to use the class, as well as any additional considerations
-necessary to correctly use the class. Textual descriptions may be omitted on the
-constructor.
+类的 JSDoc 注释应提供充分信息，让读者了解何时、如何使用该类，以及正确使用该类所需的其他注意事项。构造函数的文字说明可以省略。
 
 <div class="numbered"></div>
 
 <a id="method-and-function-comments"></a>
 
-### Method and function comments
+### 方法和函数注释
 
-Method, parameter, and return descriptions may be omitted if they are obvious
-from the rest of the method’s JSDoc or from the method name and type signature.
+如果从方法的其他 JSDoc 内容或方法名和类型签名就能看出方法、参数和返回值的含义，可以省略其描述。
 
-Method descriptions begin with a verb phrase that describes what the method
-does. This phrase is not an imperative sentence, but instead is written in the
-third person, as if there is an implied "This method ..." before it.
+方法描述以说明方法功能的动词短语开头。该短语用第三人称陈述，仿佛前面省略了“This method ...”，不要使用祈使句。
 
 <div class="numbered"></div>
 
 <a id="parameter-property-comments"></a>
 
-### Parameter property comments
+### 参数属性注释
 
-A
-[parameter property](https://www.typescriptlang.org/docs/handbook/2/classes.html#parameter-properties)
-is a constructor parameter that is prefixed by one of the modifiers `private`,
-`protected`, `public`, or `readonly`. A parameter property declares both a
-parameter and an instance property, and implicitly assigns into it. For example,
-`constructor(private readonly foo: Foo)`, declares that the constructor takes a
-parameter `foo`, but also declares a private readonly property `foo`, and
-assigns the parameter into that property before executing the remainder of the
-constructor.
+[参数属性](https://www.typescriptlang.org/docs/handbook/2/classes.html#parameter-properties)指带有 `private`、`protected`、`public` 或 `readonly` 修饰符之一的构造函数参数。参数属性同时声明参数和实例属性，并隐式为该属性赋值。例如，`constructor(private readonly foo: Foo)` 声明构造函数接收参数 `foo`，同时还声明了一个私有只读属性 `foo`，并在执行构造函数其余部分前将参数赋给该属性。
 
-To document these fields, use JSDoc's `@param` annotation. Editors display the
-description on constructor calls and property accesses.
+使用 JSDoc 的 `@param` 注解为这些字段编写文档。编辑器会在构造函数调用处和属性访问处显示说明。
 
 <div class='goodcode'></div>
 
@@ -4941,24 +4310,19 @@ class OrdinaryClass {
 
 <a id="jsdoc-type-annotations"></a>
 
-### JSDoc type annotations
+### JSDoc 类型注解
 
-JSDoc type annotations are redundant in TypeScript source code. Do not declare
-types in `@param` or `@return` blocks, do not write `@implements`, `@enum`,
-`@private`, `@override` etc. on code that uses the `implements`, `enum`,
-`private`, `override` etc. keywords.
+在 TypeScript 源代码中，JSDoc 类型注解是多余的。不要在 `@param` 或 `@return` 块中声明类型，也不要在使用 `implements`、`enum`、`private`、`override` 等关键字的代码上写 `@implements`、`@enum`、`@private`、`@override` 等注解。
 
 <div class="numbered"></div>
 
 <a id="redundant-comments"></a>
 
-### Make comments that actually add information
+### 让注释真正提供额外信息
 
-For non-exported symbols, sometimes the name and type of the function or
-parameter is enough. Code will *usually* benefit from more documentation than
-just variable names though!
+对于未导出的符号，函数或参数的名称和类型有时已足够说明问题。不过，除了变量名之外再提供一些文档，*通常*对代码有益！
 
-*   Avoid comments that just restate the parameter name and type, e.g.
+*   避免只重复参数名和类型的注释，例如：
 
     <div class='badcode'></div>
 
@@ -4966,8 +4330,7 @@ just variable names though!
     /** @param fooBarService The Bar service for the Foo application. */
     ```
 
-*   Because of this rule, `@param` and `@return` lines are only required when
-    they add information, and *may* otherwise be omitted.
+*   因此，只有在能提供额外信息时才要求写 `@param` 和 `@return` 行，其他情况下*可以*省略。
 
     <div class='goodcode'></div>
 
@@ -4987,16 +4350,13 @@ just variable names though!
 
 <a id="comments-when-calling-a-function"></a>
 
-#### Comments when calling a function
+#### 调用函数时的注释
 
-“Parameter name” comments should be used whenever the method name and parameter
-value do not sufficiently convey the meaning of the parameter.
+当方法名和参数值不足以表达参数含义时，应使用“参数名”注释。
 
-Before adding these comments, consider refactoring the method to instead accept
-an interface and destructure it to greatly improve call-site readability.
+添加这些注释之前，考虑重构方法，改为接收一个接口并对其解构，这能显著提高调用处的可读性。
 
-"Parameter name" comments go before the parameter value, and include the
-parameter name and a `=` suffix:
+“参数名”注释放在参数值前，包含参数名和 `=` 后缀。
 
 <div class='goodcode'></div>
 
@@ -5004,9 +4364,7 @@ parameter name and a `=` suffix:
 someFunction(obviousParam, /* shouldRender= */ true, /* name= */ 'hello');
 ```
 
-Existing code may use a legacy parameter name comment style, which places these
-comments ~after~ the parameter value and omits the `=`. Continuing to use this
-style within the file for consistency is acceptable.
+现有代码可能使用旧式参数名注释，将注释放在参数值~之后~，并省略 `=`。为保持一致，可以在同一文件中继续使用这种风格。
 
 ```ts
 someFunction(obviousParam, true /* shouldRender */, 'hello' /* name */);
@@ -5016,12 +4374,11 @@ someFunction(obviousParam, true /* shouldRender */, 'hello' /* name */);
 
 <a id="place-documentation-prior-to-decorators"></a>
 
-### Place documentation prior to decorators
+### 将文档放在装饰器之前
 
-When a class, method, or property have both decorators like `@Component` and
-JsDoc, please make sure to write the JsDoc before the decorator.
+当类、方法或属性既有 `@Component` 之类的装饰器，又有 JSDoc 时，请务必将 JSDoc 写在装饰器之前。
 
-*   Do not write JsDoc between the Decorator and the decorated statement.
+*   不要将 JSDoc 写在装饰器和被装饰的语句之间。
 
     <div class='badcode'></div>
 
@@ -5034,7 +4391,7 @@ JsDoc, please make sure to write the JsDoc before the decorator.
     export class FooComponent {}
     ```
 
-*   Write the JsDoc block before the Decorator.
+*   将 JSDoc 块写在装饰器之前。
 
     <div class='goodcode'></div>
 
@@ -5051,7 +4408,7 @@ JsDoc, please make sure to write the JsDoc before the decorator.
 
 <a id="policies"></a>
 
-## Policies
+## 执行原则
 
 <a id="policies-be-consistent"></a>
 <a id="policies-newly-added-code-use-google-style"></a>
@@ -5060,19 +4417,11 @@ JsDoc, please make sure to write the JsDoc before the decorator.
 
 <a id="consistency"></a>
 
-### Consistency
+### 一致性
 
-For any style question that isn't settled definitively by this specification, do
-what the other code in the same file is already doing ("be consistent"). If that
-doesn't resolve the question, consider emulating the other files in the same
-directory.
+对于本规范未明确裁定的风格问题，遵循同一文件中其他代码已有的做法（“保持一致”）。如果仍无法决定，可以考虑仿照同一目录中的其他文件。
 
-Brand new files *must* use Google Style, regardless of the style choices of
-other files in the same package. When adding new code to a file that is not in
-Google Style, reformatting the existing code first is recommended, subject to
-the advice [below](#reformatting-existing-code). If this reformatting is not
-done, then new code *should* be as consistent as possible with existing code in
-the same file, but *must not* violate the style guide.
+全新文件*必须*采用 Google 风格，不受同一包中其他文件的风格影响。向不符合 Google 风格的文件添加新代码时，建议先重新格式化现有代码，同时遵循[下文](#reformatting-existing-code)的建议。如果没有重新格式化，新代码*应该*尽可能与同一文件中的现有代码保持一致，但*不得*违反风格指南。
 
 <a id="policies-code-not-in-google-style"></a>
 <a id="policies-reformatting-existing-code"></a>
@@ -5081,24 +4430,14 @@ the same file, but *must not* violate the style guide.
 
 <a id="reformatting-existing-code"></a>
 
-#### Reformatting existing code
+#### 重新格式化现有代码
 
-You will occasionally encounter files in the codebase that are not in proper
-Google Style. These may have come from an acquisition, or may have been written
-before Google Style took a position on some issue, or may be in non-Google Style
-for any other reason.
+你偶尔会在代码库中遇到不符合 Google 风格的文件。它们可能来自收购的项目，也可能写于 Google 风格对某个问题作出规定之前，或因其他原因采用不同风格。
 
-When updating the style of existing code, follow these guidelines.
+更新现有代码的风格时，遵循以下准则。
 
-1.  It is not required to change all existing code to meet current style
-    guidelines. Reformatting existing code is a trade-off between code churn and
-    consistency. Style rules evolve over time and these kinds of tweaks to
-    maintain compliance would create unnecessary churn. However, if significant
-    changes are being made to a file it is expected that the file will be in
-    Google Style.
-1.  Be careful not to allow opportunistic style fixes to muddle the focus of a
-    CL. If you find yourself making a lot of style changes that aren’t critical
-    to the central focus of a CL, promote those changes to a separate CL.
+1.  无须修改所有现有代码来满足最新风格指南。重新格式化要在代码改动量和一致性之间权衡。风格规则不断演进，为始终合规而反复微调会造成不必要的改动。不过，如果要对某个文件作大幅修改，就应使该文件符合 Google 风格。
+1.  注意不要让顺手做的风格修正模糊变更列表（CL）的重点。如果发现自己做了大量与 CL 核心目标关系不大的风格修改，请将这些修改拆分到单独的 CL 中。
 
 <a id="policies-deprecation"></a>
 
@@ -5106,11 +4445,9 @@ When updating the style of existing code, follow these guidelines.
 
 <a id="deprecation"></a>
 
-### Deprecation
+### 弃用
 
-Mark deprecated methods, classes or interfaces with an `@deprecated` JSDoc
-annotation. A deprecation comment must include simple, clear directions for
-people to fix their call sites.
+用 `@deprecated` JSDoc 注解标记已弃用的方法、类或接口。弃用注释必须给出简单明确的说明，指导使用者修改调用处。
 
 <a id="policies-generated-code-mostly-exempt"></a>
 
@@ -5118,13 +4455,9 @@ people to fix their call sites.
 
 <a id="generated-code"></a>
 
-### Generated code: mostly exempt
+### 生成的代码大多可豁免
 
-Source code generated by the build process is not required to be in Google
-Style. However, any generated identifiers that will be referenced from
-hand-written source code must follow the naming requirements. As a special
-exception, such identifiers are allowed to contain underscores, which may help
-to avoid conflicts with hand-written identifiers.
+构建过程生成的源代码无须符合 Google 风格。不过，手写源代码会引用的任何生成标识符都必须遵循命名要求。作为特例，这类标识符可以包含下划线，有助于避免与手写标识符冲突。
 
 <a id="goals"></a>
 
@@ -5132,53 +4465,37 @@ to avoid conflicts with hand-written identifiers.
 
 <a id="style-guide-goals"></a>
 
-#### Style guide goals
+#### 风格指南的目标
 
-In general, engineers usually know best about what's needed in their code, so if
-there are multiple options and the choice is situation dependent, we should let
-decisions be made locally. So the default answer should be "leave it out".
+一般来说，工程师最了解自己的代码需要什么。如果存在多个选项且选择取决于具体情况，就应让各方自行决定。因此，默认的回答应当是“不写入指南”。
 
-The following points are the exceptions, which are the reasons we have some
-global rules. Evaluate your style guide proposal against the following:
+以下几点是例外，也是我们制定一些全局规则的原因。提出风格指南建议时，请对照以下几点进行评估。
 
-1.  **Code should avoid patterns that are known to cause problems, especially
-    for users new to the language.**
+1.  **代码应避免已知会导致问题的模式，尤其是容易给语言初学者带来问题的模式。**
 
-2.  **Code across projects should be consistent across irrelevant variations.**
+2.  **不同项目的代码应在无关紧要的写法上保持一致。**
 
-    When there are two options that are equivalent in a superficial way, we
-    should consider choosing one just so we don't divergently evolve for no
-    reason and avoid pointless debates in code reviews.
+    当两种选择只有表面差别时，应考虑统一选用一种，以免无缘无故地各自演变，也避免在代码审查中进行无谓的争论。
 
-    Examples:
+    示例：
 
-    -   The capitalization style of names.
-    -   `x as T` syntax vs the equivalent `<T>x` syntax (disallowed).
-    -   `Array<[number, number]>` vs `[number, number][]`.
+    -   名称的大小写风格。
+    -   `x as T` 语法与等效的 `<T>x` 语法（禁用）。
+    -   `Array<[number, number]>` 与 `[number, number][]`。
 
-3.  **Code should be maintainable in the long term.**
+3.  **代码应便于长期维护。**
 
-    Code usually lives longer than the original author works on it, and the
-    TypeScript team must keep all of Google working into the future.
+    原作者停止维护之后，代码通常还会继续使用很久，而 TypeScript 团队必须确保 Google 的所有代码今后都能继续工作。
 
-    Examples:
+    示例：
 
-    -   We use software to automate changes to code, so code is autoformatted so
-        it's easy for software to meet whitespace rules.
-    -   We require a single set of compiler flags, so a given TS library can be
-        written assuming a specific set of flags, and users can always safely
-        use a shared library.
-    -   Code must import the libraries it uses ("strict deps") so that a
-        refactor in a dependency doesn't change the dependencies of its users.
-    -   We ask users to write tests. Without tests we cannot have confidence
-        that changes that we make to the language, don't break users.
+    -   我们用软件自动修改代码，因此也自动格式化代码，让软件容易满足空白规则。
+    -   我们要求统一使用一组编译器选项。这样，编写 TS 库时可以假定使用特定选项，使用者也始终可以放心使用共享库。
+    -   代码必须导入所使用的库（“严格依赖”），以免依赖项内部的重构改变使用方的依赖关系。
+    -   我们要求使用者编写测试。没有测试，我们就无法确信对语言的改动不会破坏使用者的代码。
 
-4.  **Code reviewers should be focused on improving the quality of the code, not
-    enforcing arbitrary rules.**
+4.  **代码审查者应专注于提高代码质量，避免把精力花在执行缺乏依据的规则上。**
 
-    If it's possible to implement your rule as an automated check that is often
-    a good sign. This also supports principle 3.
+    如果某条规则可以通过自动检查来实现，这通常是个好迹象，也有助于实现原则 3。
 
-    If it really just doesn't matter that much -- if it's an obscure corner of
-    the language or if it avoids a bug that is unlikely to occur -- it's
-    probably worth leaving out.
+    如果某项规定确实无关紧要，例如只涉及语言的冷僻细节，或只是避免一个极少发生的错误，那就很可能值得省略。

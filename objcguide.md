@@ -1,79 +1,43 @@
-# Google Objective-C Style Guide
+# Google Objective-C 风格指南
 
-> Objective-C is a dynamic, object-oriented extension of C. It's designed to be
-> easy to use and read, while enabling sophisticated object-oriented design. It
-> is one of the primary development languages for applications on Apple
-> platforms.
+> Objective-C 是对 C 语言的扩展，支持动态、面向对象的编程。它的设计目标是易用、易读，同时支持复杂的面向对象设计。它是 Apple 平台应用程序的主要开发语言之一。
 >
-> Apple has already written a very good, and widely accepted,
-> [Cocoa Coding Guidelines](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html)
-> for Objective-C. Please read it in addition to this guide.
+> Apple 已经为 Objective-C 编写了一份出色且广受认可的 [Cocoa 编码指南](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html)。阅读本指南时，请一并阅读该文档。
 >
-> The purpose of this document is to describe the Objective-C (and
-> Objective-C++) coding guidelines and practices. These guidelines have evolved
-> and been proven over time on other projects and teams. Open-source projects
-> developed by Google conform to the requirements in this guide.
+> 本文旨在介绍 Objective-C（以及 Objective-C++）的编码规范和实践。这些规范在其他项目和团队中长期演进，经过了实践检验。Google 开发的开源项目遵守本指南的要求。
 >
-> Note that this guide is not an Objective-C tutorial. We assume that the reader
-> is familiar with the language. If you are new to Objective-C or need a
-> refresher, please read
-> [Programming with Objective-C](https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html).
+> 注意，本指南并非 Objective-C 教程。我们假定读者熟悉这门语言。如果你刚开始学习 Objective-C 或需要复习，请阅读[使用 Objective-C 编程](https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html)。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Principles
+## 原则
 
-### Optimize for the reader, not the writer
+### 优先考虑读者的体验
 
-Codebases often have extended lifetimes and more time is spent reading the code
-than writing it. We explicitly choose to optimize for the experience of our
-average software engineer reading, maintaining, and debugging code in our
-codebase rather than the ease of writing said code. For example, when something
-surprising or unusual is happening in a snippet of code, leaving textual hints
-for the reader is valuable.
+代码库的生命周期往往很长，阅读代码花费的时间也多于编写代码的时间。我们明确选择优先改善普通软件工程师阅读、维护和调试代码库中代码的体验，编写时是否方便则居其次。例如，一段代码中如果出现令人意外或不寻常的行为，为读者留下文字提示就很有价值。
 
-### Be consistent
+### 保持一致
 
-When the style guide allows multiple options it is preferable to pick one option
-over mixed usage of multiple options. Using one style consistently throughout a
-codebase lets engineers focus on other (more important) issues. Consistency also
-enables better automation because consistent code allows more efficient
-development and operation of tools that format or refactor code. In many cases,
-rules that are attributed to "Be Consistent" boil down to "Just pick one and
-stop worrying about it"; the potential value of allowing flexibility on these
-points is outweighed by the cost of having people argue over them.
+当风格指南允许多种选择时，最好选定一种，避免混用。在整个代码库中始终采用同一种风格，让工程师可以专注于其他更重要的问题。一致性也有助于自动化，因为代码一致时，格式化或重构工具的开发和运行都会更高效。在很多情况下，出于“保持一致”而制定的规则归根结底就是“选一种，别再纠结”。在这些问题上，留出灵活性的潜在价值抵不过人们为此争论的成本。
 
-### Be consistent with Apple SDKs
+### 与 Apple SDK 保持一致
 
-Consistency with the way Apple SDKs use Objective-C has value for the same
-reasons as consistency within our code base. If an Objective-C feature solves a
-problem that's an argument for using it. However, sometimes language features
-and idioms are flawed, or were just designed with assumptions that are not
-universal. In those cases it is appropriate to constrain or ban language
-features or idioms.
+与 Apple SDK 的 Objective-C 用法保持一致，和在自己的代码库中保持一致同样重要。如果某项 Objective-C 特性能解决问题，就有理由使用它。不过，有些语言特性和惯用法存在缺陷，或在设计时基于并不普遍成立的假设。此时，限制或禁止这些特性或惯用法是适当的。
 
-### Style rules should pull their weight
+### 每条风格规则都应值得遵守
 
-The benefit of a style rule must be large enough to justify asking engineers to
-remember it. The benefit is measured relative to the codebase we would get
-without the rule, so a rule against a very harmful practice may still have a
-small benefit if people are unlikely to do it anyway. This principle mostly
-explains the rules we don’t have, rather than the rules we do: for example, goto
-contravenes many of the following principles, but is not discussed due to its
-extreme rarity.
+一条风格规则必须有足够大的好处，才值得要求工程师记住它。衡量好处的基准是没有这条规则时的代码库。因此，即使某种做法危害很大，如果本就很少有人这样做，禁止它的收益仍然可能很小。这条原则主要解释了为什么没有制定某些规则。例如，goto 违反下文的多项原则，但因为极少出现，这里没有讨论它。
 
 <a id="Example"></a>
 
-## Example
+## 示例
 
-They say an example is worth a thousand words, so let's start off with an
-example that should give you a feel for the style, spacing, naming, and so on.
+常言道，一个例子胜过千言万语。先看一个例子，感受一下这里的风格、间距和命名等约定。
 
-Here is an example header file, demonstrating the correct commenting and spacing
-for an `@interface` declaration.
+以下头文件示例展示了 `@interface` 声明的正确注释和间距。
 
 <div class='goodcode'></div>
 
@@ -123,8 +87,7 @@ for an `@interface` declaration.
 @end
 ```
 
-An example source file, demonstrating the correct commenting and spacing for the
-`@implementation` of an interface.
+以下源文件示例展示了接口的 `@implementation` 部分的正确注释和间距。
 
 <div class='goodcode'></div>
 
@@ -169,15 +132,11 @@ An example source file, demonstrating the correct commenting and spacing for the
 
 <a id="Naming"></a>
 
-## Naming
+## 命名
 
-Names should be as descriptive as possible, within reason. Follow standard
-[Objective-C naming rules](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html).
+在合理范围内，名称应尽量具有描述性。遵循标准 [Objective-C 命名规则](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/CodingGuidelines/CodingGuidelines.html)。
 
-Avoid non-standard abbreviations (including non-standard acronyms and
-initialisms). Don't worry about saving horizontal space as it is far more
-important to make your code immediately understandable by a new reader. For
-example:
+避免使用非标准缩写（包括非标准的首字母缩略词和首字母缩写）。不必为节省横向空间费心，让初读代码的人能立即理解代码更为重要。例如：
 
 <div class='goodcode'></div>
 
@@ -203,62 +162,45 @@ obj = [someObject object];
 p = [network port];
 ```
 
-Any class, category, method, function, or variable name should use all capitals
-for acronyms and [initialisms](https://en.wikipedia.org/wiki/Initialism) within
-(including at the beginning of) the name. This follows Apple's standard of using
-all capitals within a name for acronyms such as URL, ID, TIFF, and EXIF.
+任何类、分类、方法、函数或变量名中的首字母缩略词和[首字母缩写](https://en.wikipedia.org/wiki/Initialism)都应全部大写，即使位于名称开头也一样。这遵循了 Apple 的标准，即名称中的 URL、ID、TIFF、EXIF 等缩略词均使用全大写。
 
-Names of C functions and typedefs should be capitalized and use camel case as
-appropriate for the surrounding code.
+C 函数名和 typedef 名称应根据周围代码适当使用大写和驼峰命名法。
 
 <a id="Inclusive_Language"></a>
 
-### Inclusive Language
+### 包容性语言
 
-In all code, including naming and comments, use inclusive language and avoid
-terms that other programmers might find disrespectful or offensive (such as
-"master" and "slave", "blacklist" and "whitelist", or "redline"), even if the
-terms also have an ostensibly neutral meaning. Similarly, use gender-neutral
-language unless you're referring to a specific person (and using their
-pronouns). For example, use "they"/"them"/"their" for people of unspecified
-gender (even when singular), and "it"/"its" for non-people.
+所有代码，包括命名和注释，都应使用包容性语言。避免使用可能让其他程序员感到不受尊重或被冒犯的词语（如“master”和“slave”、“blacklist”和“whitelist”或“redline”），即使它们表面上也有中性含义。同样，除非在指代特定的人并使用本人的代词，否则应使用性别中立的语言。例如，对性别未指明的人使用“they”/“them”/“their”（即使是单数），对非人的事物使用“it”/“its”。
 
 <a id="File_Names"></a>
 
-### File Names
+### 文件名
 
-File names should reflect the name of the class implementation that they
-contain—including case.
+文件名应反映其中实现的类名，大小写也要一致。
 
-Follow the convention that your project uses.
+遵循所在项目的约定。
 
-File extensions should be as follows:
+文件扩展名应符合下表的规定。
 
-Extension | Type
+扩展名    | 类型
 --------- | ---------------------------------
-.h        | C/C++/Objective-C header file
-.m        | Objective-C implementation file
-.mm       | Objective-C++ implementation file
-.cc       | Pure C++ implementation file
-.c        | C implementation file
+.h        | C/C++/Objective-C 头文件
+.m        | Objective-C 实现文件
+.mm       | Objective-C++ 实现文件
+.cc       | 纯 C++ 实现文件
+.c        | C 实现文件
 
-Files containing code that may be shared across projects or used in a large
-project should have a clearly unique name, typically including the project or
-class [prefix](#prefixes).
+如果文件中的代码可能跨项目共享或用于大型项目，应为文件选用不易重名的名称，通常包含项目或类的[前缀](#prefixes)。
 
-File names for categories should include the name of the class being extended,
-like GTMNSString+Utils.h or NSTextView+GTMAutocomplete.h
+分类的文件名应包含所扩展的类名，例如 GTMNSString+Utils.h 或 NSTextView+GTMAutocomplete.h。
 
-### Prefixes
+<a id="prefixes"></a>
 
-Prefixes are commonly required in Objective-C to avoid naming collisions in a
-global namespace. Classes, protocols, global functions, and global constants
-should generally be named with a prefix that begins with a capital letter
-followed by one or more capital letters or numbers.
+### 前缀
 
-WARNING: Apple reserves two-letter prefixes—see
-[Conventions in Programming with Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html)—so
-prefixes with a minimum of three characters are considered best practice.
+Objective-C 通常需要前缀，以免在全局命名空间中发生命名冲突。类、协议、全局函数和全局常量的名称一般应带前缀。前缀以一个大写字母开头，后跟一个或多个大写字母或数字。
+
+警告：Apple 保留了双字母前缀，参见[《使用 Objective-C 编程》中的约定](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html)，因此最佳实践是使用至少三个字符的前缀。
 
 <div class='goodcode'></div>
 
@@ -281,31 +223,21 @@ GTM_EXTERN NSTimeZone *GTMGetDefaultTimeZone();
 
 <a id="Class_Names"></a>
 
-### Class Names
+### 类名
 
-Class names (along with category and protocol names) should start as uppercase
-and use mixed case to delimit words.
+类名（以及分类名和协议名）应以大写字母开头，使用大小写混排来区分单词。
 
-Classes and protocols in code shared across multiple applications must have an
-appropriate [prefix](#prefixes) (e.g. GTMSendMessage). Prefixes are recommended,
-but not required, for other classes and protocols.
+多个应用共享的代码中，类和协议必须有合适的[前缀](#prefixes)（如 GTMSendMessage）。其他类和协议也建议加前缀，但不强制。
 
 <a id="Category_Names"></a>
 
-### Category Naming
+### 分类命名
 
-Category names should start with an appropriate [prefix](#prefixes) identifying
-the category as part of a project or open for general use.
+分类名应以合适的[前缀](#prefixes)开头，表明该分类属于某个项目，或可供所有项目使用。
 
-Category source file names should begin with the class being extended followed
-by a plus sign and the name of the category, e.g., `NSString+GTMParsing.h`.
-Methods in a category should be prefixed with a lowercase version of the prefix
-used for the category name followed by an underscore (e.g.,
-`gtm_myCategoryMethodOnAString:`) in order to prevent collisions in
-Objective-C's global namespace.
+分类的源文件名应以被扩展的类名开头，后接加号和分类名，例如 `NSString+GTMParsing.h`。分类中的方法名应以分类名前缀的小写形式加下划线开头（如 `gtm_myCategoryMethodOnAString:`），以防在 Objective-C 的全局命名空间中产生冲突。
 
-There should be a single space between the class name and the opening
-parenthesis of the category.
+类名与分类的左圆括号之间应有一个空格。
 
 <div class='goodcode'></div>
 
@@ -324,8 +256,7 @@ parenthesis of the category.
 @end
 ```
 
-If a class is not shared with other projects, categories extending it may omit
-name prefixes and method name prefixes.
+如果某个类不与其他项目共享，扩展它的分类可以省略分类名前缀和方法名前缀。
 
 <div class='goodcode'></div>
 
@@ -338,11 +269,11 @@ name prefixes and method name prefixes.
 
 <a id="Objective-C_Method_Names"></a>
 
-### Objective-C Method Names
+### Objective-C 方法名
 
-Method and parameter names typically start as lowercase and then use mixed case.
+方法名和参数名通常以小写字母开头，随后使用大小写混排。
 
-Proper capitalization should be respected, including at the beginning of names.
+名称中各部分的大小写都要正确，开头也不例外。
 
 <div class='goodcode'></div>
 
@@ -350,14 +281,9 @@ Proper capitalization should be respected, including at the beginning of names.
 + (NSURL *)URLWithString:(NSString *)URLString;
 ```
 
-The method name should read like a sentence if possible, meaning you should
-choose parameter names that flow with the method name. Objective-C method names
-tend to be very long, but this has the benefit that a block of code can almost
-read like prose, thus rendering many implementation comments unnecessary.
+方法名应尽可能读起来像一句话，因此应选择与方法名连起来通顺的参数名。Objective-C 方法名往往很长，但好处是整段代码几乎可以当作文章来读，许多实现注释也就没有必要了。
 
-Use prepositions and conjunctions like "with", "from", and "to" in the second
-and later parameter names only where necessary to clarify the meaning or
-behavior of the method.
+从第二个参数名开始，只有在确实需要澄清方法含义或行为时，才使用“with”“from”“to”等介词和连词。
 
 <div class='goodcode'></div>
 
@@ -368,8 +294,7 @@ behavior of the method.
             withAttributedString:(NSAttributedString *)attributedString;  // GOOD.
 ```
 
-If the method returns an attribute of the receiver, name the method after the
-attribute.
+如果方法返回接收者的某个属性，就以该属性命名方法。
 
 <div class='goodcode'></div>
 
@@ -390,8 +315,7 @@ attribute.
 - (id)theDelegate;           // AVOID.
 ```
 
-An accessor method should be named the same as the object it's getting, but it
-should not be prefixed with the word `get`. For example:
+访问器方法应与获取的对象同名，但不应加上 `get` 前缀。例如：
 
 <div class='goodcode'></div>
 
@@ -405,10 +329,9 @@ should not be prefixed with the word `get`. For example:
 - (id)getDelegate;  // AVOID.
 ```
 
-Accessors that return the value of boolean adjectives have method names
-beginning with `is`, but property names for those methods omit the `is`.
+若布尔值访问器采用形容词命名，其方法名以 `is` 开头，但对应的属性名省略 `is`。
 
-Dot notation is used only with property names, not with method names.
+点语法只用于属性名，不用于方法名。
 
 <div class='goodcode'></div>
 
@@ -440,20 +363,15 @@ NSEnumerator *enumerator = [frogs reverseObjectEnumerator];  // GOOD.
 NSEnumerator *enumerator = frogs.reverseObjectEnumerator;    // AVOID.
 ```
 
-See
-[Apple's Guide to Naming Methods](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/NamingMethods.html#//apple_ref/doc/uid/20001282-BCIGIJJF)
-for more details on Objective-C naming.
+有关 Objective-C 命名的更多细节，参见 [Apple 的方法命名指南](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/NamingMethods.html#//apple_ref/doc/uid/20001282-BCIGIJJF)。
 
-These guidelines are for Objective-C methods only. C++ method names continue to
-follow the rules set in the C++ style guide.
+这些规则仅适用于 Objective-C 方法。C++ 方法名继续遵循 C++ 风格指南中的规定。
 
 <a id="Function_Names"></a>
 
-### Function Names
+### 函数名
 
-Function names should start with a capital letter and have a capital letter for
-each new word (a.k.a. "[camel case](https://en.wikipedia.org/wiki/Camel_case)"
-or "Pascal case").
+函数名应以大写字母开头，每个新单词的首字母都大写（也称“[驼峰命名法](https://en.wikipedia.org/wiki/Camel_case)”或“帕斯卡命名法”）。
 
 <div class='goodcode'></div>
 
@@ -462,8 +380,7 @@ static void AddTableEntry(NSString *tableEntry);
 static BOOL DeleteFile(const char *filename);
 ```
 
-Because Objective-C does not provide namespacing, non-static functions should
-have a [prefix](#prefixes) that minimizes the chance of a name collision.
+由于 Objective-C 不提供命名空间，未声明为 static 的函数应带有[前缀](#prefixes)，尽可能降低命名冲突的概率。
 
 <div class='goodcode'></div>
 
@@ -474,25 +391,19 @@ GTM_EXTERN NSString *GTMGetURLScheme(NSURL *URL);
 
 <a id="Variable_Names"></a>
 
-### Variable Names
+### 变量名
 
-Variable names typically start with a lowercase and use mixed case to delimit
-words.
+变量名通常以小写字母开头，使用大小写混排来区分单词。
 
-Instance variables have leading underscores. File scope or global variables have
-a prefix `g`. For example: `myLocalVariable`, `_myInstanceVariable`,
-`gMyGlobalVariable`.
+实例变量以下划线开头。文件作用域变量或全局变量带有 `g` 前缀。例如 `myLocalVariable`、`_myInstanceVariable`、`gMyGlobalVariable`。
 
 <a id="Common_Variable_Names"></a>
 
-#### Common Variable Names
+#### 通用变量名
 
-Readers should be able to infer the variable type from the name, but do not use
-Hungarian notation for syntactic attributes, such as the static type of a
-variable (int or pointer).
+读者应能从名称推断出变量类型，但不要用匈牙利命名法标记语法属性，如变量的静态类型（int 或指针）。
 
-File scope or global variables (as opposed to constants) declared outside the
-scope of a method or function should be rare, and should have the prefix `g`.
+应尽量少在方法或函数作用域之外声明文件作用域变量或全局变量（这里不包括常量）。这类变量应带有 `g` 前缀。
 
 <div class='goodcode'></div>
 
@@ -502,25 +413,19 @@ static int gGlobalCounter;
 
 <a id="Instance_Variables"></a>
 
-#### Instance Variables
+#### 实例变量
 
-Instance variable names are mixed case and should be prefixed with an
-underscore, like `_usernameTextField`.
+实例变量名采用大小写混排，并应以下划线开头，如 `_usernameTextField`。
 
-NOTE: Google's previous convention for Objective-C ivars was a trailing
-underscore. Existing projects may opt to continue using trailing underscores in
-new code in order to maintain consistency within the project codebase.
-Consistency of prefix or suffix underscores should be maintained within each
-class.
+注意：Google 以前约定 Objective-C 实例变量以下划线结尾。为保持项目代码库内部一致，已有项目可以选择在新代码中继续使用尾随下划线。每个类内部都应统一采用前导下划线或尾随下划线。
 
 <a id="Constants"></a>
 
-#### Constants
+#### 常量
 
-Constant symbols (const global and static variables and constants created
-with #define) should use mixed case to delimit words.
+常量符号（用 const 声明的全局变量和 static 变量，以及用 #define 创建的常量）应采用大小写混排来区分单词。
 
-Global and file scope constants should have an appropriate [prefix](#prefixes).
+全局常量和文件作用域常量应带有合适的[前缀](#prefixes)。
 
 <div class='goodcode'></div>
 
@@ -537,12 +442,9 @@ typedef NS_ENUM(int32_t, GTLServiceError) {
 };
 ```
 
-Because Objective-C does not provide namespacing, constants with external
-linkage should have a prefix that minimizes the chance of a name collision,
-typically like `ClassNameConstantName` or `ClassNameEnumName`.
+由于 Objective-C 不提供命名空间，具有外部链接性的常量应带有可尽量减少命名冲突的前缀，典型形式如 `ClassNameConstantName` 或 `ClassNameEnumName`。
 
-For interoperability with Swift code, enumerated values should have names that
-extend the typedef name:
+为了与 Swift 代码互操作，枚举值名称应在 typedef 名称的基础上扩展。
 
 <div class='goodcode'></div>
 
@@ -554,8 +456,7 @@ typedef NS_ENUM(int32_t, DisplayTinge) {
 };
 ```
 
-A lowercase k can be used as a standalone prefix for constants of static storage
-duration declared within implementation files:
+在实现文件中声明的静态存储期常量，可以单独用小写 k 作为前缀。
 
 <div class='goodcode'></div>
 
@@ -564,25 +465,22 @@ static const int kFileCount = 12;
 static NSString *const kUserKey = @"kUserKey";
 ```
 
-NOTE: Previous convention was for public constant names to begin with a
-lowercase k followed by a project-specific [prefix](#prefixes). This practice is
-no longer recommended.
+注意：以前的约定是公开常量名以小写 k 开头，后接项目专属的[前缀](#prefixes)。现在不再推荐这种做法。
 
 <a id="Types_and_Declarations"></a>
 
-## Types and Declarations
+## 类型与声明
 
 <a id="Forward_Declarations"></a>
 
-### Avoid Forward Declarations
+### 避免前向声明
 
-Avoid using forward declarations of types unless they are required to break a
-circular dependency between types in the same module.
+避免对类型使用前向声明，除非必须借此消除同一模块内类型之间的循环依赖。
 
-Forward declarations:
+前向声明有以下问题。
 
-*   Cause problems importing header files into Swift.
-*   Can hide issues when types are renamed.
+*   将头文件导入 Swift 时会引发问题。
+*   可能掩盖类型重命名时出现的问题。
 
 <div class='goodcode'></div>
 
@@ -619,19 +517,15 @@ void CallWithAFoo(Foo *foo);
 
 <a id="Method_Declarations"></a>
 
-### Method Declarations
+### 方法声明
 
-As shown in the [example](#Example), the recommended order for declarations in
-an `@interface` declaration are: properties, class methods, initializers, and
-then finally instance methods. The class methods section should begin with any
-convenience constructors.
+如[示例](#Example)所示，在 `@interface` 声明中，建议依次声明属性、类方法、初始化方法，最后声明实例方法。类方法部分应先列出便捷构造方法。
 
 <a id="Local_Variables"></a>
 
-### Local Variables
+### 局部变量
 
-Declare variables in the narrowest practical scopes, and close to their use.
-Initialize variables in their declarations.
+将变量声明在切实可行的最小作用域内，靠近使用处，并在声明时初始化。
 
 <div class='goodcode'></div>
 
@@ -642,10 +536,7 @@ for (int meters = 1; meters < 10; meters++) {
 }
 ```
 
-Occasionally, efficiency will make it more appropriate to declare a variable
-outside the scope of its use. This example declares meters separate from
-initialization, and needlessly sends the lastKnownLocation message each time
-through the loop:
+有时出于效率考虑，在使用变量的作用域之外声明它会更合适。下面的例子将 meters 的声明和初始化分开，而且每次循环都无谓地发送 lastKnownLocation 消息。
 
 <div class='badcode'></div>
 
@@ -657,21 +548,11 @@ for (meters = 1; meters < 10; meters++) {
 }
 ```
 
-Under Automatic Reference Counting, strong and weak pointers to Objective-C
-objects are automatically initialized to `nil`, so explicit initialization to
-`nil` is not required for those common cases. However, automatic initialization
-does *not* occur for many Objective-C pointer types, including object pointers
-declared with the `__unsafe_unretained` ownership qualifier and CoreFoundation
-object pointer types. When in doubt, prefer to initialize all Objective-C local
-variables.
+启用自动引用计数时，指向 Objective-C 对象的强指针和弱指针都会自动初始化为 `nil`，因此这些常见情形无须显式初始化为 `nil`。不过，许多 Objective-C 指针类型*不会*自动初始化，包括用 `__unsafe_unretained` 所有权限定符声明的对象指针和 CoreFoundation 对象指针类型。如有疑问，优先初始化所有 Objective-C 局部变量。
 
-### Static Variables
+### 静态变量
 
-When file scope variable/constant declarations in an implementation file do not
-need to be referenced outside that file, declare them static (or in an anonymous
-namespace in Objective-C++). Do not declare file scope variables or constants
-with static storage duration (or in anonymous namespaces in Objective-C++) in .h
-files.
+实现文件中的文件作用域变量或常量如果无须在文件外部引用，就将其声明为 static（Objective-C++ 中也可放在匿名命名空间里）。不要在 .h 文件中声明具有静态存储期的文件作用域变量或常量（Objective-C++ 中也不要在匿名命名空间里声明）。
 
 <div class='goodcode'></div>
 
@@ -689,13 +570,11 @@ static const int FOORequestLimit = 5;  // AVOID.
 
 <a id="Unsigned_Integers"></a>
 
-### Unsigned Integers
+### 无符号整数
 
-Avoid unsigned integers except when matching types used by system interfaces.
+除非要匹配系统接口使用的类型，否则避免使用无符号整数。
 
-Subtle errors crop up when doing math or counting down to zero using unsigned
-integers. Rely only on signed integers in math expressions except when matching
-NSUInteger in system interfaces.
+使用无符号整数进行数学运算或向下计数至零时，容易出现隐蔽的错误。除非要匹配系统接口中的 NSUInteger，否则数学表达式只使用有符号整数。
 
 <div class='goodcode'></div>
 
@@ -710,17 +589,13 @@ for (NSInteger counter = numberOfObjects - 1; counter >= 0; --counter)
 for (NSUInteger counter = numberOfObjects - 1; counter >= 0; --counter)  // AVOID.
 ```
 
-Unsigned integers may be used for flags and bitmasks, though often NS_OPTIONS or
-NS_ENUM will be more appropriate.
+标志和位掩码可以使用无符号整数，不过 NS_OPTIONS 或 NS_ENUM 往往更合适。
 
 <a id="Types_with_Inconsistent_Sizes"></a>
 
-### Types with Inconsistent Sizes
+### 大小因平台而异的类型
 
-Be aware that types long, NSInteger, NSUInteger and CGFloat have sizes that
-differ in 32- and 64-bit builds. Their use is appropriate when matching system
-interfaces but should be avoided when dealing with APIs that require exact
-sizing, e.g., proto APIs.
+注意，long、NSInteger、NSUInteger 和 CGFloat 在 32 位和 64 位构建中的大小不同。需要匹配系统接口时可以使用这些类型，但对于要求精确大小的 API（如 proto API）则应避免使用。
 
 <div class='goodcode'></div>
 
@@ -740,24 +615,17 @@ CGFloat offset = view.bounds.origin.x;
 NSInteger scalar2 = proto.longValue;  // AVOID.
 ```
 
-File and buffer sizes often exceed 32-bit limits, so they should be declared
-using `int64_t`, not with `long`, `NSInteger`, or `NSUInteger`.
+文件和缓冲区的大小经常超出 32 位的限制，因此应使用 `int64_t` 声明，不用 `long`、`NSInteger` 或 `NSUInteger`。
 
 <a id="Floating_Point_Constants"></a>
 
-#### Floating Point Constants
+#### 浮点常量
 
-When defining `CGFloat` constants, please keep in mind the following.
+定义 `CGFloat` 常量时，请注意以下几点。
 
-Previously for projects targeting 32-bit platforms, using `float` literals
-(numbers with the `f` suffix) could be necessary to avoid type-conversion
-warnings.
+过去，面向 32 位平台的项目可能需要使用 `float` 字面量（带 `f` 后缀的数字），以避免类型转换警告。
 
-Since all Google iOS projects are now targeting only 64-bit runtime, `CGFloat`
-constants may omit the suffix (use `double` values). However, teams may choose
-to continue using `float` numbers for legacy code consistency, until they
-eventually migrate to `double` values everywhere. Avoid a mixture of `float` and
-`double` values in the same code.
+现在 Google 的所有 iOS 项目都只面向 64 位运行时，因此 `CGFloat` 常量可以省略后缀（使用 `double` 值）。不过，为与旧代码保持一致，团队可以选择继续使用 `float` 数字，直到最终全面迁移到 `double` 值。避免在同一段代码中混用 `float` 和 `double` 值。
 
 <div class='goodcode'></div>
 
@@ -781,50 +649,36 @@ static const CGFloat kVerticalMargin = 12.0;
 
 <a id="Comments"></a>
 
-## Comments
+## 注释
 
-Comments are absolutely vital to keeping our code readable. The following rules
-describe what you should comment and where. But remember: while comments are
-important, the best code is self-documenting. Giving sensible names to types and
-variables is much better than using obscure names and then trying to explain
-them through comments.
+注释对保持代码可读性至关重要。以下规则说明哪些内容应当加注释，以及注释应该写在哪里。不过请记住，虽然注释很重要，最好的代码本身就能说明意图。为类型和变量取合理的名称，远胜于先用晦涩的名称再设法用注释解释。
 
-Pay attention to punctuation, spelling, and grammar; it is easier to read
-well-written comments than badly written ones.
+注意标点、拼写和语法。文笔流畅的注释比写得糟糕的注释更易读。
 
-Comments should be as readable as narrative text, with proper capitalization and
-punctuation. In many cases, complete sentences are more readable than sentence
-fragments. Shorter comments, such as comments at the end of a line of code, can
-sometimes be less formal, but use a consistent style.
+注释应像叙述性文章一样易读，大小写和标点都要正确。很多时候，完整句子比片段更易读。较短的注释（如代码行尾的注释）有时可以不那么正式，但应保持风格一致。
 
-When writing your comments, write for your audience: the next contributor who
-will need to understand your code. Be generous—the next one may be you!
+写注释时，想想你的读者，也就是下一个需要理解你代码的贡献者。别吝惜笔墨，下一个人说不定就是你！
 
 <a id="File_Comments"></a>
 
-### File Comments
+### 文件注释
 
-A file may optionally start with a description of its contents.
+文件可以在开头介绍其内容。
 
-Every file may contain the following items, in order
+每个文件可以依次包含以下内容。
 
-*   License boilerplate if necessary. Choose the appropriate boilerplate for the
-    license used by the project.
-*   A basic description of the contents of the file if necessary.
+*   必要时加入标准许可声明。根据项目所用的许可证选择适当的模板。
+*   必要时简要描述文件内容。
 
-If you make significant changes to a file with an author line, consider deleting
-the author line since revision history already provides a more detailed and
-accurate record of authorship.
+如果大幅修改了带作者署名行的文件，可以考虑删除署名行，因为版本历史已经提供了更详细准确的作者记录。
 
 <a id="Declaration_Comments"></a>
 
-### Declaration Comments
+### 声明注释
 
-Every non-trivial interface, public and private, should have an accompanying
-comment describing its purpose and how it fits into the larger picture.
+每个有一定复杂度的接口，无论公开还是私有，都应配有注释，说明其用途以及在整体设计中的作用。
 
-Comments should be used to document classes, properties, ivars, functions,
-categories, protocol declarations, and enums.
+应使用注释记录类、属性、实例变量、函数、分类、协议声明和枚举。
 
 <div class='goodcode'></div>
 
@@ -847,45 +701,27 @@ categories, protocol declarations, and enums.
 @end
 ```
 
-[Doxygen](https://doxygen.nl)-style comments are encouraged for interfaces as
-they are parsed by Xcode to display formatted documentation. There is a wide
-variety of [Doxygen commands](https://www.doxygen.nl/manual/commands.html); use
-them consistently within a project.
+鼓励为接口使用 [Doxygen](https://doxygen.nl) 风格的注释，因为 Xcode 会解析它们并显示格式化的文档。[Doxygen 命令](https://www.doxygen.nl/manual/commands.html)种类繁多，同一项目内的用法要一致。
 
-If you have already described an interface in detail in the comments at the top
-of your file, feel free to simply state, "See comment at top of file for a
-complete description", but be sure to have some sort of comment.
+如果已经在文件顶部的注释中详细介绍了某个接口，可以只写一句“完整说明见文件顶部注释”，但务必有一条注释。
 
-Additionally, each method should have a comment explaining its function,
-arguments, return value, thread or queue assumptions, and any side effects.
-Documentation comments should be in the header for public methods, or
-immediately preceding the method for non-trivial private methods.
+此外，每个方法都应有注释，说明其功能、参数、返回值、对线程或队列的假设以及任何副作用。公开方法的文档注释应放在头文件中，有一定复杂度的私有方法则应将文档注释紧放在方法之前。
 
-Use descriptive form ("Opens the file") rather than imperative form ("Open the
-file") for method and function comments. The comment describes the function; it
-does not tell the function what to do.
+方法和函数注释使用描述式（“Opens the file”），避免祈使式（“Open the file”）。注释描述函数的功能，无须命令函数做什么。
 
-Document the thread usage assumptions the class, properties, or methods make, if
-any. If an instance of the class can be accessed by multiple threads, take extra
-care to document the rules and invariants surrounding multithreaded use.
+如果类、属性或方法对线程的使用有任何假设，请记录下来。如果多个线程可以访问同一个类实例，更要仔细记录多线程使用时的规则和不变量。
 
-Any sentinel values for properties and ivars, such as `nullptr` or `-1`, should
-be documented in comments.
+属性和实例变量的任何哨兵值，如 `nullptr` 或 `-1`，都应写入注释。
 
-Declaration comments explain how a method or function is used. Comments
-explaining how a method or function is implemented should be with the
-implementation rather than with the declaration.
+声明注释解释方法或函数的用法。解释方法或函数如何实现的注释应与实现放在一起，不要写在声明处。
 
-Declaration comments may be omitted on test case classes and test methods if
-comments would communicate no additional information beyond the method's name.
-Utility methods in tests or test-specific classes (such as helpers) should be
-commented.
+如果注释无法提供方法名之外的额外信息，可以省略测试用例类和测试方法的声明注释。测试中的工具方法或测试专用类（如辅助类）应加注释。
 
 <a id="Implementation_Comments"></a>
 
-### Implementation Comments
+### 实现注释
 
-Provide comments explaining tricky, subtle, or complicated sections of code.
+为棘手、微妙或复杂的代码段提供解释性注释。
 
 <div class='goodcode'></div>
 
@@ -898,12 +734,9 @@ self.completionHandler = nil;
 handler();
 ```
 
-When useful, also provide comments about implementation approaches that were
-considered or abandoned.
+有帮助时，也要用注释说明曾经考虑或放弃的实现方案。
 
-End-of-line comments should be separated from the code by at least 2 spaces. If
-you have several comments on subsequent lines, it can often be more readable to
-line them up.
+行尾注释与代码之间应至少留 2 个空格。如果连续多行都有注释，将它们对齐通常更易读。
 
 <div class='goodcode'></div>
 
@@ -914,18 +747,13 @@ line them up.
 
 <a id="Disambiguating_Symbols"></a>
 
-### Disambiguating Symbols
+### 消除符号歧义
 
-Where needed to avoid ambiguity, use backticks or vertical bars to quote
-variable names and symbols in comments in preference to using quotation marks or
-naming the symbols inline.
+如果需要避免歧义，优先用反引号或竖线括起注释中的变量名和符号，少用引号或直接将符号写进句子里。
 
-In Doxygen-style comments, prefer demarcating symbols with a monospace text
-command, such as [`@c`](https://www.doxygen.nl/manual/commands.html#cmdc).
+在 Doxygen 风格的注释中，优先使用等宽文本命令标明符号，如 [`@c`](https://www.doxygen.nl/manual/commands.html#cmdc)。
 
-Demarcation helps provide clarity when a symbol is a common word that might make
-the sentence read like it was poorly constructed. A common example is the symbol
-`count`:
+当符号恰好是常用词，可能使句子读起来像有语病时，加上定界符有助于读者理解。常见的例子是符号 `count`：
 
 <div class='goodcode'></div>
 
@@ -933,7 +761,7 @@ the sentence read like it was poorly constructed. A common example is the symbol
 // Sometimes `count` will be less than zero.
 ```
 
-or when quoting something which already contains quotes
+引用本身已经含有引号的内容时也是如此。
 
 <div class='goodcode'></div>
 
@@ -941,7 +769,7 @@ or when quoting something which already contains quotes
 // Remember to call `StringWithoutSpaces("foo bar baz")`
 ```
 
-Backticks or vertical bars are not needed when a symbol is self-apparent.
+如果一眼就能看出某个名称是符号，则不需要反引号或竖线。
 
 <div class='goodcode'></div>
 
@@ -949,7 +777,7 @@ Backticks or vertical bars are not needed when a symbol is self-apparent.
 // This class serves as a delegate to GTMDepthCharge.
 ```
 
-Doxygen formatting is also suitable for identifying symbols.
+Doxygen 格式也适合标明符号。
 
 <div class='goodcode'></div>
 
@@ -959,29 +787,21 @@ Doxygen formatting is also suitable for identifying symbols.
 
 <a id="Object_Ownership"></a>
 
-### Object Ownership
+### 对象所有权
 
-For objects not managed by ARC, make the pointer ownership model as explicit as
-possible when it falls outside the most common Objective-C usage idioms.
+对于不受 ARC 管理的对象，如果指针所有权模型不符合最常见的 Objective-C 惯用法，请尽量明确说明。
 
 <a id="Manual_Reference_Counting"></a>
 
-#### Manual Reference Counting
+#### 手动引用计数
 
-Instance variables for NSObject-derived objects are presumed to be retained; if
-they are not retained, they should be either commented as weak or declared with
-the `__weak` lifetime qualifier.
+指向 NSObject 派生对象的实例变量默认视为持有对象。如果实例变量不持有对象，应在注释中注明为弱引用，或用 `__weak` 生命周期限定符声明。
 
-An exception is in Mac software for instance variables labeled as `@IBOutlets`,
-which are presumed to not be retained.
+一个例外是 Mac 软件中标为 `@IBOutlets` 的实例变量，默认视为不持有对象。
 
-Where instance variables are pointers to Core Foundation, C++, and other
-non-Objective-C objects, they should always be declared with strong and weak
-comments to indicate which pointers are and are not retained. Core Foundation
-and other non-Objective-C object pointers require explicit memory management,
-even when building for automatic reference counting.
+如果实例变量是指向 Core Foundation、C++ 等非 Objective-C 对象的指针，声明时始终应通过 strong 和 weak 注释表明哪些指针持有对象，哪些不持有。即使构建时启用了自动引用计数，Core Foundation 和其他非 Objective-C 对象的指针也需要显式管理内存。
 
-Examples of strong and weak declarations:
+强引用和弱引用声明示例：
 
 <div class='goodcode'></div>
 
@@ -1009,34 +829,25 @@ Examples of strong and weak declarations:
 
 <a id="Automatic_Reference_Counting"></a>
 
-#### Automatic Reference Counting
+#### 自动引用计数
 
-Object ownership and lifetime are explicit when using ARC, so no additional
-comments are required for automatically retained objects.
+使用 ARC 时，对象所有权和生命周期都很明确，因此自动持有的对象无须额外注释。
 
 <a id="C_Language_Features"></a>
 
-## C Language Features
+## C 语言特性
 
 <a id="Macros"></a>
 
-### Macros
+### 宏
 
-Avoid macros, especially where `const` variables, enums, Xcode snippets, or C
-functions may be used instead.
+避免使用宏，尤其是在可以用 `const` 变量、枚举、Xcode 代码片段或 C 函数替代时。
 
-Macros make the code you see different from the code the compiler sees. Modern C
-renders traditional uses of macros for constants and utility functions
-unnecessary. Macros should only be used when there is no other solution
-available.
+宏会使你看到的代码和编译器看到的代码不同。现代 C 已无须按传统方式用宏定义常量和工具函数。只有在没有其他解决方案时才应使用宏。
 
-Where a macro is needed, use a unique name to avoid the risk of a symbol
-collision in the compilation unit. If practical, keep the scope limited by
-`#undefining` the macro after its use.
+需要宏时，请使用唯一的名称，避免编译单元内出现符号冲突。可行时，在使用后取消宏定义（`#undefining`），限制其作用范围。
 
-Macro names should use `SHOUTY_SNAKE_CASE`—all uppercase letters with
-underscores between words. Function-like macros may use C function naming
-practices. Do not define macros that appear to be C or Objective-C keywords.
+宏名应采用 `SHOUTY_SNAKE_CASE`，即字母全部大写，单词间用下划线分隔。函数式宏可以采用 C 函数的命名惯例。不要定义看起来像 C 或 Objective-C 关键字的宏。
 
 <div class='goodcode'></div>
 
@@ -1058,16 +869,11 @@ practices. Do not define macros that appear to be C or Objective-C keywords.
 #define unless(X) if(!(X))              // AVOID
 ```
 
-Avoid macros that expand to unbalanced C or Objective-C constructs. Avoid macros
-that introduce scope, or may obscure the capturing of values in blocks.
+避免使用展开后形成不完整或不配对的 C 或 Objective-C 结构的宏。避免使用引入作用域或可能使块捕获值的行为不明显的宏。
 
-Avoid macros that generate class, property, or method definitions in headers to
-be used as public API. These only make the code hard to understand, and the
-language already has better ways of doing this.
+避免在头文件中用宏生成供公开 API 使用的类、属性或方法定义。这样只会让代码难懂，语言本身已经有更好的做法。
 
-Avoid macros that generate method implementations, or that generate declarations
-of variables that are later used outside of the macro. Macros shouldn't make
-code hard to understand by hiding where and how a variable is declared.
+避免使用生成方法实现的宏，也避免使用声明变量供宏外后续代码使用的宏。宏不应通过隐藏变量声明的位置和方式使代码难以理解。
 
 <div class='badcode'></div>
 
@@ -1082,35 +888,25 @@ ARRAY_ADDER(NSString) {
 }
 ```
 
-Examples of acceptable macro use include assertion and debug logging macros that
-are conditionally compiled based on build settings—often, these are not compiled
-into release builds.
+可接受的宏用法包括按构建设置有条件地编译断言宏和调试日志宏，这些宏通常不会编入发布版本。
 
-### `nullptr` vs. `NULL`
+### `nullptr` 和 `NULL`
 
-Prefer using [`nullptr`](https://en.cppreference.com/c/language/nullptr) over
-`NULL` when possible.
+尽可能优先使用 [`nullptr`](https://en.cppreference.com/c/language/nullptr)，少用 `NULL`。
 
-`nullptr` is generally the preferred null pointer constant for any pointer type
-except Objective-C object pointers and Objective-C class pointers. When C23 is
-not supported, `NULL` should be used instead of `nullptr`.
+除 Objective-C 对象指针和 Objective-C 类指针外，一般对所有指针类型都优先使用 `nullptr` 作为空指针常量。不支持 C23 时，应用 `NULL` 代替 `nullptr`。
 
 <a id="Nonstandard_Extensions"></a>
 
-### Nonstandard Extensions
+### 非标准扩展
 
-Nonstandard extensions to C/Objective-C may not be used unless otherwise
-specified.
+除非另有说明，不得使用 C/Objective-C 的非标准扩展。
 
-Compilers support various extensions that are not part of standard C. Examples
-include compound statement expressions (e.g. `foo = ({ int x; Bar(&x); x })`).
+编译器支持多种不属于标准 C 的扩展，例如复合语句表达式（如 `foo = ({ int x; Bar(&x); x })`）。
 
-#### The `__typeof__` Keyword
+#### `__typeof__` 关键字
 
-The `__typeof__` keyword is allowed in cases where the type doesn't aid in
-clarity for the reader. The `__typeof__` keyword is encouraged over other
-similar keywords (e.g., the `typeof` keyword) as it is supported in all language
-variants.
+如果写出类型无助于读者理解，允许使用 `__typeof__` 关键字。与其他类似关键字（如 `typeof` 关键字）相比，鼓励使用 `__typeof__` 关键字，因为所有语言变体都支持它。
 
 <div class='goodcode'></div>
 
@@ -1125,11 +921,9 @@ variants.
   __weak typeof(self) weakSelf = self;        // AVOID.
 ```
 
-#### The `__auto_type` Keyword and Type Deduction
+#### `__auto_type` 关键字与类型推导
 
-Type deduction using the `__auto_type` keyword is allowed only for local
-variables of block and function pointer types. Avoid type deduction if a typedef
-already exists for the block or pointer type.
+只有块指针或函数指针类型的局部变量才能使用 `__auto_type` 关键字推导类型。如果已有表示相应块或指针类型的 typedef，请避免类型推导。
 
 <div class='goodcode'></div>
 
@@ -1151,91 +945,58 @@ typedef void(^SignInCallback)(Identity *, NSError *);
 __auto_type signInCallback = ^(Identity *identity, NSError *error) { ... };
 ```
 
-#### Approved Nonstandard Extensions
+#### 获准使用的非标准扩展
 
-*   The `__attribute__` keyword is approved as it is used in Apple API
-    declarations.
-*   The binary form of the conditional operator, `A ?: B`, is approved.
+*   允许使用 `__attribute__` 关键字，因为 Apple 的 API 声明中使用了它。
+*   允许使用条件运算符的二元形式 `A ?: B`。
 
 <a id="Cocoa_and_Objective-C_Features"></a>
 
-## Cocoa and Objective-C Features
+## Cocoa 和 Objective-C 特性
 
 <a id="Identify_Designated_Initializer"></a>
 
-### Identify Designated Initializers
+### 标明指定初始化方法
 
-Clearly identify your designated initializer(s).
+明确标明类的一个或多个指定初始化方法。
 
-It is important for subclassing that a class clearly identify its designated
-initializers. This allows a subclass to override a subset of initializers to
-initialize subclass state or invoke a new designated initializer provided by the
-subclass. Clearly identified designated initializers also make tracing through
-and debugging initialization code easier.
+明确标明类的指定初始化方法对派生子类很重要。这样，子类就可以重写一部分初始化方法，用来初始化子类状态或调用子类提供的新指定初始化方法。明确标明指定初始化方法也便于跟踪和调试初始化代码。
 
-Prefer identifying designated initializers by annotating them with designated
-initializer attributes, e.g., `NS_DESIGNATED_INITIALIZER`. Declare designated
-initializers in comments when designated initializer attributes are not
-available. Prefer a single designated initializer unless there is a compelling
-reason or requirement for multiple designated initializers.
+优先用指定初始化方法的特性标注（如 `NS_DESIGNATED_INITIALIZER`）来标明指定初始化方法。无法使用这类特性时，在注释中注明。除非有充分理由或明确要求需要多个指定初始化方法，否则优先只提供一个。
 
-Support initializers inherited from superclasses by
-[overriding superclass designated initializers](#Override_Designated_Initializer)
-to ensure that all inherited initializers are directed through subclass
-designated initializers. When there is a compelling reason or requirement that
-an inherited initializer should not be supported, the initializer may be
-annotated with availability attributes (e.g., `NS_UNAVAILABLE`) to discourage
-usage; however, note that availability attributes alone do not completely
-protect against invalid initialization.
+通过[重写父类的指定初始化方法](#Override_Designated_Initializer)支持从父类继承的初始化方法，确保所有继承的方法最终都经过子类的指定初始化方法。如果有充分理由或明确要求不支持某个继承来的初始化方法，可以添加可用性特性标注（如 `NS_UNAVAILABLE`），不鼓励使用。请注意，仅靠可用性特性并不能完全防止无效初始化。
 
 <a id="Override_Designated_Initializer"></a>
 
-### Override Designated Initializers
+### 重写指定初始化方法
 
-When writing a subclass that requires a new designated initializer, make sure
-you override any designated initializers of the superclass.
+编写需要新指定初始化方法的子类时，务必重写父类的所有指定初始化方法。
 
-When declaring designated initializers on a class, remember that any
-initializers that were considered designated initializers on the superclass
-become convenience initializers of the subclass unless declared otherwise.
-Failure to override superclass designated initializers can result in bugs due to
-invalid initialization using superclass initializers. To avoid invalid
-initialization, ensure convenience initializers call through to a designated
-initializer.
+在类上声明指定初始化方法时，请记住，除非另有声明，父类中所有原本被视为指定初始化方法的方法，到了子类中都会变成便捷初始化方法。未重写父类的指定初始化方法，可能导致通过父类初始化方法进行无效初始化，引发错误。为避免无效初始化，确保便捷初始化方法最终调用指定初始化方法。
 
 <a id="Overridden_NSObject_Method_Placement"></a>
 
-### Overridden NSObject Method Placement
+### 重写的 NSObject 方法的放置位置
 
-Put overridden methods of NSObject at the top of an `@implementation`.
+将重写的 NSObject 方法放在 `@implementation` 的开头。
 
-This commonly applies to (but is not limited to) the `init...`, `copyWithZone:`,
-and `dealloc` methods. The `init...` methods should be grouped together,
-including those `init...` methods that are not `NSObject` overrides, followed by
-other typical `NSObject` methods such as `description`, `isEqual:`, and `hash`.
+这通常适用于 `init...`、`copyWithZone:` 和 `dealloc` 等方法，但不限于这些。`init...` 方法应放在一起，包括那些没有重写 `NSObject` 方法的 `init...` 方法，之后再放其他典型的 `NSObject` 方法，如 `description`、`isEqual:` 和 `hash`。
 
-Convenience class factory methods for creating instances may precede the
-`NSObject` methods.
+用于创建实例的便捷类工厂方法可以放在 `NSObject` 方法之前。
 
 <a id="Initialization"></a>
 
-### Initialization
+### 初始化
 
-Don't initialize instance variables to `0` or `nil` in the `init` method; doing
-so is redundant.
+不要在 `init` 方法中将实例变量初始化为 `0` 或 `nil`，这样做是多余的。
 
-All instance variables for a newly allocated object are
-[initialized to](https://developer.apple.com/library/mac/documentation/General/Conceptual/CocoaEncyclopedia/ObjectAllocation/ObjectAllocation.html)
-`0` (except for isa), so don't clutter up the init method by re-initializing
-variables to `0` or `nil`.
+对象刚分配好内存时，所有实例变量（isa 除外）都已[初始化为](https://developer.apple.com/library/mac/documentation/General/Conceptual/CocoaEncyclopedia/ObjectAllocation/ObjectAllocation.html) `0`，因此不要在 init 方法中再次将变量初始化为 `0` 或 `nil`，徒增冗余。
 
 <a id="Instance_Variables_In_Headers_Should_Be_@protected_or_@private"></a>
 
-### Instance Variables In Headers Should Be @protected or @private
+### 头文件中的实例变量应为 @protected 或 @private
 
-Instance variables should typically be declared in implementation files or
-auto-synthesized by properties. When ivars are declared in a header file, they
-should be marked `@protected` or `@private`.
+实例变量通常应在实现文件中声明，或由属性自动合成。如果在头文件中声明实例变量，应标记为 `@protected` 或 `@private`。
 
 <div class='goodcode'></div>
 
@@ -1249,60 +1010,41 @@ should be marked `@protected` or `@private`.
 
 <a id="Avoid_+new"></a>
 
-### Do Not Use +new
+### 不要使用 +new
 
-Do not invoke the `NSObject` class method `new`, nor override it in a subclass.
-`+new` is rarely used and contrasts greatly with initializer usage. Instead, use
-`+alloc` and `-init` methods to instantiate retained objects.
+不要调用 `NSObject` 的类方法 `new`，也不要在子类中重写该方法。`+new` 很少使用，其用法与初始化方法差异很大。请使用 `+alloc` 和 `-init` 方法创建由调用方持有的对象。
 
 <a id="Keep_the_Public_API_Simple"></a>
 
-### Keep the Public API Simple
+### 保持公开 API 简单
 
-Keep your class simple; avoid "kitchen-sink" APIs. If a method doesn't need to
-be public, keep it out of the public interface.
+让类保持简单，避免包罗万象的 API。如果方法无须公开，就不要将其放入公开接口。
 
-Unlike C++, Objective-C doesn't differentiate between public and private
-methods; any message may be sent to an object. As a result, avoid placing
-methods in the public API unless they are actually expected to be used by a
-consumer of the class. This helps reduce the likelihood they'll be called when
-you're not expecting it. This includes methods that are being overridden from
-the parent class.
+与 C++ 不同，Objective-C 不区分公开和私有方法，可以向对象发送任意消息。因此，除非确实预计类的使用者会用到某个方法，否则避免将它放入公开 API。这样可以降低该方法在你意料之外被调用的可能性。这也适用于重写父类的方法。
 
-Since internal methods are not really private, it's easy to accidentally
-override a superclass's "private" method, thus making a very difficult bug to
-squash. In general, private methods should have a fairly unique name that will
-prevent subclasses from unintentionally overriding them.
+由于内部方法并非真正私有，很容易意外重写父类的“私有”方法，从而制造极难排查的错误。一般来说，私有方法的名称应当足够独特，防止子类无意中重写它们。
 
 <a id="#import_and_#include"></a>
 
-### #import and #include
+### #import 和 #include
 
-`#import` Objective-C and Objective-C++ headers, and `#include` C/C++ headers.
+Objective-C 和 Objective-C++ 头文件用 `#import`，C/C++ 头文件用 `#include`。
 
-C/C++ headers include other C/C++ headers using `#include`. Using `#import` on
-C/C++ headers prevents future inclusions using `#include` and could result in
-unintended compilation behavior.
+C/C++ 头文件用 `#include` 包含其他 C/C++ 头文件。对 C/C++ 头文件使用 `#import` 会阻止之后再通过 `#include` 包含它，可能导致意外的编译行为。
 
-C/C++ headers should provide their own `#define`
-[guard](cppguide.md#The__define_Guard).
+C/C++ 头文件应自行使用 `#define` [防止重复包含](cppguide.md#The__define_Guard)。
 
 <a id="Order_of_Includes"></a>
 
-### Order of Includes
+### 头文件的包含顺序
 
-The standard order for header inclusion is the related header, operating system
-headers, language library headers, and finally groups of headers for other
-dependencies.
+标准顺序是相关头文件、操作系统头文件、语言库头文件，最后是分组排列的其他依赖项头文件。
 
-The related header precedes others to ensure it has no hidden dependencies. For
-implementation files the related header is the header file. For test files the
-related header is the header containing the tested interface.
+相关头文件排在其他头文件之前，以确保它没有隐藏依赖。对于实现文件，相关头文件就是对应的头文件。对于测试文件，相关头文件是包含被测接口的头文件。
 
-Separate each non-empty group of includes with one blank line. Within each group
-the includes should be ordered alphabetically.
+各非空头文件组之间留一个空行。组内应按字母顺序排列。
 
-Import headers using their path relative to the project's source directory.
+导入头文件时，使用相对于项目源代码目录的路径。
 
 <div class='goodcode'></div>
 
@@ -1329,16 +1071,11 @@ Import headers using their path relative to the project's source directory.
 
 <a id="Use_Umbrella_Headers_for_System_Frameworks"></a>
 
-### Use Umbrella Headers for System Frameworks
+### 系统框架使用总括头文件
 
-Import umbrella headers for system frameworks and system libraries rather than
-include individual files.
+对于系统框架和系统库，导入总括头文件，避免逐个包含文件。
 
-While it may seem tempting to include individual system headers from a framework
-such as Cocoa or Foundation, in fact it's less work on the compiler if you
-include the top-level root framework. The root framework is generally
-pre-compiled and can be loaded much more quickly. In addition, remember to use
-`@import` or `#import` rather than `#include` for Objective-C frameworks.
+虽然从 Cocoa 或 Foundation 等框架中单独包含系统头文件看起来很有吸引力，但实际上，包含顶层根框架能减少编译器的工作量。根框架通常已经预编译，加载速度快得多。另外请记住，Objective-C 框架使用 `@import` 或 `#import`，不用 `#include`。
 
 <div class='goodcode'></div>
 
@@ -1355,22 +1092,15 @@ pre-compiled and can be loaded much more quickly. In addition, remember to use
 ...
 ```
 
-### Avoid Messaging the Current Object Within Initializers and `-dealloc`
+### 避免在初始化方法和 `-dealloc` 中向当前对象发送消息
 
-Code in initializers and `-dealloc` should avoid invoking instance methods when
-possible.
+初始化方法和 `-dealloc` 中的代码应尽可能避免调用实例方法。
 
-Superclass initialization completes before subclass initialization. Until all
-classes have had a chance to initialize their instance state any method
-invocation on self may lead to a subclass operating on uninitialized instance
-state.
+父类的初始化先于子类完成。在所有类都获得初始化自身实例状态的机会之前，对 self 的任何方法调用都可能导致子类操作尚未初始化的实例状态。
 
-A similar issue exists for `-dealloc`, where a method invocation may cause a
-class to operate on state that has been deallocated.
+`-dealloc` 也有类似问题，其中的方法调用可能使某个类操作已被释放的状态。
 
-One case where this is less obvious is property accessors. These can be
-overridden just like any other selector. Whenever practical, directly assign to
-and release ivars in initializers and `-dealloc`, rather than rely on accessors.
+有一种不太明显的情况是属性访问器。它们像其他任何选择子一样，都可以被重写。只要可行，在初始化方法和 `-dealloc` 中就直接给实例变量赋值或释放它们，避免依赖访问器。
 
 <div class='goodcode'></div>
 
@@ -1384,12 +1114,10 @@ and release ivars in initializers and `-dealloc`, rather than rely on accessors.
 }
 ```
 
-Beware of factoring common initialization code into helper methods:
+将通用初始化代码提取为辅助方法时，应注意以下问题。
 
--   Methods can be overridden in subclasses, either deliberately, or
-    accidentally due to naming collisions.
--   When editing a helper method, it may not be obvious that the code is being
-    run from an initializer.
+-   子类可以有意重写这些方法，也可能因命名冲突而意外重写它们。
+-   编辑辅助方法时，可能不容易看出这段代码会在初始化方法中执行。
 
 <div class='badcode'></div>
 
@@ -1420,17 +1148,11 @@ Beware of factoring common initialization code into helper methods:
 }
 ```
 
-There are common cases where a class may need to use properties and methods
-provided by a superclass during initialization. This commonly occurs for classes
-derived from UIKit and AppKit base classes, among other base classes. Use your
-judgement and knowledge of common practice when deciding whether to make an
-exception to this rule.
+有些常见情况下，类在初始化时可能需要使用父类提供的属性和方法。这在派生自 UIKit、AppKit 等基类的类中很常见。决定是否破例时，请结合自己的判断和对常见实践的了解。
 
-### Avoid redundant property access
+### 避免重复访问属性
 
-Code should avoid redundant property access. Prefer to assign a property value
-to a local variable when the property value is not expected to change and needs
-to be used multiple times.
+代码应避免重复访问属性。如果预计属性值不会改变，又需要多次使用，优先将该值赋给局部变量。
 
 <div class='goodcode'></div>
 
@@ -1448,8 +1170,7 @@ UIScrollView *scrollView = self.scrollView;
 [self.scrollView.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor].active = YES;
 ```
 
-When repeatedly referencing chained property invocations, prefer to capture the
-repeated expression in a local variable:
+反复引用链式属性调用时，优先将重复表达式的结果保存到局部变量。
 
 <div class='badcode'></div>
 
@@ -1468,25 +1189,15 @@ baz.field2 = @"Hello";
 baz.field3 = 2.71828183;
 ```
 
-Redundantly accessing the same properties results in multiple message dispatches
-to fetch the same value, and under ARC requires retains and releases of any
-returned objects; the compiler cannot optimize away these extra operations,
-leading to slower execution and substantial increases in binary size.
+重复访问相同属性会多次分派消息以获取同一个值。在 ARC 下还需要持有和释放每次返回的对象。编译器无法优化掉这些多余操作，导致执行速度变慢，二进制文件体积明显增大。
 
 <a id="Mutables_Copies_Ownership"></a>
 
-### Mutables, Copies and Ownership
+### 可变对象、复制与所有权
 
-For
-[Foundation and other hierarchies containing both immutable and mutable subclasses](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html)
-a mutable subclass may be substituted for an immutable so long as the
-immutable's contract is honored.
+在 [Foundation 及其他同时含有不可变子类和可变子类的层次结构](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html)中，只要遵守不可变类型的约定，就可以用可变子类替代不可变类型。
 
-The most common example of this sort of substitution are ownership transfers,
-particularly for return values. In these cases an additional copy is not
-necessary and returning the mutable subclass is more efficient.
-[Callers are expected to treat return values as their declared type](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW67),
-and thus the return value will be treated as an immutable going forward.
+这种替代最常见于所有权转移，尤其是返回值的所有权转移。这时无须额外复制，直接返回可变子类的实例效率更高。[调用方应按声明的类型对待返回值](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW67)，因此之后会将该返回值视为不可变对象。
 
 <div class='goodcode'></div>
 
@@ -1501,8 +1212,7 @@ and thus the return value will be treated as an immutable going forward.
 }
 ```
 
-This rule also applies to classes where only a mutable variant exists so long as
-the ownership transfer is clear. Protos are a common example.
+如果某个类只有可变版本，只要所有权转移明确，这条规则同样适用。proto 就是常见的例子。
 
 <div class='goodcode'></div>
 
@@ -1514,13 +1224,7 @@ the ownership transfer is clear. Protos are a common example.
 }
 ```
 
-It is not necessary to create a local immutable copy of a mutable type to match
-the method signature of a method being called so long as the mutable argument
-will not change for the duration of the method call. Called methods are expected
-to treat arguments as the declared type, and take
-[defensive copies](#Defensive_Copies)
-([referred to by Apple as "snapshots"](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW68))
-if they intend to retain those arguments beyond the duration of the call.
+只要可变实参在方法调用期间不发生变化，就无须为了匹配被调用方法的签名而创建局部不可变副本。被调用的方法应按声明的类型对待参数，如果打算在调用结束后继续持有这些参数，就要进行[防御性复制](#Defensive_Copies)（[Apple 称之为“快照”](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW68)）。
 
 <div class='badcode'></div>
 
@@ -1533,22 +1237,13 @@ NSMutableArray *updatedThings = [NSMutableArray array];
 <a id="Defensive_Copies"></a>
 <a id="Setters_copy_NSStrings"></a>
 
-### Copy Potentially Mutable Objects
+### 复制可能发生变化的对象
 
-Code receiving and retaining collections or other types with
-[mutable variants](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html)
-should consider that the passed object may be mutable, and thus an immutable or
-mutable copy should be retained instead of the original object. In particular,
-initializers and setters
-[should copy instead of retaining objects whose types have mutable variants](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW68).
+代码接收并持有集合或其他有[可变版本](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html)的类型时，应考虑传入对象可能是可变的，因此应持有其不可变或可变副本，避免持有原对象。尤其是初始化方法和设值器，[对于类型存在可变版本的对象，应复制而非直接持有](https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/ObjectMutability/ObjectMutability.html#//apple_ref/doc/uid/TP40010810-CH5-SW68)。
 
-Synthesized accessors should use the `copy` keyword to ensure the generated code
-matches these expectations.
+自动合成的访问器应使用 `copy` 关键字，以确保生成的代码符合上述预期。
 
-NOTE:
-[The `copy` property keyword only affects the synthesized setter and has no effect on getters](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Chapters/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17-SW27).
-Since property keywords have no effect on direct ivar access, custom accessors
-must implement the same copy semantics.
+注意：[属性关键字 `copy` 只影响自动合成的设值器，不影响取值器](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjectiveC/Chapters/ocProperties.html#//apple_ref/doc/uid/TP30001163-CH17-SW27)。由于属性关键字不影响对实例变量的直接访问，自定义访问器必须自行实现相同的复制语义。
 
 <div class='goodcode'></div>
 
@@ -1572,8 +1267,7 @@ must implement the same copy semantics.
 }
 ```
 
-Similarly, getters must return types that match the contract expectations of the
-immutable types they return.
+同样，取值器返回的类型必须符合其所声明返回的不可变类型的约定。
 
 <div class='goodcode'></div>
 
@@ -1589,9 +1283,7 @@ immutable types they return.
 
 ```
 
-All Objective-C protos are mutable and typically should be copied rather than
-retained
-[except in clear cases of ownership transfer](#Mutables_Copies_Ownership).
+所有 Objective-C proto 都是可变的。[除非明确转移所有权](#Mutables_Copies_Ownership)，通常都应复制，避免直接持有。
 
 <div class='goodcode'></div>
 
@@ -1607,8 +1299,7 @@ retained
 }
 ```
 
-Asynchronous code should copy potentially mutable objects prior to dispatch.
-Objects captured by blocks are retained but not copied.
+异步代码应在分派任务前复制可能发生变化的对象。块捕获对象时会持有对象，但不会复制它们。
 
 <div class='goodcode'></div>
 
@@ -1623,18 +1314,15 @@ Objects captured by blocks are retained but not copied.
 }
 ```
 
-NOTE: It is unnecessary to copy objects that do not have mutable variants, e.g.
-`NSURL`, `NSNumber`, `NSDate`, `UIColor`, etc.
+注意：没有可变版本的对象无须复制，例如 `NSURL`、`NSNumber`、`NSDate`、`UIColor` 等。
 
 <a id="Use_Lightweight_Generics_to_Document_Contained_Types"></a>
 
-### Use Lightweight Generics to Document Contained Types
+### 使用轻量级泛型说明容器内的类型
 
-All projects compiling on Xcode 7 or newer versions should make use of the
-Objective-C lightweight generics notation to type contained objects.
+所有使用 Xcode 7 或更新版本编译的项目，都应通过 Objective-C 轻量级泛型语法标注容器中对象的类型。
 
-Every `NSArray`, `NSDictionary`, or `NSSet` reference should be declared using
-lightweight generics for improved type safety and to explicitly document usage.
+每个 `NSArray`、`NSDictionary` 或 `NSSet` 引用都应使用轻量级泛型声明，以提高类型安全性并明确说明用法。
 
 <div class='goodcode'></div>
 
@@ -1645,8 +1333,7 @@ lightweight generics for improved type safety and to explicitly document usage.
 NSMutableArray<MyLocation *> *mutableLocations = [otherObject.locations mutableCopy];
 ```
 
-If the fully-annotated types become complex, consider using a typedef to
-preserve readability.
+如果完整标注后的类型过于复杂，可以考虑使用 typedef 保持可读性。
 
 <div class='goodcode'></div>
 
@@ -1655,9 +1342,7 @@ typedef NSSet<NSDictionary<NSString *, NSDate *> *> TimeZoneMappingSet;
 TimeZoneMappingSet *timeZoneMappings = [TimeZoneMappingSet setWithObjects:...];
 ```
 
-Use the most descriptive common superclass or protocol available. In the most
-generic case when nothing else is known, declare the collection to be explicitly
-heterogeneous using id.
+使用可用的、最具描述性的共同父类或协议。最通用的情况是没有其他已知信息，此时使用 id 将集合明确声明为异构集合。
 
 <div class='goodcode'></div>
 
@@ -1667,28 +1352,19 @@ heterogeneous using id.
 
 <a id="Avoid_Throwing_Exceptions"></a>
 
-### Avoid Throwing Exceptions
+### 避免抛出异常
 
-Don't `@throw` Objective-C exceptions, but you should be prepared to catch them
-from third-party or OS calls.
+不要用 `@throw` 抛出 Objective-C 异常，但应准备好捕获第三方或操作系统调用抛出的异常。
 
-This follows the recommendation to use error objects for error delivery in
-[Apple's Introduction to Exception Programming Topics for Cocoa](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/Exceptions/Exceptions.html).
+这遵循了 [Apple 的《Cocoa 异常编程专题简介》](https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/Exceptions/Exceptions.html)中使用错误对象传递错误的建议。
 
-We do compile with `-fobjc-exceptions` (mainly so we get `@synchronized`), but
-we don't `@throw`. Uses of `@try`, `@catch`, and `@finally` are allowed when
-required to properly use 3rd party code or libraries. If you do use them, please
-document exactly which methods you expect to throw.
+我们编译时确实使用 `-fobjc-exceptions`（主要是为了能使用 `@synchronized`），但不使用 `@throw`。为正确使用第三方代码或库而确有需要时，允许使用 `@try`、`@catch` 和 `@finally`。如果使用它们，请准确记录预计哪些方法会抛出异常。
 
 <a id="nil_Checks"></a>
 
-### `nil` Checks
+### `nil` 检查
 
-Avoid `nil` pointer checks that exist only to prevent sending messages to `nil`.
-Sending a message to `nil`
-[reliably returns](http://www.sealiesoftware.com/blog/archive/2012/2/29/objc_explain_return_value_of_message_to_nil.html)
-`nil` as a pointer, zero as an integer or floating-point value, structs
-initialized to `0`, and `_Complex` values equal to `{0, 0}`.
+避免仅为防止向 `nil` 发送消息而检查 `nil` 指针。向 `nil` 发送消息时，[返回结果是确定的](http://www.sealiesoftware.com/blog/archive/2012/2/29/objc_explain_return_value_of_message_to_nil.html)：指针返回 `nil`，整数或浮点数返回零，结构体初始化为 `0`，`_Complex` 值等于 `{0, 0}`。
 
 <div class='badcode'></div>
 
@@ -1704,23 +1380,13 @@ if (dataSource) {  // AVOID.
 [dataSource moveItemAtIndex:1 toIndex:0];  // GOOD.
 ```
 
-Note that this applies to `nil` as a message target, not as a parameter value.
-Individual methods may or may not safely handle `nil` parameter values.
+注意，这适用于作为消息接收者的 `nil`。作为参数值时，各个方法未必都能安全处理 `nil`。
 
-Note too that this is distinct from checking C/C++ pointers and block pointers
-against `nullptr`, which the runtime does not handle and will cause your
-application to crash. You still need to make sure you do not dereference
-`nullptr`.
+还要注意，这与检查 C/C++ 指针和块指针是否为 `nullptr` 不同。运行时不会处理这些空指针，解引用会导致应用崩溃。仍须确保不解引用 `nullptr`。
 
-### Nullability
+### 可空性
 
-Interfaces can be decorated with nullability annotations to describe how the
-interface should be used and how it behaves. Use of nullability regions (e.g.,
-`NS_ASSUME_NONNULL_BEGIN` and `NS_ASSUME_NONNULL_END`) and explicit nullability
-annotations are both accepted. Prefer using the `_Nullable` and `_Nonnull`
-keywords over the `__nullable` and `__nonnull` keywords. For Objective-C methods
-and properties prefer using the context-sensitive, non-underscored keywords,
-e.g., `nonnull` and `nullable`.
+可以为接口添加可空性标注，说明接口的用法和行为。使用可空性区域（如 `NS_ASSUME_NONNULL_BEGIN` 和 `NS_ASSUME_NONNULL_END`）和显式可空性标注均可。优先使用 `_Nullable` 和 `_Nonnull` 关键字，少用 `__nullable` 和 `__nonnull` 关键字。对于 Objective-C 方法和属性，优先使用依赖上下文且不带下划线的关键字，如 `nonnull` 和 `nullable`。
 
 <div class='goodcode'></div>
 
@@ -1757,42 +1423,27 @@ NSArray<GTMBook *> *_Nullable GTMLoadBooksFromFile(NSString *_Nonnull path);
 NSArray<GTMBook *> *__nullable GTMLoadBooksFromTitle(NSString *__nonnull path);
 ```
 
-Do not assume that a pointer is not null based on a nonnull qualifier, because
-the compiler only checks a subset of such cases, and does not guarantee that the
-pointer is not null. Avoid intentionally violating nullability semantics of
-function, method, and property declarations.
+不要仅凭 nonnull 限定符就假定指针非空，因为编译器只检查其中一部分情况，并不保证指针非空。避免有意违反函数、方法和属性声明的可空性语义。
 
 <a id="BOOL_Pitfalls"></a>
 
-### BOOL Pitfalls
+### BOOL 的常见陷阱
 
 <a id="BOOL_Expressions_Conversions"></a>
 
-#### BOOL Expressions and Conversions
+#### BOOL 表达式和转换
 
-Be careful when converting general integral values to `BOOL`. Avoid comparing
-directly with `YES` or comparing multiple `BOOL` values with comparison
-operators.
+将一般整数值转成 `BOOL` 时要小心。避免直接与 `YES` 比较，也避免使用比较运算符比较多个 `BOOL` 值。
 
-`BOOL` on some Apple platforms (notably Intel macOS, watchOS, and 32-bit iOS) is
-defined as a signed `char`, so it may have values other than `YES` (`1`) and
-`NO` (`0`). Do not cast or convert general integral values directly to `BOOL`.
+在某些 Apple 平台上（特别是 Intel macOS、watchOS 和 32 位 iOS），`BOOL` 定义为有符号的 `char`，所以它可以取 `YES`（`1`）和 `NO`（`0`）之外的值。不要将一般整数值直接强制转换或隐式转换为 `BOOL`。
 
-Common mistakes include casting or converting an array's size, a pointer value,
-or the result of a bitwise logic operation to a `BOOL`. These operations can
-depend on the value of the last byte of the integer value and result in an
-unexpected `NO` value. Operations with NS_OPTIONS values and flag masking are
-especially common errors.
+常见错误包括将数组大小、指针值或按位逻辑运算的结果强制转换或隐式转换为 `BOOL`。这些操作的结果可能取决于整数值的最后一个字节，从而产生意外的 `NO` 值。涉及 NS_OPTIONS 值和标志掩码的操作尤其容易出错。
 
-When converting a general integral value to a `BOOL`, use conditional operators
-to return a `YES` or `NO` value.
+将一般整数值转换为 `BOOL` 时，使用条件运算符返回 `YES` 或 `NO` 值。
 
-You can safely interchange and convert `BOOL`, `_Bool` and `bool` (see C++ Std
-4.7.4, 4.12 and C99 Std 6.3.1.2). Use `BOOL` in Objective-C method signatures.
+`BOOL`、`_Bool` 和 `bool` 可以安全互换和转换（见 C++ 标准 4.7.4、4.12 和 C99 标准 6.3.1.2）。Objective-C 方法签名使用 `BOOL`。
 
-Using logical operators (`&&`, `||` and `!`) with `BOOL` is also valid and will
-return values that can be safely converted to `BOOL` without the need for a
-conditional operator.
+对 `BOOL` 使用逻辑运算符（`&&`、`||` 和 `!`）也有效，所得值无须条件运算符即可安全转换为 `BOOL`。
 
 <div class='badcode'></div>
 
@@ -1825,9 +1476,7 @@ conditional operator.
 }
 ```
 
-Don't directly compare `BOOL` variables with `YES`. Not only is it harder to
-read for those well-versed in C, but the first point above demonstrates that
-return values may not always be what you expect.
+不要直接将 `BOOL` 变量与 `YES` 比较。这种写法让熟悉 C 的人更难阅读，而且如上文第一点所示，返回值未必总符合预期。
 
 <div class='badcode'></div>
 
@@ -1847,9 +1496,7 @@ if (great) {         // GOOD.
 }
 ```
 
-Don't directly compare `BOOL` values using comparison operators. `BOOL` values
-that are true may not be equal. Use logical operators in place of bitwise
-comparisons of `BOOL` values.
+不要使用比较运算符直接比较 `BOOL` 值。两个都为真的 `BOOL` 值未必相等。对 `BOOL` 值使用逻辑运算符，避免按位比较。
 
 <div class='badcode'></div>
 
@@ -1872,24 +1519,13 @@ if (!oldBoolValue != !newBoolValue) {
 }
 ```
 
-#### BOOL Literals
+#### BOOL 字面量
 
-The
-[BOOL NSNumber literals](https://clang.llvm.org/docs/ObjectiveCLiterals.html#nsnumber-literals)
-are `@YES` and `@NO` which are equivalent to `[NSNumber numberWithBool:...]`.
+[表示 BOOL 的 NSNumber 字面量](https://clang.llvm.org/docs/ObjectiveCLiterals.html#nsnumber-literals)为 `@YES` 和 `@NO`，它们等价于 `[NSNumber numberWithBool:...]`。
 
-Avoid using
-[boxed expressions](https://clang.llvm.org/docs/ObjectiveCLiterals.html#boxed-expressions)
-to create BOOL values, including simple expressions like `@(YES)`. Boxed
-expressions suffer from
-[the same pitfalls as other BOOL expressions](#BOOL_Expressions_Conversions) as
-boxing general integral values can produce true or false `NSNumbers` that are
-not equal to `@YES` and `@NO`.
+避免通过[装箱表达式](https://clang.llvm.org/docs/ObjectiveCLiterals.html#boxed-expressions)创建 BOOL 值，包括 `@(YES)` 这样的简单表达式。装箱表达式存在[与其他 BOOL 表达式相同的陷阱](#BOOL_Expressions_Conversions)，因为对一般整数值装箱可能产生表示真或假却不等于 `@YES` 和 `@NO` 的 `NSNumbers`。
 
-When converting a general integral value to a BOOL literal, use conditional
-operators to convert to `@YES` or `@NO`. Do not embed a conditional operator
-inside a boxed expression as this is equivalent to boxing general integral
-values even when the result of the operation is a BOOL.
+将一般整数值转换为 BOOL 字面量时，用条件运算符将其转换为 `@YES` 或 `@NO`。不要在装箱表达式中嵌入条件运算符，因为即使运算结果是 BOOL，这样做也等价于对一般整数值装箱。
 
 <div class='badcode'></div>
 
@@ -1914,10 +1550,9 @@ NSNumber *isStringNotNil = [self stringValue] ? @YES : @NO;  // GOOD.
 <a id="Interfaces_Without_Instance_Variables"></a>
 <a id="interfaces-without-instance-variables"></a>
 
-### Containers Without Instance Variables
+### 没有实例变量的容器
 
-Omit the empty set of braces on interfaces, class extensions, and
-implementations without any instance variable declarations.
+如果接口、类扩展和实现没有声明任何实例变量，就省略空花括号。
 
 <div class='goodcode'></div>
 
@@ -1958,26 +1593,19 @@ implementations without any instance variable declarations.
 
 <a id="Cocoa_Patterns"></a>
 
-## Cocoa Patterns
+## Cocoa 模式
 
 <a id="Delegate_Pattern"></a>
 
-### Delegate Pattern
+### 委托模式
 
-Delegates, target objects, and block pointers should not be retained when doing
-so would create a retain cycle.
+如果持有委托、目标对象或块指针会造成循环引用，就不应持有它们。
 
-To avoid causing a retain cycle, a delegate or target pointer should be released
-as soon as it is clear there will no longer be a need to message the object.
+为避免循环引用，一旦确定无须再向委托或目标对象发送消息，就应尽快释放相应的指针。
 
-If there is no clear time at which the delegate or target pointer is no longer
-needed, the pointer should only be retained weakly.
+如果无法明确何时不再需要委托或目标指针，就只应保留弱引用。
 
-Block pointers cannot be retained weakly. To avoid causing retain cycles in the
-client code, block pointers should be used for callbacks only where they can be
-explicitly released after they have been called or once they are no longer
-needed. Otherwise, callbacks should be done via weak delegate or target
-pointers.
+块指针不能弱持有。为避免在客户端代码中引起循环引用，只有在调用后或不再需要时能显式释放块指针的情况下，才应将块指针用于回调。否则，应使用弱引用的委托或目标指针进行回调。
 
 <a id="Objective-C++"></a>
 
@@ -1985,18 +1613,13 @@ pointers.
 
 <a id="Style_Matches_the_Language"></a>
 
-### Style Matches the Language
+### 风格与语言保持一致
 
-Within an Objective-C++ source file, follow the style for the language of the
-function or method you're implementing. In order to minimize clashes between the
-differing naming styles when mixing Cocoa/Objective-C and C++, follow the style
-of the method being implemented.
+在 Objective-C++ 源文件中，遵循正在实现的函数或方法所用语言的风格。混用 Cocoa/Objective-C 和 C++ 时，为尽量减少不同命名风格之间的冲突，请遵循当前所实现方法的风格。
 
-For code in an `@implementation` block, use the Objective-C naming rules. For
-code in a method of a C++ class, use the C++ naming rules.
+`@implementation` 块内的代码使用 Objective-C 命名规则。C++ 类的方法中的代码使用 C++ 命名规则。
 
-For code in an Objective-C++ file outside of a class implementation, be
-consistent within the file.
+对于 Objective-C++ 文件中位于类实现之外的代码，保持文件内部一致。
 
 <div class='goodcode'></div>
 
@@ -2044,37 +1667,33 @@ int CrossPlatformAPI::DoSomethingPlatformSpecific() {
 }
 ```
 
-Projects may opt to use an 80 column line length limit for consistency with
-Google's C++ style guide.
+项目可以选择将行长限制为 80 列，以便与 Google 的 C++ 风格指南保持一致。
 
 <a id="Spacing_and_Formatting"></a>
 
-## Spacing and Formatting
+## 间距与格式
 
 <a id="Spaces_vs._Tabs"></a>
 
-### Spaces vs. Tabs
+### 空格与制表符
 
-Use only spaces, and indent 2 spaces at a time. We use spaces for indentation.
-Do not use tabs in your code.
+只用空格，每级缩进 2 个空格。我们用空格缩进，代码中不要使用制表符。
 
-You should set your editor to emit spaces when you hit the tab key, and to trim
-trailing spaces on lines.
+应设置编辑器，使其在按 Tab 键时插入空格，并删除行尾空格。
 
 <a id="Line_Length"></a>
 
-### Line Length
+### 行长
 
-The maximum line length for Objective-C files is 100 columns.
+Objective-C 文件每行最多 100 列。
 
 <a id="Method_Declarations_and_Definitions"></a>
 
-### Method Declarations and Definitions
+### 方法声明和定义
 
-One space should be used between the `-` or `+` and the return type. In general,
-there should be no spacing in the parameter list except between parameters.
+`-` 或 `+` 与返回值类型之间应留一个空格。通常参数列表中仅在参数之间留空格。
 
-Methods should look like this:
+方法应采用以下形式。
 
 <div class='goodcode'></div>
 
@@ -2084,18 +1703,9 @@ Methods should look like this:
 }
 ```
 
-The spacing before the asterisk is optional. When adding new code, be consistent
-with the surrounding file's style.
+星号前的空格可选。添加新代码时，与所在文件周围代码的风格保持一致。
 
-If a method declaration does not fit on a single line, put each parameter on its
-own line. All lines except the first should be indented at least four spaces.
-Colons before parameters should be aligned on all lines. If the colon before the
-parameter on the first line of a method declaration is positioned such that
-colon alignment would cause indentation on a subsequent line to be less than
-four spaces, then colon alignment is only required for all lines except the
-first. If a parameter declared after the `:` in a method declaration or
-definition would cause the line limit to be exceeded, wrap the content to the
-next line indented by at least four spaces.
+如果方法声明无法写在一行内，让每个参数独占一行。除首行外，其余各行应至少缩进 4 个空格。各行参数前的冒号应对齐。如果方法声明首行参数前的冒号位置会导致对齐后某个续行缩进不足 4 个空格，则只要求首行以外的各行冒号对齐。如果方法声明或定义中 `:` 后声明的参数会导致行长超限，请将相应内容移到下一行并至少缩进 4 个空格。
 
 <div class='goodcode'></div>
 
@@ -2125,12 +1735,9 @@ next line indented by at least four spaces.
 
 ```
 
-### Function Declarations and Definitions
+### 函数声明和定义
 
-Prefer putting the return type on the same line as the function name and append
-all parameters on the same line if they will fit. Wrap parameter lists which do
-not fit on a single line as you would wrap arguments in a
-[function call](#Function_Calls).
+优先将返回值类型与函数名放在同一行。如果空间足够，将所有参数也追加在同一行。无法写在一行内的参数列表，按[函数调用](#Function_Calls)中实参的折行方式处理。
 
 <div class='goodcode'></div>
 
@@ -2147,31 +1754,24 @@ void GTMSerializeDictionaryToFileOnDispatchQueue(
 }
 ```
 
-Function declarations and definitions should also satisfy the following
-conditions:
+函数声明和定义还应满足以下条件。
 
-*   The opening parenthesis must always be on the same line as the function
-    name.
-*   If you cannot fit the return type and the function name on a single line,
-    break between them and do not indent the function name.
-*   There should never be a space before the opening parenthesis.
-*   There should never be a space between function parentheses and parameters.
-*   The open curly brace is always on the end of the last line of the function
-    declaration, not the start of the next line.
-*   The close curly brace is either on the last line by itself or on the same
-    line as the open curly brace.
-*   There should be a space between the close parenthesis and the open curly
-    brace.
-*   All parameters should be aligned if possible.
-*   Function scopes should be indented 2 spaces.
-*   Wrapped parameters should have a 4 space indent.
+*   左圆括号始终与函数名位于同一行。
+*   如果一行容不下返回值类型和函数名，就在两者之间换行，函数名不缩进。
+*   左圆括号前绝不加空格。
+*   函数的圆括号与参数之间绝不加空格。
+*   左花括号始终位于函数声明最后一行的末尾，不放在下一行开头。
+*   右花括号要么单独放在最后一行，要么与左花括号放在同一行。
+*   右圆括号与左花括号之间应留一个空格。
+*   尽可能对齐所有参数。
+*   函数作用域内缩进 2 个空格。
+*   折行后的参数应缩进 4 个空格。
 
 <a id="Conditionals"></a>
 
-### Conditionals
+### 条件语句
 
-Include a space after `if`, `while`, `for`, and `switch`, and around comparison
-operators.
+在 `if`、`while`、`for` 和 `switch` 之后以及比较运算符两侧各留一个空格。
 
 <div class='goodcode'></div>
 
@@ -2182,8 +1782,7 @@ for (int i = 0; i < 5; ++i) {
 while (test) {}
 ```
 
-Braces may be omitted when a loop body or conditional statement fits on a single
-line.
+循环体或条件语句能写在一行内时，可以省略花括号。
 
 <div class='goodcode'></div>
 
@@ -2205,7 +1804,7 @@ for (int i = 0; i < 10; i++)
   BlowTheHorn();                // AVOID.
 ```
 
-If an `if` clause has an `else` clause, both clauses should use braces.
+如果 `if` 子句有对应的 `else` 子句，两个子句都应使用花括号。
 
 <div class='goodcode'></div>
 
@@ -2228,8 +1827,7 @@ if (hasBaz) {
 } else bar();      // AVOID.
 ```
 
-Intentional fall-through to the next case should be documented with a comment
-unless the case has no intervening code before the next case.
+有意贯穿执行到下一个 case 时，应加注释说明，除非当前 case 与下一个 case 之间没有代码。
 
 <div class='goodcode'></div>
 
@@ -2254,10 +1852,9 @@ switch (i) {
 
 <a id="Expressions"></a>
 
-### Expressions
+### 表达式
 
-Use a space around binary operators and assignments. Omit a space for a unary
-operator. Do not add spaces inside parentheses.
+二元运算符和赋值运算符两侧各留一个空格。一元运算符旁不留空格。圆括号内侧不加空格。
 
 <div class='goodcode'></div>
 
@@ -2267,7 +1864,7 @@ v = w * x + y / z;
 v = -y * (x + z);
 ```
 
-Factors in an expression may omit spaces.
+表达式中的因子之间可以省略空格。
 
 <div class='goodcode'></div>
 
@@ -2277,12 +1874,11 @@ v = w*x + y/z;
 
 <a id="Method_Invocations"></a>
 
-### Method Invocations
+### 方法调用
 
-Method invocations should be formatted much like method declarations.
+方法调用的格式应与方法声明大致相同。
 
-When there's a choice of formatting styles, follow the convention already used
-in a given source file. Invocations should have all arguments on one line:
+有多种格式可选时，遵循当前源文件已有的约定。调用时，应将所有实参写在同一行：
 
 <div class='goodcode'></div>
 
@@ -2290,7 +1886,7 @@ in a given source file. Invocations should have all arguments on one line:
 [myObject doFooWith:arg1 name:arg2 error:arg3];
 ```
 
-or have one argument per line, with colons aligned:
+或者每行一个实参，冒号对齐：
 
 <div class='goodcode'></div>
 
@@ -2300,7 +1896,7 @@ or have one argument per line, with colons aligned:
               error:arg3];
 ```
 
-Don't use any of these styles:
+不要使用以下任何一种风格：
 
 <div class='badcode'></div>
 
@@ -2316,9 +1912,7 @@ Don't use any of these styles:
           error:arg3];
 ```
 
-As with declarations and definitions, when the first keyword is shorter than the
-others, indent the later lines by at least four spaces, maintaining colon
-alignment:
+与声明和定义一样，当第一个关键字比其余关键字短时，将后续行至少缩进 4 个空格，并保持冒号对齐。
 
 <div class='goodcode'></div>
 
@@ -2329,18 +1923,15 @@ alignment:
                 error:arg4];
 ```
 
-Invocations containing multiple inlined blocks may have their parameter names
-left-aligned at a four space indent.
+如果调用包含多个内联块，可以将各参数名缩进 4 个空格后左对齐。
 
 <a id="Function_Calls"></a>
 
-### Function Calls
+### 函数调用
 
-Function calls should include as many parameters as fit on each line, except
-where shorter lines are needed for clarity or documentation of the parameters.
+函数调用的每行应尽可能多地放入参数，除非为保证清晰或说明参数而需要较短的行。
 
-Continuation lines for function parameters may be indented to align with the
-opening parenthesis, or may have a four-space indent.
+函数参数的续行可以缩进到与左圆括号对齐，也可以缩进 4 个空格。
 
 <div class='goodcode'></div>
 
@@ -2360,8 +1951,7 @@ TransformImage(image,
                z1, z2, z3);
 ```
 
-Use local variables with descriptive names to shorten function calls and reduce
-nesting of calls.
+使用名称具有描述性的局部变量，缩短函数调用并减少调用嵌套。
 
 <div class='goodcode'></div>
 
@@ -2372,14 +1962,9 @@ UpdateTally(scoreHeuristic, x, y, z);
 
 <a id="Exceptions"></a>
 
-### Exceptions
+### 异常
 
-Format exceptions with `@catch` and `@finally` labels on the same line as the
-preceding `}`. Add a space between the `@` label and the opening brace (`{`), as
-well as between the `@catch` and the caught object declaration. If you must use
-Objective-C exceptions, format them as follows. However, see
-[Avoid Throwing Exceptions](#Avoid_Throwing_Exceptions) for reasons why you
-should not be using exceptions.
+异常处理中的 `@catch` 和 `@finally` 标签与前面的 `}` 写在同一行。`@` 标签与左花括号（`{`）之间，以及 `@catch` 与捕获对象的声明之间，各加一个空格。如果必须使用 Objective-C 异常，请按以下形式排版。不过，关于为什么不应使用异常，请参见[避免抛出异常](#Avoid_Throwing_Exceptions)。
 
 <div class='goodcode'></div>
 
@@ -2395,50 +1980,34 @@ should not be using exceptions.
 
 <a id="Function_Length"></a>
 
-### Function Length
+### 函数长度
 
-Prefer small and focused functions.
+优先编写短小且职责集中的函数。
 
-Long functions and methods are occasionally appropriate, so no hard limit is
-placed on function length. If a function exceeds about 40 lines, think about
-whether it can be broken up without harming the structure of the program.
+长函数和长方法有时是合适的，因此不对函数长度作硬性限制。如果函数超过约 40 行，请考虑能否在不破坏程序结构的前提下拆分。
 
-Even if your long function works perfectly now, someone modifying it in a few
-months may add new behavior. This could result in bugs that are hard to find.
-Keeping your functions short and simple makes it easier for other people to read
-and modify your code.
+即使你的长函数现在运行得很完美，几个月后修改它的人也可能加入新行为，导致难以发现的错误。保持函数简短简单，让其他人更容易阅读和修改你的代码。
 
-When updating legacy code, consider also breaking long functions into smaller
-and more manageable pieces.
+更新旧代码时，也请考虑将长函数拆成更小、更易管理的部分。
 
 <a id="Vertical_Whitespace"></a>
 
-### Vertical Whitespace
+### 垂直空白
 
-Use vertical whitespace sparingly.
+谨慎使用垂直空白。
 
-To allow more code to be easily viewed on a screen, avoid putting blank lines
-just inside the braces of functions.
+为便于在一个屏幕上查看更多代码，避免在紧挨函数花括号的内侧留空行。
 
-Limit blank lines to one or two between functions and between logical groups of
-code.
+函数之间以及代码逻辑组之间的空行应限制为一到两行。
 
 <a id="Objective-C_Style_Exceptions"></a>
 
-## Objective-C Style Exceptions
+## Objective-C 风格的例外情况
 
 <a id="Indicating_style_exceptions"></a>
 
-### Indicating style exceptions
+### 注明风格例外
 
-Lines of code that are not expected to adhere to these style recommendations
-require `// NOLINT` at the end of the line or `// NOLINTNEXTLINE` at the end of
-the previous line. Sometimes it is required that parts of Objective-C code must
-ignore these style recommendations (for example code may be machine generated or
-code constructs are such that it's not possible to style correctly).
+对于无须遵守这些风格建议的代码行，需要在行尾添加 `// NOLINT`，或在上一行末尾添加 `// NOLINTNEXTLINE`。有时 Objective-C 的部分代码必须忽略这些风格建议（例如代码由机器生成，或其结构使得无法按规定排版）。
 
-A `// NOLINT` comment on that line or `// NOLINTNEXTLINE` on the previous line
-can be used to indicate to the reader that code is intentionally ignoring style
-guidelines. In addition these annotations can also be picked up by automated
-tools such as linters and handle code correctly. Note that there is a single
-space between `//` and `NOLINT*`.
+在该行添加 `// NOLINT` 注释或在上一行添加 `// NOLINTNEXTLINE`，可以告诉读者代码是有意忽略风格指南的。此外，代码检查器等自动化工具也能识别这些标注并正确处理代码。注意，`//` 和 `NOLINT*` 之间只有一个空格。

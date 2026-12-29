@@ -1,13 +1,5 @@
-These style guides are copies of Google's internal style guides to
-assist developers working on Google owned and originated open source
-projects. Changes should be made to the internal style guide first and
-only then copied here.
+这些指南是 Google 内部风格指南的副本，供参与 Google 拥有或发起的开源项目的开发者参考。所有修改都应先在内部指南中完成，之后再同步到本仓库。
 
-Unsolicited pull requests will not be merged and are usually closed
-without comment. If a PR points out a simple mistake — a typo, a broken
-link, etc. — then the correction can be made internally and copied here
-through the usual process.
+未经邀请提交的拉取请求（PR）不会被合并，通常会直接关闭，不另作说明。如果 PR 指出了拼写错误、失效链接等简单问题，我们可以先在内部修正，再按常规流程同步到这里。
 
-Substantive changes to the style rules and suggested new rules should
-not be submitted as a PR in this repository. Material changes must be
-proposed, discussed, and approved on the internal forums first.
+请勿在本仓库通过 PR 提议对风格规则做实质性修改或添加新规则。此类变更必须先在内部论坛提出、讨论并获得批准。

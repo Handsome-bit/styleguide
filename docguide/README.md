@@ -1,10 +1,10 @@
-# Google documentation guide
+# Google 文档编写指南
 
-*   [Markdown styleguide](style.md)
-*   [Best practices](best_practices.md)
-*   [README files](READMEs.md)
-*   [Philosophy](philosophy.md)
+*   [Markdown 风格指南](style.md)
+*   [文档编写最佳实践](best_practices.md)
+*   [README 文件](READMEs.md)
+*   [编写理念](philosophy.md)
 
-## See also
+## 另请参阅
 
-*   [How to update this guide](https://goto.google.com/doc-guide), for Googlers.
+*   [如何更新本指南](https://goto.google.com/doc-guide)（供 Google 员工参考）。

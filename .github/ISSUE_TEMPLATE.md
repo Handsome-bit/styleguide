@@ -1,11 +1,5 @@
-This repository publishes copies of Google's internal style guides to
-assist developers working on Google owned and originated open source
-projects. Development on these guides does not take place here.
+本仓库发布 Google 内部风格指南的副本，供参与 Google 拥有或发起的开源项目的开发者参考。指南的编写和修订工作在 Google 内部进行。
 
-Substantive changes to the style rules and suggested new rules should
-not be submitted as issues in this repository. Material changes must be
-proposed, discussed, and approved on the internal forums first.
+请勿在本仓库通过议题（Issue）提议对风格规则做实质性修改或添加新规则。此类变更必须先在内部论坛提出、讨论并获得批准。
 
-If an issue points out a simple mistake — a typo, a broken link, etc. —
-then a correction might be made. However there is no commitment to do
-so. Issues are normally closed without comment. 
+如果议题指出了拼写错误、失效链接等简单问题，我们可能会修正，但不保证一定处理。议题通常会直接关闭，不另作说明。

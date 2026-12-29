@@ -1,489 +1,246 @@
-# Google XML Document Format Style Guide
+# Google XML 文档格式风格指南
 
-Version 1.0 \
-Copyright Google 2008
+版本 1.0 \
+版权所有 Google 2008
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Introduction
+## 引言
 
-This document provides a set of guidelines for general use when designing new
-XML document formats (and to some extent XML documents as well; see
-[document instances](#s11)). Document formats usually include both formal parts
-(DTDs, schemas) and parts expressed in normative English prose.
+本文提供设计新 XML 文档格式时通用的指导原则，也在一定程度上适用于 XML 文档本身（参见[文档实例](#s11)）。文档格式通常既包括形式化的部分（DTD、模式），也包括用规范性英文表述的部分。
 
-These guidelines apply to new designs, and are not intended to force retroactive
-changes in existing designs. These guidelines should be taken into account when
-reviewing design docs that include new document formats, but are not meant to
-proclaim an "XML readability" regime. When participating in the creation of
-public or private document format designs, the guidelines may be helpful but
-should not control the group consensus.
+这些原则适用于新设计，无意强制追溯修改已有设计。审查涉及新文档格式的设计文档时应考虑这些原则，但无意由此建立一套“XML 可读性”审核制度。参与制定公开或私有文档格式时，可以参考本指南，但不应让它左右团队共识。
 
-This guide is meant for the design of XML that is to be generated and consumed
-by machines rather than human beings. Its rules are *not applicable* to formats
-such as XHTML (which should be formatted as much like HTML as possible) or ODF
-which are meant to express rich text. A document that includes embedded content
-in XHTML or some other rich-text format, but also contains purely
-machine-interpretable portions, SHOULD follow this style guide for the
-machine-interpretable portions. It also does not affect XML document formats
-that are created by translations from proto buffers or through some other type
-of format.
+本指南面向由机器生成和读取的 XML。这里的规则*不适用于*表达富文本的格式，如 XHTML（其格式应尽量接近 HTML）或 ODF。如果文档既嵌有 XHTML 或其他富文本内容，又有纯粹供机器解读的部分，后者应遵循本指南。由 Protocol Buffers 或其他格式转换生成的 XML 文档格式也不受本指南约束。
 
-Brief rationales have been added to most of the guidelines. They are maintained
-in the same document in hopes that they won't get out of date, but they are not
-considered normative.
+大多数规则都附有简短的理由。为防止理由过时，我们把它们和规则放在同一篇文档中维护，但理由本身不具规范效力。
 
-The terms MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are used in this document
-in the sense of [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
+本文中的“必须”（MUST）、“不得”（MUST NOT）、“应”（SHOULD）、“不应”（SHOULD NOT）和“可以”（MAY）采用 [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt) 中的定义。
 
 <a id="s1"></a>
 
-## To design or not to design, that is the question
+## 要不要设计新格式，这是个问题
 
-1.  Attempt to reuse existing XML formats whenever possible, especially those
-    which allow extensions. Creating an entirely new format should be done only
-    with care and consideration; read
-    [Tim Bray's warnings](https://www.tbray.org/ongoing/When/200x/2006/01/08/No-New-XML-Languages)
-    first. Try to get wide review of your format, from outside your organization
-    as well, if possible. \[*Rationale:* New document formats have a cost: they
-    must be reviewed, documented, and learned by users.\]
+1.  尽量复用已有 XML 格式，尤其是允许扩展的格式。创建全新格式前务必慎重考虑，先读读 [Tim Bray 的忠告](https://www.tbray.org/ongoing/When/200x/2006/01/08/No-New-XML-Languages)。尽量让更多人审查你的格式，条件允许时也请组织外的人参与。\[*理由* 新文档格式有成本，需要审查、编写文档，用户还要学习。\]
 
-2.  If you are reusing or extending an existing format, make *sensible* use of
-    the prescribed elements and attributes, especially any that are required.
-    Don't completely repurpose them, but do try to see how they might be used in
-    creative ways if the vanilla semantics aren't suitable. As a last resort
-    when an element or attribute is required by the format but is not
-    appropriate for your use case, use some fixed string as its value.
-    \[*Rationale:* Markup reuse is good, markup abuse is bad.\]
+2.  复用或扩展已有格式时，请*合理*使用规定的元素和属性，尤其是必填项。不要彻底改变它们的用途。如果原本的语义不合适，不妨考虑如何灵活运用。格式要求某个元素或属性必须存在，而你的场景又确实用不上时，最后的办法是用固定字符串填充。\[*理由* 应复用标记，避免滥用标记。\]
 
-3.  When extending formats, use the implicit style of the existing format, even
-    if it contradicts this guide. \[*Rationale:* Consistency.\]
+3.  扩展已有格式时，应沿用它隐含的风格，即使与本指南相悖也应如此。\[*理由* 保持一致。\]
 
 <a id="s2"></a>
 
-## Schemas
+## 模式
 
-1.  Document formats SHOULD be expressed using a schema language. \[*Rationale:*
-    Clarity and machine-checkability.\]
+1.  文档格式应使用模式语言来表达。\[*理由* 表意清晰，便于机器检查。\]
 
-2.  The schema language SHOULD be [RELAX NG](http://www.relaxng.org/)
-    [compact syntax](http://www.relaxng.org/compact-tutorial-20030326.html).
-    Embedded [Schematron](https://www.schematron.com/) rules MAY be added to the
-    schema for additional fine control. \[*Rationale:* RELAX NG is the most
-    flexible schema language, with very few arbitrary restrictions on designs.
-    The compact syntax is quite easy to read and learn, and can be converted
-    one-to-one to and from the XML syntax when necessary. Schematron handles
-    arbitrary cross-element and cross-attribute constraints nicely.\]
+2.  模式语言应使用 [RELAX NG](http://www.relaxng.org/) 的[紧凑语法](http://www.relaxng.org/compact-tutorial-20030326.html)。可以在模式中嵌入 [Schematron](https://www.schematron.com/) 规则，进行更精细的控制。\[*理由* RELAX NG 是最灵活的模式语言，极少对设计施加任意限制。紧凑语法易读易学，必要时可与 XML 语法一一对应地相互转换。Schematron 很适合处理任意的跨元素和跨属性约束。\]
 
-3.  Schemas SHOULD use the
-    ["Salami Slice" style](https://www.xfront.com/GlobalVersusLocal.html#SecondDesign)
-    (one rule per element). Schemas MAY use the
-    ["Russian Doll" style](https://www.xfront.com/GlobalVersusLocal.html#FirstDesign)
-    (schema resembles document) if they are short and simple. The
-    ["Venetian Blind" style](https://www.xfront.com/GlobalVersusLocal.html#ThirdDesign)
-    (one rule per element type) is unsuited to RELAX NG and SHOULD NOT be used.
+3.  模式应采用[“香肠切片”风格](https://www.xfront.com/GlobalVersusLocal.html#SecondDesign)（每个元素一条规则）。简短的模式可以采用[“俄罗斯套娃”风格](https://www.xfront.com/GlobalVersusLocal.html#FirstDesign)（模式结构与文档相似）。[“百叶窗”风格](https://www.xfront.com/GlobalVersusLocal.html#ThirdDesign)（每种元素类型一条规则）不适合 RELAX NG，不应使用。
 
-4.  Regular expressions SHOULD be provided to assist in validating complex
-    values.
+4.  应提供正则表达式辅助验证复杂的值。
 
-5.  DTDs and/or W3C XML Schemas MAY be provided for compatibility with existing
-    products, tools, or users. \[*Rationale:* We can't change the world all at
-    once.\]
+5.  为兼容现有产品、工具或用户，可以提供 DTD 或 W3C XML Schema，也可以同时提供两者。\[*理由* 我们无法一夜之间改变世界。\]
 
 <a id="s3"></a>
 
-## Namespaces
+## 命名空间
 
-1.  Element names MUST be in a namespace, except when extending pre-existing
-    document types that do not use namespaces. A default namespace SHOULD be
-    used. \[*Rationale:* Namespace-free documents are obsolete; every set of
-    names should be in some namespace. Using a default namespace improves
-    readability.\]
+1.  元素名必须属于某个命名空间，除非是在扩展未使用命名空间的现有文档类型。应使用默认命名空间。\[*理由* 不使用命名空间的文档已经过时。每组名称都应归入某个命名空间。默认命名空间能提高可读性。\]
 
-2.  Attribute names SHOULD NOT be in a namespace unless they are drawn from a
-    foreign document type or are meant to be used in foreign document types.
-    \[*Rationale:* Attribute names in a namespace must always have a prefix,
-    which is annoying to type and hard to read.\]
+2.  属性名不应属于任何命名空间，除非来自其他文档类型或准备用于其他文档类型。\[*理由* 命名空间内的属性名总得带前缀，输入麻烦，阅读也费劲。\]
 
-3.  Namespace names are HTTP URIs. Namespace names SHOULD take the form
-    `https://example.com/whatever/year`, where *whatever* is a unique value
-    based on the name of the service or document type, and *year* is the year
-    the namespace was created. There may be additional URI-path parts before the
-    *year*. \[*Rationale:* Existing convention. Providing the year allows for
-    the possible recycling of code names.\]
+3.  命名空间名是 HTTP URI。名称应采用 `https://example.com/whatever/year` 的形式，其中 *whatever* 是根据服务名或文档类型名确定的唯一值，*year* 是创建命名空间的年份。*year* 之前还可以有其他 URI 路径段。\[*理由* 这是已有惯例。加上年份便于以后复用代号。\]
 
-4.  Namespaces MUST NOT be changed unless the semantics of particular elements
-    or attributes has changed in drastically incompatible ways. \[*Rationale:*
-    Changing the namespace requires changing all client code.\]
+4.  不得更改命名空间，除非特定元素或属性的语义发生了严重不兼容的变化。\[*理由* 更改命名空间意味着所有客户端代码都得修改。\]
 
-5.  Namespace prefixes SHOULD be short (but not so short that they are likely to
-    be conflict with another project). Single-letter prefixes MUST NOT be used.
-    Prefixes SHOULD contain only lower-case ASCII letters. \[*Rationale:* Ease
-    of typing and absence of encoding compatibility problems.\]
+5.  命名空间前缀应简短，但不能短到容易与其他项目冲突。不得使用单字母前缀。前缀应只含小写 ASCII 字母。\[*理由* 易于输入，且不存在编码兼容问题。\]
 
 <a id="s4"></a>
 
-## Names and enumerated values
+## 名称和枚举值
 
-**Note:** "Names" refers to the names of elements, attributes, and enumerated
-values.
+**注意**，这里的“名称”指元素、属性和枚举值的名称。
 
-1.  All names MUST use lowerCamelCase. That is, they start with an initial
-    lower-case letter, then each new word within the name starts with an initial
-    capital letter. \[*Rationale:* Adopting a single style provides consistency,
-    which helps when referring to names since the capitalization is known and so
-    does not have to be remembered. It matches Java style, and other languages
-    can be dealt with using automated name conversion.\]
+1.  所有名称必须采用 lowerCamelCase，即首字母小写，之后每个单词的首字母大写。\[*理由* 统一风格后，引用名称时就能推断出大小写，无须逐一记忆。这也符合 Java 风格，其他语言可以自动转换名称。\]
 
-2.  Names MUST contain only ASCII letters and digits. \[*Rationale:* Ease of
-    typing and absence of encoding compatibility problems.\]
+2.  名称只能包含 ASCII 字母和数字。\[*理由* 易于输入，且不存在编码兼容问题。\]
 
-3.  Names SHOULD NOT exceed 25 characters. Longer names SHOULD be avoided by
-    devising concise and informative names. If a name can only remain within
-    this limit by becoming obscure, the limit SHOULD be ignored. \[*Rationale:*
-    Longer names are awkward to use and require additional bandwidth.\]
+3.  名称不应超过 25 个字符。应选用简洁、信息明确的名称以控制长度。如果非得牺牲清晰度才能满足限制，就应忽略该限制。\[*理由* 名称过长不便使用，还会占用额外带宽。\]
 
-4.  Published standard abbreviations, if sufficiently well-known, MAY be
-    employed in constructing names. Ad hoc abbreviations MUST NOT be used.
-    Acronyms MUST be treated as words for camel-casing purposes: informationUri,
-    not informationURI. \[*Rationale:* An abbreviation that is well known to one
-    community is often incomprehensible to others who need to use the same
-    document format (and who do understand the full name); treating an acronym
-    as a word makes it easier to see where the word boundaries are.\]
+4.  命名时可以采用已公布且广为人知的标准缩写，不得使用临时自创的缩写。按驼峰式命名时，必须把首字母缩略词视为一个单词，应写 informationUri，不能写 informationURI。\[*理由* 一个群体熟悉的缩写，对同样需要使用该文档格式的人可能完全无法理解，即使他们知道全称。把缩略词看作单词也便于识别单词边界。\]
 
 <a id="s5"></a>
 
-## Elements
+## 元素
 
-1.  All elements MUST contain either nothing, character content, or child
-    elements. Mixed content MUST NOT be used. \[*Rationale:* Many XML data
-    models don't handle mixed content properly, and its use makes the element
-    order-dependent. As always, textual formats are not covered by this rule.\]
+1.  元素必须为空、只含字符内容或只含子元素。不得使用混合内容。\[*理由* 许多 XML 数据模型无法妥善处理混合内容，混用还会让元素依赖顺序。与往常一样，这条规则不适用于文本格式。\]
 
-2.  XML elements that merely wrap repeating child elements SHOULD NOT be used.
-    \[*Rationale:* They are not used in Atom and add nothing.\]
+2.  不应使用仅仅为了包裹重复子元素而设置的 XML 元素。\[*理由* Atom 中不使用这类元素，它们也不会增加信息。\]
 
 <a id="s6"></a>
 
-## Attributes
+## 属性
 
-1.  Document formats MUST NOT depend on the order of attributes in a start-tag.
-    \[*Rationale:* Few XML parsers report the order, and it is not part of the
-    XML Infoset.\]
+1.  文档格式不得依赖起始标签中属性的顺序。\[*理由* 很少有 XML 解析器报告属性顺序，XML 信息集也不包含这项信息。\]
 
-2.  Elements SHOULD NOT be overloaded with too many attributes (no more than 10
-    as a rule of thumb). Instead, use child elements to encapsulate closely
-    related attributes. \[*Rationale:* This approach maintains the built-in
-    extensibility that XML provides with elements, and is useful for providing
-    forward compatibility as a specification evolves.\]
+2.  元素不应带过多属性（经验上不超过 10 个）。应使用子元素封装密切相关的属性。\[*理由* 这样能保留 XML 元素固有的扩展能力，有利于规范演进时保持向前兼容。\]
 
-3.  Attributes MUST NOT be used to hold values in which line breaks are
-    significant. \[*Rationale:* Such line breaks are converted to spaces by
-    conformant XML parsers.\]
+3.  不得用属性存储换行有实际意义的值。\[*理由* 符合规范的 XML 解析器会将这些换行转换为空格。\]
 
-4.  Document formats MUST allow either single or double quotation marks around
-    attribute values. \[*Rationale:* XML parsers don't report the difference.\]
+4.  文档格式必须允许用单引号或双引号包围属性值。\[*理由* XML 解析器不区分这两种写法。\]
 
 <a id="s7"></a>
 
-## Values
+## 值
 
-1.  Numeric values SHOULD be 32-bit signed integers, 64-bit signed integers, or
-    64-bit IEEE doubles, all expressed in base 10. These correspond to the XML
-    Schema types `xsd:int`, `xsd:long`, and `xsd:double` respectively. If
-    required in particular cases, `xsd:integer` (unlimited-precision integer)
-    values MAY also be used. \[*Rationale:* There are far too many numeric types
-    in XML Schema: these provide a reasonable subset.\]
+1.  数值应采用 32 位有符号整数、64 位有符号整数或 64 位 IEEE 双精度浮点数，均用十进制表示。它们分别对应 XML Schema 的 `xsd:int`、`xsd:long` 和 `xsd:double` 类型。特定场合如有必要，也可使用 `xsd:integer`（任意精度整数）。\[*理由* XML Schema 的数值类型太多，这几种构成一个合理的子集。\]
 
-2.  Boolean values SHOULD NOT be used (use enumerations instead). If they must
-    be used, they MUST be expressed as `true` or `false`, corresponding to a
-    subset of the XML Schema type `xsd:boolean`. The alternative `xsd:boolean`
-    values `1` and `0` MUST NOT be used. \[*Rationale:* Boolean arguments are
-    not extensible. The additional flexibility of allowing numeric values is not
-    abstracted away by any parser.\]
+2.  不应使用布尔值，请改用枚举。如必须使用，只能写作 `true` 或 `false`，对应 XML Schema 类型 `xsd:boolean` 的一个子集。不得使用 `xsd:boolean` 的另外两个可选值 `1` 和 `0`。\[*理由* 布尔参数无法扩展。允许数值写法带来的额外复杂性也没有任何解析器会替你处理。\]
 
-3.  Dates should be represented using
-    [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format, a subset of both
-    ISO 8601 format and XML Schema `xsd:dateTime` format. UTC times SHOULD be
-    used rather than local times. \[*Rationale:* There are far too many date
-    formats and time zones, although it is recognized that sometimes local time
-    preserves important information.\]
+3.  日期应采用 [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) 格式，它同时是 ISO 8601 和 XML Schema `xsd:dateTime` 格式的子集。应优先使用 UTC 时间，避免使用本地时间。\[*理由* 日期格式和时区实在太多，尽管有时本地时间确实保留了重要信息。\]
 
-4.  Embedded syntax in character content and attribute values SHOULD NOT be
-    used. Syntax in values means XML tools are largely useless. Syntaxes such as
-    dates, URIs, and XPath expressions are exceptions. \[*Rationale:* Users
-    should be able to process XML documents using only an XML parser without
-    requiring additional special-purpose parsers, which are easy to get wrong.\]
+4.  不应在字符内容和属性值中嵌入其他语法。值里一旦有额外语法，XML 工具就几乎派不上用场了。日期、URI 和 XPath 表达式等是例外。\[*理由* 用户应当只用 XML 解析器就能处理 XML 文档，无须另行编写容易出错的专用解析器。\]
 
-5.  Be careful with whitespace in values. XML parsers don't strip whitespace in
-    elements, but do convert newlines to spaces in attributes. However,
-    application frameworks may do more aggressive whitespace stripping. Your
-    document format SHOULD give rules for whitespace stripping.
+5.  小心处理值中的空白。XML 解析器不会删除元素内的空白，但会把属性中的换行转换为空格。应用框架可能会更彻底地清理空白。文档格式应规定空白的清理规则。
 
 <a id="s8"></a>
 
-## Key-value pairs
+## 键值对
 
-1.  Simple key-value pairs SHOULD be represented with an empty element whose
-    name represents the key, with the `value` attribute containing the value.
-    Elements that have a `value` attribute MAY also have a `unit` attribute to
-    specify the unit of a measured value. For physical measurements, the
-    [SI system](https://en.wikipedia.org/wiki/International_System_of_Units)
-    SHOULD be used. \[*Rationale:* Simplicity and design consistency. Keeping
-    the value in an attribute hides it from the user, since displaying just the
-    value without the key is not useful.\]
+1.  应使用空元素表示简单的键值对，以元素名表示键，用 `value` 属性保存值。具有 `value` 属性的元素还可以用 `unit` 属性指定测量值的单位。物理量应使用[国际单位制](https://en.wikipedia.org/wiki/International_System_of_Units)。\[*理由* 设计简洁一致。把值放在属性里可以让用户看不到孤立的值，因为只显示值而不显示键没有意义。\]
 
-2.  If the number of possible keys is very large or unbounded, key-value pairs
-    MAY be represented by a single generic element with `key`, `value`, and
-    optional `unit` and `scheme` attributes (which serve to discriminate keys
-    from different domains). In that case, also provide (not necessarily in the
-    same document) a list of keys with human-readable explanations.
+2.  如果可用的键极多或没有上限，可以用一种通用元素表示键值对，包含 `key`、`value` 以及可选的 `unit` 和 `scheme` 属性（用于区分不同领域的键）。此时还要提供带有易读说明的键清单，不一定放在同一文档中。
 
 <a id="s9"></a>
 
-## Binary data
+## 二进制数据
 
-**Note:** There are no hard and fast rules about whether binary data should be
-included as part of an XML document or not. If it's too large, it's probably
-better to link to it.
+**注意**，是否应把二进制数据放进 XML 文档没有硬性规定。数据太大时，提供链接可能更好。
 
-1.  Binary data MUST NOT be included directly as-is in XML documents, but MUST
-    be encoded using Base64 encoding. \[*Rationale:* XML does not allow
-    arbitrary binary bytes.\]
+1.  不得将二进制数据原样直接放入 XML 文档，必须使用 Base64 编码。\[*理由* XML 不允许任意二进制字节。\]
 
-2.  The line breaks required by Base64 MAY be omitted. \[*Rationale:* The line
-    breaks are meant to keep plain text lines short, but XML is not really plain
-    text.\]
+2.  可以省略 Base64 要求的换行。\[*理由* 换行是为了限制纯文本的行长，而 XML 并非真正的纯文本。\]
 
-3.  An attribute named `xsi:type` with value `xs:base64Binary` MAY be attached
-    to this element to signal that the Base64 format is in use. \[*Rationale:*
-    Opaque blobs should have decoding instructions attached.\]
+3.  可为该元素添加名为 `xsi:type`、值为 `xs:base64Binary` 的属性，表示使用了 Base64 格式。\[*理由* 不透明的数据块应附有解码说明。\]
 
 <a id="s10"></a>
 
-## Processing instructions
+## 处理指令
 
-1.  New processing instructions MUST NOT be created except in order to specify
-    purely local processing conventions, and SHOULD be avoided altogether.
-    Existing standardized processing instructions MAY be used. \[*Rationale:*
-    Processing instructions fit awkwardly into XML data models and can always be
-    replaced by elements; they exist primarily to avoid breaking backward
-    compatibility.\]
+1.  除非为了规定纯局部的处理约定，否则不得创建新的处理指令，而且应尽量完全避免创建。可以使用现有的标准化处理指令。\[*理由* 处理指令与 XML 数据模型配合得不好，而且总能用元素替代。它们的存在主要是为了保持向后兼容。\]
 
 <a id="s11"></a>
 
-## Representation of XML document instances
+## XML 文档实例的表示
 
-**Note:** These points are only guidelines, as the format of program-created
-instances will often be outside the programmer's control (for example, when an
-XML serialization library is being used). *In no case* should XML parsers rely
-on these guidelines being followed. Use standard XML parsers, not hand-rolled
-hacks.
+**注意**，以下要点仅供参考，因为程序生成的实例格式往往不由程序员控制，例如使用 XML 序列化库时。XML 解析器*在任何情况下*都不应假定文档遵守这些准则。请使用标准 XML 解析器，避免自行拼凑解析方案。
 
-1.  The character encoding used SHOULD be UTF-8. Exceptions should require
-    extremely compelling circumstances. \[*Rationale:* UTF-8 is universal and in
-    common use.\]
+1.  字符编码应为 UTF-8。只有理由极为充分时才应例外。\[*理由* UTF-8 通用且普及。\]
 
-2.  Namespaces SHOULD be declared in the root element of a document wherever
-    possible. \[*Rationale:* Clarity and consistency.\]
+2.  尽可能在文档根元素中声明命名空间。\[*理由* 清晰一致。\]
 
-3.  The mapping of namespace URIs to prefixes SHOULD remain constant throughout
-    the document, and SHOULD also be used in documentation of the design.
-    \[*Rationale:* Clarity and consistency.\]
+3.  命名空间 URI 与前缀的映射在整篇文档中应保持不变，设计文档中也应使用相同映射。\[*理由* 清晰一致。\]
 
-4.  Well-known prefixes such as html: (for XHTML), dc: (for Dublin Core
-    metadata), and xs: (for XML Schema) should be used for standard namespaces.
-    \[*Rationale:* Human readability.\]
+4.  标准命名空间应采用公认前缀，例如 XHTML 用 html:，Dublin Core 元数据用 dc:，XML Schema 用 xs:。\[*理由* 便于阅读。\]
 
-5.  Redundant whitespace in a tag SHOULD NOT be used. Use one space before each
-    attribute in a start-tag; if the start tag is too long, the space MAY be
-    replaced by a newline. \[*Rationale:* Consistency and conciseness.\]
+5.  标签中不应有多余空白。起始标签内每个属性前留一个空格。如果起始标签太长，可以用换行代替这个空格。\[*理由* 一致且简洁。\]
 
-6.  Empty elements MAY be expressed as empty tags or a start-tag immediately
-    followed by an end-tag. No distinction should be made between these two
-    formats by any application. \[*Rationale:* They are not distinguished by XML
-    parsers.\]
+6.  空元素可以写成空元素标签，也可以写成起始标签紧跟结束标签。任何应用都不应区别对待这两种形式。\[*理由* XML 解析器不区分它们。\]
 
-7.  Documents MAY be pretty-printed using 2-space indentation for child
-    elements. Elements that contain character content SHOULD NOT be wrapped.
-    Long start-tags MAY be broken using newlines (possibly with extra
-    indentation) after any attribute value except the last. \[*Rationale:*
-    General compatibility with our style. Wrapping character content affects its
-    value.\]
+7.  可以对文档进行美化排版，子元素缩进 2 个空格。不应对含字符内容的元素折行。较长的起始标签可以在除最后一个以外的任意属性值之后换行，必要时增加缩进。\[*理由* 与我们的整体风格一致。字符内容折行会改变其值。\]
 
-8.  Attribute values MAY be surrounded with either quotation marks or
-    apostrophes. Specifications MUST NOT require or forbid the use of either
-    form. `&apos;` and `&quot;` may be freely used to escape each type of quote.
-    \[*Rationale:* No XML parsers report the distinction.\]
+8.  属性值可以用双引号或单引号包围。规范不得强制或禁止其中任何一种形式。可以用 `&apos;` 转义单引号，用 `&quot;` 转义双引号。\[*理由* XML 解析器不会报告这种差异。\]
 
-9.  Comments MUST NOT be used to carry real data. Comments MAY be used to
-    contain TODOs in hand-written XML. Comments SHOULD NOT be used at all in
-    publicly transmitted documents. \[*Rationale:* Comments are often discarded
-    by parsers.\]
+9.  不得用注释承载实际数据。手写 XML 时可以用注释记录 TODO。公开传输的文档中不应使用任何注释。\[*理由* 解析器常常丢弃注释。\]
 
-10. If comments are nevertheless used, they SHOULD appear only in the document
-    prolog or in elements that contain child elements. If pretty-printing is
-    required, pretty-print comments like elements, but with line wrapping.
-    Comments SHOULD NOT appear in elements that contain character content.
-    \[*Rationale:* Whitespace in and around comments improves readability, but
-    embedding a comment in character content can lead to confusion about what
-    whitespace is or is not in the content.\]
+10. 如果仍要使用注释，就只应放在文档序言或包含子元素的元素中。如果需要美化排版，注释应按元素的方式排版，但可以折行。包含字符内容的元素中不应出现注释。\[*理由* 在注释内外留出空白有助于阅读，但在字符内容中嵌入注释会让人分不清哪些空白属于内容。\]
 
-11. Comments SHOULD have whitespace following `<!--` and preceding `-->`.
-    \[*Rationale:* Readability.\]
+11. 注释应在 `<!--` 之后和 `-->` 之前留出空白。\[*理由* 便于阅读。\]
 
-12. CDATA sections MAY be used; they are equivalent to the use of `&amp;` and
-    `&lt;`. Specifications MUST NOT require or forbid the use of CDATA sections.
-    \[*Rationale:* Few XML parsers report the distinction, and combinations of
-    CDATA and text are often reported as single objects anyway.\]
+12. 可以使用 CDATA 节，效果等同于使用 `&amp;` 和 `&lt;`。规范不得强制或禁止使用 CDATA 节。\[*理由* 很少有 XML 解析器报告这种差异，CDATA 和文本的组合通常也会被当成单个对象报告。\]
 
-13. Entity references other than the XML standard entity references `&amp;`,
-    `&lt;`, `&gt;`, `&quot;`, and `&apos;` MUST NOT be used. Character
-    references MAY be used, but actual characters are preferred, unless the
-    character encoding is not UTF-8. As usual, textual formats are exempt from
-    this rule.
+13. 除 XML 标准实体引用 `&amp;`、`&lt;`、`&gt;`、`&quot;` 和 `&apos;` 外，不得使用其他实体引用。可以使用字符引用，但除非字符编码不是 UTF-8，否则优先使用实际字符。与往常一样，文本格式不受此规则约束。
 
 <a id="s12"></a>
 
-## Elements vs. Attributes
+## 元素与属性的取舍
 
-**Note:** There are no hard and fast rules for deciding when to use attributes
-and when to use elements. Here are some of the considerations that designers
-should take into account; no rationales are given.
+**注意**，何时用属性、何时用元素没有硬性规则。以下列出设计者应考虑的因素，不再单列理由。
 
 <a id="s12.1"></a>
 
-### General points
+### 一般考虑
 
-1.  Attributes are more restrictive than elements, and all designs have some
-    elements, so an all-element design is simplest -- which is not the same as
-    best.
+1.  属性比元素限制更多，且所有设计中都有元素，因此全用元素的设计最简单，但未必最好。
 
-2.  In a tree-style data model, elements are typically represented internally as
-    nodes, which use more memory than the strings used to represent attributes.
-    Sometimes the nodes are of different application-specific classes, which in
-    many languages also takes up memory to represent the classes.
+2.  在树形数据模型中，元素在内部通常表示为节点，比表示属性的字符串占用更多内存。节点有时还属于不同的应用专用类，许多语言中这些类本身也占内存。
 
-3.  When streaming, elements are processed one at a time (possibly even piece by
-    piece, depending on the XML parser you are using), whereas all the
-    attributes of an element and their values are reported at once, which costs
-    memory, particularly if some attribute values are very long.
+3.  流式处理时，元素逐个处理，某些 XML 解析器甚至可以逐块处理。而元素的所有属性及其值会一次性给出，需要占用内存，特别是某些属性值很长时。
 
-4.  Both element content and attribute values need to be escaped appropriately,
-    so escaping should not be a consideration in the design.
+4.  元素内容和属性值都需要适当转义，因此设计时无须把转义纳入取舍。
 
-5.  In some programming languages and libraries, processing elements is easier;
-    in others, processing attributes is easier. Beware of using ease of
-    processing as a criterion. In particular, XSLT can handle either with equal
-    facility.
+5.  有的编程语言和库处理元素更容易，有的处理属性更容易。慎用处理难易程度作为判断标准。尤其是 XSLT，处理两者同样方便。
 
-6.  If a piece of data should usually be shown to the user, consider using an
-    element; if not, consider using an attribute. (This rule is often violated
-    for one reason or another.)
+6.  如果数据通常需要展示给用户，考虑使用元素，否则考虑用属性。（出于各种原因，人们常常不遵守这条规则。）
 
-7.  If you are extending an existing schema, do things by analogy to how things
-    are done in that schema.
+7.  扩展已有模式时，参照该模式的现有做法。
 
-8.  Sensible schema languages, meaning RELAX NG and Schematron, treat elements
-    and attributes symmetrically. Older and cruder schema languages such as DTDs
-    and [XML Schema](https://www.w3.org/TR/2004/REC-xmlschema-0-20041028/), tend
-    to have better support for elements.
+8.  设计合理的模式语言，如 RELAX NG 和 Schematron，对元素和属性一视同仁。DTD 和 [XML Schema](https://www.w3.org/TR/2004/REC-xmlschema-0-20041028/) 等较早期、较粗糙的模式语言往往对元素支持得更好。
 
 <a id="s12.2"></a>
 
-### Using elements
+### 使用元素
 
-1.  If something might appear more than once in a data model, use an element
-    rather than introducing attributes with names like `foo1`, `foo2`, `foo3`
-    ....
+1.  如果某项数据在模型中可能多次出现，应使用元素，避免引入名为 `foo1`、`foo2`、`foo3` 等一系列属性。
 
-2.  Use elements to represent a piece of information that can be considered an
-    independent object and when the information is related via a parent/child
-    relationship to another piece of information.
+2.  当某项信息可视为独立对象，或与另一项信息存在父子关系时，使用元素表示。
 
-3.  Use elements when data incorporates strict typing or relationship rules.
+3.  数据有严格的类型或关系规则时，使用元素。
 
-4.  If order matters between two pieces of data, use elements for them:
-    attributes are inherently unordered.
+4.  如果两项数据的先后顺序很重要，使用元素，因为属性本身无序。
 
-5.  If a piece of data has, or might have, its own substructure, use it in an
-    element: getting substructure into an attribute is always messy. Similarly,
-    if the data is a constituent part of some larger piece of data, put it in an
-    element.
+5.  如果数据已有或可能有自己的子结构，就放在元素里。把子结构塞进属性总是很麻烦。同理，数据是更大数据的组成部分时，也放在元素里。
 
-6.  An exception to the previous rule: multiple whitespace-separated tokens can
-    safely be put in an attribute. In principle, the separator can be anything,
-    but schema-language validators are currently only able to handle whitespace,
-    so it's best to stick with that.
+6.  上一条有个例外。多个用空白分隔的记号可以安全地放入一个属性。原则上分隔符可以是任意字符，但目前模式语言的验证器只能处理空白，所以最好坚持使用空白。
 
-7.  If a piece of data extends across multiple lines, use an element: XML
-    parsers will change newlines in attribute values into spaces.
+7.  数据跨越多行时，使用元素。XML 解析器会将属性值中的换行转换为空格。
 
-8.  If a piece of data is very large, use an element so that its content can be
-    streamed.
+8.  数据量很大时，使用元素，方便流式处理内容。
 
-9.  If a piece of data is in a natural language, put it in an element so you can
-    use the `xml:lang` attribute to label the language being used. Some kinds of
-    natural-language text, like Japanese, often make use
-    [annotations](https://www.w3.org/TR/2001/REC-ruby-20010531) that are
-    conventionally represented using child elements; right-to-left languages
-    like Hebrew and Arabic may similarly require child elements to manage
-    [bidirectionality](https://www.w3.org/TR/2001/REC-ruby-20010531) properly.
+9.  自然语言数据应放入元素，以便用 `xml:lang` 属性标明语言。日语等自然语言文本常使用[注音等标注](https://www.w3.org/TR/2001/REC-ruby-20010531)，通常由子元素表示。希伯来语、阿拉伯语等从右向左书写的语言也可能需要子元素来正确处理[双向文本](https://www.w3.org/TR/2001/REC-ruby-20010531)。
 
 <a id="s12.3"></a>
 
-### Using attributes
+### 使用属性
 
-1.  If the data is a code from an enumeration, code list, or controlled
-    vocabulary, put it in an attribute if possible. For example, language tags,
-    currency codes, medical diagnostic codes, etc. are best handled as
-    attributes.
+1.  如果数据是枚举、代码表或受控词表中的代码，尽量放入属性。例如语言标签、货币代码、医学诊断代码等最适合用属性表示。
 
-2.  If a piece of data is really metadata on some other piece of data (for
-    example, representing a class or role that the main data serves, or
-    specifying a method of processing it), put it in an attribute if possible.
+2.  如果数据实际上是其他数据的元数据（例如表示主要数据的类别或角色，或指定其处理方式），尽量放入属性。
 
-3.  In particular, if a piece of data is an ID for some other piece of data, or
-    a reference to such an ID, put the identifying piece in an attribute. When
-    it's an ID, use the name `xml:id` for the attribute.
+3.  特别是当数据为另一项数据的 ID 或对该 ID 的引用时，应把标识信息放入属性。表示 ID 时，属性名用 `xml:id`。
 
-4.  Hypertext references are conventionally put in `href` attributes.
+4.  超文本引用按惯例放在 `href` 属性中。
 
-5.  If a piece of data is applicable to an element and any descendant elements
-    unless it is overridden in some of them, it is conventional to put it in an
-    attribute. Well-known examples are `xml:lang`, `xml:space`, `xml:base`, and
-    namespace declarations.
+5.  如果一项数据适用于某个元素及其所有未覆盖该值的后代元素，通常将它放入属性。常见例子有 `xml:lang`、`xml:space`、`xml:base` 和命名空间声明。
 
-6.  If terseness is really the *most* important thing, use attributes, but
-    consider `gzip` compression instead -- it works very well on documents with
-    highly repetitive structures.
+6.  如果紧凑性确实是*最*重要的，可以使用属性，但也可考虑改用 `gzip` 压缩。它对结构高度重复的文档非常有效。
 
 <a id="s13"></a>
 
-## Parting words
+## 结语
 
-Use common sense and *BE CONSISTENT*. Design for extensibility. You *are* gonna
-need it. \[*Rationale:* Long and painful experience.\]
+运用常识，*保持一致*。设计时要考虑扩展性。将来你*一定*会需要它。\[*理由* 漫长而痛苦的经验教训。\]
 
-When designing XML formats, take a few minutes to look at other formats and
-determine their style. The point of having style guidelines is so that people
-can concentrate on what you are saying, rather than on how you are saying it.
+设计 XML 格式时，花几分钟看看其他格式，了解其风格。制定风格指南是为了让人们能专注于你所表达的内容，无须分心揣摩表达方式。
 
-Break *ANY OR ALL* of these rules (yes, even the ones that say MUST) rather than
-create a crude, arbitrary, disgusting mess of a design if that's what following
-them slavishly would give you. In particular, random mixtures of attributes and
-child elements are hard to follow and hard to use, though it often makes good
-sense to use both when the data clearly fall into two different groups such as
-simple/complex or metadata/data.
+如果死守规则会导致粗糙、随意、令人厌恶的混乱设计，宁可打破*任意乃至全部*规则（没错，包括写着“必须”的规则）。尤其是随意混用属性和子元素，很难理解也很难使用。不过，如果数据明显分为简单与复杂、元数据与数据等两类，同时采用两者往往很合理。
 
-> Newbies always ask: \
->     "Elements or attributes? \
-> Which will serve me best?" \
->     Those who know roar like lions; \
->     Wise hackers smile like tigers. \
->             --a
-> [tanka](https://en.wikipedia.org/wiki/Waka_%28poetry%29#Forms_of_waka), or
-> extended haiku
+> 新手总爱问，\
+> “元素还是属性，\
+> 选谁最合适？”\
+> 知者如狮吼，\
+> 智者似虎笑。\
+> ——一首[短歌](https://en.wikipedia.org/wiki/Waka_%28poetry%29#Forms_of_waka)，也就是加长的俳句。

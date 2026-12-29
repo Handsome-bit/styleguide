@@ -1,106 +1,78 @@
-# Google JavaScript Style Guide
+# Google JavaScript 风格指南
 
-> **Important: This guide is no longer being updated. Google recommends
-> migrating to TypeScript, and following the <a href="tsguide.html">TypeScript
-> guide</a>.**
+> **重要提示：本指南已停止更新。Google 建议迁移到 TypeScript，并遵循 <a href="tsguide.html">TypeScript 指南</a>。**
 
 * TOC
 {:toc}
 
 <a id="introduction"></a>
 
-## 1 Introduction
+## 1 引言
 
-This document serves as the **complete** definition of Google’s coding standards
-for source code in the JavaScript programming language. A JavaScript source file
-is described as being *in Google Style* if and only if it adheres to the rules
-herein.
+本文**完整**定义了 Google 的 JavaScript 编码规范。当且仅当 JavaScript 源文件遵守本文所有规则时，才称其*符合 Google 风格*。
 
-Like other programming style guides, the issues covered span not only aesthetic
-issues of formatting, but other types of conventions or coding standards as
-well. However, this document focuses primarily on the hard-and-fast rules that
-we follow universally, and avoids giving advice that isn't clearly enforceable
-(whether by human or tool).
+与其他编程风格指南一样，本文除了讨论格式是否美观，也涵盖其他约定和编码规范。不过，本文主要关注我们普遍遵守的硬性规则，尽量避免提出难以明确执行的建议（无论由人还是工具执行）。
 
 <a id="terminology-notes"></a>
 
-### 1.1 Terminology notes
+### 1.1 术语说明
 
-In this document, unless otherwise clarified:
+除非另有说明，本文遵循以下约定。
 
-1.  The term *comment* always refers to *implementation* comments. We do not use
-    the phrase "documentation comments", instead using the common term “JSDoc”
-    for both human-readable text and machine-readable annotations within `/** …
-    */`.
-2.  This Style Guide uses [RFC 2119](http://tools.ietf.org/html/rfc2119)
-    terminology when using the phrases *must*, *must not*, *should*, *should
-    not*, and *may*. The terms *prefer* and *avoid* correspond to *should* and
-    *should not*, respectively. Imperative and declarative statements are
-    prescriptive and correspond to *must*.
+1.  *注释*一词始终指*实现*注释。对于 `/** …
+    */` 中供人阅读的文字和供机器读取的注解，统一使用通行术语“JSDoc”，不用“文档注释”这一说法。
+2.  本指南中的*必须*、*不得*、*应该*、*不应该*和*可以*采用 [RFC 2119](http://tools.ietf.org/html/rfc2119) 的定义。*优先*和*避免*分别对应*应该*和*不应该*。祈使句和陈述句均为规范性要求，对应*必须*。
 
-Other "terminology notes" will appear occasionally throughout the document.
+文中其他地方也会不时出现“术语说明”。
 
 <a id="guide-notes"></a>
 
-### 1.2 Guide notes
+### 1.2 指南说明
 
-Example code in this document is **non-normative**. That is, while the examples
-are in Google Style, they may not illustrate the *only* stylish way to represent
-the code. Optional formatting choices made in examples must not be enforced as
-rules.
+本文的示例代码**不具有规范效力**。也就是说，示例虽然符合 Google 风格，但其写法未必是符合规范的*唯一*写法。不得将示例中可选的格式当作规则强制执行。
 
 <a id="source-file-basics"></a>
 
-## 2 Source file basics
+## 2 源文件基础
 
 <a id="file-name"></a>
 
-### 2.1 File name
+### 2.1 文件名
 
-File names must be all lowercase and may include underscores (`_`) or dashes
-(`-`), but no additional punctuation. Follow the convention that your project
-uses. Filenames’ extension must be `.js`.
+文件名必须全部小写，可以包含下划线（`_`）或连字符（`-`），不得包含其他标点。遵循所在项目的约定。文件扩展名必须是 `.js`。
 
 <a id="file-encoding"></a>
 
-### 2.2 File encoding: UTF-8
+### 2.2 文件编码为 UTF-8
 
-Source files are encoded in **UTF-8**.
+源文件采用 **UTF-8** 编码。
 
 <a id="special-characters"></a>
 
-### 2.3 Special characters
+### 2.3 特殊字符
 
 <a id="whitespace-characters"></a>
 
-#### 2.3.1 Whitespace characters
+#### 2.3.1 空白字符
 
-Aside from the line terminator sequence, the ASCII horizontal space character
-(0x20) is the only whitespace character that appears anywhere in a source file.
-This implies that
+除行结束符序列外，源文件中任何位置出现的空白字符都只能是 ASCII 水平空格（0x20）。这意味着以下两点。
 
-1.  All other whitespace characters in string literals are escaped, and
-2.  Tab characters are **not** used for indentation.
+1.  字符串字面量中的其他所有空白字符都要转义。
+2.  **不得**使用制表符缩进。
 
 <a id="special-escape-sequences"></a>
 
-#### 2.3.2 Special escape sequences
+#### 2.3.2 特殊转义序列
 
-For any character that has a special escape sequence (`\'`, `\"`, `\\`, `\b`,
-`\f`, `\n`, `\r`, `\t`, `\v`), that sequence is used rather than the
-corresponding numeric escape (e.g `\x0a`, `\u000a`, or `\u{a}`). Legacy octal
-escapes are never used.
+凡是有特殊转义序列（`\'`、`\"`、`\\`、`\b`、`\f`、`\n`、`\r`、`\t`、`\v`）的字符，一律使用该序列，不使用相应的数字转义（如 `\x0a`、`\u000a` 或 `\u{a}`）。一律禁用旧式八进制转义。
 
 <a id="non-ascii-characters"></a>
 
-#### 2.3.3 Non-ASCII characters
+#### 2.3.3 非 ASCII 字符
 
-For the remaining non-ASCII characters, either the actual Unicode character
-(e.g. `∞`) or the equivalent hex or Unicode escape (e.g. `\u221e`) is used,
-depending only on which makes the code **easier to read and understand**.
+对于其余非 ASCII 字符，可以直接使用 Unicode 字符（如 `∞`），也可以使用等效的十六进制或 Unicode 转义（如 `\u221e`），选择的唯一依据是哪种方式让代码**更易阅读和理解**。
 
-> Tip: In the Unicode escape case, and occasionally even when actual Unicode
-> characters are used, an explanatory comment can be very helpful.
+> 提示：使用 Unicode 转义时，有时甚至在直接使用 Unicode 字符时，附上解释性注释会很有帮助。
 
 <div class='goodcode'></div>
 
@@ -122,57 +94,46 @@ return '\ufeff' + content;  // Prepend a byte order mark.
 const units = '\u03bcs';
 ```
 
-> Tip: Never make your code less readable simply out of fear that some programs
-> might not handle non-ASCII characters properly. If that happens, those
-> programs are **broken** and they must be **fixed**.
+> 提示：切勿仅因担心某些程序无法正确处理非 ASCII 字符就降低代码的可读性。如果出现这种情况，说明这些程序**有问题**，必须**修复**。
 
 <a id="source-file-structure"></a>
 
-## 3 Source file structure
+## 3 源文件结构
 
-All new source files should either be a `goog.module` file (a file containing a
-`goog.module` call) or an ECMAScript (ES) module (uses `import` and `export`
-statements).
+所有新源文件都应为 `goog.module` 文件（包含 `goog.module` 调用的文件）或 ECMAScript（ES）模块（使用 `import` 和 `export` 语句）。
 
-Files consist of the following, **in order**:
+文件**按以下顺序**组成。
 
-1.  License or copyright information, if present
-2.  `@fileoverview` JSDoc, if present
-3.  `goog.module` statement, if a `goog.module` file
-4.  ES `import` statements, if an ES module
-5.  `goog.require` and `goog.requireType` statements
-6.  The file’s implementation
+1.  许可或版权信息（如有）
+2.  `@fileoverview` JSDoc（如有）
+3.  `goog.module` 语句（适用于 `goog.module` 文件）
+4.  ES `import` 语句（适用于 ES 模块）
+5.  `goog.require` 和 `goog.requireType` 语句
+6.  文件的实现代码
 
-**Exactly one blank line** separates each section that is present, except the
-file's implementation, which may be preceded by 1 or 2 blank lines.
+实际出现的各部分之间**恰好留一个空行**，唯独文件实现代码之前可以留一到两个空行。
 
 <a id="file-copyright"></a>
 
-### 3.1 License or copyright information, if present
+### 3.1 许可或版权信息（如有）
 
-If license or copyright information belongs in a file, it belongs here.
+文件如需包含许可或版权信息，应放在此处。
 
 <a id="file-fileoverview"></a>
 
-### 3.2 `@fileoverview` JSDoc, if present
+### 3.2 `@fileoverview` JSDoc（如有）
 
-See [7.5 Top/file-level comments](#jsdoc-top-file-level-comments) for formatting
-rules.
+格式规则见 [7.5 顶部注释和文件级注释](#jsdoc-top-file-level-comments)。
 
 <a id="file-goog-module"></a>
 
-### 3.3 `goog.module` statement
+### 3.3 `goog.module` 语句
 
-All `goog.module` files must declare exactly one `goog.module` name on a single
-line: lines containing a `goog.module` declaration must not be wrapped, and are
-therefore an exception to the 80-column limit.
+每个 `goog.module` 文件必须在单独一行中声明且只声明一个 `goog.module` 名称。包含 `goog.module` 声明的行不得折行，因此不受 80 列限制。
 
-The entire argument to `goog.module` is what defines a namespace. It is the
-package name (an identifier that reflects the fragment of the directory
-structure where the code lives) plus, optionally, the main class/enum/interface
-that it defines concatenated to the end in `lowerCamelCase`.
+传给 `goog.module` 的完整参数定义了命名空间。它由包名（反映代码所在的部分目录结构的标识符）和可选后缀组成。后缀为该文件定义的主要类、枚举或接口的名称，以 `lowerCamelCase` 形式拼接在末尾。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -182,12 +143,11 @@ goog.module('search.urlHistory.urlHistoryService');
 
 <a id="naming-hierarchy"></a>
 
-#### 3.3.1 Hierarchy
+#### 3.3.1 层次结构
 
-Module namespaces may never be named as a *direct* child of another module's
-namespace.
+给模块的命名空间命名时，绝不能让它成为另一个模块命名空间的*直接*子级。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -196,20 +156,15 @@ goog.module('foo.bar');   // 'foo.bar.qux' would be fine, though
 goog.module('foo.bar.baz');
 ```
 
-The directory hierarchy reflects the namespace hierarchy, so that deeper-nested
-children are subdirectories of higher-level parent directories. Note that this
-implies that owners of “parent” namespace groups are necessarily aware of all
-child namespaces, since they exist in the same directory.
+目录层次与命名空间的层次对应，嵌套更深的子命名空间位于父命名空间的子目录中。请注意，由于各子命名空间都在同一目录下，“父级”命名空间组的负责人必然要了解所有子命名空间。
 
 <a id="file-declare-legacy-namespace"></a>
 
 #### 3.3.2 `goog.module.declareLegacyNamespace`
 
-The single `goog.module` statement may optionally be followed by a call to
-`goog.module.declareLegacyNamespace();`. Avoid
-`goog.module.declareLegacyNamespace()` when possible.
+唯一的 `goog.module` 语句后面可以调用 `goog.module.declareLegacyNamespace();`。尽可能避免使用 `goog.module.declareLegacyNamespace()`。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -219,26 +174,15 @@ goog.module.declareLegacyNamespace();
 goog.setTestOnly();
 ```
 
-`goog.module.declareLegacyNamespace` exists to ease the transition from
-traditional object hierarchy-based namespaces but comes with some naming
-restrictions. As the child module name must be created after the parent
-namespace, this name **must not** be a child or parent of any other
-`goog.module` (for example, `goog.module('parent');` and
-`goog.module('parent.child');` cannot both exist safely, nor can
-`goog.module('parent');` and `goog.module('parent.child.grandchild');`).
+`goog.module.declareLegacyNamespace` 旨在方便从传统的对象层次式命名空间迁移，但会带来一些命名限制。由于子模块名称必须在父命名空间之后创建，所以这个名称**不得**是其他任何 `goog.module` 的子级或父级（例如 `goog.module('parent');` 和 `goog.module('parent.child');` 无法安全共存，`goog.module('parent');` 和 `goog.module('parent.child.grandchild');` 也一样）。
 
 <a id="file-goog-module-exports"></a>
 
-#### 3.3.3 `goog.module` Exports
+#### 3.3.3 `goog.module` 的导出
 
-Classes, enums, functions, constants, and other symbols are exported using the
-`exports` object. Exported symbols may be defined directly on the `exports`
-object, or else declared locally and exported separately. Symbols are only
-exported if they are meant to be used outside the module. Non-exported
-module-local symbols are not declared `@private`. There is no prescribed
-ordering for exported and module-local symbols.
+通过 `exports` 对象导出类、枚举、函数、常量等符号。可以直接在 `exports` 对象上定义要导出的符号，也可以先在模块内声明，再单独导出。只导出供模块外部使用的符号。不要将未导出的模块内部符号声明为 `@private`。导出符号和模块内部符号的排列顺序没有规定。
 
-Examples:
+示例：
 
 <div class='goodcode'></div>
 
@@ -270,8 +214,7 @@ exports.CONSTANT_ONE = 1;
 exports.CONSTANT_TWO = 'Another constant';
 ```
 
-Do not annotate the `exports` object as `@const` as it is already treated as a
-constant by the compiler.
+不要将 `exports` 对象标注为 `@const`，编译器已将其视为常量。
 
 <div class='badcode'></div>
 
@@ -280,8 +223,7 @@ constant by the compiler.
 exports = {exportedFunction};
 ```
 
-Do not use default exports as they don't translate easily to ES module
-semantics.
+不要使用默认导出，因为它难以转换为 ES 模块语义。
 
 <div class='badcode'></div>
 
@@ -292,25 +234,23 @@ exports = FancyClass;
 <a id="file-es6-modules"></a>
 <a id="file-es-modules"></a>
 
-### 3.4 ES modules
+### 3.4 ES 模块
 
-ES modules are files that use the `import` and `export` keywords.
+ES 模块是使用 `import` 和 `export` 关键字的文件。
 
 <a id="es6-module-imports"></a>
 <a id="es-module-imports"></a>
 
-#### 3.4.1 Imports
+#### 3.4.1 导入
 
-Import statements must not be line wrapped and are therefore an exception to the
-80-column limit.
+导入语句不得折行，因此不受 80 列限制。
 
 <a id="es6-import-paths"></a>
 <a id="esm-import-paths"></a>
 
-##### 3.4.1.1 Import paths
+##### 3.4.1.1 导入路径
 
-ES module files must use the `import` statement to import other ES module files.
-Do not `goog.require` another ES module.
+ES 模块文件必须用 `import` 语句导入其他 ES 模块文件。不要使用 `goog.require` 导入其他 ES 模块。
 
 <div class='goodcode'></div>
 
@@ -326,10 +266,9 @@ import {name} from './sibling.js';
 <a id="es6-import-paths-file-extension"></a>
 <a id="esm-import-paths-file-extension"></a>
 
-###### 3.4.1.1.1 File extensions in import paths
+###### 3.4.1.1.1 导入路径中的文件扩展名
 
-The `.js` file extension is not optional in import paths and must always be
-included.
+导入路径中的 `.js` 文件扩展名不可省略，必须始终保留。
 
 <div class='badcode'></div>
 
@@ -345,10 +284,9 @@ import '../directory/file.js';
 
 <a id="importing-the-same-file-multiple-times"></a>
 
-##### 3.4.1.2 Importing the same file multiple times
+##### 3.4.1.2 多次导入同一文件
 
-Do not import the same file multiple times. This can make it hard to determine
-the aggregate imports of a file.
+不要多次导入同一文件，否则难以确定一个文件总共导入了哪些内容。
 
 <div class='badcode'></div>
 
@@ -361,14 +299,13 @@ import {aLongNameThatBreaksAlignment} from './long/path/to/a/file.js';
 <a id="naming-es6-imports"></a>
 <a id="naming-esm-imports"></a>
 
-##### 3.4.1.3 Naming imports
+##### 3.4.1.3 导入项命名
 
 <a id="naming-module-imports"></a>
 
-###### 3.4.1.3.1 Naming module imports
+###### 3.4.1.3.1 模块导入的命名
 
-Module import names (`import * as name`) are `lowerCamelCase` names that are
-derived from the imported file name.
+模块导入名（`import * as name`）由被导入文件的文件名推导而来，采用 `lowerCamelCase` 风格。
 
 <div class='goodcode'></div>
 
@@ -386,17 +323,13 @@ import * as math from './math/math.js';
 import * as vectorMath from './vector/math.js';
 ```
 
-Some libraries might commonly use a namespace import prefix that violates this
-naming scheme, but overbearingly common open source use makes the violating
-style more readable. The only library that currently falls under this exception
-is [threejs](https://threejs.org/), using the `THREE` prefix.
+有些库惯用的命名空间导入前缀不符合这一规则，但由于开源社区广泛采用，保留这种写法反而更易读。目前只有 [threejs](https://threejs.org/) 库属于这一例外，它使用 `THREE` 前缀。
 
 <a id="naming-default-imports"></a>
 
-###### 3.4.1.3.2 Naming default imports
+###### 3.4.1.3.2 默认导入的命名
 
-Default import names are derived from the imported file name and follow the
-rules in [6.2 Rules by identifier type](#naming-rules-by-identifier-type).
+默认导入名由被导入文件的文件名推导而来，遵循 [6.2 按标识符类型划分的规则](#naming-rules-by-identifier-type)。
 
 <div class='goodcode'></div>
 
@@ -406,19 +339,13 @@ import myFunction from '../my_function.js';
 import SOME_CONSTANT from '../someconstant.js';
 ```
 
-Note: In general this should not happen as default exports are banned by this
-style guide, see [3.4.2.1 Named vs default exports](#named-vs-default-exports).
-Default imports are only used to import modules that do not conform to this
-style guide.
+注意：一般不会遇到这种情况，因为本指南禁止默认导出，参见 [3.4.2.1 具名导出与默认导出](#named-vs-default-exports)。默认导入只用于导入不遵循本指南的模块。
 
 <a id="naming-named-imports"></a>
 
-###### 3.4.1.3.3 Naming named imports
+###### 3.4.1.3.3 具名导入的命名
 
-In general symbols imported via the named import (`import {name}`) should keep
-the same name. Avoid aliasing imports (`import {SomeThing as SomeOtherThing}`).
-Prefer fixing name collisions by using a module import (`import *`) or renaming
-the exports themselves.
+通常，通过具名导入（`import {name}`）引入的符号应保留原名。避免给导入项起别名（`import {SomeThing as SomeOtherThing}`）。发生命名冲突时，优先使用模块导入（`import *`）或重命名导出项本身。
 
 <div class='goodcode'></div>
 
@@ -430,8 +357,7 @@ new bigAnimals.Cat();
 new domesticatedAnimals.Cat();
 ```
 
-If renaming a named import is needed then use components of the imported
-module's file name or path in the resulting alias.
+若需要重命名具名导入项，应在别名中使用被导入模块的文件名或路径的一部分。
 
 <div class='goodcode'></div>
 
@@ -446,21 +372,17 @@ new DomesticatedCat();
 <a id="es6-module-exports"></a>
 <a id="es-module-exports"></a>
 
-#### 3.4.2 Exports
+#### 3.4.2 导出
 
-Symbols are only exported if they are meant to be used outside the module.
-Non-exported module-local symbols are not declared `@private`. There is no
-prescribed ordering for exported and module-local symbols.
+只导出供模块外部使用的符号。不要将未导出的模块内部符号声明为 `@private`。导出符号和模块内部符号的排列顺序没有规定。
 
 <a id="named-vs-default-exports"></a>
 
-##### 3.4.2.1 Named vs default exports
+##### 3.4.2.1 具名导出与默认导出
 
-Use named exports in all code. You can apply the `export` keyword to a
-declaration, or use the `export {name};` syntax.
+所有代码都要使用具名导出。可以在声明上加 `export` 关键字，也可以使用 `export {name};` 语法。
 
-Do not use default exports. Importing modules must give a name to these values,
-which can lead to inconsistencies in naming across modules.
+不要使用默认导出。导入方必须自行给这些值命名，可能导致各模块命名不一致。
 
 <div class='badcode'></div>
 
@@ -488,13 +410,11 @@ export {Foo};
 <a id="es6-exports-mutability"></a>
 <a id="esm-exports-mutability"></a>
 
-##### 3.4.2.2 Mutability of exports
+##### 3.4.2.2 导出项的可变性
 
-Exported variables must not be mutated outside of module initialization.
+除模块初始化期间外，不得修改导出的变量。
 
-There are alternatives if mutation is needed, including exporting a constant
-reference to an object that has mutable fields or exporting accessor functions
-for mutable data.
+如果需要修改，可以改用其他方案，例如导出指向含可变字段的对象的常量引用，或为可变数据导出访问函数。
 
 <div class='badcode'></div>
 
@@ -549,8 +469,7 @@ export function setMutateFoo(mutateFoo) {
 
 ##### 3.4.2.3 export from
 
-`export from` statements must not be line wrapped and are therefore an exception
-to the 80-column limit. This applies to both `export from` flavors.
+`export from` 语句不得折行，因此不受 80 列限制。此规则适用于 `export from` 的两种形式。
 
 <div class='goodcode'></div>
 
@@ -561,11 +480,9 @@ export * from './another.js';
 
 <a id="es-module-circular-dependencies"></a>
 
-#### 3.4.3 Circular Dependencies in ES modules
+#### 3.4.3 ES 模块间的循环依赖
 
-Do not create cycles between ES modules, even though the ECMAScript
-specification allows this. Note that it is possible to create cycles with both
-the `import` and `export` statements.
+尽管 ECMAScript 规范允许，也不要在 ES 模块之间建立循环依赖。注意，`import` 和 `export` 语句都可能造成循环依赖。
 
 <div class='badcode'></div>
 
@@ -596,14 +513,14 @@ export let x;
 <a id="es6-module-closure-interop"></a>
 <a id="es-module-closure-interop"></a>
 
-#### 3.4.4 Interoperating with Closure
+#### 3.4.4 与 Closure 互操作
 
 <a id="es6-module-referencing-goog"></a>
 <a id="es-module-referencing-goog"></a>
 
-##### 3.4.4.1 Referencing goog
+##### 3.4.4.1 引用 goog
 
-To reference the Closure `goog` namespace, import Closure's `goog.js`.
+要引用 Closure 的 `goog` 命名空间，请导入 Closure 的 `goog.js`。
 
 <div class='goodcode'></div>
 
@@ -615,17 +532,14 @@ const {compute} = goog.require('a.name');
 export const CONSTANT = compute();
 ```
 
-`goog.js` exports only a subset of properties from the global `goog` that can be
-used in ES modules.
+`goog.js` 只导出全局 `goog` 的一部分属性，供 ES 模块使用。
 
 <a id="goog-require-in-es6-module"></a>
 <a id="goog-require-in-es-module"></a>
 
-##### 3.4.4.2 goog.require in ES modules
+##### 3.4.4.2 ES 模块中的 goog.require
 
-`goog.require` in ES modules works as it does in `goog.module` files. You can
-require any Closure namespace symbol (i.e., symbols created by `goog.provide` or
-`goog.module`) and `goog.require` will return the value.
+在 ES 模块中，`goog.require` 的行为与在 `goog.module` 文件中相同。可以请求任意 Closure 命名空间符号（即用 `goog.provide` 或 `goog.module` 创建的符号），`goog.require` 会返回其值。
 
 <div class='goodcode'></div>
 
@@ -640,25 +554,15 @@ const myNamespace = goog.require('my.namespace');
 <a id="closure-module-id-in-es6-module"></a>
 <a id="closure-module-id-in-es-module"></a>
 
-##### 3.4.4.3 Declaring Closure Module IDs in ES modules
+##### 3.4.4.3 在 ES 模块中声明 Closure 模块 ID
 
-`goog.declareModuleId` can be used within ES modules to declare a
-`goog.module`-like module ID. This means that this module ID can be
-`goog.require`d, `goog.module.get`d etc. as if it were a `goog.module` that did
-not call `goog.module.declareLegacyNamespace`. It does not create the module ID
-as a globally available JavaScript symbol.
+在 ES 模块内，可以用 `goog.declareModuleId` 声明类似 `goog.module` 的模块 ID。这样就可以对该模块 ID 使用 `goog.require`、`goog.module.get` 等操作，如同操作一个没有调用 `goog.module.declareLegacyNamespace` 的 `goog.module`。此操作不会将模块 ID 创建为全局可用的 JavaScript 符号。
 
-A `goog.require` (or `goog.module.get`) for a module ID from
-`goog.declareModuleId` will always return the module object (as if it was
-`import *`'d). As a result, the argument to `goog.declareModuleId` should always
-end with a `lowerCamelCaseName`.
+对 `goog.declareModuleId` 声明的模块 ID 调用 `goog.require`（或 `goog.module.get`）总会返回模块对象（如同使用 `import *` 导入）。因此，`goog.declareModuleId` 的参数应始终以 `lowerCamelCaseName` 结尾。
 
-Note: It is an error to call `goog.module.declareLegacyNamespace` in an ES
-module, it can only be called from `goog.module` files. There is no direct way
-to associate a "legacy" namespace with an ES module.
+注意：在 ES 模块中调用 `goog.module.declareLegacyNamespace` 会出错，它只能在 `goog.module` 文件中调用。没有直接的方式将“旧式”命名空间与 ES 模块关联。
 
-`goog.declareModuleId` should only be used to upgrade Closure files to ES
-modules in place, where named exports are used.
+`goog.declareModuleId` 只应用于将 Closure 文件就地升级为采用具名导出的 ES 模块。
 
 <div class='goodcode'></div>
 
@@ -674,77 +578,39 @@ export class Class {};
 
 ### 3.5 `goog.setTestOnly`
 
-In a `goog.module` file the `goog.module` statement and, if present,
-`goog.module.declareLegacyNamespace()` statement may optionally be followed by a
-call to `goog.setTestOnly()`.
+在 `goog.module` 文件中，可以在 `goog.module` 语句和 `goog.module.declareLegacyNamespace()` 语句（如有）之后调用 `goog.setTestOnly()`。
 
-In an ES module the `import` statements may optionally be followed by a call to
-`goog.setTestOnly()`.
+在 ES 模块中，可以在 `import` 语句之后调用 `goog.setTestOnly()`。
 
 <a id="file-goog-require"></a>
 
-### 3.6 `goog.require` and `goog.requireType` statements
+### 3.6 `goog.require` 和 `goog.requireType` 语句
 
-Imports are done with `goog.require` and `goog.requireType` statements. The
-names imported by a `goog.require` statement may be used both in code and in
-type annotations, while those imported by a `goog.requireType` may be used in
-type annotations only.
+使用 `goog.require` 和 `goog.requireType` 语句导入。通过 `goog.require` 语句导入的名称可用于代码和类型注解，通过 `goog.requireType` 导入的名称只能用于类型注解。
 
-The `goog.require` and `goog.requireType` statements form a contiguous block
-with no empty lines. This block follows the `goog.module` declaration separated
-[by a single empty line](#source-file-structure). The entire argument to
-`goog.require` or `goog.requireType` is a namespace defined by a `goog.module`
-in a separate file. `goog.require` and `goog.requireType` statements may not
-appear anywhere else in the file.
+`goog.require` 和 `goog.requireType` 语句组成连续的代码块，中间没有空行。此块紧随 `goog.module` 声明，二者之间[留一个空行](#source-file-structure)。传给 `goog.require` 或 `goog.requireType` 的完整参数是另一文件中用 `goog.module` 定义的命名空间。`goog.require` 和 `goog.requireType` 语句不得出现在文件的任何其他位置。
 
-Each `goog.require` or `goog.requireType` is assigned to a single constant
-alias, or else destructured into several constant aliases. These aliases are the
-only acceptable way to refer to dependencies in type annotations or code. Fully
-qualified namespaces must not be used anywhere, except as an argument to
-`goog.require` or `goog.requireType`.
+每个 `goog.require` 或 `goog.requireType` 的结果要么赋给一个常量别名，要么解构成多个常量别名。在类型注解和代码中，只能通过这些别名引用依赖项。除用作 `goog.require` 或 `goog.requireType` 的参数外，任何地方都不得使用完全限定的命名空间。
 
-**Exception**: Types, variables, and functions declared in externs files have to
-use their fully qualified name in type annotations and code.
+**例外**：在 externs 文件中声明的类型、变量和函数，在类型注解和代码中必须使用完全限定名。
 
-When `goog.require` is assigned to a single constant alias, it must match the
-final dot-separated component of the imported module's namespace.
+将 `goog.require` 的结果赋给单个常量别名时，别名必须与被导入模块命名空间中以点分隔的最后一段相同。
 
-**Exception**: In certain cases, additional components of the namespace can be
-used to form a longer alias. The resulting alias must retain the original
-identifier's casing such that it still correctly identifies its type. Longer
-aliases may be used to disambiguate otherwise identical aliases, or if it
-significantly improves readability. In addition, a longer alias must be used to
-prevent masking native types such as `Element`, `Event`, `Error`, `Map`, and
-`Promise` (for a more complete list, see
-[Standard Built-in Objects](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)
-and [Web APIs](https://developer.mozilla.org/en-US/docs/Web/API) at MDN).
+**例外**：在某些情况下，可以用命名空间中的更多部分组成较长的别名。别名必须保留原标识符的大小写风格，以便仍能正确识别其类型。可以用较长的别名来区分原本相同的别名，或显著改善可读性。此外，为避免遮蔽 `Element`、`Event`、`Error`、`Map`、`Promise` 等原生类型，必须使用较长的别名（更完整的列表见 MDN 的[标准内置对象](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)和 [Web API](https://developer.mozilla.org/en-US/docs/Web/API)）。
 
-When renaming destructured aliases, a space must follow the colon as required in
-[4.6.2 Horizontal whitespace](#formatting-horizontal-whitespace).
+重命名解构得到的别名时，冒号后必须按 [4.6.2 水平空白](#formatting-horizontal-whitespace) 的要求加空格。
 
-A file should not contain both a `goog.require` and a `goog.requireType`
-statement for the same namespace. If the imported name is used both in code and
-in type annotations, it should be imported by a single `goog.require` statement.
+同一文件中不应同时针对同一命名空间使用 `goog.require` 和 `goog.requireType` 语句。如果导入的名称同时用于代码和类型注解，应只用一条 `goog.require` 语句导入。
 
-If a module is imported only for its side effects, the call must be a
-`goog.require` (not a `goog.requireType`) and assignment may be omitted. A
-comment is required to explain why this is needed and suppress a compiler
-warning.
+如果导入模块只为利用其副作用，必须调用 `goog.require`（不能调用 `goog.requireType`），可以省略赋值。必须添加注释说明这样做的原因，并抑制编译器警告。
 
-The lines are sorted according to the following rules: All requires with a name
-on the left hand side come first, sorted alphabetically by those names. Then
-destructuring requires, again sorted by the names on the left hand side.
-Finally, any require calls that are standalone (generally these are for modules
-imported just for their side effects).
+按以下规则对各行排序。先列出左侧为单个名称的所有 require 语句，按这些名称的字母顺序排列。接着是解构式 require，同样按左侧名称排序。最后是独立的 require 调用（通常用于只为副作用而导入的模块）。
 
-> Tip: There’s no need to memorize this order and enforce it manually. You can
-> rely on your IDE to report requires that are not sorted correctly.
+> 提示：无须记住此顺序并手动执行。可以让 IDE 报告排序不正确的 require 语句。
 
-If a long alias or module name would cause a line to exceed the 80-column limit,
-it **must not** be wrapped: require lines are an exception to the 80-column
-limit.
+如果较长的别名或模块名导致某行超过 80 列，**不得**折行。require 所在行不受 80 列限制。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -773,7 +639,7 @@ const {SomeDataStructure: SomeDataStructureProto} = goog.require('proto.identica
 goog.require('my.framework.initialization');
 ```
 
-Discouraged:
+不推荐：
 
 <div class='badcode'></div>
 
@@ -793,7 +659,7 @@ const MyType = goog.requireType('some.package.MyType');
 const SomeClass = goog.require('some.package.Class');
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -828,41 +694,31 @@ function someFunction(param) {
 
 <a id="file-implementation"></a>
 
-### 3.7 The file’s implementation
+### 3.7 文件的实现代码
 
-The actual implementation follows after all dependency information is declared
-(separated by at least one blank line).
+声明完所有依赖信息后，至少留一个空行，再写具体实现。
 
-This may consist of any module-local declarations (constants, variables,
-classes, functions, etc), as well as any exported symbols.
+其中可以包含任何模块内部声明（常量、变量、类、函数等）以及任何导出符号。
 
 <a id="formatting"></a>
 
-## 4 Formatting
+## 4 格式
 
-**Terminology Note**: *block-like construct* refers to the body of a class,
-function, method, or brace-delimited block of code. Note that, by
-[5.2 Array literals](#features-array-literals) and
-[5.3 Object literals](#features-object-literals), any array or object literal
-may optionally be treated as if it were a block-like construct.
+**术语说明**：*类似代码块的结构*指类体、函数体、方法体或用花括号括起的代码块。注意，按 [5.2 数组字面量](#features-array-literals) 和 [5.3 对象字面量](#features-object-literals) 的规定，任何数组或对象字面量都可以视为类似代码块的结构。
 
-> Tip: Use `clang-format`. The JavaScript community has invested effort to make
-> sure clang-format "does the right thing" on JavaScript files. `clang-format`
-> has integration with several popular editors.
+> 提示：使用 `clang-format`。JavaScript 社区投入了大量精力，确保 clang-format 能正确处理 JavaScript 文件。`clang-format` 已与几款常用编辑器集成。
 
 <a id="formatting-braces"></a>
 
-### 4.1 Braces
+### 4.1 花括号
 
 <a id="formatting-braces-all"></a>
 
-#### 4.1.1 Braces are used for all control structures
+#### 4.1.1 所有控制结构都使用花括号
 
-Braces are required for all control structures (i.e. `if`, `else`, `for`, `do`,
-`while`, as well as any others), even if the body contains only a single
-statement. The first statement of a non-empty block must begin on its own line.
+所有控制结构（即 `if`、`else`、`for`、`do`、`while` 等）都要求使用花括号，即使主体只有一条语句。非空块的第一条语句必须另起一行。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -873,10 +729,7 @@ if (someVeryLongCondition())
 for (let i = 0; i < foo.length; i++) bar(foo[i]);
 ```
 
-**Exception**: A simple if statement that can fit entirely on a single line with
-no wrapping (and that doesn’t have an else) may be kept on a single line with no
-braces when it improves readability. This is the only case in which a control
-structure may omit braces and newlines.
+**例外**：没有 else 分支、无需折行即可写在一行内的简单 if 语句，如果能提高可读性，可以省略花括号并写在一行内。这是控制结构可以省略花括号和换行的唯一情况。
 
 <div class='goodcode'></div>
 
@@ -886,21 +739,16 @@ if (shortCondition()) foo();
 
 <a id="formatting-nonempty-blocks"></a>
 
-#### 4.1.2 Nonempty blocks: K&R style
+#### 4.1.2 非空块采用 K&R 风格
 
-Braces follow the Kernighan and Ritchie style
-("[Egyptian brackets](https://blog.codinghorror.com/new-programming-jargon/#3)")
-for *nonempty* blocks and block-like constructs:
+*非空*块和类似代码块的结构的花括号遵循 Kernighan 和 Ritchie 风格（“[埃及式括号](https://blog.codinghorror.com/new-programming-jargon/#3)”）。
 
-*   No line break before the opening brace.
-*   Line break after the opening brace.
-*   Line break before the closing brace.
-*   Line break after the closing brace *if* that brace terminates a statement or
-    the body of a function or class statement, or a class method. Specifically,
-    there is *no* line break after the brace if it is followed by `else`,
-    `catch`, `while`, or a comma, semicolon, or right-parenthesis.
+*   左花括号前不换行。
+*   左花括号后换行。
+*   右花括号前换行。
+*   *如果*右花括号结束一条语句、一个函数或类声明的主体，或一个类方法，则在其后换行。具体来说，若其后紧跟 `else`、`catch`、`while`、逗号、分号或右圆括号，则*不*换行。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -924,14 +772,11 @@ class InnerClass {
 
 <a id="formatting-empty-blocks"></a>
 
-#### 4.1.3 Empty blocks: may be concise
+#### 4.1.3 空块可以简写
 
-An empty block or block-like construct *may* be closed immediately after it is
-opened, with no characters, space, or line break in between (i.e. `{}`),
-**unless** it is a part of a *multi-block statement* (one that directly contains
-multiple blocks: `if`/`else` or `try`/`catch`/`finally`).
+空块或空的类似代码块的结构*可以*在左花括号后立即写右花括号，中间不加任何字符、空格或换行（即 `{}`），**除非**该块属于*多块语句*（直接包含多个块的语句，如 `if`/`else` 或 `try`/`catch`/`finally`）。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -939,7 +784,7 @@ Example:
 function doNothing() {}
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -957,21 +802,15 @@ try {
 
 <a id="formatting-block-indentation"></a>
 
-### 4.2 Block indentation: +2 spaces
+### 4.2 块缩进增加 2 个空格
 
-Each time a new block or block-like construct is opened, the indent increases by
-two spaces. When the block ends, the indent returns to the previous indent
-level. The indent level applies to both code and comments throughout the block.
-(See the example in
-[4.1.2 Nonempty blocks: K&R style](#formatting-nonempty-blocks)).
+每进入一个新的块或类似代码块的结构，缩进就增加两个空格。块结束时，恢复到上一级缩进。块内的代码和注释均遵守这一缩进层级。（参见 [4.1.2 非空块采用 K&R 风格](#formatting-nonempty-blocks) 中的示例。）
 
 <a id="formatting-array-literals"></a>
 
-#### 4.2.1 Array literals: optionally "block-like"
+#### 4.2.1 数组字面量可按代码块排版
 
-Any array literal may optionally be formatted as if it were a “block-like
-construct.” For example, the following are all valid (**not** an exhaustive
-list):
+任何数组字面量都可以按代码块排版。例如，以下写法都有效（**并未**列举全部情况）。
 
 <div class='goodcode'></div>
 
@@ -996,18 +835,13 @@ someMethod(foo, [
 ], bar);
 ```
 
-Other combinations are allowed, particularly when emphasizing semantic groupings
-between elements, but should not be used only to reduce the vertical size of
-larger arrays.
+也允许其他组合，尤其是在需要强调元素之间的语义分组时，但不应仅为了减少大型数组占用的行数而采用这些组合。
 
 <a id="formatting-object-literals"></a>
 
-#### 4.2.2 Object literals: optionally "block-like"
+#### 4.2.2 对象字面量可按代码块排版
 
-Any object literal may optionally be formatted as if it were a “block-like
-construct.” The same examples apply as
-[4.2.1 Array literals: optionally "block-like"](#formatting-array-literals). For
-example, the following are all valid (**not** an exhaustive list):
+任何对象字面量都可以按代码块排版。[4.2.1 数组字面量可按代码块排版](#formatting-array-literals) 中的示例同样适用。例如，以下写法都有效（**并未**列举全部情况）。
 
 <div class='goodcode'></div>
 
@@ -1033,17 +867,11 @@ someMethod(foo, {
 
 <a id="formatting-class-literals"></a>
 
-#### 4.2.3 Class literals
+#### 4.2.3 类字面量
 
-Class literals (whether declarations or expressions) are indented as blocks. Do
-not add semicolons after methods, or after the closing brace of a class
-*declaration* (statements—such as assignments—that contain class *expressions*
-are still terminated with a semicolon). For inheritance, the `extends` keyword
-is sufficient unless the superclass is templatized. Subclasses of templatized
-types must explicitly specify the template type in an `@extends` JSDoc
-annotation, even if it is just passing along the same template name.
+类字面量（无论是声明还是表达式）按块缩进。方法后和类*声明*的右花括号后不加分号（含有类*表达式*的语句，如赋值语句，仍以分号结尾）。继承时，除非父类是模板化类型，否则使用 `extends` 关键字即可。模板化类型的子类必须在 `@extends` JSDoc 注解中显式指定模板类型，即使只是传递同名的模板参数。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1086,13 +914,11 @@ exports.Baz = class extends Bar {
 
 <a id="formatting-function-expressions"></a>
 
-#### 4.2.4 Function expressions
+#### 4.2.4 函数表达式
 
-When declaring an anonymous function in the list of arguments for a function
-call, the body of the function is indented two spaces more than the preceding
-indentation depth.
+在函数调用的实参列表中声明匿名函数时，函数体要比之前的缩进层级多缩进两个空格。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1120,18 +946,15 @@ some.reallyLongFunctionCall(arg1, arg2, arg3)
 
 <a id="formatting-switch-statements"></a>
 
-#### 4.2.5 Switch statements
+#### 4.2.5 switch 语句
 
-As with any other block, the contents of a switch block are indented +2.
+与其他块一样，switch 块中的内容增加 2 个空格的缩进。
 
-After a switch label, a newline appears, and the indentation level is increased
-+2, exactly as if a block were being opened. An explicit block may be used if
-required by lexical scoping. The following switch label returns to the previous
-indentation level, as if a block had been closed.
+switch 标签后换行，缩进增加 2 个空格，如同进入一个新块。词法作用域有要求时，可以显式加块。下一个 switch 标签恢复到上一级缩进，如同结束了一个块。
 
-A blank line is optional between a `break` and the following case.
+`break` 和接下来的 case 之间可以留一个空行。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1152,71 +975,54 @@ switch (animal) {
 
 <a id="formatting-statements"></a>
 
-### 4.3 Statements
+### 4.3 语句
 
 <a id="formatting-one-statement-perline"></a>
 
-#### 4.3.1 One statement per line
+#### 4.3.1 每行一条语句
 
-Each statement is followed by a line-break.
+每条语句之后换行。
 
 <a id="formatting-semicolons-are-required"></a>
 
-#### 4.3.2 Semicolons are required
+#### 4.3.2 必须使用分号
 
-Every statement must be terminated with a semicolon. Relying on automatic
-semicolon insertion is forbidden.
+每条语句必须以分号结尾。禁止依赖自动分号插入机制。
 
 <a id="formatting-column-limit"></a>
 
-### 4.4 Column limit: 80
+### 4.4 每行最多 80 列
 
-JavaScript code has a column limit of 80 characters. Except as noted below, any
-line that would exceed this limit must be line-wrapped, as explained in
-[4.5 Line-wrapping](#formatting-line-wrapping).
+JavaScript 代码每行最多 80 个字符。除下列情况外，超出此限制的行必须按 [4.5 折行](#formatting-line-wrapping) 中的说明折行。
 
-**Exceptions:**
+**例外：**
 
-1.  `goog.module`, `goog.require` and `goog.requireType` statements (see
-    [3.3 `goog.module` statement](#file-goog-module) and
-    [3.6 `goog.require` and `goog.requireType` statements](#file-goog-require)).
-2.  ES module `import` and `export from` statements (see
-    [3.4.1 Imports](#es-module-imports) and
-    [3.4.2.3 export from](#es-module-export-from)).
-3.  Lines where obeying the column limit is not possible or would hinder
-    discoverability. Examples include:
-    *   A long URL which should be clickable in source.
-    *   A shell command intended to be copied-and-pasted.
-    *   A long string literal which may need to be copied or searched for wholly
-        (e.g., a long file path).
+1.  `goog.module`、`goog.require` 和 `goog.requireType` 语句（见 [3.3 `goog.module` 语句](#file-goog-module) 和 [3.6 `goog.require` 和 `goog.requireType` 语句](#file-goog-require)）。
+2.  ES 模块的 `import` 和 `export from` 语句（见 [3.4.1 导入](#es-module-imports) 和 [3.4.2.3 export from](#es-module-export-from)）。
+3.  无法遵守列数限制，或遵守限制会导致内容难以查找的行。例如：
+    *   在源代码中应可直接点击的长网址。
+    *   供复制粘贴的 shell 命令。
+    *   可能需要完整复制或搜索的长字符串字面量（如很长的文件路径）。
 
 <a id="formatting-line-wrapping"></a>
 
-### 4.5 Line-wrapping
+### 4.5 折行
 
-**Terminology Note**: *Line wrapping* is breaking a chunk of code into multiple
-lines to obey column limit, where the chunk could otherwise legally fit in a
-single line.
+**术语说明**：*折行*指将语法上本可写在一行内的一段代码拆成多行，以满足列数限制。
 
-There is no comprehensive, deterministic formula showing *exactly* how to
-line-wrap in every situation. Very often there are several valid ways to
-line-wrap the same piece of code.
+没有一种全面、确定的公式能*精确*说明在各种情形下如何折行。同一段代码往往有好几种合理的折行方式。
 
-Note: While the typical reason for line-wrapping is to avoid overflowing the
-column limit, even code that would in fact fit within the column limit may be
-line-wrapped at the author's discretion.
+注意：折行通常是为了避免超过列数限制，但即使代码能写在列数限制之内，作者也可以自行决定折行。
 
-> Tip: Extracting a method or local variable may solve the problem without the
-> need to line-wrap.
+> 提示：提取方法或局部变量也许就能解决问题，无须折行。
 
 <a id="formatting-where-to-break"></a>
 
-#### 4.5.1 Where to break
+#### 4.5.1 折行位置
 
-The prime directive of line-wrapping is: prefer to break at a **higher syntactic
-level**.
+折行的首要原则是优先在**较高的语法层级**断行。
 
-Preferred:
+推荐：
 
 <div class='goodcode'></div>
 
@@ -1226,7 +1032,7 @@ currentEstimate =
         2.0;
 ```
 
-Discouraged:
+不推荐：
 
 <div class='badcode'></div>
 
@@ -1235,116 +1041,76 @@ currentEstimate = calc(currentEstimate + x *
     currentEstimate) / 2.0;
 ```
 
-In the preceding example, the syntactic levels from highest to lowest are as
-follows: assignment, division, function call, parameters, number constant.
+在上例中，语法层级由高到低依次为赋值、除法、函数调用、参数、数字常量。
 
-Operators are wrapped as follows:
+在运算符处折行时遵守以下规则。
 
-1.  When a line is broken at an operator the break comes after the symbol. (Note
-    that this is not the same practice used in Google style for Java.)
-    1.  This does not apply to the "dot" (`.`), which is not actually an
-        operator.
-2.  A method or constructor name stays attached to the open parenthesis (`(`)
-    that follows it.
-3.  A comma (`,`) stays attached to the token that precedes it.
-4.  A line break is never added between a return and the return value as this
-    would change the meaning of the code.
-5.  JSDoc annotations with type names break after "{". This is necessary as
-    annotations with optional types (@const, @private, @param, etc) do not scan
-    the next line.
+1.  在运算符处折行时，在符号之后断行。（注意，这与 Google Java 风格的做法不同。）
+    1.  此规则不适用于点号（`.`），因为它实际上并非运算符。
+2.  方法名或构造函数名与紧随其后的左圆括号（`(`）保持在一起。
+3.  逗号（`,`）与前面的词法单元保持在一起。
+4.  绝不能在 return 和返回值之间换行，否则会改变代码的含义。
+5.  含类型名的 JSDoc 注解在“{”后断行。这是必要的，因为类型可选的注解（@const、@private、@param 等）不会扫描下一行。
 
-> Note: The primary goal for line wrapping is to have clear code, not
-> necessarily code that fits in the smallest number of lines.
+> 注意：折行的首要目标是让代码清晰易懂，无须追求行数最少。
 
 <a id="formatting-indent"></a>
 
-#### 4.5.2 Indent continuation lines at least +4 spaces
+#### 4.5.2 续行至少多缩进 4 个空格
 
-When line-wrapping, each line after the first (each *continuation line*) is
-indented at least +4 from the original line, unless it falls under the rules of
-block indentation.
+折行时，除非适用块缩进规则，否则首行之后的每一行（即*续行*）都要比原行至少多缩进 4 个空格。
 
-When there are multiple continuation lines, indentation may be varied beyond +4
-as appropriate. In general, continuation lines at a deeper syntactic level are
-indented by larger multiples of 4, and two lines use the same indentation level
-if and only if they begin with syntactically parallel elements.
+有多个续行时，可以酌情增加超过 4 个空格的缩进。一般来说，语法层级越深的续行，缩进越大，且为 4 的倍数。当且仅当两行开头的元素在语法上并列时，两行才使用相同的缩进层级。
 
-[4.6.3 Horizontal alignment: discouraged](#formatting-horizontal-alignment)
-addresses the discouraged practice of using a variable number of spaces to align
-certain tokens with previous lines.
+[4.6.3 不推荐水平对齐](#formatting-horizontal-alignment) 讨论了用数量不等的空格将某些词法单元与前面各行对齐的做法。我们不推荐这样做。
 
 <a id="formatting-whitespace"></a>
 
-### 4.6 Whitespace
+### 4.6 空白
 
 <a id="formatting-vertical-whitespace"></a>
 
-#### 4.6.1 Vertical whitespace
+#### 4.6.1 垂直空白
 
-A single blank line appears:
+以下位置留一个空行。
 
-1.  Between consecutive methods in a class or object literal
-    1.  Exception: A blank line between two consecutive properties definitions
-        in an object literal (with no other code between them) is optional. Such
-        blank lines are used as needed to create *logical groupings* of fields.
-2.  Within method bodies, sparingly to create *logical groupings* of statements.
-    Blank lines at the start or end of a function body are not allowed.
-3.  *Optionally* before the first or after the last method in a class or object
-    literal (neither encouraged nor discouraged).
-4.  As required by other sections of this document (e.g.
-    [3.6 `goog.require` and `goog.requireType` statements](#file-goog-require)).
+1.  类或对象字面量中相邻的方法之间。
+    1.  例外：对象字面量中连续两个属性定义之间（中间没有其他代码）可以留空行。按需使用这种空行对字段进行*逻辑分组*。
+2.  在方法体内适当留出少量空行，对语句进行*逻辑分组*。函数体开头和结尾不得留空行。
+3.  类或对象字面量的第一个方法之前或最后一个方法之后*可以*留空行（既不鼓励也不反对）。
+4.  本文其他章节要求留空行的位置（如 [3.6 `goog.require` 和 `goog.requireType` 语句](#file-goog-require)）。
 
-*Multiple* consecutive blank lines are permitted, but never required (nor
-encouraged).
+允许连续出现*多个*空行，但从不要求，也不鼓励。
 
 <a id="formatting-horizontal-whitespace"></a>
 
-#### 4.6.2 Horizontal whitespace
+#### 4.6.2 水平空白
 
-Use of horizontal whitespace depends on location, and falls into three broad
-categories: *leading* (at the start of a line), *trailing* (at the end of a
-line), and *internal*. Leading whitespace (i.e., indentation) is addressed
-elsewhere. Trailing whitespace is forbidden.
+水平空白的用法取决于所在位置，大致分为*行首*、*行尾*和*行内*三类。行首空白（即缩进）见其他章节。禁止使用行尾空白。
 
-Beyond where required by the language or other style rules, and apart from
-literals, comments, and JSDoc, a single internal ASCII space also appears in the
-following places **only**.
+除语言或其他风格规则要求的情况外，在字面量、注释和 JSDoc 之外，**仅**在下列行内位置再加一个 ASCII 空格。
 
-1.  Separating any reserved word (such as `if`, `for`, or `catch`) except for
-    `function` and `super`, from an open parenthesis (`(`) that follows it on
-    that line.
-2.  Separating any reserved word (such as `else` or `catch`) from a closing
-    curly brace (`}`) that precedes it on that line.
-3.  Before any open curly brace (`{`), with two exceptions:
-    1.  Before an object literal that is the first argument of a function or the
-        first element in an array literal (e.g. `foo({a: [{c: d}]})`).
-    2.  In a template expansion, as it is forbidden by the language (e.g. valid:
-        `` `ab${1 + 2}cd` ``, invalid: `` `xy$ {3}z` ``).
-4.  On both sides of any binary or ternary operator.
-5.  After a comma (`,`) or semicolon (`;`). Note that spaces are *never* allowed
-    before these characters.
-6.  After the colon (`:`) in an object literal.
-7.  On both sides of the double slash (`//`) that begins an end-of-line comment.
-    Here, multiple spaces are allowed, but not required.
-8.  After an open-block comment character and on both sides of close characters
-    (e.g. for short-form type declarations, casts, and parameter name comments:
-    `this.foo = /** @type {number} */ (bar)`; or `function(/** string */ foo)
-    {`; or `baz(/* buzz= */ true)`).
+1.  在 `function` 和 `super` 以外的任何保留字（如 `if`、`for` 或 `catch`）与同一行紧随的左圆括号（`(`）之间。
+2.  在任何保留字（如 `else` 或 `catch`）与同一行前面的右花括号（`}`）之间。
+3.  任何左花括号（`{`）之前，以下两种情况除外。
+    1.  对象字面量作为函数的第一个实参或数组字面量的第一个元素时，在其前面不加空格（如 `foo({a: [{c: d}]})`）。
+    2.  模板展开中，语言本身禁止在这里加空格（例如 `` `ab${1 + 2}cd` `` 有效，`` `xy$ {3}z` `` 无效）。
+4.  任何二元或三元运算符的两侧。
+5.  逗号（`,`）或分号（`;`）之后。注意，这些字符前*绝不*允许有空格。
+6.  对象字面量中的冒号（`:`）之后。
+7.  引出行尾注释的双斜线（`//`）两侧。这里允许使用多个空格，但没有硬性要求。
+8.  块注释的起始符之后，以及结束符的两侧（例如简写的类型声明、类型转换和参数名注释中的 `this.foo = /** @type {number} */ (bar)`、`function(/** string */ foo)
+    {` 或 `baz(/* buzz= */ true)`）。
 
 <a id="formatting-horizontal-alignment"></a>
 
-#### 4.6.3 Horizontal alignment: discouraged
+#### 4.6.3 不推荐水平对齐
 
-**Terminology Note**: *Horizontal alignment* is the practice of adding a
-variable number of additional spaces in your code with the goal of making
-certain tokens appear directly below certain other tokens on previous lines.
+**术语说明**：*水平对齐*指在代码中额外添加数量不等的空格，使某些词法单元恰好出现在前面某行特定词法单元的正下方。
 
-This practice is permitted, but it is **generally discouraged** by Google Style.
-It is not even required to *maintain* horizontal alignment in places where it
-was already used.
+Google 风格允许这种做法，但**通常不推荐**。即使原有代码已经水平对齐，也无须继续*保持*对齐。
 
-Here is an example without alignment, followed by one with alignment. Both are
-allowed, but the latter is discouraged:
+下面先是不对齐的例子，随后是对齐的例子。两者都允许，但不推荐后者。
 
 <div class='goodcode'></div>
 
@@ -1360,25 +1126,13 @@ allowed, but the latter is discouraged:
 };
 ```
 
-> Tip: Alignment can aid readability, but it creates problems for future
-> maintenance. Consider a future change that needs to touch just one line. This
-> change may leave the formerly-pleasing formatting mangled, and that is
-> allowed. More often it prompts the coder (perhaps you) to adjust whitespace on
-> nearby lines as well, possibly triggering a cascading series of reformattings.
-> That one-line change now has a "blast radius." This can at worst result in
-> pointless busywork, but at best it still corrupts version history information,
-> slows down reviewers and exacerbates merge conflicts.
+> 提示：对齐有助于阅读，却会给日后的维护带来麻烦。设想以后只需改动一行。改动可能破坏原本美观的格式，这是允许的。但更常见的是，开发者（也许就是你）会顺手调整邻近几行的空白，进而引起一连串重新排版。原本一行的改动就有了“波及范围”。最坏的情况是带来毫无意义的忙碌，即使在最好的情况下，也会干扰版本历史、拖慢代码审查并加剧合并冲突。
 
 <a id="formatting-function-arguments"></a>
 
-#### 4.6.4 Function arguments
+#### 4.6.4 函数实参
 
-Prefer to put all function arguments on the same line as the function name. If
-doing so would exceed the 80-column limit, the arguments must be line-wrapped in
-a readable way. To save space, you may wrap as close to 80 as possible, or put
-each argument on its own line to enhance readability. Indentation should be four
-spaces. Aligning to the parenthesis is allowed, but discouraged. Below are the
-most common patterns for argument wrapping:
+优先把函数的所有实参和函数名写在同一行。如果这样会超过 80 列，必须以易读的方式折行。为节省空间，可以尽可能接近 80 列再折行，也可以让每个实参独占一行以提高可读性。应缩进 4 个空格。允许与圆括号对齐，但不推荐。以下是最常见的实参折行方式。
 
 <div class='goodcode'></div>
 
@@ -1410,41 +1164,29 @@ doSomething(
 }
 ```
 
-The
-[rectangle rule](https://github.com/google/google-java-format/wiki/The-Rectangle-Rule)
-asks that each part of a wrapped expression fit in its own bounding rectangle,
-which contains all of that part's text and none of any other part's.
+[矩形规则](https://github.com/google/google-java-format/wiki/The-Rectangle-Rule)要求折行表达式的每一部分都能放入各自的外接矩形中，该矩形包含这一部分的全部文字，且不含其他任何部分的文字。
 
 <a id="formatting-grouping-parentheses"></a>
 
-### 4.7 Grouping parentheses: recommended
+### 4.7 推荐用圆括号分组
 
-Optional grouping parentheses are omitted only when the author and reviewer
-agree that there is no reasonable chance that the code will be misinterpreted
-without them, nor would they have made the code easier to read. It is *not*
-reasonable to assume that every reader has the entire operator precedence table
-memorized.
+只有作者与审查者一致认为省略圆括号后代码几乎不可能引起合理的误解，且添加圆括号也不会使代码更易读时，才能省略可选的分组圆括号。假设每位读者都背熟了整张运算符优先级表是*不*合理的。
 
-Do not use unnecessary parentheses around the entire expression following
-`delete`, `typeof`, `void`, `return`, `throw`, `case`, `in`, `of`, or `yield`.
+不要在 `delete`、`typeof`、`void`、`return`、`throw`、`case`、`in`、`of` 或 `yield` 后面的整个表达式外加不必要的圆括号。
 
-Parentheses are required for type casts: `/** @type {!Foo} */ (foo)`.
+类型转换必须使用圆括号，如 `/** @type {!Foo} */ (foo)`。
 
 <a id="formatting-comments"></a>
 
-### 4.8 Comments
+### 4.8 注释
 
-This section addresses *implementation comments*. JSDoc is addressed separately
-in [7 JSDoc](#jsdoc).
+本节讨论*实现注释*。JSDoc 在 [7 JSDoc](#jsdoc) 中单独说明。
 
 <a id="formatting-block-comment-style"></a>
 
-#### 4.8.1 Block comment style
+#### 4.8.1 块注释风格
 
-Block comments are indented at the same level as the surrounding code. They may
-be in `/* … */` or `//`-style. For multi-line `/* … */` comments, subsequent
-lines must start with `*` aligned with the `*` on the previous line, to make
-comments obvious with no extra context.
+块注释的缩进与周围代码一致，可以采用 `/* … */` 或 `//` 风格。多行 `/* … */` 注释的后续各行必须以 `*` 开头，并与上一行的 `*` 对齐，以便读者无须额外上下文就能看出这是注释。
 
 <div class='goodcode'></div>
 
@@ -1460,17 +1202,15 @@ comments obvious with no extra context.
 /* This is fine, too. */
 ```
 
-Comments are not enclosed in boxes drawn with asterisks or other characters.
+不要用星号或其他字符画框围住注释。
 
-Do not use JSDoc (`/** … */`) for implementation comments.
+不要将 JSDoc（`/** … */`）用于实现注释。
 
 <a id="formatting-param-name-comments"></a>
 
-#### 4.8.2 Parameter Name Comments
+#### 4.8.2 参数名注释
 
-“Parameter name” comments should be used whenever the value and method name do
-not sufficiently convey the meaning, and refactoring the method to be clearer is
-infeasible. Their preferred format is before the value with "=":
+当实参值和方法名不足以表达含义，又无法通过重构使方法更清晰时，应使用“参数名”注释。推荐将注释放在值前面并带上“=”。
 
 <div class='goodcode'></div>
 
@@ -1478,8 +1218,7 @@ infeasible. Their preferred format is before the value with "=":
 someFunction(obviousParam, /* shouldRender= */ true, /* name= */ 'hello');
 ```
 
-For consistency with surrounding code you may put them after the value without
-"=":
+为与周围代码保持一致，也可以将注释放在值后面，省略“=”。
 
 <div class='goodcode'></div>
 
@@ -1489,51 +1228,41 @@ someFunction(obviousParam, true /* shouldRender */, 'hello' /* name */);
 
 <a id="language-features"></a>
 
-## 5 Language features
+## 5 语言特性
 
-JavaScript includes many dubious (and even dangerous) features. This section
-delineates which features may or may not be used, and any additional constraints
-on their use.
+JavaScript 包含许多值得商榷甚至危险的特性。本节明确哪些特性可以使用、哪些不得使用，以及使用时的附加限制。
 
-Language features which are not discussed in this style guide may be used with
-no recommendations of their usage.
+本指南未讨论的语言特性均可使用，本指南对其用法不作建议。
 
 <a id="features-local-variable-declarations"></a>
 
-### 5.1 Local variable declarations
+### 5.1 局部变量声明
 
 <a id="features-use-const-and-let"></a>
 
-#### 5.1.1 Use `const` and `let`
+#### 5.1.1 使用 `const` 和 `let`
 
-Declare all local variables with either `const` or `let`. Use `const` by
-default, unless a variable needs to be reassigned. The `var` keyword must not be
-used.
+所有局部变量都用 `const` 或 `let` 声明。除非需要重新赋值，否则默认使用 `const`。不得使用 `var` 关键字。
 
 <a id="features-one-variable-per-declaration"></a>
 
-#### 5.1.2 One variable per declaration
+#### 5.1.2 每次声明一个变量
 
-Every local variable declaration declares only one variable: declarations such
-as `let a = 1, b = 2;` are not used.
+每条局部变量声明只声明一个变量，不使用 `let a = 1, b = 2;` 这样的声明。
 
 <a id="features-declared-when-needed"></a>
 
-#### 5.1.3 Declared when needed, initialized as soon as possible
+#### 5.1.3 按需声明，尽早初始化
 
-Local variables are **not** habitually declared at the start of their containing
-block or block-like construct. Instead, local variables are declared close to
-the point they are first used (within reason), to minimize their scope, and
-initialized as soon as possible.
+**不要**习惯性地在块或类似代码块的结构开头声明局部变量。应在合理范围内尽量靠近首次使用的位置声明，以缩小作用域，并尽早初始化。
 
 <a id="features-declare-types-as-needed"></a>
 
-#### 5.1.4 Declare types as needed
+#### 5.1.4 按需声明类型
 
-JSDoc type annotations may be added either on the line above the declaration, or
-else inline before the variable name if no other JSDoc is present.
+JSDoc 类型注解可以放在声明的上一行。如果没有其他 JSDoc，也可以直接写在同一行的变量名之前。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1547,8 +1276,7 @@ const /** !Array<number> */ data = [];
 const data = [];
 ```
 
-Mixing inline and JSDoc styles is not allowed: the compiler will only process
-the first JsDoc and the inline annotations will be lost.
+不允许混用行内风格和 JSDoc 风格。编译器只处理第一个 JSDoc，行内注解会丢失。
 
 <div class='badcode'></div>
 
@@ -1557,12 +1285,7 @@ the first JsDoc and the inline annotations will be lost.
 const /** !Array<number> */ data = [];
 ```
 
-There are many cases where the compiler can infer a templatized type but not
-its parameters. This is particularly the case when the initializing literal or
-constructor call does not include any values of the template parameter type
-(e.g., empty arrays, objects, `Map`s, or `Set`s), or if the variable is modified
-in a closure. Local variable type annotations are particularly helpful in these
-cases since otherwise the compiler will infer the template parameter as unknown.
+许多情况下，编译器能推断出模板化类型，却无法推断出模板参数。尤其是当用于初始化的字面量或构造函数调用不含任何模板参数类型的值（如空数组、空对象、空 `Map` 或空 `Set`），或变量在闭包中被修改时。在这些情况下，局部变量类型注解特别有用，否则编译器会将模板参数推断为未知类型。
 
 <div class='goodcode'></div>
 
@@ -1587,16 +1310,15 @@ const wordCounts = new Map();
 
 <a id="features-array-literals"></a>
 
-### 5.2 Array literals
+### 5.2 数组字面量
 
 <a id="features-arrays-trailing-comma"></a>
 
-#### 5.2.1 Use trailing commas
+#### 5.2.1 使用尾随逗号
 
-Include a trailing comma whenever there is a line break between the final
-element and the closing bracket.
+最后一个元素和右方括号之间只要有换行，就加上尾随逗号。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1609,12 +1331,11 @@ const values = [
 
 <a id="features-arrays-ctor"></a>
 
-#### 5.2.2 Do not use the variadic `Array` constructor
+#### 5.2.2 不要使用可变参数 `Array` 构造函数
 
-The constructor is error-prone if arguments are added or removed. Use a literal
-instead.
+增减实参时，这种构造函数容易导致错误。请改用字面量。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1625,12 +1346,9 @@ const a3 = new Array(x1);
 const a4 = new Array();
 ```
 
-This works as expected except for the third case: if `x1` is a whole number then
-`a3` is an array of size `x1` where all elements are `undefined`. If `x1` is any
-other number, then an exception will be thrown, and if it is anything else then
-it will be a single-element array.
+除第三种情况外，以上写法都符合预期。如果 `x1` 是非负整数，`a3` 就是长度为 `x1` 且所有元素均为 `undefined` 的数组。如果 `x1` 是其他数字，就会抛出异常。如果是其他类型的值，则会得到单元素数组。
 
-Instead, write
+应改写为
 
 <div class='goodcode'></div>
 
@@ -1641,24 +1359,19 @@ const a3 = [x1];
 const a4 = [];
 ```
 
-Explicitly allocating an array of a given length using `new Array(length)` is
-allowed when appropriate.
+适当时，允许用 `new Array(length)` 显式分配指定长度的数组。
 
 <a id="features-arrays-non-numeric-properties"></a>
 
-#### 5.2.3 Non-numeric properties
+#### 5.2.3 非数字属性
 
-Do not define or use non-numeric properties on an array (other than `length`).
-Use a `Map` (or `Object`) instead.
+不要在数组上定义或使用非数字属性（`length` 除外）。请改用 `Map`（或 `Object`）。
 
 <a id="features-arrays-destructuring"></a>
 
-#### 5.2.4 Destructuring
+#### 5.2.4 解构
 
-Array literals may be used on the left-hand side of an assignment to perform
-destructuring (such as when unpacking multiple values from a single array or
-iterable). A final "rest" element may be included (with no space between the
-`...` and the variable name). Elements should be omitted if they are unused.
+可以在赋值左侧使用数组字面量进行解构（例如，从单个数组或可迭代对象中解包多个值）。末尾可以包含一个“剩余”元素（`...` 与变量名之间没有空格）。未使用的元素应省略。
 
 <div class='goodcode'></div>
 
@@ -1667,10 +1380,7 @@ const [a, b, c, ...rest] = generateResults();
 let [, b,, d] = someArray;
 ```
 
-Destructuring may also be used for function parameters (note that a parameter
-name is required but ignored). Always specify `[]` as the default value if a
-destructured array parameter is optional, and provide default values on the left
-hand side:
+函数参数也可以使用解构（注意，参数名必填，但会被忽略）。如果解构的数组参数可选，务必指定 `[]` 为默认值，并在左侧为元素提供默认值。
 
 <div class='goodcode'></div>
 
@@ -1679,7 +1389,7 @@ hand side:
 function optionalDestructuring([a = 4, b = 2] = []) { … };
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1687,9 +1397,7 @@ Disallowed:
 function badDestructuring([a, b] = [4, 2]) { … };
 ```
 
-For (un)packing multiple values into a function’s parameter or return, prefer
-object destructuring to array destructuring when possible, as it allows naming
-the individual elements and specifying a different type for each.
+在函数参数或返回值中打包或解包多个值时，尽可能优先使用对象解构，少用数组解构。这样可以为各个元素命名，并分别指定不同的类型。
 
 <div class='goodcode'></div>
 
@@ -1713,14 +1421,11 @@ const [name, age] = getUser();
 
 <a id="features-arrays-spread-operator"></a>
 
-#### 5.2.5 Spread operator
+#### 5.2.5 展开运算符
 
-Array literals may include the spread operator (`...`) to flatten elements out
-of one or more other iterables. The spread operator should be used instead of
-more awkward constructs with `Array.prototype`. There is no space after the
-`...`.
+数组字面量中可以使用展开运算符（`...`），将一个或多个其他可迭代对象中的元素展开。应使用展开运算符代替较为繁琐的 `Array.prototype` 写法。`...` 后不加空格。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1731,32 +1436,27 @@ Example:
 
 <a id="features-object-literals"></a>
 
-### 5.3 Object literals
+### 5.3 对象字面量
 
 <a id="features-objects-use-trailing-comma"></a>
 
-#### 5.3.1 Use trailing commas
+#### 5.3.1 使用尾随逗号
 
-Include a trailing comma whenever there is a line break between the final
-property and the closing brace.
+最后一个属性和右花括号之间只要有换行，就加上尾随逗号。
 
 <a id="features-objects-ctor"></a>
 
-#### 5.3.2 Do not use the `Object` constructor
+#### 5.3.2 不要使用 `Object` 构造函数
 
-While `Object` does not have the same problems as `Array`, it is still
-disallowed for consistency. Use an object literal (`{}` or `{a: 0, b: 1, c: 2}`)
-instead.
+虽然 `Object` 没有 `Array` 的那些问题，但为保持一致也禁止使用。请改用对象字面量（`{}` 或 `{a: 0, b: 1, c: 2}`）。
 
 <a id="features-objects-mixing-keys"></a>
 
-#### 5.3.3 Do not mix quoted and unquoted keys
+#### 5.3.3 不要混用带引号和不带引号的键
 
-Object literals may represent either *structs* (with unquoted keys and/or
-symbols) or *dicts* (with quoted and/or computed keys). Do not mix these key
-types in a single object literal.
+对象字面量既可以表示*结构体*（使用不带引号的键或符号，或二者兼用），也可以表示*字典*（使用带引号的键或计算键，或二者兼用）。同一对象字面量中不要混用这两类键。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1767,11 +1467,9 @@ Disallowed:
 }
 ```
 
-This also extends to passing the property name to functions, like
-`hasOwnProperty`. In particular, doing so will break in compiled code because
-the compiler cannot rename/obfuscate the string literal.
+这一规则也适用于将属性名传给 `hasOwnProperty` 这样的函数。尤其要注意，这样做会使编译后的代码出错，因为编译器无法重命名或混淆字符串字面量。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1787,7 +1485,7 @@ if (o.hasOwnProperty('maxWidth')) {
 
 <!-- {% endraw %} -->
 
-This is best implemented as:
+最好这样实现：
 
 <div class='goodcode'></div>
 
@@ -1805,24 +1503,18 @@ if (o.maxWidth != null) {
 
 <a id="features-objects-computed-property-names"></a>
 
-#### 5.3.4 Computed property names
+#### 5.3.4 计算属性名
 
-Computed property names (e.g., `{['key' + foo()]: 42}`) are allowed, and are
-considered dict-style (quoted) keys (i.e., must not be mixed with non-quoted
-keys) unless the computed property is a
-[symbol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
-(e.g., `[Symbol.iterator]`). Enum values may also be used for computed keys, but
-should not be mixed with non-enum keys in the same literal.
+允许使用计算属性名（如 `{['key' + foo()]: 42}`）。除非计算出的属性是[符号](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)（如 `[Symbol.iterator]`），否则视为字典式（带引号的）键，即不得与不带引号的键混用。枚举值也可用作计算键，但不应在同一个字面量中与非枚举键混用。
 
 <a id="features-objects-method-shorthand"></a>
 
-#### 5.3.5 Method shorthand
+#### 5.3.5 方法简写
 
-Methods can be defined on object literals using the method shorthand (`{method()
-{… }}`) in place of a colon immediately followed by a `function` or arrow
-function literal.
+在对象字面量上定义方法时，可以使用方法简写（`{method()
+{… }}`），代替冒号后紧跟 `function` 或箭头函数字面量的写法。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1835,11 +1527,9 @@ return {
 };
 ```
 
-Note that `this` in a method shorthand or `function` refers to the object
-literal itself whereas `this` in an arrow function refers to the scope outside
-the object literal.
+注意，方法简写或 `function` 中的 `this` 指向对象字面量本身，箭头函数中的 `this` 则指向对象字面量外部的作用域。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1857,11 +1547,11 @@ class {
 
 <a id="features-objects-shorthand-properties"></a>
 
-#### 5.3.6 Shorthand properties
+#### 5.3.6 属性简写
 
-Shorthand properties are allowed on object literals.
+对象字面量允许使用属性简写。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1878,21 +1568,14 @@ assertEquals(3, obj.method());
 
 <a id="features-objects-destructuring"></a>
 
-#### 5.3.7 Destructuring
+#### 5.3.7 解构
 
-Object destructuring patterns may be used on the left-hand side of an assignment
-to perform destructuring and unpack multiple values from a single object.
+可以在赋值左侧使用对象解构模式，从单个对象中解包多个值。
 
-Destructured objects may also be used as function parameters, but should be kept
-as simple as possible: a single level of unquoted shorthand properties. Deeper
-levels of nesting and computed properties may not be used in parameter
-destructuring. Specify any default values in the left-hand-side of the
-destructured parameter (`{str = 'some default'} = {}`, rather than `{str} =
-{str: 'some default'}`), and if a destructured object is itself optional, it
-must default to `{}`. The JSDoc for the destructured parameter may be given any
-name (the name is unused but is required by the compiler).
+函数参数也可以使用对象解构，但应尽量简单，只使用单层、不带引号的简写属性。参数解构中不得使用更深层的嵌套或计算属性。默认值应写在解构参数左侧（用 `{str = 'some default'} = {}`，不用 `{str} =
+{str: 'some default'}`）。如果被解构的对象本身可选，必须默认设为 `{}`。解构参数的 JSDoc 中可以使用任意名称（编译器要求提供名称，但不会使用它）。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -1910,7 +1593,7 @@ function destructured(ordinary, {num, str = 'some default'} = {}) {}
 
 <!-- {% endraw %} -->
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -1929,21 +1612,15 @@ function nontrivialDefault({a, b} = {a: 2, b: 4}) {};
 
 <!-- {% endraw %} -->
 
-Destructuring may also be used for `goog.require` statements, and in this case
-must not be wrapped: the entire statement occupies one line, regardless of how
-long it is (see
-[3.6 `goog.require` and `goog.requireType` statements](#file-goog-require)).
+`goog.require` 语句也可以使用解构，此时不得折行。无论多长，整个语句都必须写在一行内（见 [3.6 `goog.require` 和 `goog.requireType` 语句](#file-goog-require)）。
 
 <a id="features-objects-enums"></a>
 
-#### 5.3.8 Enums
+#### 5.3.8 枚举
 
-Enumerations are defined by adding the `@enum` annotation to an object literal.
-Enums must be module-local or assigned directly on `exports`, not nested under a
-type or object.
+在对象字面量上添加 `@enum` 注解来定义枚举。枚举必须是模块内部的，或直接赋给 `exports` 上的属性，不得嵌套在类型或对象下。
 
-Additional properties may not be added to an enum after it is defined. Enums
-must be constant. All enum values must be either a string literal or a number.
+枚举定义后不得再添加属性。枚举必须是常量。所有枚举值必须是字符串字面量或数字。
 
 <div class='goodcode'></div>
 
@@ -1969,9 +1646,7 @@ const Value = {
 };
 ```
 
-For string enums, all values must be statically initialized and not computed
-using arithmetic operators, template literal substitution, function calls or
-even a variable reference.
+对于字符串枚举，所有值都必须静态初始化，不能通过算术运算符、模板字面量替换、函数调用乃至变量引用计算得到。
 
 <div class='badcode'></div>
 
@@ -1991,36 +1666,26 @@ const TemperatureInFahrenheit = {
 };
 ```
 
-Note: Although TypeScript supports a few more patterns for enum values (e.g `A:
-'a'+'b'`, etc), the restriction of only allowing string literals and numbers for
-enum values is to aid migration to TypeScript. For complex values consider using
-a const object without `@enum`.
+注意：虽然 TypeScript 支持更多形式的枚举值（如 `A:
+'a'+'b'` 等），但将枚举值限制为字符串字面量和数字有助于迁移到 TypeScript。对于复杂值，可考虑使用不带 `@enum` 的 const 对象。
 
 <a id="features-classes"></a>
 
-### 5.4 Classes
+### 5.4 类
 
 <a id="features-classes-constructors"></a>
 
-#### 5.4.1 Constructors
+#### 5.4.1 构造函数
 
-Constructors are optional. Subclass constructors must call `super()` before
-setting any fields or otherwise accessing `this`. Interfaces should declare
-non-method properties in the constructor.
+构造函数可选。子类的构造函数必须先调用 `super()`，才能设置字段或以其他方式访问 `this`。接口应在构造函数中声明非方法属性。
 
 <a id="features-classes-fields"></a>
 
-#### 5.4.2 Fields
+#### 5.4.2 字段
 
-Define all of a concrete object’s fields (i.e. all properties other than
-methods) in the constructor. Annotate fields that are never reassigned with
-`@const` (these need not be deeply immutable). Annotate non-public fields with
-the proper visibility annotation (`@private`, `@protected`, `@package`).
-`@private` fields' names may optionally end with an underscore. Fields must not
-be defined within a nested scope in the constructor nor on a concrete class's
-`prototype`.
+在构造函数中定义具体对象的所有字段（即方法以外的所有属性）。从不重新赋值的字段用 `@const` 标注（无须深度不可变）。非公开字段用相应的可见性注解（`@private`、`@protected`、`@package`）标注。`@private` 字段的名称可以以下划线结尾。不得在构造函数的嵌套作用域或具体类的 `prototype` 上定义字段。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2036,43 +1701,25 @@ class Foo {
 }
 ```
 
-> Tip: Properties should never be added to or removed from an instance after the
-> constructor is finished, since it significantly hinders VMs’ ability to
-> optimize. If necessary, fields that are initialized later should be explicitly
-> set to `undefined` in the constructor to prevent later shape changes. Adding
-> `@struct` to an object will check that undeclared properties are not
-> added/accessed. Classes have this added by default.
+> 提示：构造函数执行完毕后，切勿给实例添加或删除属性，这会严重妨碍虚拟机优化。必要时，应在构造函数中将稍后才初始化的字段显式设为 `undefined`，避免后续改变对象形状。给对象添加 `@struct` 可检查是否添加或访问了未声明的属性。类默认带有这一注解。
 
 <a id="features-classes-computed-properties"></a>
 
-#### 5.4.3 Computed properties
+#### 5.4.3 计算属性
 
-Computed properties may only be used in classes when the property is a symbol.
-Dict-style properties (that is, quoted or computed non-symbol keys, as defined
-in [5.3.3 Do not mix quoted and unquoted keys](#features-objects-mixing-keys))
-are not allowed. A `[Symbol.iterator]` method should be defined for any classes
-that are logically iterable. Beyond this, `Symbol` should be used sparingly.
+类中只有属性为符号时才允许使用计算属性。不允许使用字典式属性（即 [5.3.3 不要混用带引号和不带引号的键](#features-objects-mixing-keys) 中定义的带引号的键或计算得出的非符号键）。凡是逻辑上可迭代的类，都应定义 `[Symbol.iterator]` 方法。除此之外，谨慎使用 `Symbol`。
 
-> Tip: be careful of using any other built-in symbols (e.g.,
-> `Symbol.isConcatSpreadable`) as they are not polyfilled by the compiler and
-> will therefore not work in older browsers.
+> 提示：使用其他任何内置符号（如 `Symbol.isConcatSpreadable`）时要小心，编译器不会为它们提供兼容实现，因此在旧版浏览器中无法使用。
 
 <a id="features-classes-static-methods"></a>
 
-#### 5.4.4 Static methods
+#### 5.4.4 静态方法
 
-Where it does not interfere with readability, prefer module-local functions over
-private static methods.
+在不影响可读性的前提下，优先使用模块内部函数，少用私有静态方法。
 
-Code should not rely on dynamic dispatch of static methods, because it
-interferes with Closure Compiler optimizations. Static methods should only be
-called on the base class itself. Static methods should not be called on
-variables containing a dynamic instance that may be either the constructor or a
-subclass constructor (and must be defined with `@nocollapse` if this is done),
-and must not be called directly on a subclass that doesn’t define the method
-itself. Do not access `this` in static methods.
+代码不应依赖静态方法的动态分派，因为这会妨碍 Closure Compiler 优化。静态方法只应在基类本身上调用。如果某变量的值在运行时既可能是该构造函数，也可能是子类构造函数，就不应通过它调用静态方法（若这样做，定义方法时必须加上 `@nocollapse`）。不得直接在自身未定义该方法的子类上调用它。静态方法中不要访问 `this`。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2100,25 +1747,16 @@ Class.staticField = 1;
 
 <a id="features-classes-old-style"></a>
 
-#### 5.4.5 Old-style class declarations
+#### 5.4.5 旧式类声明
 
-While ES6 classes are preferred, there are cases where ES6 classes may not be
-feasible. For example:
+虽然优先使用 ES6 类，但在某些情况下，ES6 类可能并不可行。例如：
 
-1.  If there exist or will exist subclasses, including frameworks that create
-    subclasses, that cannot be immediately changed to use ES6 class syntax. If
-    such a class were to use ES6 syntax, all downstream subclasses not using ES6
-    class syntax would need to be modified.
-2.  Frameworks that require a known `this` value before calling the superclass
-    constructor, since constructors with ES6 super classes do not have access to
-    the instance `this` value until the call to `super` returns.
+1.  现在或将来存在无法立即改用 ES6 类语法的子类，包括创建子类的框架。如果这样的基类采用 ES6 语法，所有未使用 ES6 类语法的下游子类都需要修改。
+2.  某些框架要求在调用父类构造函数前就知道 `this` 的值。对于父类为 ES6 类的构造函数，只有 `super` 调用返回后才能访问实例的 `this` 值。
 
-In all other ways the style guide still applies to this code: `let`, `const`,
-default parameters, rest, and arrow functions should all be used when
-appropriate.
+本指南的其他规定仍适用于这类代码。合适时都应使用 `let`、`const`、默认参数、剩余参数和箭头函数。
 
-`goog.defineClass` allows for a class-like definition similar to ES6 class
-syntax:
+`goog.defineClass` 允许采用类似 ES6 类语法的方式定义类。
 
 <div class='goodcode'></div>
 
@@ -2143,8 +1781,7 @@ let C = goog.defineClass(S, {
 });
 ```
 
-Alternatively, while `goog.defineClass` should be preferred for all new code,
-more traditional syntax is also allowed.
+另外，虽然所有新代码都应优先使用 `goog.defineClass`，但也允许使用更传统的语法。
 
 <div class='goodcode'></div>
 
@@ -2169,45 +1806,27 @@ C.prototype.method = function(param) {
 };
 ```
 
-Per-instance properties should be defined in the constructor after the call to
-the super class constructor, if there is a super class. Methods should be
-defined on the prototype of the constructor.
+每个实例独有的属性应在构造函数中定义。如有父类，应先调用父类构造函数。方法应定义在构造函数的原型上。
 
-Defining constructor prototype hierarchies correctly is harder than it first
-appears! For that reason, it is best to use `goog.inherits` from
-[the Closure Library](https://github.com/google/closure-library).
+正确定义构造函数的原型层次结构比看上去更难！因此，最好使用 [Closure 库](https://github.com/google/closure-library)中的 `goog.inherits`。
 
 <a id="features-classes-prototypes"></a>
 
-#### 5.4.6 Do not manipulate `prototype`s directly
+#### 5.4.6 不要直接操作 `prototype`
 
-The `class` keyword allows clearer and more readable class definitions than
-defining `prototype` properties. Ordinary implementation code has no business
-manipulating these objects, though they are still useful for defining classes as
-defined in [5.4.5 Old-style class declarations](#features-classes-old-style).
-Mixins and modifying the prototypes of builtin objects are explicitly forbidden.
+使用 `class` 关键字定义类，比定义 `prototype` 属性更清晰易读。虽然按 [5.4.5 旧式类声明](#features-classes-old-style) 的说明定义类时，这些对象仍有用，但普通实现代码不应操作它们。明确禁止使用混入（mixin）和修改内置对象的原型。
 
-**Exception**: Framework code (such as Polymer, or Angular) may need to use
-`prototype`s, and should not resort to even-worse workarounds to avoid doing so.
+**例外**：框架代码（如 Polymer 或 Angular）可能需要使用 `prototype`，不应为了避开它而采用更糟糕的变通方案。
 
 <a id="features-classes-getters-and-setters"></a>
 
-#### 5.4.7 Getters and Setters
+#### 5.4.7 取值器与设值器
 
-Do not use
-[JavaScript getter and setter properties](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get).
-They are potentially surprising and difficult to reason about, and have limited
-support in the compiler. Provide ordinary methods instead.
+不要使用 [JavaScript 的 getter 和 setter 属性](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get)。其行为可能出乎意料、难以推断，编译器对它们的支持也有限。请改为提供普通方法。
 
-**Exception**: there are situations where defining a getter or setter is
-unavoidable (e.g. data binding frameworks such as Angular and Polymer, or for
-compatibility with external APIs that cannot be adjusted). In these cases only,
-getters and setters may be used *with caution*, provided they are defined with
-the `get` and `set` shorthand method keywords or `Object.defineProperties` (not
-`Object.defineProperty`, which interferes with property renaming). Getters
-**must not** change observable state.
+**例外**：有时无法避免定义 getter 或 setter（如使用 Angular、Polymer 等数据绑定框架，或为兼容无法调整的外部 API）。仅在这些情况下，才可以*谨慎*使用 getter 和 setter，前提是使用方法简写关键字 `get` 和 `set` 或 `Object.defineProperties` 定义（不能用 `Object.defineProperty`，它会妨碍属性重命名）。getter **不得**改变可观察状态。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2219,27 +1838,21 @@ class Foo {
 
 <a id="features-classes-overriding-tostring"></a>
 
-#### 5.4.8 Overriding toString
+#### 5.4.8 重写 toString
 
-The `toString` method may be overridden, but must always succeed and never have
-visible side effects.
+可以重写 `toString` 方法，但该方法必须始终成功执行，且绝不能有可见的副作用。
 
-> Tip: Beware, in particular, of calling other methods from toString, since
-> exceptional conditions could lead to infinite loops.
+> 提示：尤其要小心在 toString 中调用其他方法，异常情况可能导致无限循环。
 
 <a id="features-classes-interfaces"></a>
 
-#### 5.4.9 Interfaces
+#### 5.4.9 接口
 
-Interfaces may be declared with `@interface` or `@record`. Interfaces declared
-with `@record` can be explicitly (i.e. via `@implements`) or implicitly
-implemented by a class or object literal.
+可以用 `@interface` 或 `@record` 声明接口。类或对象字面量可以显式（即通过 `@implements`）或隐式实现用 `@record` 声明的接口。
 
-All methods on an interface must be non-static and method bodies must be empty
-blocks. Fields must be declared as uninitialized members in the class
-constructor.
+接口上的所有方法都必须是非静态方法，方法体必须为空块。字段必须在类构造函数中声明为未初始化的成员。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2264,18 +1877,15 @@ class Frobnicator {
 
 <a id="features-classes-abstract-classes"></a>
 
-#### 5.4.10 Abstract Classes
+#### 5.4.10 抽象类
 
-Use abstract classes when appropriate. Abstract classes and methods must be
-annotated with `@abstract`. Do not use `goog.abstractMethod`. See
-[abstract classes and methods](https://github.com/google/closure-compiler/wiki/@abstract-classes-and-methods).
+在适当时使用抽象类。抽象类和抽象方法必须用 `@abstract` 标注。不要使用 `goog.abstractMethod`。参见[抽象类和抽象方法](https://github.com/google/closure-compiler/wiki/@abstract-classes-and-methods)。
 
 <a id="static-containers"></a>
 
-#### 5.4.11 Do not create static container classes
+#### 5.4.11 不要创建静态容器类
 
-Do not use container classes with only static methods or properties for the sake
-of namespacing.
+不要仅为提供命名空间而使用只包含静态方法或属性的容器类。
 
 <div class='badcode'></div>
 
@@ -2295,7 +1905,7 @@ Container.FOO = 1;
 exports = {Container};
 ```
 
-Instead, export individual constants and functions:
+请分别导出各个常量和函数。
 
 <div class='goodcode'></div>
 
@@ -2311,10 +1921,9 @@ exports.FOO = 1;
 
 <a id="nested-namespaces"></a>
 
-#### 5.4.12 Do not define nested namespaces
+#### 5.4.12 不要定义嵌套命名空间
 
-Do not define a nested type (e.g. class, typedef, enum, interface) on another
-module-local name.
+不要在另一个模块内部名称上定义嵌套类型（如类、typedef、枚举或接口）。
 
 <div class='badcode'></div>
 
@@ -2342,13 +1951,7 @@ exports.Foo = Foo;
 
 <!-- {% endraw %} -->
 
-These values should be top-level exports. Choose clear names for these values
-(e.g. FooConverter for a Converter that could have been nested on Foo). However,
-when the module name is redundant with part of the class name, consider omitting
-the redundancy: `foo.Foo` and `foo.Converter` rather than `foo.Foo` and
-`foo.FooConverter`. Importers can add the prefix when necessary for clarity
-(e.g. `import {Converter as FooConverter} from './foo';`) but cannot easily
-remove the redundancy when importing the entire module as a namespace.
+这些值应作为顶层导出项。选择清晰的名称（例如，本可嵌套在 Foo 上的 Converter 可命名为 FooConverter）。不过，当模块名与类名的一部分重复时，可考虑省去重复部分，例如用 `foo.Foo` 和 `foo.Converter`，避免 `foo.Foo` 和 `foo.FooConverter`。导入方可以在有必要时添加前缀以表明含义（如 `import {Converter as FooConverter} from './foo';`），但将整个模块作为命名空间导入时，很难消除重复。
 
 <div class='goodcode'></div>
 
@@ -2384,17 +1987,15 @@ export = {
 
 <a id="features-functions"></a>
 
-### 5.5 Functions
+### 5.5 函数
 
 <a id="features-functions-top-level-functions"></a>
 
-#### 5.5.1 Top-level functions
+#### 5.5.1 顶层函数
 
-Top-level functions may be defined directly on the `exports` object, or else
-declared locally and optionally exported. See
-[3.3.3 `goog.module` Exports](#file-goog-module-exports) for more on exports.
+顶层函数可以直接在 `exports` 对象上定义，也可以先在本地声明，再按需导出。有关导出的更多信息，参见 [3.3.3 `goog.module` 的导出](#file-goog-module-exports)。
 
-Examples:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2418,45 +2019,25 @@ exports = {processString};
 
 <a id="features-functions-nested-functions"></a>
 
-#### 5.5.2 Nested functions and closures
+#### 5.5.2 嵌套函数与闭包
 
-Functions may contain nested function definitions. If it is useful to give the
-function a name, it should be assigned to a local `const`.
+函数内部可以嵌套函数定义。如果给嵌套函数命名有帮助，应将它赋给局部 `const`。
 
 <a id="features-functions-arrow-functions"></a>
 
-#### 5.5.3 Arrow functions
+#### 5.5.3 箭头函数
 
-Arrow functions provide a concise function syntax and simplify scoping `this`
-for nested functions. Prefer arrow functions over the `function` keyword for
-nested functions (but see
-[5.3.5 Method shorthand](#features-objects-method-shorthand)).
+箭头函数语法简洁，也简化了嵌套函数中 `this` 作用域的处理。嵌套函数优先使用箭头函数，少用 `function` 关键字（但另见 [5.3.5 方法简写](#features-objects-method-shorthand)）。
 
-Prefer arrow functions over other `this` scoping approaches such as
-`f.bind(this)`, `goog.bind(f, this)`, and `const self = this`. Arrow functions
-are particularly useful for calling into callbacks as they permit explicitly
-specifying which parameters to pass to the callback whereas binding will blindly
-pass along all parameters.
+确定 `this` 的作用域时，优先使用箭头函数，少用 `f.bind(this)`、`goog.bind(f, this)`、`const self = this` 等其他方法。箭头函数尤其适合调用回调函数，因为可以显式指定传给回调的参数，而绑定会不加区分地传递所有参数。
 
-The left-hand side of the arrow contains zero or more parameters. Parentheses
-around the parameters are optional if there is only a single non-destructured
-parameter. When parentheses are used, inline parameter types may be specified
-(see [7.8 Method and function comments](#jsdoc-method-and-function-comments)).
+箭头左侧包含零个或多个参数。只有一个非解构参数时，参数外的圆括号可省略。使用圆括号时，可以在行内指定参数类型（见 [7.8 方法和函数注释](#jsdoc-method-and-function-comments)）。
 
-> Tip: Always using parentheses even for single-parameter arrow functions can
-> avoid situations where adding parameters, but forgetting to add parentheses,
-> may result in parseable code which no longer works as intended.
+> 提示：即使单参数箭头函数也始终使用圆括号，可以避免添加参数时忘记加括号，导致代码虽然仍能解析，却不再按预期运行。
 
-The right-hand side of the arrow contains the body of the function. By default
-the body is a block statement (zero or more statements surrounded by curly
-braces). The body may also be an implicitly returned single expression if
-either: the program logic requires returning a value, or the `void` operator
-precedes a single function or method call (using `void` ensures `undefined` is
-returned, prevents leaking values, and communicates intent). The single
-expression form is preferred if it improves readability (e.g., for short or
-simple expressions).
+箭头右侧是函数体。默认使用块语句（用花括号括起的零条或多条语句）。以下两种情况下，函数体也可以是隐式返回的单个表达式。一是程序逻辑要求返回值，二是单次函数或方法调用前有 `void` 运算符（使用 `void` 能确保返回 `undefined`，防止意外暴露值，也能表明意图）。如果单表达式形式更易读（例如表达式简短或简单），则优先使用。
 
-Examples:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2488,7 +2069,7 @@ class CallbackExample {
 }
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2503,15 +2084,13 @@ const moduleLocalFunc = () => anotherFunction();
 
 <a id="features-functions-generators"></a>
 
-#### 5.5.4 Generators
+#### 5.5.4 生成器
 
-Generators enable a number of useful abstractions and may be used as needed.
+生成器支持多种实用的抽象，可按需使用。
 
-When defining generator functions, attach the `*` to the `function` keyword when
-present, and separate it with a space from the name of the function. When using
-delegating yields, attach the `*` to the `yield` keyword.
+定义生成器函数时，若有 `function` 关键字，将 `*` 紧接在其后，并与函数名用一个空格分隔。使用委托式 yield 时，将 `*` 紧接在 `yield` 关键字后。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2536,27 +2115,17 @@ class SomeClass {
 
 <a id="features-functions-parameter-return-types"></a>
 
-#### 5.5.5 Parameter and return types
+#### 5.5.5 参数和返回值类型
 
-Function parameters and return types should usually be documented with JSDoc
-annotations. See
-[7.8 Method and function comments](#jsdoc-method-and-function-comments) for more
-information.
+通常应通过 JSDoc 注解记录函数参数和返回值类型。更多信息见 [7.8 方法和函数注释](#jsdoc-method-and-function-comments)。
 
 <a id="features-functions-default-parameters"></a>
 
-##### 5.5.5.1 Default parameters
+##### 5.5.5.1 默认参数
 
-Optional parameters are permitted using the equals operator in the parameter
-list. Optional parameters must include spaces on both sides of the equals
-operator, be named exactly like required parameters (i.e., not prefixed with
-`opt_`), use the `=` suffix in their JSDoc type, come after required parameters,
-and not use initializers that produce observable side effects. All optional
-parameters for concrete functions must have default values, even if that value
-is `undefined`. In contrast to concrete functions, abstract and interface
-methods must omit default parameter values.
+允许在参数列表中用等号指定可选参数。可选参数的等号两侧必须有空格，命名规则与必需参数完全相同（即不加 `opt_` 前缀），JSDoc 类型必须带 `=` 后缀，位置必须在必需参数之后，初始化表达式不得产生可观察的副作用。具体函数的所有可选参数都必须有默认值，即使该值是 `undefined`。抽象方法和接口方法则必须省略参数默认值。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2578,32 +2147,19 @@ class MyInterface {
 }
 ```
 
-Use default parameters sparingly. Prefer destructuring (as in
-[5.3.7 Destructuring](#features-objects-destructuring)) to create readable APIs
-when there are more than a small handful of optional parameters that do not have
-a natural order.
+谨慎使用默认参数。如果可选参数较多且没有自然顺序，优先使用解构（见 [5.3.7 解构](#features-objects-destructuring)）来创建易读的 API。
 
-Note: Unlike Python's default parameters, it is okay to use initializers that
-return new mutable objects (such as `{}` or `[]`) because the initializer is
-evaluated each time the default value is used, so a single object won't be
-shared across invocations.
+注意：与 Python 默认参数的情况不同，这里可以使用返回全新可变对象（如 `{}` 或 `[]`）的初始化表达式，因为每次用到默认值时都会重新求值，各次调用不会共享同一个对象。
 
-> Tip: While arbitrary expressions including function calls may be used as
-> initializers, these should be kept as simple as possible. Avoid initializers
-> that expose shared mutable state, as that can easily introduce unintended
-> coupling between function calls.
+> 提示：尽管可以用包括函数调用在内的任意表达式进行初始化，仍应尽可能简单。避免使用暴露共享可变状态的初始化表达式，否则容易在函数调用之间引入意外的耦合。
 
 <a id="features-functions-rest-parameters"></a>
 
-##### 5.5.5.2 Rest parameters
+##### 5.5.5.2 剩余参数
 
-Use a *rest* parameter instead of accessing `arguments`. Rest parameters are
-typed with a `...` prefix in their JSDoc. The rest parameter must be the last
-parameter in the list. There is no space between the `...` and the parameter
-name. Do not name the rest parameter `var_args`. Never name a local variable or
-parameter `arguments`, which confusingly shadows the built-in name.
+使用*剩余*参数代替访问 `arguments`。剩余参数的 JSDoc 类型带 `...` 前缀。剩余参数必须位于参数列表末尾。`...` 与参数名之间不加空格。不要将剩余参数命名为 `var_args`。切勿将局部变量或参数命名为 `arguments`，否则会遮蔽同名的内置标识符，引起混淆。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2617,20 +2173,17 @@ function variadic(array, ...numbers) {}
 
 <a id="features-functions-generics"></a>
 
-#### 5.5.6 Generics
+#### 5.5.6 泛型
 
-Declare generic functions and methods when necessary with `@template TYPE` in
-the JSDoc above the function or method definition.
+需要时，在函数或方法定义上方的 JSDoc 中使用 `@template TYPE` 声明泛型函数和方法。
 
 <a id="features-functions-spread-operator"></a>
 
-#### 5.5.7 Spread operator
+#### 5.5.7 展开运算符
 
-Function calls may use the spread operator (`...`). Prefer the spread operator
-to `Function.prototype.apply` when an array or iterable is unpacked into
-multiple parameters of a variadic function. There is no space after the `...`.
+函数调用可以使用展开运算符（`...`）。将数组或可迭代对象解包为可变参数函数的多个实参时，优先用展开运算符，少用 `Function.prototype.apply`。`...` 后不加空格。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2641,33 +2194,27 @@ myFunction(...array, ...iterable, ...generator());
 
 <a id="features-string-literals"></a>
 
-### 5.6 String literals
+### 5.6 字符串字面量
 
 <a id="features-strings-use-single-quotes"></a>
 
-#### 5.6.1 Use single quotes
+#### 5.6.1 使用单引号
 
-Ordinary string literals are delimited with single quotes (`'`), rather than
-double quotes (`"`).
+普通字符串字面量用单引号（`'`）括起，不用双引号（`"`）。
 
-> Tip: if a string contains a single quote character, consider using a template
-> string to avoid having to escape the quote.
+> 提示：如果字符串中包含单引号，可以考虑用模板字符串，省去对引号的转义。
 
-Ordinary string literals may not span multiple lines.
+普通字符串字面量不得跨行。
 
 <a id="features-strings-template-strings"></a>
 
-#### 5.6.2 Template literals
+#### 5.6.2 模板字面量
 
-Use template literals (delimited with `` ` ``) over complex string
-concatenation, particularly if multiple string literals are involved. Template
-literals may span multiple lines.
+优先使用模板字面量（以 `` ` `` 为定界符），避免复杂的字符串拼接，尤其是涉及多个字符串字面量时。模板字面量可以跨行。
 
-If a template literal spans multiple lines, it does not need to follow the
-indentation of the enclosing block, though it may if the added whitespace does
-not matter.
+模板字面量跨行时，无须遵循外围块的缩进。如果增加的空白无关紧要，也可以遵循该缩进。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2683,14 +2230,11 @@ ${a} / ${b} = ${a / b}`;
 
 <a id="features-strings-no-line-continuations"></a>
 
-#### 5.6.3 No line continuations
+#### 5.6.3 禁止续行符
 
-Do not use *line continuations* (that is, ending a line inside a string literal
-with a backslash) in either ordinary or template string literals. Even though
-ES5 allows this, it can lead to tricky errors if any trailing whitespace comes
-after the slash, and is less obvious to readers.
+普通字符串字面量和模板字符串字面量中都不要使用*续行符*（即在字符串字面量内用反斜杠结束一行）。虽然 ES5 允许这种写法，但如果反斜杠后有行尾空白，就可能导致棘手的错误，读者也不容易察觉。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2700,7 +2244,7 @@ const longString = 'This is a very long string that far exceeds the 80 \
     to how the continued lines are indented.';
 ```
 
-Instead, write
+应改写为
 
 <div class='goodcode'></div>
 
@@ -2710,7 +2254,7 @@ const longString = 'This is a very long string that far exceeds the 80 ' +
     'the concatenated strings are cleaner.';
 ```
 
-The same applies to template literals:
+模板字面量同样如此。
 
 <div class='goodcode'></div>
 
@@ -2722,57 +2266,39 @@ const longString = `Hello ${name}, this is a very long string that far ` +
 
 <a id="features-number-literals"></a>
 
-### 5.7 Number literals
+### 5.7 数字字面量
 
-Numbers may be specified in decimal, hex, octal, or binary. Use exactly `0x`,
-`0o`, and `0b` prefixes, with lowercase letters, for hex, octal, and binary,
-respectively. Never include a leading zero unless it is immediately followed by
-`x`, `o`, or `b`.
+数字可以用十进制、十六进制、八进制或二进制表示。十六进制、八进制和二进制必须分别使用小写前缀 `0x`、`0o`、`0b`。除非后面紧跟 `x`、`o` 或 `b`，否则绝不要加前导零。
 
 <a id="features-control-structures"></a>
 
-### 5.8 Control structures
+### 5.8 控制结构
 
 <a id="features-for-loops"></a>
 
-#### 5.8.1 For loops
+#### 5.8.1 for 循环
 
-With ES6, the language now has three different kinds of `for` loops. All may be
-used, though `for`-`of` loops should be preferred when possible.
+自 ES6 起，JavaScript 有三种不同的 `for` 循环。三种都可以使用，但应尽可能优先使用 `for`-`of` 循环。
 
-`for`-`in` loops may only be used on dict-style objects (see
-[5.3.3 Do not mix quoted and unquoted keys](#features-objects-mixing-keys)), and
-should not be used to iterate over an array. `Object.prototype.hasOwnProperty`
-should be used in `for`-`in` loops to exclude unwanted prototype properties.
-Prefer `for`-`of` and `Object.keys` over `for`-`in` when possible.
+`for`-`in` 循环只能用于字典式对象（见 [5.3.3 不要混用带引号和不带引号的键](#features-objects-mixing-keys)），不应用于遍历数组。在 `for`-`in` 循环中应使用 `Object.prototype.hasOwnProperty` 排除不需要的原型属性。尽可能优先使用 `for`-`of` 和 `Object.keys`，少用 `for`-`in`。
 
 <a id="features-exceptions"></a>
 
-#### 5.8.2 Exceptions
+#### 5.8.2 异常
 
-Exceptions are an important part of the language and should be used whenever
-exceptional cases occur. Always throw `Error`s or subclasses of `Error`: never
-throw string literals or other objects. Always use `new` when constructing an
-`Error`.
+异常是语言的重要组成部分，出现异常情况时就应使用。始终抛出 `Error` 或 `Error` 的子类实例，切勿抛出字符串字面量或其他对象。构造 `Error` 时始终使用 `new`。
 
-This treatment extends to `Promise` rejection values as `Promise.reject(obj)` is
-equivalent to `throw obj;` in async functions.
+这一规则也适用于 `Promise` 的拒绝值，因为在异步函数中 `Promise.reject(obj)` 等价于 `throw obj;`。
 
-Custom exceptions provide a great way to convey additional error information
-from functions. They should be defined and used wherever the native `Error` type
-is insufficient.
+自定义异常是函数传递额外错误信息的好办法。凡是原生 `Error` 类型不足以满足需要时，都应定义并使用自定义异常。
 
-Prefer throwing exceptions over ad-hoc error-handling approaches (such as
-passing an error container reference type, or returning an object with an error
-property).
+优先抛出异常，少用临时设计的错误处理方式（如传递错误容器的引用类型，或返回带有错误属性的对象）。
 
 <a id="features-empty-catch-blocks"></a>
 
-##### 5.8.2.1 Empty catch blocks
+##### 5.8.2.1 空 catch 块
 
-It is very rarely correct to do nothing in response to a caught exception. When
-it truly is appropriate to take no action whatsoever in a catch block, the
-reason this is justified is explained in a comment.
+捕获异常后什么也不做，极少是正确的处理方式。如果确实适合在 catch 块中不做任何处理，要用注释说明理由。
 
 <div class='goodcode'></div>
 
@@ -2785,7 +2311,7 @@ try {
 return handleTextResponse(response);
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2797,30 +2323,22 @@ Disallowed:
   }
 ```
 
-> Tip: Unlike in some other languages, patterns like the above simply don’t work
-> since this will catch the error thrown by `fail`. Use `assertThrows()`
-> instead.
+> 提示：与某些其他语言不同，上述模式在这里根本行不通，因为它会捕获 `fail` 抛出的错误。请改用 `assertThrows()`。
 
 <a id="features-switch-statements"></a>
 
-#### 5.8.3 Switch statements
+#### 5.8.3 switch 语句
 
-Terminology Note: Inside the braces of a switch block are one or more statement
-groups. Each statement group consists of one or more switch labels (either `case
-FOO:` or `default:`), followed by one or more statements.
+术语说明：switch 块的花括号内有一个或多个语句组。每组由一个或多个 switch 标签（`case
+FOO:` 或 `default:`）及其后的一条或多条语句构成。
 
 <a id="features-switch-fall-through"></a>
 
-##### 5.8.3.1 Fall-through: commented
+##### 5.8.3.1 用注释说明贯穿执行
 
-Within a switch block, each statement group either terminates abruptly (with a
-`break`, `return` or `throw`n exception), or is marked with a comment to
-indicate that execution will or might continue into the next statement group.
-Any comment that communicates the idea of fall-through is sufficient (typically
-`// fall through`). This special comment is not required in the last statement
-group of the switch block.
+在 switch 块中，每个语句组要么直接结束执行（使用 `break` 或 `return`，或用 `throw` 抛出异常），要么用注释说明执行将会或可能继续进入下一组。只要能表达贯穿执行的含义即可（通常写 `// fall through`）。switch 块的最后一组无须这条特殊注释。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2840,33 +2358,29 @@ switch (input) {
 
 <a id="features-switch-default-case"></a>
 
-##### 5.8.3.2 The `default` case is present
+##### 5.8.3.2 包含 `default` 分支
 
-Each switch statement includes a `default` statement group, even if it contains
-no code. The `default` statement group must be last.
+每个 switch 语句都包含一个 `default` 语句组，即使其中没有代码。`default` 语句组必须放在最后。
 
 <a id="features-this"></a>
 
 ### 5.9 this
 
-Only use `this` in class constructors and methods, in arrow functions defined
-within class constructors and methods, or in functions that have an explicit
-`@this` declared in the immediately-enclosing function’s JSDoc.
+只在以下位置使用 `this`：类构造函数和方法、在类构造函数和方法中定义的箭头函数，以及直接外围函数的 JSDoc 显式声明了 `@this` 的函数。
 
-Never use `this` to refer to the global object, the context of an `eval`, the
-target of an event, or unnecessarily `call()`ed or `apply()`ed functions.
+切勿用 `this` 指代全局对象、`eval` 的上下文、事件目标，或本无必要却通过 `call()` 或 `apply()` 调用的函数。
 
 <a id="features-equality-checks"></a>
 
-### 5.10 Equality Checks
+### 5.10 相等性检查
 
-Use identity operators (`===`/`!==`) except in the cases documented below.
+除下述情况外，使用严格相等运算符（`===`/`!==`）。
 
 <a id="features-equality-checks-exceptions"></a>
 
-#### 5.10.1 Exceptions Where Coercion is Desirable
+#### 5.10.1 需要隐式类型转换的例外情况
 
-Catching both `null` and `undefined` values:
+同时匹配 `null` 和 `undefined` 值：
 
 <div class='goodcode'></div>
 
@@ -2880,53 +2394,39 @@ if (someObjectOrPrimitive == null) {
 
 <a id="disallowed-features"></a>
 
-### 5.11 Disallowed features
+### 5.11 禁用特性
 
 <a id="disallowed-features-with"></a>
 
 #### 5.11.1 with
 
-Do not use the `with` keyword. It makes your code harder to understand and has
-been banned in strict mode since ES5.
+不要使用 `with` 关键字。它会使代码更难理解，而且从 ES5 开始，严格模式已禁止使用它。
 
 <a id="disallowed-features-dynamic-code-evaluation"></a>
 
-#### 5.11.2 Dynamic code evaluation
+#### 5.11.2 动态执行代码
 
-Do not use `eval` or the `Function(...string)` constructor (except for code
-loaders). These features are potentially dangerous and simply do not work in
-environments with a
-[Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).
+不要使用 `eval` 或 `Function(...string)` 构造函数（代码加载器除外）。这些特性存在潜在风险，在设置了[内容安全策略（CSP）](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)的环境中根本无法工作。
 
 <a id="disallowed-features-automatic-semicolon-insertion"></a>
 
-#### 5.11.3 Automatic semicolon insertion
+#### 5.11.3 自动分号插入
 
-Always terminate statements with semicolons (except function and class
-declarations, as noted above).
+始终用分号结束语句（前文提到的函数声明和类声明除外）。
 
 <a id="disallowed-features-non-standard-features"></a>
 
-#### 5.11.4 Non-standard features
+#### 5.11.4 非标准特性
 
-Do not use non-standard features. This includes old features that have been
-removed (e.g., `WeakMap.clear`), new features that are not yet standardized
-(e.g., the current TC39 working draft, proposals at any stage, or proposed but
-not-yet-complete web standards), or proprietary features that are only
-implemented in some browsers. Use only features defined in the current ECMA-262
-or WHATWG standards. (Note that projects writing against specific APIs, such as
-Chrome extensions or Node.js, can obviously use those APIs). Non-standard
-language “extensions” (such as those provided by some external transpilers) are
-forbidden.
+不要使用非标准特性。包括已移除的旧特性（如 `WeakMap.clear`）、尚未标准化的新特性（如当前 TC39 工作草案、任意阶段的提案或已提出但尚未完成的 Web 标准），以及仅部分浏览器实现的专有特性。只使用当前 ECMA-262 或 WHATWG 标准定义的特性。（当然，针对特定 API 编写的项目，如 Chrome 扩展或 Node.js 项目，可以使用这些 API。）禁止使用非标准的语言“扩展”（如某些外部转译器提供的扩展）。
 
 <a id="disallowed-features-wrapper-objects"></a>
 
-#### 5.11.5 Wrapper objects for primitive types
+#### 5.11.5 原始类型的包装对象
 
-Never use `new` on the primitive object wrappers (`Boolean`, `Number`, `String`,
-`Symbol`), nor include them in type annotations.
+切勿对原始类型的对象包装器（`Boolean`、`Number`、`String`、`Symbol`）使用 `new`，也不要将其写入类型注解。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2935,10 +2435,9 @@ const /** Boolean */ x = new Boolean(false);
 if (x) alert(typeof x);  // alerts 'object' - WAT?
 ```
 
-The wrappers may be called as functions for coercing (which is preferred over
-using `+` or concatenating the empty string) or creating symbols.
+可以将包装器作为函数调用，以强制转换类型（优先于使用 `+` 或拼接空字符串）或创建符号。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -2949,23 +2448,19 @@ if (!x) alert(typeof x);  // alerts 'boolean', as expected
 
 <a id="disallowed-features-modifying-builtin-objects"></a>
 
-#### 5.11.6 Modifying builtin objects
+#### 5.11.6 修改内置对象
 
-Never modify builtin types, either by adding methods to their constructors or to
-their prototypes. Avoid depending on libraries that do this. Note that the
-JSCompiler’s runtime library will provide standards-compliant polyfills where
-possible; nothing else may modify builtin objects.
+切勿通过给构造函数或原型添加方法来修改内置类型。避免依赖这样做的库。注意，JSCompiler 运行时库会尽可能提供符合标准的兼容实现，除此之外，任何代码都不得修改内置对象。
 
-Do not add symbols to the global object unless absolutely necessary (e.g.
-required by a third-party API).
+除非绝对必要（例如第三方 API 要求），否则不要向全局对象添加符号。
 
 <a id="disallowed-features-omitting-parents-with-new"></a>
 
-#### 5.11.7 Omitting `()` when invoking a constructor
+#### 5.11.7 调用构造函数时省略 `()`
 
-Never invoke a constructor in a `new` statement without using parentheses `()`.
+在 `new` 语句中调用构造函数时，绝不能省略圆括号 `()`。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -2973,7 +2468,7 @@ Disallowed:
 new Foo;
 ```
 
-Use instead:
+请改用：
 
 <div class='goodcode'></div>
 
@@ -2981,8 +2476,7 @@ Use instead:
 new Foo();
 ```
 
-Omitting parentheses can lead to subtle mistakes. These two lines are not
-equivalent:
+省略圆括号可能导致难以察觉的错误。下面两行并不等价。
 
 <div class='goodcode'></div>
 
@@ -2993,21 +2487,15 @@ new Foo.Bar();
 
 <a id="naming"></a>
 
-## 6 Naming
+## 6 命名
 
 <a id="naming-rules-common-to-all-identifiers"></a>
 
-### 6.1 Rules common to all identifiers
+### 6.1 所有标识符的通用规则
 
-Identifiers use only ASCII letters and digits, and, in a small number of cases
-noted below, underscores and very rarely (when required by frameworks like
-Angular) dollar signs.
+标识符只能使用 ASCII 字母和数字，下文提及的少数情况可以使用下划线，极少数情况（如 Angular 等框架要求时）可以使用美元符号。
 
-Give as descriptive a name as possible, within reason. Do not worry about saving
-horizontal space as it is far more important to make your code immediately
-understandable by a new reader. Do not use abbreviations that are ambiguous or
-unfamiliar to readers outside your project, and do not abbreviate by deleting
-letters within a word.
+在合理范围内，名称应尽量具有描述性。不必为节省横向空间费心，让初读代码的人能立即理解代码更为重要。不要使用含义模糊或项目外读者不熟悉的缩写，也不要通过删掉单词中间的字母来缩写。
 
 <div class='goodcode'></div>
 
@@ -3018,7 +2506,7 @@ referrerUrl         // Ditto for "URL".
 customerId          // "Id" is both ubiquitous and unlikely to be misunderstood.
 ```
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -3032,81 +2520,57 @@ cstmrId             // Deletes internal letters.
 kSecondsPerDay      // Do not use Hungarian notation.
 ```
 
-**Exception**: Variables that are in scope for 10 lines or fewer, including
-arguments that are *not* part of an exported API, *may* use short (e.g. single
-letter) variable names.
+**例外**：作用域不超过 10 行的变量，包括*不*属于导出 API 的参数，*可以*使用短名称（如单个字母）。
 
 <a id="naming-rules-by-identifier-type"></a>
 
-### 6.2 Rules by identifier type
+### 6.2 按标识符类型划分的规则
 
 <a id="naming-package-names"></a>
 
-#### 6.2.1 Package names
+#### 6.2.1 包名
 
-Package names are all `lowerCamelCase`. For example, `my.exampleCode.deepSpace`,
-but not `my.examplecode.deepspace` or `my.example_code.deep_space`.
+包名一律使用 `lowerCamelCase`。例如使用 `my.exampleCode.deepSpace`，不用 `my.examplecode.deepspace` 或 `my.example_code.deep_space`。
 
-**Exception**: The package name may conform to TypeScript's path-based pattern.
-This is typically all lower case with underscores where present in filenames.
+**例外**：包名可以遵循 TypeScript 基于路径的模式。通常全部小写，并保留文件名中的下划线。
 
 <a id="naming-class-names"></a>
 
-#### 6.2.2 Class names
+#### 6.2.2 类名
 
-Class, interface, record, and typedef names are written in `UpperCamelCase`.
-Unexported classes are simply locals: they are not marked `@private`.
+类、接口、记录和 typedef 的名称采用 `UpperCamelCase`。未导出的类只是局部符号，不标为 `@private`。
 
-Type names are typically nouns or noun phrases. For example, `Request`,
-`ImmutableView`, or `VisibilityMode`. Additionally, interface names may
-sometimes be adjectives or adjective phrases instead (for example, `Readable`).
+类型名通常为名词或名词短语，例如 `Request`、`ImmutableView` 或 `VisibilityMode`。此外，接口名有时也可以是形容词或形容词短语（如 `Readable`）。
 
 <a id="naming-method-names"></a>
 
-#### 6.2.3 Method names
+#### 6.2.3 方法名
 
-Method names are written in `lowerCamelCase`. Names for `@private` methods may
-optionally end with a trailing underscore.
+方法名采用 `lowerCamelCase`。`@private` 方法的名称可以以下划线结尾。
 
-Method names are typically verbs or verb phrases. For example, `sendMessage` or
-`stop_`. Getter and setter methods for properties are never required, but if
-they are used they should be named `getFoo` (or optionally `isFoo` or `hasFoo`
-for booleans), or `setFoo(value)` for setters.
+方法名通常为动词或动词短语，例如 `sendMessage` 或 `stop_`。属性从不强制要求提供 getter 和 setter 方法。如果提供，getter 应命名为 `getFoo`（布尔值也可以用 `isFoo` 或 `hasFoo`），setter 应命名为 `setFoo(value)`。
 
-Underscores may also appear in JsUnit test method names to separate logical
-components of the name. One typical pattern is
-`test<MethodUnderTest>_<state>_<expectedOutcome>`, for example
-`testPop_emptyStack_throws`. There is no One Correct Way to name test methods.
+JsUnit 测试方法名中也可以使用下划线来分隔名称的逻辑组成部分。典型模式是 `test<MethodUnderTest>_<state>_<expectedOutcome>`，例如 `testPop_emptyStack_throws`。测试方法的命名并没有唯一正确的方式。
 
 <a id="naming-enum-names"></a>
 
-#### 6.2.4 Enum names
+#### 6.2.4 枚举名
 
-Enum names are written in `UpperCamelCase`, similar to classes, and should
-generally be singular nouns. Individual items within the enum are named in
-`CONSTANT_CASE`.
+与类名相似，枚举名采用 `UpperCamelCase`，通常应为单数名词。枚举中的各项采用 `CONSTANT_CASE` 命名。
 
 <a id="naming-constant-names"></a>
 
-#### 6.2.5 Constant names
+#### 6.2.5 常量名
 
-Constant names use `CONSTANT_CASE`: all uppercase letters, with words separated
-by underscores. There is no reason for a constant to be named with a trailing
-underscore, since private static properties can be replaced by (implicitly
-private) module locals.
+常量名采用 `CONSTANT_CASE`，即字母全部大写，单词之间用下划线分隔。常量名没有理由以下划线结尾，因为私有静态属性可以用模块内部的局部量（隐式私有）替代。
 
 <a id="naming-definition-of-constant"></a>
 
-##### 6.2.5.1 Definition of “constant”
+##### 6.2.5.1 “常量”的定义
 
-Every constant is a `@const` static property or a module-local `const`
-declaration, but not all `@const` static properties and module-local `const`s
-are constants. Before choosing constant case, consider whether the field really
-feels like a *deeply immutable* constant. For example, if any of that instance's
-observable state can change, it is almost certainly not a constant. Merely
-intending to never mutate the object is generally not enough.
+每个常量都是 `@const` 静态属性或模块内部的 `const` 声明，但并非所有 `@const` 静态属性和模块内部的 `const` 都是常量。在选用常量命名风格前，先考虑该字段是否真能算作*深度不可变*的常量。例如，只要实例的任何可观察状态可以改变，它就几乎肯定不算常量。仅仅打算永不修改对象通常还不够。
 
-Examples:
+示例：
 
 <div class='goodcode'></div>
 
@@ -3135,19 +2599,15 @@ const {Foo} = goog.require('my.foo');  // mirrors imported name
 const logger = log.getLogger('loggers.are.not.immutable');
 ```
 
-Constants’ names are typically nouns or noun phrases.
+常量名通常为名词或名词短语。
 
 <a id="naming-local-aliases"></a>
 
-##### 6.2.5.2 Local aliases
+##### 6.2.5.2 局部别名
 
-Local aliases should be used whenever they improve readability over
-fully-qualified names. Follow the same rules as `goog.require`s
-([3.6 `goog.require` and `goog.requireType` statements](#file-goog-require)),
-maintaining the last part of the aliased name. Aliases may also be used within
-functions. Aliases must be `const`.
+凡是局部别名比完全限定名更易读的情况，都应使用局部别名。遵循与 `goog.require` 相同的规则（[3.6 `goog.require` 和 `goog.requireType` 语句](#file-goog-require)），保留原名的最后一部分。函数内也可以使用别名。别名必须使用 `const`。
 
-Examples:
+示例：
 
 <div class='goodcode'></div>
 
@@ -3159,42 +2619,33 @@ const {assert, assertInstanceof} = asserts;
 
 <a id="naming-non-constant-field-names"></a>
 
-#### 6.2.6 Non-constant field names
+#### 6.2.6 非常量字段名
 
-Non-constant field names (static or otherwise) are written in `lowerCamelCase`,
-with an optional trailing underscore for private fields.
+非常量字段名（无论是否为静态字段）采用 `lowerCamelCase`，私有字段名可以以下划线结尾。
 
-These names are typically nouns or noun phrases. For example, `computedValues`
-or `index_`.
+这类名称通常为名词或名词短语，例如 `computedValues` 或 `index_`。
 
 <a id="naming-parameter-names"></a>
 
-#### 6.2.7 Parameter names
+#### 6.2.7 参数名
 
-Parameter names are written in `lowerCamelCase`. Note that this applies even if
-the parameter expects a constructor.
+参数名采用 `lowerCamelCase`。注意，即使参数接收的是构造函数也同样适用。
 
-One-character parameter names should not be used in public methods.
+公开方法不应使用单字符参数名。
 
-**Exception**: When required by a third-party framework, parameter names may
-begin with a `$`. This exception does not apply to any other identifiers (e.g.
-local variables or properties).
+**例外**：第三方框架有要求时，参数名可以以 `$` 开头。此例外不适用于其他任何标识符（如局部变量或属性）。
 
 <a id="naming-local-variable-names"></a>
 
-#### 6.2.8 Local variable names
+#### 6.2.8 局部变量名
 
-Local variable names are written in `lowerCamelCase`, except for module-local
-(top-level) constants, as described above. Constants in function scopes are
-still named in `lowerCamelCase`. Note that `lowerCamelCase` is used even if the
-variable holds a constructor.
+除上述模块内部（顶层）常量外，局部变量名采用 `lowerCamelCase`。函数作用域内的常量仍采用 `lowerCamelCase`。注意，即使变量保存的是构造函数，也使用 `lowerCamelCase`。
 
 <a id="naming-template-parameter-names"></a>
 
-#### 6.2.9 Template parameter names
+#### 6.2.9 模板参数名
 
-Template parameter names should be concise, single-word or single-letter
-identifiers, and must be all-caps, such as `TYPE` or `THIS`.
+模板参数名应当简短，由单个单词或字母组成，且必须全部大写，如 `TYPE` 或 `THIS`。
 
 <div class='goodcode'></div>
 
@@ -3212,43 +2663,31 @@ identifiers, and must be all-caps, such as `TYPE` or `THIS`.
 
 <a id="naming-module-local-names"></a>
 
-#### 6.2.10 Module-local names
+#### 6.2.10 模块内部名称
 
-Module-local names that are not exported are implicitly private. They are not
-marked `@private`. This applies to classes, functions, variables, constants,
-enums, and other module-local identifiers.
+模块内部未导出的名称隐式私有，不标为 `@private`。这适用于类、函数、变量、常量、枚举和其他模块内部标识符。
 
 <a id="naming-camel-case-defined"></a>
 
-### 6.3 Camel case: defined
+### 6.3 驼峰命名法的定义
 
-Sometimes there is more than one reasonable way to convert an English phrase
-into camel case, such as when acronyms or unusual constructs like "IPv6" or
-"iOS" are present. To improve predictability, Google Style specifies the
-following (nearly) deterministic scheme.
+有时，将英语短语转换成驼峰形式有多种合理的方式，例如短语包含首字母缩略词或“IPv6”“iOS”等特殊构造时。为了使结果更可预测，Google 风格规定了以下几乎能唯一确定结果的方案。
 
-Beginning with the prose form of the name:
+从名称的自然语言形式开始。
 
-1.  Convert the phrase to plain ASCII and remove any apostrophes. For example,
-    "Müller's algorithm" might become "Muellers algorithm".
-2.  Divide this result into words, splitting on spaces and any remaining
-    punctuation (typically hyphens).
-    1.  Recommended: if any word already has a conventional camel case
-        appearance in common usage, split this into its constituent parts (e.g.,
-        "AdWords" becomes "ad words"). Note that a word such as "iOS" is not
-        really in camel case per se; it defies any convention, so this
-        recommendation does not apply.
-3.  Now lowercase everything (including acronyms), then uppercase only the first
-    character of:
-    1.  … each word, to yield `UpperCamelCase`, or
-    2.  … each word except the first, to yield `lowerCamelCase`
-4.  Finally, join all the words into a single identifier.
+1.  将短语转成纯 ASCII，并去掉所有撇号。例如，“Müller's algorithm”可以转成“Muellers algorithm”。
+2.  按空格和剩余标点（通常是连字符）将结果拆成单词。
+    1.  建议：如果某个词在日常用法中已惯用驼峰形式，就将它分解成各个组成部分（如将“AdWords”拆成“ad words”）。注意，“iOS”之类的词本身并非真正的驼峰形式，它不遵循任何约定，因此这条建议不适用。
+3.  现在将所有字母（包括首字母缩略词）转成小写，再按以下方式仅将单词首字母改为大写。
+    1.  每个单词的首字母大写，得到 `UpperCamelCase`；或
+    2.  除第一个单词以外，其余单词的首字母大写，得到 `lowerCamelCase`。
+4.  最后，将所有单词连接为一个标识符。
 
-Note that the casing of the original words is almost entirely disregarded.
+注意，原单词的大小写几乎完全忽略。
 
-Examples of `lowerCamelCase`:
+`lowerCamelCase` 示例：
 
-Prose form              | Correct             | Incorrect
+原始短语                | 正确                | 错误
 :---------------------: | :-----------------: | :-----------------:
 "XML HTTP request"      | `xmlHttpRequest`    | `XMLHTTPRequest`
 "new customer ID"       | `newCustomerId`     | `newCustomerID`
@@ -3256,27 +2695,23 @@ Prose form              | Correct             | Incorrect
 "supports IPv6 on iOS?" | `supportsIpv6OnIos` | `supportsIPv6OnIOS`
 "YouTube importer"      | `youTubeImporter`   | `youtubeImporter`*
 
-*Acceptable, but not recommended.
+*可以接受，但不推荐。
 
-For examples of `UpperCamelCase`, uppercase the first letter of each correct
-`lowerCamelCase` example.
+将每个正确的 `lowerCamelCase` 示例的首字母大写，即可得到 `UpperCamelCase` 的示例。
 
-Note: Some words are ambiguously hyphenated in the English language: for example
-"nonempty" and "non-empty" are both correct, so the method names `checkNonempty`
-and `checkNonEmpty` are likewise both correct.
+注意：英语中有些词是否加连字符并无定论。例如，“nonempty”和“non-empty”都正确，所以方法名 `checkNonempty` 和 `checkNonEmpty` 也都正确。
 
 <a id="jsdoc"></a>
 
 ## 7 JSDoc
 
-[JSDoc](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler)
-is used on all classes, fields, and methods.
+所有类、字段和方法都使用 [JSDoc](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler)。
 
 <a id="jsdoc-general-form"></a>
 
-### 7.1 General form
+### 7.1 通用形式
 
-The basic formatting of JSDoc blocks is as seen in this example:
+JSDoc 块的基本格式如下例所示。
 
 <div class='goodcode'></div>
 
@@ -3289,7 +2724,7 @@ The basic formatting of JSDoc blocks is as seen in this example:
 function doSomething(arg) { … }
 ```
 
-or in this single-line example:
+也可以采用以下单行形式。
 
 <div class='goodcode'></div>
 
@@ -3298,21 +2733,17 @@ or in this single-line example:
 this.foo_ = foo;
 ```
 
-If a single-line comment overflows into multiple lines, it must use the
-multi-line style with `/**` and `*/` on their own lines.
+如果单行注释超长而折成多行，就必须使用多行风格，`/**` 和 `*/` 各自独占一行。
 
-Many tools extract metadata from JSDoc comments to perform code validation and
-optimization. As such, these comments **must** be well-formed.
+许多工具会从 JSDoc 注释中提取元数据，进行代码验证和优化。因此这些注释的格式**必须**正确。
 
 <a id="jsdoc-markdown"></a>
 
 ### 7.2 Markdown
 
-JSDoc is written in Markdown, though it may include HTML when necessary.
+JSDoc 使用 Markdown 编写，必要时也可包含 HTML。
 
-Note that tools that automatically extract JSDoc (e.g.
-[JsDossier](https://github.com/jleyba/js-dossier)) will often ignore plain text
-formatting, so if you did this:
+注意，自动提取 JSDoc 的工具（如 [JsDossier](https://github.com/jleyba/js-dossier)）往往会忽略纯文本格式。因此，如果这样写：
 
 <div class='badcode'></div>
 
@@ -3325,13 +2756,13 @@ formatting, so if you did this:
  */
 ```
 
-it would come out like this:
+结果会是这样：
 
 ```
 Computes weight based on three factors: items sent items received last timestamp
 ```
 
-Instead, write a Markdown list:
+请改写成 Markdown 列表：
 
 <div class='goodcode'></div>
 
@@ -3347,14 +2778,11 @@ Instead, write a Markdown list:
 
 <a id="jsdoc-tags"></a>
 
-### 7.3 JSDoc tags
+### 7.3 JSDoc 标签
 
-Google style allows a subset of JSDoc tags. See
-[9.1 JSDoc tag reference](#appendices-jsdoc-tag-reference) for the complete
-list. Most tags must occupy their own line, with the tag at the beginning of the
-line.
+Google 风格允许使用一部分 JSDoc 标签。完整列表见 [9.1 JSDoc 标签参考](#appendices-jsdoc-tag-reference)。大多数标签必须独占一行，且位于行首。
 
-Disallowed:
+禁止：
 
 <div class='badcode'></div>
 
@@ -3366,9 +2794,7 @@ Disallowed:
 function add(left, right) { ... }
 ```
 
-Simple tags that do not require any additional data (such as `@private`,
-`@const`, `@final`, `@export`) may be combined onto the same line, along with an
-optional type when appropriate.
+无须额外数据的简单标签（如 `@private`、`@const`、`@final`、`@export`）可以合并在同一行，适当时还可以加上可选的类型。
 
 <div class='goodcode'></div>
 
@@ -3393,21 +2819,15 @@ class MyClass {
 }
 ```
 
-There is no hard rule for when to combine tags, or in which order, but be
-consistent.
+何时合并标签以及按什么顺序排列都没有硬性规定，但要保持一致。
 
-For general information about annotating types in JavaScript see
-[Annotating JavaScript for the Closure Compiler](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler)
-and
-[Types in the Closure Type System](https://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System).
+有关在 JavaScript 中标注类型的一般信息，参见[为 Closure Compiler 标注 JavaScript](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler) 和 [Closure 类型系统中的类型](https://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System)。
 
 <a id="jsdoc-line-wrapping"></a>
 
-### 7.4 Line wrapping
+### 7.4 折行
 
-Line-wrapped block tags are indented four spaces. Wrapped description text may
-be lined up with the description on previous lines, but this horizontal
-alignment is discouraged.
+块标签折行后，续行缩进 4 个空格。折行后的描述文字可以与前几行的描述对齐，但不推荐这种水平对齐方式。
 
 <div class='goodcode'></div>
 
@@ -3424,21 +2844,15 @@ exports.method = function(foo) {
 };
 ```
 
-Do not indent when wrapping a `@desc` or `@fileoverview` description.
+`@desc` 或 `@fileoverview` 的描述折行时不要缩进。
 
 <a id="jsdoc-top-file-level-comments"></a>
 
-### 7.5 Top/file-level comments
+### 7.5 顶部注释和文件级注释
 
-A file may have a top-level file overview. A copyright notice, author
-information, and default [visibility level](#jsdoc-visibility-annotations) are
-optional. File overviews are generally recommended whenever a file consists of
-more than a single class definition. The top level comment is designed to orient
-readers unfamiliar with the code to what is in this file. If present, it may
-provide a description of the file's contents and any dependencies or
-compatibility information. Wrapped lines are not indented.
+文件顶部可以写文件概述。版权声明、作者信息和默认[可见性级别](#jsdoc-visibility-annotations)均可选。如果文件内容不止一个类定义，通常建议提供文件概述。顶部注释旨在让不熟悉代码的读者了解文件内容，可以介绍文件内容以及依赖关系或兼容性信息。续行不缩进。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -3452,17 +2866,9 @@ Example:
 
 <a id="jsdoc-class-comments"></a>
 
-### 7.6 Class comments
+### 7.6 类注释
 
-Classes, interfaces and records must be documented with a description and any
-template parameters, implemented interfaces, visibility, or other appropriate
-tags. The class description should provide the reader with enough information to
-know how and when to use the class, as well as any additional considerations
-necessary to correctly use the class. Textual descriptions may be omitted on the
-constructor. When defining a class `@constructor` and `@extends` annotations are
-not used with the `class` keyword unless it extends a generic class. When
-defining an `@interface` or a `@record`, the `@extends` annotation is used when
-defining a subclass and the `extends` keyword is never used.
+类、接口和记录必须有说明文字，并注明模板参数、实现的接口、可见性或其他适用的标签。类说明应提供充分信息，让读者了解何时、如何使用该类，以及正确使用该类所需的其他注意事项。构造函数的文字说明可以省略。定义类时，除非继承泛型类，否则不将 `@constructor` 和 `@extends` 注解与 `class` 关键字一起使用。定义 `@interface` 或 `@record` 时，定义子类使用 `@extends` 注解，绝不使用 `extends` 关键字。
 
 <div class='goodcode'></div>
 
@@ -3495,12 +2901,9 @@ class Listable {
 
 <a id="jsdoc-enum-and-typedef-comments"></a>
 
-### 7.7 Enum and typedef comments
+### 7.7 枚举与 typedef 注释
 
-All enums and typedefs must be documented with appropriate JSDoc tags
-(`@typedef` or `@enum`) on the preceding line. Public enums and typedefs must
-also have a description. Individual enum items may be documented with a JSDoc
-comment on the preceding line.
+所有枚举和 typedef 都必须在上一行用适当的 JSDoc 标签（`@typedef` 或 `@enum`）说明。公开的枚举和 typedef 还必须有描述。每个枚举项也可以在上一行用 JSDoc 注释说明。
 
 <div class='goodcode'></div>
 
@@ -3523,32 +2926,19 @@ const FruitTypeEnum = {
 };
 ```
 
-Typedefs are useful for defining short record types, or aliases for unions,
-complex functions, or generic types. Typedefs should be avoided for record types
-with many fields, since they do not allow documenting individual fields, nor
-using templates or recursive references. For large record types, prefer
-`@record`.
+typedef 适合定义简短的记录类型，也适合为联合类型、复杂函数或泛型类型定义别名。字段很多的记录类型应避免使用 typedef，因为无法单独记录各个字段，也不能使用模板或递归引用。大型记录类型优先使用 `@record`。
 
 <a id="jsdoc-method-and-function-comments"></a>
 
-### 7.8 Method and function comments
+### 7.8 方法和函数注释
 
-In methods and named functions, parameter and return types must be documented,
-even in the case of same-signature `@override`s. The `this` type should be
-documented when necessary. Return type may be omitted if the function has no
-non-empty `return` statements.
+方法和具名函数必须记录参数和返回值类型，即使 `@override` 的签名完全相同也不例外。必要时应记录 `this` 的类型。如果函数没有任何非空的 `return` 语句，可以省略返回值类型。
 
-Method, parameter, and return descriptions (but not types) may be omitted if
-they are obvious from the rest of the method’s JSDoc or from its signature.
+如果从方法的其他 JSDoc 内容或签名就能看出方法、参数和返回值的含义，可以省略其描述（但不能省略类型）。
 
-Method descriptions begin with a verb phrase that describes what the method
-does. This phrase is not an imperative sentence, but instead is written in the
-third person, as if there is an implied "This method ..." before it.
+方法描述以说明方法功能的动词短语开头。该短语用第三人称陈述，仿佛前面省略了“This method ...”，不要使用祈使句。
 
-If a method overrides a superclass method, it must include an `@override`
-annotation. For overridden methods, all `@param` and `@return` annotations must
-be specified explicitly even if no type from the superclass method is refined.
-This is to align with TypeScript.
+如果方法重写了父类的方法，必须加上 `@override` 注解。重写的方法必须显式写出所有 `@param` 和 `@return` 注解，即使没有细化父类方法中的任何类型。这样做是为了与 TypeScript 保持一致。
 
 <div class='goodcode'></div>
 
@@ -3582,9 +2972,7 @@ class SomeClass extends SomeBaseClass {
 function makeArray(arg) { ... }
 ```
 
-If you only need to document the param and return types of a function, you may
-optionally use inline JSDocs in the function's signature. These inline JSDocs
-specify the return and param types without tags.
+如果只需记录函数的参数和返回值类型，可以在函数签名中使用行内 JSDoc。行内 JSDoc 直接指定返回值和参数类型，不带标签。
 
 <div class='goodcode'></div>
 
@@ -3592,8 +2980,7 @@ specify the return and param types without tags.
 function /** string */ foo(/** number */ arg) {...}
 ```
 
-If you need descriptions or tags, use a single JSDoc comment above the method.
-For example, methods which return values need a `@return` tag.
+如果需要描述或标签，在方法上方用一条 JSDoc 注释统一说明。例如，有返回值的方法需要 `@return` 标签。
 
 <div class='goodcode'></div>
 
@@ -3621,9 +3008,7 @@ class MyClass {
 function /** Function description is also illegal here. */ baz() {...}
 ```
 
-In anonymous functions annotations are generally optional. If the automatic type
-inference is insufficient or explicit annotation improves readability, then
-annotate param and return types like this:
+匿名函数通常可以省略注解。如果自动类型推断不够准确，或显式标注能改善可读性，可按以下方式标注参数和返回值类型。
 
 <div class='goodcode'></div>
 
@@ -3636,18 +3021,15 @@ promise.then(
     });
 ```
 
-For function type expressions, see
-[7.10.4 Function type expressions](#jsdoc-function-types).
+函数类型表达式见 [7.10.4 函数类型表达式](#jsdoc-function-types)。
 
 <a id="jsdoc-property-comments"></a>
 
-### 7.9 Property comments
+### 7.9 属性注释
 
-Property types must be documented. The description may be omitted for private
-properties, if name and type provide enough documentation for understanding the
-code.
+属性类型必须记录。对于私有属性，如果名称和类型提供的信息已足以理解代码，可以省略描述。
 
-Publicly exported constants are commented the same way as properties.
+公开导出的常量与属性采用相同的注释方式。
 
 <div class='goodcode'></div>
 
@@ -3679,34 +3061,23 @@ MyClass.RETRY_COUNT = 33;
 
 <a id="jsdoc-type-annotations"></a>
 
-### 7.10 Type annotations
+### 7.10 类型注解
 
-Type annotations are found on `@param`, `@return`, `@this`, and `@type` tags,
-and optionally on `@const`, `@export`, and any visibility tags. Type annotations
-attached to JSDoc tags must always be enclosed in braces.
+`@param`、`@return`、`@this` 和 `@type` 标签带有类型注解。`@const`、`@export` 和所有可见性标签也可以选择带上类型注解。附在 JSDoc 标签上的类型注解必须始终用花括号括起。
 
 <a id="jsdoc-nullability"></a>
 
-#### 7.10.1 Nullability
+#### 7.10.1 可空性
 
-The type system defines modifiers `!` and `?` for non-null and nullable,
-respectively. These modifiers must precede the type.
+类型系统分别用修饰符 `!` 和 `?` 表示不可空和可空。这些修饰符必须写在类型之前。
 
-Nullability modifiers have different requirements for different types, which
-fall into two broad categories:
+不同类型对可空性修饰符的要求不同，大致分为两类。
 
-1.  Type annotations for primitives (`string`, `number`, `boolean`, `symbol`,
-    `undefined`, `null`) and literals (`{function(...): ...}` and `{{foo:
-    string...}}`) are always non-nullable by default. Use the `?` modifier to
-    make it nullable, but omit the redundant `!`.
-2.  Reference types (generally, anything in `UpperCamelCase`, including
-    `some.namespace.ReferenceType`) refer to a class, enum, record, or typedef
-    defined elsewhere. Since these types may or may not be nullable, it is
-    impossible to tell from the name alone whether it is nullable or not. Always
-    use explicit `?` and `!` modifiers for these types to prevent ambiguity at
-    use sites.
+1.  原始类型（`string`、`number`、`boolean`、`symbol`、`undefined`、`null`）和字面量（`{function(...): ...}` 和 `{{foo:
+    string...}}`）的类型注解默认始终不可空。用 `?` 修饰符表示可空，省略多余的 `!`。
+2.  引用类型（通常为所有采用 `UpperCamelCase` 的类型，包括 `some.namespace.ReferenceType`）指向在其他地方定义的类、枚举、记录或 typedef。仅凭名称无法判断这些类型是否可空。对这些类型，始终显式使用 `?` 或 `!` 修饰符，以免在使用处产生歧义。
 
-Bad:
+错误：
 
 <div class='badcode'></div>
 
@@ -3722,7 +3093,7 @@ const /** MyTypeDef */ def = ...; // Not sure if MyTypeDef is nullable.
 const /** SomeCamelCaseName */ n = ...;
 ```
 
-Good:
+正确：
 
 <div class='goodcode'></div>
 
@@ -3737,14 +3108,9 @@ const /** ?SomeCamelCaseName */ n = ...;
 
 <a id="jsdoc-type-casts"></a>
 
-#### 7.10.2 Type Casts
+#### 7.10.2 类型转换
 
-In cases where the compiler doesn't accurately infer the type of an expression,
-and the assertion functions in
-[goog.asserts](https://google.github.io/closure-library/api/goog.asserts.html)
-cannot remedy it, it is possible to tighten the type by adding a type annotation
-comment and enclosing the expression in parentheses. Note that the parentheses
-are required.
+当编译器无法准确推断表达式的类型，且 [goog.asserts](https://google.github.io/closure-library/api/goog.asserts.html) 中的断言函数也无法解决时，可以添加类型注解注释，并用圆括号括起表达式来收窄类型。注意，圆括号不可省略。
 
 <div class='goodcode'></div>
 
@@ -3754,12 +3120,11 @@ are required.
 
 <a id="jsdoc-template-parameter-types"></a>
 
-#### 7.10.3 Template Parameter Types
+#### 7.10.3 模板参数类型
 
-Always specify template parameters. This way compiler can do a better job and it
-makes it easier for readers to understand what code does.
+始终指定模板参数。这样编译器可以更好地工作，读者也更容易理解代码的作用。
 
-Bad:
+错误：
 
 <div class='badcode'></div>
 
@@ -3769,7 +3134,7 @@ const /** !Array */ books = [];
 const /** !Promise */ response = ...;
 ```
 
-Good:
+正确：
 
 <div class='goodcode'></div>
 
@@ -3782,28 +3147,19 @@ const /** !Promise<undefined> */ thisPromiseReturnsNothingButParameterIsStillUse
 const /** !Object<string, *> */ mapOfEverything = {};
 ```
 
-Cases when template parameters should not be used:
+以下情况不应使用模板参数。
 
-*   `Object` is used for type hierarchy and not as map-like structure.
+*   `Object` 用于表示类型层次结构，而非类似映射的结构。
 
 <a id="jsdoc-function-types"></a>
 
-#### 7.10.4 Function type expressions
+#### 7.10.4 函数类型表达式
 
-**Terminology Note**: *function type expression* refers to a type annotation for
-function types with the keyword `function` in the annotation (see examples
-below).
+**术语说明**：*函数类型表达式*指包含 `function` 关键字的函数类型注解（参见以下示例）。
 
-Where the function definition is given, do not use a function type expression.
-Specify parameter and return types with `@param` and `@return`, or with inline
-annotations (see
-[7.8 Method and function comments](#jsdoc-method-and-function-comments)). This
-includes anonymous functions and functions defined and assigned to a const
-(where the function jsdoc appears above the whole assignment expression).
+在给出函数定义的地方，不要使用函数类型表达式。使用 `@param` 和 `@return` 或行内注解指定参数和返回值类型（见 [7.8 方法和函数注释](#jsdoc-method-and-function-comments)）。这也适用于匿名函数以及定义后赋给 const 的函数（此时函数的 JSDoc 位于整个赋值表达式上方）。
 
-Function type expressions are needed, for example, inside `@typedef`, `@param`
-or `@return`. Use it also for variables or properties of function type, if they
-are not immediately initialized with the function definition.
+例如，`@typedef`、`@param` 或 `@return` 内部需要使用函数类型表达式。对于函数类型的变量或属性，如果没有立即用函数定义进行初始化，也要使用函数类型表达式。
 
 <div class='goodcode'></div>
 
@@ -3812,11 +3168,9 @@ are not immediately initialized with the function definition.
   this.idGenerator_ = googFunctions.identity;
 ```
 
-When using a function type expression, always specify the return type
-explicitly. Otherwise the default return type is "unknown" (`?`), which leads to
-strange and unexpected behavior, and is rarely what is actually desired.
+使用函数类型表达式时，始终显式指定返回值类型。否则，默认返回值类型是“未知”（`?`），这会导致奇怪且出乎意料的行为，极少符合实际需要。
 
-Bad - type error, but no warning given:
+错误：存在类型错误，却没有警告。
 
 <div class='badcode'></div>
 
@@ -3829,7 +3183,7 @@ function foo(generateNumber) {
 foo(() => 'clearly not a number');
 ```
 
-Good:
+正确：
 
 <div class='goodcode'></div>
 
@@ -3845,17 +3199,11 @@ function foo(inputFunction1, inputFunction2) {...}
 
 <a id="jsdoc-whitespace"></a>
 
-#### 7.10.5 Whitespace
+#### 7.10.5 空白
 
-Within a type annotation, a single space or line break is required after each
-comma or colon. Additional line breaks may be inserted to improve readability or
-avoid exceeding the column limit. These breaks should be chosen and indented
-following the applicable guidelines (e.g.
-[4.5 Line-wrapping](#formatting-line-wrapping) and
-[4.2 Block indentation: +2 spaces](#formatting-block-indentation)). No other
-whitespace is allowed in type annotations.
+类型注解中，每个逗号或冒号后必须有一个空格或换行。可以为提高可读性或避免超出列数限制而增加换行。换行位置和缩进应遵循适用的规则（如 [4.5 折行](#formatting-line-wrapping) 和 [4.2 块缩进增加 2 个空格](#formatting-block-indentation)）。类型注解中不允许有其他空白。
 
-Good:
+正确：
 
 <div class='goodcode'></div>
 
@@ -3886,7 +3234,7 @@ Good:
 
 <!-- {% endraw %} -->
 
-Bad:
+错误：
 
 <div class='badcode'></div>
 
@@ -3907,65 +3255,49 @@ Bad:
 
 <a id="jsdoc-visibility-annotations"></a>
 
-### 7.11 Visibility annotations
+### 7.11 可见性注解
 
-Visibility annotations (`@private`, `@package`, `@protected`) may be specified
-in a `@fileoverview` block, or on any exported symbol or property. Do not
-specify visibility for local variables, whether within a function or at the top
-level of a module. `@private` names may optionally end with an underscore.
+可以在 `@fileoverview` 块中或任何导出的符号或属性上指定可见性注解（`@private`、`@package`、`@protected`）。不要为局部变量指定可见性，无论它位于函数内部还是模块顶层。`@private` 名称可以以下划线结尾。
 
 <a id="policies"></a>
 
-## 8 Policies
+## 8 执行原则
 
 <a id="policies-be-consistent"></a>
 
-### 8.1 Issues unspecified by Google Style: Be Consistent!
+### 8.1 Google 风格未明确规定的问题应保持一致
 
-For any style question that isn't settled definitively by this specification,
-prefer to do what the other code in the same file is already doing. If that
-doesn't resolve the question, consider emulating the other files in the same
-package.
+对于本规范未明确裁定的风格问题，优先遵循同一文件中其他代码已有的做法。如果仍无法决定，可以考虑仿照同一包中的其他文件。
 
 <a id="policies-compiler-warnings"></a>
 
-### 8.2 Compiler warnings
+### 8.2 编译器警告
 
 <a id="policies-use-a-standard-warning-set"></a>
 
-#### 8.2.1 Use a standard warning set
+#### 8.2.1 使用标准警告集
 
-As far as possible projects should use `--warning_level=VERBOSE`.
+项目应尽可能使用 `--warning_level=VERBOSE`。
 
 <a id="policies-how-to-handle-a-warning"></a>
 
-#### 8.2.2 How to handle a warning
+#### 8.2.2 如何处理警告
 
-Before doing anything, make sure you understand exactly what the warning is
-telling you. If you're not positive why a warning is appearing, ask for help.
+采取任何行动前，先确保自己准确理解了警告的含义。如果不确定警告为何出现，请寻求帮助。
 
-Once you understand the warning, attempt the following solutions in order:
+理解警告后，依次尝试以下解决方案。
 
-1.  **First, fix it or work around it.** Make a strong attempt to actually
-    address the warning, or find another way to accomplish the task that avoids
-    the situation entirely.
-2.  **Otherwise, determine if it's a false alarm.** If you are convinced that
-    the warning is invalid and that the code is actually safe and correct, add a
-    comment to convince the reader of this fact and apply the `@suppress`
-    annotation.
-3.  **Otherwise, leave a TODO comment.** This is a **last resort**. If you do
-    this, **do not suppress the warning.** The warning should be visible until
-    it can be taken care of properly.
+1.  **首先，修复或绕开问题。** 尽力解决警告所指的实际问题，或另寻途径完成任务，彻底避开这种情况。
+2.  **否则，判断是否为误报。** 如果确信警告无效，代码确实安全、正确，请添加足以说服读者的注释，并使用 `@suppress` 注解。
+3.  **再不行，就留下 TODO 注释。** 这是**最后的手段**。若采用这一做法，**不要抑制警告。** 在能够妥善处理之前，警告应始终可见。
 
 <a id="policies-suppress-a-warning-at-the-narrowest-reasonable-scope"></a>
 
-#### 8.2.3 Suppress a warning at the narrowest reasonable scope
+#### 8.2.3 在合理的最小范围内抑制警告
 
-Warnings are suppressed at the narrowest reasonable scope, usually that of a
-single local variable or very small method. Often a variable or method is
-extracted for that reason alone.
+抑制警告的范围应尽可能小且合理，通常只涉及单个局部变量或很短的方法。常常会仅为此目的而提取变量或方法。
 
-Example
+示例
 
 <div class='goodcode'></div>
 
@@ -3977,113 +3309,78 @@ function fn() {
 }
 ```
 
-Even a large number of suppressions in a class is still better than blinding the
-entire class to this type of warning.
+即使在一个类中需要多次抑制警告，也好过让整个类看不到这类警告。
 
 <a id="policies-deprecation"></a>
 
-### 8.3 Deprecation
+### 8.3 弃用
 
-Mark deprecated methods, classes or interfaces with `@deprecated` annotations. A
-deprecation comment must include simple, clear directions for people to fix
-their call sites.
+用 `@deprecated` 注解标记已弃用的方法、类或接口。弃用注释必须给出简单明确的说明，指导使用者修改调用处。
 
 <a id="policies-code-not-in-google-style"></a>
 
-### 8.4 Code not in Google Style
+### 8.4 不符合 Google 风格的代码
 
-You will occasionally encounter files in your codebase that are not in proper
-Google Style. These may have come from an acquisition, or may have been written
-before Google Style took a position on some issue, or may be in non-Google Style
-for any other reason.
+你偶尔会在代码库中遇到不符合 Google 风格的文件。它们可能来自收购的项目，也可能写于 Google 风格对某个问题作出规定之前，或因其他原因采用不同风格。
 
 <a id="policies-reformatting-existing-code"></a>
 
-#### 8.4.1 Reformatting existing code
+#### 8.4.1 重新格式化现有代码
 
-When updating the style of existing code, follow these guidelines.
+更新现有代码的风格时，遵循以下准则。
 
-1.  It is not required to change all existing code to meet current style
-    guidelines. Reformatting existing code is a trade-off between code churn and
-    consistency. Style rules evolve over time and these kinds of tweaks to
-    maintain compliance would create unnecessary churn. However, if significant
-    changes are being made to a file it is expected that the file will be in
-    Google Style.
-2.  Be careful not to allow opportunistic style fixes to muddle the focus of a
-    CL. If you find yourself making a lot of style changes that aren’t critical
-    to the central focus of a CL, promote those changes to a separate CL.
+1.  无须修改所有现有代码来满足最新风格指南。重新格式化要在代码改动量和一致性之间权衡。风格规则不断演进，为始终合规而反复微调会造成不必要的改动。不过，如果要对某个文件作大幅修改，就应使该文件符合 Google 风格。
+2.  注意不要让顺手做的风格修正模糊变更列表（CL）的重点。如果发现自己做了大量与 CL 核心目标关系不大的风格修改，请将这些修改拆分到单独的 CL 中。
 
 <a id="policies-newly-added-code-use-google-style"></a>
 
-#### 8.4.2 Newly added code: use Google Style
+#### 8.4.2 新增代码使用 Google 风格
 
-Brand new files use Google Style, regardless of the style choices of other files
-in the same package.
+全新文件采用 Google 风格，不受同一包中其他文件的风格影响。
 
-When adding new code to a file that is not in Google Style, reformatting the
-existing code first is recommended, subject to the advice in
-[8.4.1 Reformatting existing code](#policies-reformatting-existing-code).
+向不符合 Google 风格的文件添加新代码时，建议先重新格式化现有代码，同时遵循 [8.4.1 重新格式化现有代码](#policies-reformatting-existing-code) 的建议。
 
-If this reformatting is not done, then new code should be as consistent as
-possible with existing code in the same file, but must not violate the style
-guide.
+如果没有重新格式化，新代码应尽可能与同一文件中的现有代码保持一致，但不得违反风格指南。
 
 <a id="policies-local-style-rules"></a>
 
-### 8.5 Local style rules
+### 8.5 局部风格规则
 
-Teams and projects may adopt additional style rules beyond those in this
-document, but must accept that cleanup changes may not abide by these additional
-rules, and must not block such cleanup changes due to violating any additional
-rules. Beware of excessive rules which serve no purpose. The style guide does
-not seek to define style in every possible scenario and neither should you.
+团队和项目可以在本文之外增加风格规则，但必须接受代码清理变更可能不遵守这些额外规则，也不得以违反任何额外规则为由阻止此类清理。警惕过多且无实际用途的规则。风格指南无意为所有可能的场景规定风格，你也不应如此。
 
 <a id="policies-generated-code-mostly-exempt"></a>
 
-### 8.6 Generated code: mostly exempt
+### 8.6 生成的代码大多可豁免
 
-Source code generated by the build process is not required to be in Google
-Style. However, any generated identifiers that will be referenced from
-hand-written source code must follow the naming requirements. As a special
-exception, such identifiers are allowed to contain underscores, which may help
-to avoid conflicts with hand-written identifiers.
+构建过程生成的源代码无须符合 Google 风格。不过，手写源代码会引用的任何生成标识符都必须遵循命名要求。作为特例，这类标识符可以包含下划线，有助于避免与手写标识符冲突。
 
 <a id="appendices"></a>
 
-## 9 Appendices
+## 9 附录
 
 <a id="appendices-jsdoc-tag-reference"></a>
 
-### 9.1 JSDoc tag reference
+### 9.1 JSDoc 标签参考
 
-JSDoc serves multiple purposes in JavaScript. In addition to being used to
-generate documentation it is also used to control tooling. The best known are
-the Closure Compiler type annotations.
+JSDoc 在 JavaScript 中有多种用途。除生成文档外，它还用于控制工具的行为，其中最广为人知的是 Closure Compiler 类型注解。
 
 <a id="appendices-type-annotations"></a>
 
-#### 9.1.1 Type annotations and other Closure Compiler annotations
+#### 9.1.1 类型注解和其他 Closure Compiler 注解
 
-Documentation for JSDoc used by the Closure Compiler is described in
-[Annotating JavaScript for the Closure Compiler](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler)
-and
-[Types in the Closure Type System](https://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System).
+有关 Closure Compiler 所用 JSDoc 的说明，参见[为 Closure Compiler 标注 JavaScript](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler) 和 [Closure 类型系统中的类型](https://github.com/google/closure-compiler/wiki/Types-in-the-Closure-Type-System)。
 
 <a id="appendices-documentation-annotations"></a>
 
-#### 9.1.2 Documentation annotations
+#### 9.1.2 文档注解
 
-In addition to the JSDoc described in
-[Annotating JavaScript for the Closure Compiler](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler)
-the following tags are common and well supported by various documentation
-generation tools (such as [JsDossier](https://github.com/jleyba/js-dossier)) for
-purely documentation purposes.
+除[为 Closure Compiler 标注 JavaScript](https://github.com/google/closure-compiler/wiki/Annotating-JavaScript-for-the-Closure-Compiler) 中介绍的 JSDoc 外，以下标签也很常用，且得到各种文档生成工具（如 [JsDossier](https://github.com/jleyba/js-dossier)）的良好支持，仅用于编写文档。
 
-##### 9.1.2.1 `@author` or `@owner` - *Not recommended.*
+##### 9.1.2.1 `@author` 或 `@owner` —— *不推荐。*
 
-**Not recommended.**
+**不推荐。**
 
-Syntax: `@author username@google.com (First Last)`
+语法：`@author username@google.com (First Last)`
 
 <div class='goodcode'></div>
 
@@ -4094,13 +3391,11 @@ Syntax: `@author username@google.com (First Last)`
  */
 ```
 
-Documents the author of a file or the owner of a test, generally only used in
-the `@fileoverview` comment. The `@owner` tag is used by the unit test dashboard
-to determine who owns the test results.
+记录文件作者或测试负责人，通常只用于 `@fileoverview` 注释。单元测试仪表板使用 `@owner` 标签确定谁负责测试结果。
 
 ##### 9.1.2.2 `@bug`
 
-Syntax: `@bug bugnumber`
+语法：`@bug bugnumber`
 
 <div class='goodcode'></div>
 
@@ -4119,18 +3414,17 @@ function testTwoBugs() {
 }
 ```
 
-Indicates what bugs the given test function regression tests.
+说明给定的测试函数针对哪些缺陷进行回归测试。
 
-Multiple bugs should each have their own `@bug` line, to make searching for
-regression tests as easy as possible.
+如果涉及多个缺陷，每个缺陷应单独写一行 `@bug`，以便尽可能方便地搜索回归测试。
 
-##### 9.1.2.3 `@code` - *Deprecated. Do not use.*
+##### 9.1.2.3 `@code` —— *已弃用，请勿使用。*
 
-**Deprecated. Do not use. Use Markdown backticks instead.**
+**已弃用，请勿使用。请改用 Markdown 反引号。**
 
-Syntax: `{@code ...}`
+语法：`{@code ...}`
 
-Historically, `` `BatchItem` `` was written as `{@code BatchItem}`.
+过去曾将 `` `BatchItem` `` 写成 `{@code BatchItem}`。
 
 <div class='goodcode'></div>
 
@@ -4139,12 +3433,11 @@ Historically, `` `BatchItem` `` was written as `{@code BatchItem}`.
 function processBatchItems() {}
 ```
 
-Indicates that a term in a JSDoc description is code so it may be correctly
-formatted in generated documentation.
+表明 JSDoc 描述中的某个词是代码，以便在生成的文档中正确排版。
 
 ##### 9.1.2.4 `@desc`
 
-Syntax: `@desc Message description`
+语法：`@desc Message description`
 
 <div class='goodcode'></div>
 
@@ -4156,10 +3449,9 @@ exports.MSG_ACCOUNT_CREATED = goog.getMsg(
 
 ##### 9.1.2.5 `@link`
 
-Syntax: `{@link ...}`
+语法：`{@link ...}`
 
-This tag is used to generate cross-reference links within generated
-documentation.
+此标签用于在生成的文档内创建交叉引用链接。
 
 <div class='goodcode'></div>
 
@@ -4168,9 +3460,7 @@ documentation.
 function processBatchItems() {}
 ```
 
-**Historical note:** @link tags have also been used to create external links in
-generated documentation. For external links, always use Markdown's link syntax
-instead:
+**历史说明：** @link 标签也曾用于在生成的文档中创建外部链接。外部链接一律改用 Markdown 链接语法。
 
 <div class='goodcode'></div>
 
@@ -4184,7 +3474,7 @@ class ApplicationEvent {}
 
 ##### 9.1.2.6 `@see`
 
-Syntax: `@see Link`
+语法：`@see Link`
 
 <div class='goodcode'></div>
 
@@ -4197,11 +3487,11 @@ Syntax: `@see Link`
  */
 ```
 
-Reference a lookup to another class function or method.
+引用另一个类函数或方法，供查阅。
 
 ##### 9.1.2.7 `@supported`
 
-Syntax: `@supported Description`
+语法：`@supported Description`
 
 <div class='goodcode'></div>
 
@@ -4213,138 +3503,107 @@ Syntax: `@supported Description`
  */
 ```
 
-Used in a fileoverview to indicate what browsers are supported by the file.
+在文件概述中指明该文件支持哪些浏览器。
 
-You may also see other types of JSDoc annotations in third-party code. These
-annotations appear in the
-[JSDoc Toolkit Tag Reference](http://code.google.com/p/jsdoc-toolkit/wiki/TagReference)
-but are not considered part of valid Google style.
+在第三方代码中还可能看到其他类型的 JSDoc 注解。[JSDoc Toolkit 标签参考](http://code.google.com/p/jsdoc-toolkit/wiki/TagReference) 中列出了这些注解，但 Google 风格不认可它们。
 
 <a id="appendices-framework-specific-annotations"></a>
 
-#### 9.1.3 Framework specific annotations
+#### 9.1.3 框架专用注解
 
-The following annotations are specific to a particular framework.
+以下注解仅适用于特定框架。
 
-##### 9.1.3.1 `@ngInject` for Angular 1
+##### 9.1.3.1 Angular 1 的 `@ngInject`
 
-##### 9.1.3.2 `@polymerBehavior` for Polymer
+##### 9.1.3.2 Polymer 的 `@polymerBehavior`
 
 [https://github.com/google/closure-compiler/wiki/Polymer-Pass](https://github.com/google/closure-compiler/wiki/Polymer-Pass)
 
 <a id="appendices-notes-about-standard-closure-compiler-annotations"></a>
 
-#### 9.1.4 Notes about standard Closure Compiler annotations
+#### 9.1.4 关于标准 Closure Compiler 注解的说明
 
-The following tags used to be standard but are now deprecated.
+以下标签过去属于标准标签，目前已弃用。
 
-##### 9.1.4.1 `@expose` - *Deprecated. Do not use.*
+##### 9.1.4.1 `@expose` —— *已弃用，请勿使用。*
 
-**Deprecated. Do not use. Use `@export` and/or `@nocollapse` instead.**
+**已弃用，请勿使用。请改用 `@export`、`@nocollapse` 或同时使用二者。**
 
-##### 9.1.4.2 `@inheritDoc` - *Deprecated. Do not use.*
+##### 9.1.4.2 `@inheritDoc` —— *已弃用，请勿使用。*
 
-**Deprecated. Do not use. Use `@override` instead.**
+**已弃用，请勿使用。请改用 `@override`。**
 
 <a id="appendices-commonly-misunderstood-style-rules"></a>
 
-### 9.2 Commonly misunderstood style rules
+### 9.2 常被误解的风格规则
 
-Here is a collection of lesser-known or commonly misunderstood facts about
-Google Style for JavaScript. (The following are true statements; this is not a
-list of "myths.")
+以下汇总了一些鲜为人知或常被误解的 Google JavaScript 风格规定。（以下陈述均为事实，并非“误解”清单。）
 
-*   Neither a copyright statement nor `@author` credit is required in a source
-    file. (Neither is explicitly recommended, either.)
-*   There is no "hard and fast" rule governing how to order the members of a
-    class ([5.4 Classes](#features-classes)).
-*   Empty blocks can usually be represented concisely as `{}`, as detailed in
-    ([4.1.3 Empty blocks: may be concise](#formatting-empty-blocks)).
-*   The prime directive of line-wrapping is: prefer to break at a higher
-    syntactic level ([4.5.1 Where to break](#formatting-where-to-break)).
-*   Non-ASCII characters are allowed in string literals, comments and JSDoc, and
-    in fact are recommended when they make the code easier to read than the
-    equivalent Unicode escape would
-    ([2.3.3 Non-ASCII characters](#non-ascii-characters)).
+*   源文件不要求包含版权声明或 `@author` 署名。（也没有明确推荐这两者。）
+*   类成员的排列顺序没有硬性规定（[5.4 类](#features-classes)）。
+*   空块通常可以简写为 `{}`，详见（[4.1.3 空块可以简写](#formatting-empty-blocks)）。
+*   折行的首要原则是优先在较高的语法层级断行（[4.5.1 折行位置](#formatting-where-to-break)）。
+*   字符串字面量、注释和 JSDoc 中允许使用非 ASCII 字符。如果直接使用字符比等效的 Unicode 转义更易读，实际上还推荐这样做（[2.3.3 非 ASCII 字符](#non-ascii-characters)）。
 
 <a id="appendices-style-related-tools"></a>
 
-### 9.3 Style-related tools
+### 9.3 风格相关工具
 
-The following tools exist to support various aspects of Google Style.
+以下工具从不同方面支持 Google 风格。
 
 <a id="appendices-tools-closure-compiler"></a>
 
 #### 9.3.1 Closure Compiler
 
-This program performs type checking and other checks, optimizations and other
-transformations (such as lowering code to ECMAScript 5).
+此程序执行类型检查及其他检查、优化和其他转换（如将代码降级到 ECMAScript 5）。
 
 <a id="appendices-clang-format"></a>
 
 #### 9.3.2 `clang-format`
 
-This program reformats JavaScript source code into Google Style, and also
-follows a number of non-required but frequently readability-enhancing formatting
-practices. The output produced by `clang-format` is compliant with the style
-guide.
+此程序将 JavaScript 源代码重新格式化为 Google 风格，还遵循一些并非必需但通常能提高可读性的排版惯例。`clang-format` 的输出符合风格指南。
 
-`clang-format` is not required. Authors are allowed to change its output, and
-reviewers are allowed to ask for such changes; disputes are worked out in the
-usual way. However, subtrees may choose to opt in to such enforcement locally.
+不强制使用 `clang-format`。作者可以修改其输出，审查者也可以要求这样修改。有争议时按常规方式解决。不过，各子目录树可以自行选择在局部强制执行。
 
 <a id="appendices-closure-compiler-linter"></a>
 
-#### 9.3.3 Closure compiler linter
+#### 9.3.3 Closure Compiler 代码检查工具
 
-This program checks for a variety of missteps and anti-patterns.
+此程序检查多种常见错误和反模式。
 
 <a id="appendices-conformance-framework"></a>
 
-#### 9.3.4 Conformance framework
+#### 9.3.4 合规检查框架
 
-The JS Conformance Framework is a tool that is part of the Closure Compiler that
-provides developers a simple means to specify a set of additional checks to be
-run against their code base above the standard checks. Conformance checks can,
-for example, forbid access to a certain property, or calls to a certain
-function, or missing type information (unknowns).
+JS 合规检查框架是 Closure Compiler 的组成部分。它提供了一种简单的方法，让开发者可以在标准检查之外，为代码库指定一组额外检查。例如，合规检查可以禁止访问某个属性、调用某个函数或缺失类型信息（未知类型）。
 
-These rules are commonly used to enforce critical restrictions (such as defining
-globals, which could break the codebase) and security patterns (such as using
-`eval` or assigning to `innerHTML`), or more loosely to improve code quality.
+这些规则常用于落实关键限制（例如限制定义可能破坏代码库的全局变量）和安全规范（例如规范 `eval` 的使用或对 `innerHTML` 的赋值）。也可以采用较宽松的规则来提高代码质量。
 
-For additional information see the official documentation for the
-[JS Conformance Framework](https://github.com/google/closure-compiler/wiki/JS-Conformance-Framework).
+更多信息参见 [JS 合规检查框架](https://github.com/google/closure-compiler/wiki/JS-Conformance-Framework)的官方文档。
 
 <a id="appendices-legacy-exceptions"></a>
 
-### 9.4 Exceptions for legacy platforms
+### 9.4 旧平台的例外规则
 
 <a id="appendices-legacy-exceptions-overview"></a>
 
-#### 9.4.1 Overview
+#### 9.4.1 概述
 
-This section describes exceptions and additional rules to be followed when
-modern ECMAScript syntax is not available to the code authors. Exceptions to the
-recommended style are required when modern ECMAScript syntax is not possible and
-are outlined here:
+本节说明代码作者无法使用现代 ECMAScript 语法时应遵循的例外和附加规则。在这种情况下，需要对推荐风格作如下例外处理。
 
-*   Use of `var` declarations is allowed
-*   Use of `arguments` is allowed
-*   Optional parameters without default values are allowed
+*   允许使用 `var` 声明
+*   允许使用 `arguments`
+*   允许可选参数没有默认值
 
 <a id="appendices-legacy-exceptions-var"></a>
 
-#### 9.4.2 Use `var`
+#### 9.4.2 使用 `var`
 
 <a id="appendices-legacy-exceptions-var-scope"></a>
 
-##### 9.4.2.1 `var` declarations are NOT block-scoped
+##### 9.4.2.1 `var` 声明没有块级作用域
 
-`var` declarations are scoped to the beginning of the nearest enclosing
-function, script or module, which can cause unexpected behavior, especially with
-function closures that reference `var` declarations inside of loops. The
-following code gives an example:
+`var` 声明的作用域从最近的外围函数、脚本或模块的开头开始，可能导致意外行为，尤其是函数闭包引用循环中的 `var` 声明时。以下代码给出了示例。
 
 <div class='badcode'></div>
 
@@ -4360,12 +3619,9 @@ for (var i = 0; i < 3; ++i) {
 
 <a id="appendices-legacy-exceptions-var-declare"></a>
 
-##### 9.4.2.2 Declare variables as close as possible to first use
+##### 9.4.2.2 尽量靠近首次使用的位置声明变量
 
-Even though `var` declarations are scoped to the beginning of the enclosing
-function, `var` declarations should be as close as possible to their first use,
-for readability purposes. However, do not put a `var` declaration inside a block
-if that variable is referenced outside the block. For example:
+尽管 `var` 声明的作用域从外围函数的开头开始，为了可读性，`var` 声明仍应尽量靠近首次使用的位置。不过，如果变量在块外被引用，就不要把它的 `var` 声明放在块内。例如：
 
 <div class='goodcode'></div>
 
@@ -4382,11 +3638,9 @@ function sillyFunction() {
 
 <a id="appendices-legacy-exceptions-var-const"></a>
 
-##### 9.4.2.3 Use @const for constants variables
+##### 9.4.2.3 用 @const 标注常量
 
-For global declarations where the `const` keyword would be used, if it were
-available, annotate the `var` declaration with `@const` instead (this is
-optional for local variables).
+对于在支持 `const` 关键字时本应使用该关键字的全局声明，改为在 `var` 声明上标注 `@const`（局部变量可选）。
 
 <div class='goodcode'></div>
 
@@ -4397,9 +3651,9 @@ var MAX_RETRIES = 3;
 
 <a id="appendices-legacy-exceptions-function"></a>
 
-#### 9.4.3 Do not use block scoped functions declarations
+#### 9.4.3 不要使用块级作用域的函数声明
 
-Do **not** do this:
+**不要**这样写：
 
 <div class='badcode'></div>
 
@@ -4409,15 +3663,9 @@ if (x) {
 }
 ```
 
-While most JavaScript VMs implemented before ECMAScript 6 support function
-declarations within blocks it was not standardized. Implementations were
-inconsistent with each other and with the now-standard ECMAScript behavior for
-block scoped function declaration. The ECMAScript 5 standard and prior only
-allow for function declarations in the root statement list of a script or
-function and explicitly ban them in block scopes in strict mode.
+虽然大多数在 ECMAScript 6 之前实现的 JavaScript 虚拟机都支持块内函数声明，但当时没有标准规定。不同实现彼此不一致，也与现行 ECMAScript 标准对块级作用域函数声明规定的行为不一致。ECMAScript 5 及更早的标准只允许在脚本或函数的根语句列表中声明函数，并在严格模式下明确禁止在块级作用域内声明函数。
 
-To get consistent behavior, instead use a `var` initialized with a function
-expression to define a function within a block:
+为得到一致的行为，在块内定义函数时，改用函数表达式初始化 `var`。
 
 <div class='goodcode'></div>
 
@@ -4429,33 +3677,24 @@ if (x) {
 
 <a id="appendices-legacy-exceptions-goog-provide"></a>
 
-#### 9.4.4 Dependency management with `goog.provide`/`goog.require`
+#### 9.4.4 使用 `goog.provide`/`goog.require` 管理依赖
 
 <a id="appendices-legacy-exceptions-goog-provide-summary"></a>
 
-##### 9.4.4.1 Summary
+##### 9.4.4.1 概要
 
-**WARNING: `goog.provide` dependency management is deprecated.** All new files,
-even in projects using `goog.provide` for older files, should use
-[`goog.module`](#source-file-structure). The following rules are for
-pre-existing `goog.provide` files only.
+**警告：`goog.provide` 依赖管理已弃用。** 所有新文件都应使用 [`goog.module`](#source-file-structure)，即使项目中的旧文件使用 `goog.provide` 也是如此。以下规则仅适用于已有的 `goog.provide` 文件。
 
-*   Place all `goog.provide`s first, `goog.require`s second. Separate provides
-    from requires with an empty line.
-*   Sort the entries alphabetically (uppercase first).
-*   Don't wrap `goog.provide` and `goog.require` statements. Exceed 80 columns
-    if necessary.
-*   Only provide top-level symbols.
+*   先写所有 `goog.provide`，再写所有 `goog.require`。两组语句之间留一个空行。
+*   按字母顺序排列条目（大写在前）。
+*   `goog.provide` 和 `goog.require` 语句不要折行。必要时可以超过 80 列。
+*   只提供顶层符号。
 
-`goog.provide` statements should be grouped together and placed first. All
-`goog.require` statements should follow. The two lists should be separated with
-an empty line.
+`goog.provide` 语句应集中放在最前面，随后是全部 `goog.require` 语句。两组语句之间应留一个空行。
 
-Similar to import statements in other languages, `goog.provide` and
-`goog.require` statements should be written in a single line, even if they
-exceed the 80 column line length limit.
+与其他语言的导入语句类似，`goog.provide` 和 `goog.require` 语句应各写在一行内，即使超过每行 80 列的限制也是如此。
 
-The lines should be sorted alphabetically, with uppercase letters coming first:
+各行应按字母顺序排列，大写字母在前。
 
 <div class='goodcode'></div>
 
@@ -4470,11 +3709,9 @@ goog.require('goog.dom.classes');
 goog.require('goog.dominoes');
 ```
 
-All members defined on a class should be in the same file. Only top-level
-classes should be provided in a file that contains multiple members defined on
-the same class (e.g. enums, inner classes, etc).
+同一个类上定义的所有成员都应放在同一文件中。如果一个文件包含同一个类上定义的多个成员（如枚举、内部类等），就只应提供顶层类。
 
-Do this:
+这样写：
 
 <div class='goodcode'></div>
 
@@ -4482,7 +3719,7 @@ Do this:
 goog.provide('namespace.MyClass');
 ```
 
-Not this:
+不要这样写：
 
 <div class='badcode'></div>
 
@@ -4495,7 +3732,7 @@ goog.provide('namespace.MyClass.TypeDef');
 goog.provide('namespace.MyClass.staticMethod');
 ```
 
-Members on namespaces may also be provided:
+也可以提供命名空间上的成员。
 
 <div class='goodcode'></div>
 
@@ -4507,29 +3744,19 @@ goog.provide('foo.bar.method');
 
 <a id="appendices-legacy-exceptions-goog-scope"></a>
 
-##### 9.4.4.2 Aliasing with `goog.scope`
+##### 9.4.4.2 使用 `goog.scope` 设置别名
 
-**WARNING: `goog.scope` is deprecated.** New files should not use `goog.scope`
-even in projects with existing `goog.scope` usage.
+**警告：`goog.scope` 已弃用。** 新文件不应使用 `goog.scope`，即使项目中已在使用 `goog.scope`。
 
-`goog.scope` may be used to shorten references to namespaced symbols in code
-using `goog.provide`/`goog.require` dependency management.
+在用 `goog.provide`/`goog.require` 管理依赖的代码中，可以用 `goog.scope` 缩短对命名空间内符号的引用。
 
-Only one `goog.scope` invocation may be added per file. Always place it in the
-global scope.
+每个文件只能添加一次 `goog.scope` 调用，并且始终放在全局作用域。
 
-The opening `goog.scope(function() {` invocation must be preceded by exactly one
-blank line and follow any `goog.provide` statements, `goog.require` statements,
-or top-level comments. The invocation must be closed on the last line in the
-file. Append `// goog.scope` to the closing statement of the scope. Separate the
-comment from the semicolon by two spaces.
+`goog.scope(function() {` 调用的开头之前必须恰好留一个空行，并且要放在所有 `goog.provide` 语句、`goog.require` 语句或顶层注释之后。调用必须在文件最后一行结束。在作用域的结束语句后追加 `// goog.scope`。注释与分号之间用两个空格分隔。
 
-Similar to C++ namespaces, do not indent under `goog.scope` declarations.
-Instead, continue from the 0 column.
+与 C++ 命名空间类似，`goog.scope` 声明下的内容不要缩进，继续从第 0 列写起。
 
-Only make aliases for names that will not be re-assigned to another object
-(e.g., most constructors, enums, and namespaces). Do not do this (see below for
-how to alias a constructor):
+只给不会被重新赋值为其他对象的名称设置别名（例如大多数构造函数、枚举和命名空间）。不要这样做（构造函数的别名写法见下文）。
 
 <div class='badcode'></div>
 
@@ -4541,8 +3768,7 @@ Button = function() { ... };
 ...
 ```
 
-Names must be the same as the last property of the global that they are
-aliasing.
+别名必须与对应全局名称的最后一个属性同名。
 
 <div class='goodcode'></div>
 
@@ -4573,52 +3799,28 @@ SomeType.prototype.findButton = function() {
 
 ##### 9.4.4.3 `goog.forwardDeclare`
 
-Prefer to use `goog.requireType` instead of `goog.forwardDeclare` to break
-circular dependencies between files in the same library. Unlike `goog.require`,
-a `goog.requireType` statement is allowed to import a namespace before it is
-defined.
+消除同一库中文件之间的循环依赖时，优先使用 `goog.requireType`，少用 `goog.forwardDeclare`。与 `goog.require` 不同，`goog.requireType` 语句允许在命名空间定义前就导入它。
 
-`goog.forwardDeclare` statements must follow the same style rules as
-`goog.require` and `goog.requireType`. The entire block of
-`goog.forwardDeclare`, `goog.require` and `goog.requireType` statements is
-sorted alphabetically.
+`goog.forwardDeclare` 语句必须遵守与 `goog.require` 和 `goog.requireType` 相同的风格规则。由 `goog.forwardDeclare`、`goog.require` 和 `goog.requireType` 语句组成的整个块按字母顺序排列。
 
-`goog.forwardDeclare` is used in legacy code to break circular references
-spanning *across library boundaries*. This pattern however is poorly supported
-by build tools and should not be used. Code should be organized to avoid
-circular dependencies across libraries (by splitting/merging libraries).
+旧代码用 `goog.forwardDeclare` 消除*跨库边界*的循环引用。不过，构建工具对这种模式支持不佳，不应使用。应通过调整代码组织方式（拆分或合并库）来避免跨库循环依赖。
 
 <a id="appendices-legacy-exceptions-module-get"></a>
 
 ##### 9.4.4.4 `goog.module.get(name)`
 
-If a `goog.provide` file depends on a `goog.module` file, the `goog.provide`
-file can not normally refer to the module's exports via a global name. Instead,
-in addition to `goog.require()`ing the module, the `goog.provide` file must
-fetch the module's export object by calling `goog.module.get('module.name')`.
+如果 `goog.provide` 文件依赖 `goog.module` 文件，`goog.provide` 文件通常无法通过全局名称引用该模块的导出项。除了用 `goog.require()` 引入模块，`goog.provide` 文件还必须调用 `goog.module.get('module.name')` 获取模块的导出对象。
 
-Note: Only calling `goog.module.get('module.name')` does not create a build-time
-dependency of your code on the module. The `goog.require` is needed for the
-build dependency.
+注意：只调用 `goog.module.get('module.name')` 不会让代码在构建时依赖该模块。建立构建依赖需要 `goog.require`。
 
 <a id="appendices-legacy-exceptions-declareLegacyNamespace"></a>
 
 ##### 9.4.4.5 `goog.module.declareLegacyNamespace()`
 
-**WARNING: `goog.module.declareLegacyNamespace` is only for transitional use.**
+**警告：`goog.module.declareLegacyNamespace` 仅供过渡使用。**
 
-`goog.module.declareLegacyNamespace` is only for use while migrating a
-JavaScript file and its consumers from `goog.provide` to `goog.module`. Update
-consumers of your [`goog.module`](#source-file-structure) to use `goog.module`
-themselves. Remove calls to `goog.module.declareLegacyNamespace` whenever
-possible.
+`goog.module.declareLegacyNamespace` 只能在将 JavaScript 文件及其使用方从 `goog.provide` 迁移到 `goog.module` 期间使用。更新 [`goog.module`](#source-file-structure) 的使用方，让它们自身也使用 `goog.module`。尽可能移除对 `goog.module.declareLegacyNamespace` 的调用。
 
-If you can't update consumers of a legacy namespace from `goog.provide` to
-`goog.module` soon, please wrap the contents of your file in a call to
-`goog.scope`, use `goog.module.get` to import the legacy namespace--and then
-delete the call to `goog.module.declareLegacyNamespace` in your `goog.module`.
+如果短期内无法将旧式命名空间的使用方从 `goog.provide` 更新到 `goog.module`，请将文件内容包在一次 `goog.scope` 调用中，使用 `goog.module.get` 导入旧式命名空间，然后删除 `goog.module` 中对 `goog.module.declareLegacyNamespace` 的调用。
 
-Calling `goog.module.declareLegacyNamespace()` inside a `goog.module(name)` will
-declare the module's namespace as a global name just like a `goog.provide()`
-call does. This allows a non `goog.module` namespace to access the module's
-exports without calling `goog.module.get(name)`.
+在 `goog.module(name)` 内调用 `goog.module.declareLegacyNamespace()` 会像调用 `goog.provide()` 一样，将模块的命名空间声明为全局名称。这样，非 `goog.module` 命名空间就可以直接访问该模块的导出项，无须调用 `goog.module.get(name)`。

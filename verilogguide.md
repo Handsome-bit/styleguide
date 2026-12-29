@@ -4,7 +4,7 @@
 
 <a id="google-verilog-style-guide"></a>
 
-# Google Verilog Style Guide
+# Google Verilog 风格指南
 
 <!-- mdformat off -->
 * TOC
@@ -13,230 +13,168 @@
 
 <a id="basics"></a>
 
-## Basics
+## 基础
 
 <a id="basics-summary"></a>
 
-### Summary
+### 概述
 
-Verilog is the main logic design language at Google.
+Verilog 是 Google 用于逻辑设计的主要语言。
 
-Verilog can be written in vastly different styles, which can lead to code
-conflicts and code review latency. This style guide aims to promote Verilog
-readability across groups. To quote the C++ style guide: "Creating common,
-required idioms and patterns makes code much easier to understand."
+Verilog 代码的风格可能差异很大，容易引发代码冲突，也会拖慢代码审查。本指南旨在让不同团队的成员更容易阅读彼此的 Verilog 代码。正如 C++ 风格指南所说，“确立共同遵守的惯用法和模式，能让代码易懂得多。”
 
-This guide defines a Google style for Verilog. The goals are to:
+本指南规定了 Google 的 Verilog 风格，目标如下。
 
-*   promote consistency across hardware development projects
-*   promote best practices
-*   increase code sharing and reuse
+*   让各硬件开发项目保持一致
+*   推广最佳实践
+*   促进代码共享与复用
 
-This style guide defines style for SystemVerilog compliant code. Additionally,
-this style guide defines style for both synthesizable and testbench code.
+本指南规定了符合 SystemVerilog 标准的代码所应遵循的风格，同时适用于可综合代码和测试平台代码。
 
 <a id="terminology-conventions"></a>
 
-### Terminology Conventions
+### 术语约定
 
-Unless otherwise noted, the following terminology conventions apply to this
-style guide:
+除非另有说明，本指南采用以下术语约定。
 
-*   The word ***must*** indicates a mandatory requirement. Similarly, ***do
-    not*** indicates a prohibition. Imperative and declarative statements
-    correspond to ***must***.
-*   The word ***recommended*** indicates that a certain course of action is
-    preferred or is most suitable. Similarly, ***not recommended*** indicates
-    that a course of action is unsuitable, but not prohibited. There may be
-    reasons to use other options, but the implications and reasons for doing so
-    must be fully understood.
-*   The word ***may*** indicates a course of action is permitted and optional.
-*   The word ***can*** indicates a course of action is possible given material,
-    physical, or causal constraints.
+*   ***必须***表示强制要求。同样，***不得***表示禁止。祈使句和陈述句都相当于***必须***。
+*   ***推荐***表示某种做法更可取或最为合适。同样，***不推荐***表示某种做法不合适，但并未禁止。选择其他做法可能有其理由，但必须充分了解这样做的原因和影响。
+*   ***可以***表示允许采用某种做法，由使用者自行选择。
+*   ***能够***表示在给定的材料、物理或因果条件约束下，某种做法切实可行。
 
 <a id="style-linter"></a>
 
-### Style Linter
+### 风格检查工具
 
-The following Style Linter tools can be used to automatically check the code for
-violations to the mandatory requirements of this Style Guide:
+以下风格检查工具可自动检查代码是否违反本指南的强制要求。
 
-*   [Verible Verilog Style Linter](https://github.com/chipsalliance/verible/tree/master/verible/verilog/tools/lint)
+*   [Verible Verilog 风格检查工具](https://github.com/chipsalliance/verible/tree/master/verible/verilog/tools/lint)
 
 <a id="style-guide-exceptions"></a>
 
-### Style Guide Exceptions
+### 风格指南的例外
 
-<span class="Summary">Justify all exceptions with a comment.</span>
+<span class="Summary">所有例外都要用注释说明理由。</span>
 
-No style guide is perfect. There are times when the best path to a working
-design, or for working around a tool issue, is to simply cut the Gordian Knot
-and create code that is at variance with this style guide. It is always okay to
-deviate from the style guide by necessity, as long as that necessity is clearly
-justified by a brief comment, as well as a [Style Linter](#style-linter) waiver
-pragma where appropriate.
+没有完美的风格指南。有时，为了让设计正常工作或绕过工具的问题，直接破例可能是最好的解决办法。确有必要时总可以破例，但须用简短的注释清楚说明理由，并酌情添加[风格检查工具](#style-linter)的豁免指令。
 
 <a id="inclusive-language"></a>
 
-### Inclusive Language
+### 包容性用语
 
-In all code, including naming and comments, use inclusive language and avoid
-terms that others might find disrespectful or offensive (such as "master" and
-"slave", "blacklist" and "whitelist", or "redline"), even if the terms also have
-an ostensibly neutral meaning. Similarly, use gender-neutral language unless
-you're referring to a specific person (and using their pronouns). For example,
-use "they", "them", or "their" for people of unspecified gender (even when
-singular), and "it" or "its" for software, computers, and other things that
-aren't people.
+在所有代码中，包括命名和注释，都要使用包容性语言，避免使用可能让他人觉得不受尊重或受到冒犯的词语（如“master”和“slave”、“blacklist”和“whitelist”，或“redline”），即使这些词也有看似中性的含义。同样，除非指代某个具体的人并使用其本人的代词，否则请使用性别中立的语言。例如，用“they”“them”或“their”指代性别未明确的人（即使是单数），用“it”或“its”指代软件、计算机等非人的事物。
 
-The [bus protocols](#bus-protocol-naming) section has additional conventions for
-replacing non-inclusive terms in that common case.
+[总线协议](#bus-protocol-naming)一节还针对这一常见场景，规定了替换不具包容性的术语的其他做法。
 
-#### Non-Inclusive Language in External IP
+<a id="non-inclusive-language-in-external-ip"></a>
 
-In some cases, non-inclusive terms are embedded in industry standards or third
-party IP (or similar) as names or keywords. Whenever possible, minimize your use
-of the term (hence avoid propagating it as a term of art), while still providing
-clear documentation to your readers.
+#### 外部 IP 中不具包容性的用语
 
-Common Scenarios and Preferred Approaches:
+有时，行业标准或第三方 IP 等已经把不具包容性的术语用作名称或关键字。请在确保文档清晰易懂的前提下，尽可能少用这类词，避免把它们当作专业术语继续传播。
 
-*   A third party IP's top level module or port names include non-inclusive
-    terms. Create a wrapper for that top level module that replaces the
-    non-inclusive terms with preferred terminology. In the wrapper, clearly
-    document the terminology mapping. All uses of that module instantiate the
-    wrapper rather than directly instantiating the problematic module. Do not
-    modify the third party code directly.
+以下是常见场景及推荐做法。
 
-*   An industry standard interface names its signals with non-inclusive terms.
-    When using that standard, use preferred terminology in the code. In comments
-    adjacent to the signal declarations, document the terminology mapping.
+*   第三方 IP 的顶层模块名或端口名含有不具包容性的术语。为该顶层模块创建封装，用推荐术语替换这些词。在封装中清楚记录术语映射。凡使用该模块，一律实例化封装，不要直接实例化有问题的模块。不要直接修改第三方代码。
+
+*   行业标准接口用不具包容性的术语命名信号。采用该标准时，请在代码中使用推荐术语，并在紧邻信号声明处用注释说明术语映射。
 
 <a id="which-verilog-to-use"></a>
 
-### Which Verilog to Use
+### 使用哪个版本的 Verilog
 
-<span class="Summary">Prefer SystemVerilog-2017.</span>
+<span class="Summary">优先使用 SystemVerilog-2017。</span>
 
-All RTL and tests must be developed in SystemVerilog, following the
-[SystemVerilog-2017 standard].
+所有 RTL 和测试都必须用 SystemVerilog 开发，遵循 [SystemVerilog-2017 标准][SystemVerilog-2017 standard]。
 
 [SystemVerilog-2017 standard]: https://ieeexplore.ieee.org/document/8299595
 
 <a id="what-about-vhdl"></a>
 
-### What about VHDL?
+### VHDL 呢？
 
-<span class="Summary">Google uses Verilog for logic design.</span>
+<span class="Summary">Google 使用 Verilog 进行逻辑设计。</span>
 
-Precedent has already been established that Verilog is the choice for logic
-design at Google.
+Google 早已确立使用 Verilog 进行逻辑设计的惯例。
 
 <a id="reusable-ip"></a>
 
-### Reusable IP
+### 可复用 IP
 
-<span class="Summary">Common RTL that is intended to be used across multiple
-projects is referred to as reusable IP.</span>
+<span class="Summary">设计为供多个项目使用的通用 RTL 称为可复用 IP。</span>
 
 <a id="project_conventions"></a>
 
 <a id="file-conventions"></a>
 
-## File Conventions
+## 文件约定
 
 <a id="file-conventions-summary"></a>
 
-### Summary
+### 概述
 
-This section covers file conventions, mostly how files are to be
-[named](#file-names).
+本节介绍文件约定，主要说明如何为文件[命名](#file-names)。
 
 <a id="file-extensions"></a>
 
-### File Extensions
+### 文件扩展名
 
-<span class="Summary">Use `.sv` and `.svh` file extensions for SystemVerilog
-files.</span>
+<span class="Summary">SystemVerilog 文件使用 `.sv` 和 `.svh` 扩展名。</span>
 
-File extensions have the following meanings:
+各扩展名的含义如下。
 
-*   `.sv` indicates a SystemVerilog file defining a module or package.
-*   `.svh` indicates a SystemVerilog [global macro file](#global-macro-files) or
-    [include file](#include-files).
-*   `.v` indicates a Verilog-2001 file defining a module or package.
-*   `.vh` indicates a Verilog-2001 [global macro file](#global-macro-files) or
-    [include file](#include-files).
+*   `.sv` 表示定义模块或包的 SystemVerilog 文件。
+*   `.svh` 表示 SystemVerilog [全局宏文件](#global-macro-files)或[包含文件](#include-files)。
+*   `.v` 表示定义模块或包的 Verilog-2001 文件。
+*   `.vh` 表示 Verilog-2001 [全局宏文件](#global-macro-files)或[包含文件](#include-files)。
 
 <a id="file-names"></a>
 
-### File Names
+### 文件名
 
-<span class="Summary">File names must match the design element name and indicate
-the Verilog dialect.</span>
+<span class="Summary">文件名必须与设计元素的名称匹配，并标明使用的 Verilog 方言。</span>
 
-If a source file declares a design element, the file name must begin with the
-name of that design element. For example, a file declaring a module named
-`interconnect` must be named `interconnect.sv`.
+如果源文件声明了设计元素，文件名必须以该设计元素的名称开头。例如，声明名为 `interconnect` 的模块的文件必须命名为 `interconnect.sv`。
 
-Declare only one design element per file. As per IEEE 1800-2017 section 3.2, a
-design element may be either a module, package, program, interface, checker,
-primitive, or configuration.
+每个文件只声明一个设计元素。根据 IEEE 1800-2017 第 3.2 节，设计元素可以是模块、包、程序、接口、检查器、原语或配置。
 
-For variants of a design element, it is permissible to insert dot-delimited
-strings between the design element name and the file extension to indicate the
-particular variant contained in that file. For example, a file containing a
-gate-level model of an interconnect module might be named
-`interconnect.gate.sv`.
+对于设计元素的变体，允许在设计元素名称与文件扩展名之间插入以点分隔的字符串，指明文件中具体包含哪个变体。例如，包含互连模块门级模型的文件可以命名为 `interconnect.gate.sv`。
 
 <a id="standard-files"></a>
 
-### Standard Design Files
+### 标准设计文件
 
-<span class="Summary">The following filenames are special: `[design]_top.sv`,
-`[design]_pkg.sv`. </span>
+<span class="Summary">以下文件名有特殊含义，即 `[design]_top.sv` 和 `[design]_pkg.sv`。</span>
 
-Each design must have two standard files, `[design]_top.sv` and
-`[design]_pkg.sv`, where `[design]` is the unique name of the design.
+每个设计必须有两个标准文件，分别是 `[design]_top.sv` 和 `[design]_pkg.sv`，其中 `[design]` 是该设计的唯一名称。
 
-*   `[design]_top.sv` is the top-level module of the design.
-*   `[design]_pkg.sv` defines a package named `[design]_pkg` containing
-    declarations related to the design.
+*   `[design]_top.sv` 是设计的顶层模块。
+*   `[design]_pkg.sv` 定义一个名为 `[design]_pkg` 的包，包含与设计相关的声明。
 
-A "design" here is one of the following hierarchical elements: project top,
-cluster (a collection of design blocks) or a design block.
+这里的“设计”指以下层次元素之一，即项目顶层、集群（一组设计块）或设计块。
 
-A "design block" is the fundamental architecture or microarchitecture building
-block of the design. Every design block has its black box behavior fully
-specified. In particular, a design block’s interfaces are fully specified in the
-documentation (both the port list and the behavior of every port).
+“设计块”是构成设计的基本架构或微架构单元。每个设计块都必须有完整的黑盒行为规范。尤其要在文档中完整规定设计块的接口，包括端口列表和每个端口的行为。
 
 <a id="file-structure"></a>
 
-### File Structure
+### 文件结构
 
-<span class="Summary">The overall structure of a SystemVerilog file must start
-with the [header](#header), followed by the declaration and then the
-implementation.</span>
+<span class="Summary">SystemVerilog 文件必须以[文件头](#header)开头，随后依次是声明和实现。</span>
 
 <a id="header"></a>
 
-#### Header Comment
+#### 文件头注释
 
-<span class="Summary">Every file must start with a header comment.</span>
+<span class="Summary">每个文件都必须以文件头注释开头。</span>
 
-A header comment contains a short description of the design element, explaining
-what problem it solves. Additional text must give an overview of any non-obvious
-parts of the theory of operation of this particular implementation.
+文件头注释应简要描述设计元素，说明它要解决什么问题。还必须补充说明这一具体实现的工作原理中不易理解的部分。
 
 <a id="basic-template"></a>
 
-### Basic Template
+### 基本模板
 
-<span class="Summary">A template that demonstrates many of the items detailed
-throughout the style guide.</span>
+<span class="Summary">下面的模板展示了本指南各处详细介绍的许多规则。</span>
 
-Template:
+模板如下。
 
 <div class='goodcode'></div>
 
@@ -260,117 +198,96 @@ endmodule
 
 <a id="generated-code"></a>
 
-### Generated Code
+### 生成的代码
 
-<span class="Summary">Generated code must be accompanied by all necessary input
-files and scripts necessary to automatically reproduce the generated
-output.</span>
+<span class="Summary">生成的代码必须附带自动重现生成结果所需的全部输入文件和脚本。</span>
 
-Generators include Verilog preprocessors and programs that create Verilog from
-other sources like Haskell, Chisel, C or C++.
+生成器包括 Verilog 预处理器，以及从 Haskell、Chisel、C 或 C++ 等其他源码生成 Verilog 的程序。
 
-Code generation tools that operate in-place on Verilog files must not strip out
-the generating macros, and must preserve those recipes within the file (in other
-words, as comments). Code generators that operate in this fashion must be
-idempotent and repeatable.
+直接在 Verilog 文件上原地操作的代码生成工具不得移除生成代码所用的宏，必须把生成方法保留在文件中（即作为注释）。以这种方式工作的代码生成器必须满足幂等性，且结果可复现。
 
-Comments wrapped in `/**` and `**/` comment lines are reserved for use by
-generators.
+以 `/**` 和 `**/` 注释行包裹的注释保留给生成器使用。
 
-Generated code must meet the style guidelines.
+生成的代码必须符合风格指南。
 
 <a id="formatting"></a>
 
-## Aesthetics and Formatting
+## 外观与格式
 
 <a id="formatting-summary"></a>
 
-### Summary
+### 概述
 
-The Aesthetics and Formatting section addresses purely aesthetic aspects of
-style, primarily:
+本节讨论纯粹涉及代码外观的风格要求，主要包括以下几项。
 
--   [Wrap lines at 100 characters](#line-length).
--   [Indentation is two spaces per level](#indentation), [no tabs](#tabs).
--   [Space-delimit all keywords and binary operators](#spacing).
--   [Prefer `// Comment` style comments](#comments).
+-   [每行最多 100 个字符](#line-length)。
+-   [每级缩进两个空格](#indentation)，[不用制表符](#tabs)。
+-   [用空格分隔所有关键字和二元运算符](#spacing)。
+-   [优先使用 `// Comment` 风格的注释](#comments)。
 
 <a id="general-file-appearance"></a>
 
-### General File Appearance
+### 文件的整体外观
 
 <a id="characters"></a>
 
-#### Characters
+#### 字符
 
-<span class="Summary">Use only ASCII characters with UNIX-style line
-endings("\\n").</span>
+<span class="Summary">只使用 ASCII 字符，行尾采用 UNIX 风格的换行符（"\n"）。</span>
 
 <a id="posix-file-endings"></a>
 
-#### POSIX File Endings
+#### 符合 POSIX 的文件结尾
 
-<span class="Summary">All lines on non-empty files must end with a newline
-("\\n").</span>
+<span class="Summary">非空文件中的所有行都必须以换行符（"\n"）结束。</span>
 
-The
-[POSIX standard](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206)
-mandates that lines end with a newline character. This includes the final line
-in every file.
+[POSIX 标准](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_206)规定每行必须以换行符结束，包括每个文件的最后一行。
 
 <a id="line-length"></a>
 
-#### Line Length
+#### 行长
 
-<span class="Summary">Wrap the code at 100 characters per line.</span>
+<span class="Summary">代码每行写满 100 个字符就应换行。</span>
 
-The maximum line length for style-compliant Verilog code is 100 characters per
-line.
+符合本指南的 Verilog 代码每行最多 100 个字符。
 
-Exceptions:
+例外情况如下。
 
--   Any place where line wraps are impossible (for example, an include path
-    might extend past 100 characters).
+-   无法折行的地方（例如，包含文件的路径可能超过 100 个字符）。
 
-[Line-wrapping](#line-wrapping) contains additional guidelines on how to wrap
-long lines.
+[折行](#line-wrapping)一节提供了更多拆分长行的准则。
 
 <a id="tabs"></a>
 
-#### No Tabs
+#### 禁用制表符
 
-<span class="Summary">Do not use tabs anywhere.</span>
+<span class="Summary">任何位置都不要使用制表符。</span>
 
-Use spaces to indent or align text. See [Indentation](#indentation) for rules
-about indentation and wrapping.
+使用空格缩进或对齐文本。缩进和折行规则见[缩进](#indentation)。
 
-To convert tabs to spaces on any file, you can use the
-[UNIX `expand`](http://linux.die.net/man/1/expand) utility.
+要把任意文件中的制表符转换成空格，可以使用 [UNIX `expand`](http://linux.die.net/man/1/expand) 工具。
 
 <a id="trailing-spaces"></a>
 
-#### No Trailing Spaces
+#### 禁止行尾空格
 
-<span class="Summary">Delete trailing whitespace at the end of lines.</span>
+<span class="Summary">删除行尾多余的空白字符。</span>
 
 <a id="redundant-semicolons"></a>
 
-#### No Redundant Semicolons
+#### 禁止多余的分号
 
-<span class="Summary">Delete redundant semicolons.</span>
+<span class="Summary">删除多余的分号。</span>
 
-Semicolons may represent null statements or items in SystemVerilog. One is
-enough; consecutive semicolons (`;;`) are likely typos.
+在 SystemVerilog 中，分号可能表示空语句或空项。一个分号就够了，连续的分号（`;;`）很可能是笔误。
 
 <a id="eschatology"></a>
 
-### Eschatology
+### 语句块的起止
 
-<span class="Summary">Use `begin` and `end` unless the whole statement fits on a
-single line.</span>
+<span class="Summary">除非整条语句能写在一行，否则使用 `begin` 和 `end`。</span>
 
-If a whole semicolon-terminated statement fits on a single line, `begin` and
-`end` may be omitted, otherwise enclose it in `begin` and `end`.
+如果以分号结束的完整语句能写在一行，可以省略 `begin` 和 `end`，否则用 `begin` 和 `end` 括起来。
 
 <div class='goodcode'></div>
 
@@ -397,9 +314,7 @@ always @(posedge clk)
   q <= d;
 ```
 
-Assume that any macro call could expand to multiple statements, and enclose them
-in `begin` and `end` where necessary (for example, inside conditional and loop
-blocks).
+假定每次宏调用都可能展开成多条语句，必要时（如在条件块和循环块中）用 `begin` 和 `end` 将它们括起来。
 
 <div class='goodcode'></div>
 
@@ -425,10 +340,7 @@ if (expr) ...;
 else `MACRO(...);
 ```
 
-`begin` must be on the same line as the preceding keyword, and ends the line.
-`end` must start a new line. `end else begin` must be together on one line. The
-only exception is if `end` has a label, a following `else` must be on a new
-line.
+`begin` 必须与前面的关键字在同一行，且位于行尾。`end` 必须另起一行。`end else begin` 必须一起写在同一行。唯一的例外是，如果 `end` 有标签，后续的 `else` 就必须另起一行。
 
 <div class='goodcode'></div>
 
@@ -441,9 +353,7 @@ end else begin
 end
 ```
 
-For single-statement blocks, `begin` and `end` may be omitted if the statement
-fits on a single line. Both styles (including or omitting `begin` and `end`) are
-acceptable.
+对于只含一条语句的块，如果这条语句能写在一行，就可以省略 `begin` 和 `end`。保留或省略 `begin` 和 `end` 两种风格都可以。
 
 <div class='goodcode'></div>
 
@@ -478,10 +388,7 @@ else begin : b
 end : b
 ```
 
-The preceding style also applies to individual case items within a case
-statement. `begin` and `end` may be omitted if the entire case item (the case
-expression and the associated statement) fits on a single line. Otherwise, use
-the `begin` keyword on the same line as the case expression.
+上述风格同样适用于 case 语句中的各个分支项。如果整个分支项（case 表达式及其对应的语句）能写在一行，可以省略 `begin` 和 `end`。否则，应把 `begin` 关键字与 case 表达式写在同一行。
 
 <div class='goodcode'></div>
 
@@ -539,28 +446,26 @@ endcase
 
 <a id="indentation"></a>
 
-### Indentation
+### 缩进
 
-<span class="Summary">Indentation is two spaces per level.</span>
+<span class="Summary">每级缩进两个空格。</span>
 
-Indentation is two spaces per level, no tabs. (Configure your editor to emit
-spaces when you hit the tab key.)
+每级缩进两个空格，不用制表符。（请将编辑器配置为按 Tab 键时插入空格。）
 
 <a id="indented-sections"></a>
 
-#### Indented Sections
+#### 需要缩进的部分
 
-Always add an additional level of indentation to the enclosed sections of all
-paired keywords. Examples of SystemVerilog keyword pairs:
+所有成对出现的关键字所包围的内容始终要多缩进一级。SystemVerilog 的成对关键字包括以下几组。
 
--   `begin` and `end`
--   `module` and `endmodule`
--   `package` and `endpackage`
--   `class` and `endclass`
--   `function` and `endfunction`
--   and similar.
+-   `begin` 和 `end`
+-   `module` 和 `endmodule`
+-   `package` 和 `endpackage`
+-   `class` 和 `endclass`
+-   `function` 和 `endfunction`
+-   其他类似的组合。
 
-Indent all members of struct, union, and enum declarations by two spaces.
+struct、union 和 enum 声明中的所有成员都要缩进两个空格。
 
 <div class='goodcode'></div>
 
@@ -572,10 +477,9 @@ typedef struct packed {
 
 <a id="line-wrapping"></a>
 
-#### Line Wrapping
+#### 折行
 
-When wrapping a long expression, indent the continued part of the expression by
-four spaces, like this:
+长表达式折行时，续行部分缩进四个空格，如下所示。
 
 <div class='goodcode'></div>
 
@@ -607,10 +511,7 @@ my_module my_module (
 );
 ```
 
-Or, if it improves readability, align the continued part of the expression with
-a grouping open parenthesis or brace. Similarly, an expression containing a
-nested struct may be aligned with the first structure member name. In the
-absence of other considerations, use the minimum number of lines.
+如果能改善可读性，也可以把续行部分与用于分组的左圆括号或左花括号对齐。同样，含有嵌套结构体的表达式可以与第一个结构体成员名对齐。如无其他考虑，尽可能少占用行数。
 
 <div class='goodcode'></div>
 
@@ -629,21 +530,15 @@ assign foo = function_with_structure(model[offset].very.long.
                                                    structure.name);
 ```
 
-Operators in a wrapped expression can be placed at either the end or the
-beginning of each line, but this must be done consistently within a file.
+折行表达式中的运算符可以放在每行的末尾，也可以放在开头，但同一文件中必须保持一致。
 
 <a id="preprocessor-indentation"></a>
 
-#### Preprocessor Directives
+#### 预处理指令
 
-<span class="Summary">Keep branching preprocessor directives left-aligned and
-un-indented.</span>
+<span class="Summary">分支预处理指令左对齐，不缩进。</span>
 
-Keep branching preprocessor directives (`` `ifdef ``, `` `ifndef ``, `` `else ``,
-`` `elsif ``, `` `endif ``) aligned to the left, even if they are nested. Indent
-the conditional branches of text as if the preprocessor directives were absent.
-Non-branching preprocessor directives must follow the same indentation rules as
-the regular code.
+即使存在嵌套，分支预处理指令（`` `ifdef ``、`` `ifndef ``、`` `else ``、`` `elsif ``、`` `endif ``）也要左对齐。条件分支内的文本应按没有预处理指令时的方式缩进。非分支预处理指令必须遵循与普通代码相同的缩进规则。
 
 <div class='goodcode'></div>
 
@@ -693,31 +588,27 @@ package foo_pkg;
 endpackage : foo_pkg
 ```
 
-Un-indented branching preprocessor directives disrupt the flow of reading to
-emphasize that there is conditional text. Leaving conditional branch text
-un-indented will result in post-preprocessed text looking properly indented.
+分支预处理指令不缩进，可以打断阅读节奏，突出这里有条件编译的文本。不给条件分支内的文本额外缩进，预处理后的文本看起来就会缩进得当。
 
 <a id="spacing"></a>
 
-### Spacing
+### 空格
 
 <a id="space-around-keywords"></a>
 
-#### Space Around Keywords
+#### 关键字两侧的空格
 
-<span class="Summary">Include whitespace before and after SystemVerilog
-keywords.</span>
+<span class="Summary">SystemVerilog 关键字前后都要留白。</span>
 
-Keywords must be delimited by whitespace, even if not syntactically required.
+即使语法没有要求，也必须用空白字符分隔关键字。
 
-Do not include a whitespace:
+以下位置不要加空白字符。
 
--   before keywords that immediately follow a group opening, such as an open
-    parenthesis.
--   before a keyword at the beginning of a line.
--   after a keyword at the end of a line.
+-   紧跟在分组起始符（如左圆括号）之后的关键字前。
+-   行首的关键字前。
+-   行尾的关键字后。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -732,15 +623,13 @@ end
 
 <a id="expressions"></a>
 
-#### Space Around Binary Operators
+#### 二元运算符两侧的空格
 
-<span class="Summary">Include whitespace on both sides of all binary operators.
-</span>
+<span class="Summary">所有二元运算符的两侧都要留白。</span>
 
-Use spaces around all binary operators. Add sufficient whitespace to aid
-readability.
+在所有二元运算符两侧加空格。留出足够的空白以方便阅读。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -758,8 +647,7 @@ parameter int Width=Msb - Lsb;  // Bad: no space around '='
 function automatic logic crc(input logic [7:0] data, mask=8'hff);  // Bad: no space around '='
 ```
 
-**Exception:** When declaring a bit vector or indexing or slicing an array, it
-is acceptable to use the compact notation for simple expressions. For example:
+**例外情况** 声明位向量、用索引访问数组或对数组切片时，简单表达式可以用紧凑写法。示例如下。
 
 <div class='goodcode'></div>
 
@@ -770,8 +658,7 @@ assign foo = bar[Width-1:0];    // Slice: compact is acceptable
 assign foo = bar[Width - 1:0];  // Slice: spaced is fine also
 ```
 
-For more complex expressions in array indices, space-delimit all binary
-operators.
+如果数组索引中的表达式比较复杂，所有二元运算符都要用空格分隔。
 
 <div class='goodcode'></div>
 
@@ -785,8 +672,7 @@ assign foo = bar[Factor1 - Factor0 - 1:0]; // Good: operators are space-delimite
 assign foo = bar[Factor1-Factor0-1:0]; // Bad: complex expression without spaces
 ```
 
-When splitting alternation expressions into multiple lines, use a format that is
-similar to an equivalent if-then-else line. For example:
+将条件选择表达式分成多行时，使用类似等价 if-then-else 语句的格式。示例如下。
 
 <div class='goodcode'></div>
 
@@ -798,12 +684,11 @@ assign a = ((addr & mask) == MyAddress)
 
 <a id="comma-spacing"></a>
 
-#### Comma-delimited Lists
+#### 逗号分隔的列表
 
-<span class="Summary">For multiple items on a line, one space must separate the
-comma and the next character.</span>
+<span class="Summary">同一行有多项内容时，逗号与下一个字符之间必须用一个空格分隔。</span>
 
-Additional whitespace is allowed for readability.
+为方便阅读，可以添加额外的空白字符。
 
 <div class='goodcode'></div>
 
@@ -824,19 +709,15 @@ mymodule mymodule (.a(a),.b(b));
 
 <a id="tabular-alignment"></a>
 
-#### Tabular Alignment
+#### 按列对齐
 
-<span class="Summary">Adding whitespace to align related items is
-recommended.</span>
+<span class="Summary">推荐添加空白字符来对齐相关项。</span>
 
-Where it is reasonable to do so, align a group of two or more similar lines so
-that the identical parts are directly above one another. This alignment makes it
-easy to see which characters are the same and which characters are different
-between lines.
+合理时，将两行或更多相似的行对齐，让相同部分上下正对。这样很容易看出各行之间哪些字符相同、哪些不同。
 
-[Use spaces, not tabs](#indentation).
+[使用空格，不用制表符](#indentation)。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -848,17 +729,16 @@ logic        my_interface_enable;
 
 <a id="dimension-spacing"></a>
 
-#### Array Dimensions in Declarations
+#### 声明中的数组维度
 
-Add a space around packed dimensions.
+在打包维度两侧各加一个空格。
 
-Do not add a space:
+以下位置不要加空格。
 
--   between identifier and unpacked dimensions.
--   between multiple dimensions.
+-   标识符与非打包维度之间。
+-   多个维度之间。
 
-Applies to packed and unpacked arrays as well as dynamic arrays, associative
-arrays, and queues.
+这些规则适用于打包数组、非打包数组、动态数组、关联数组和队列。
 
 <div class='goodcode'></div>
 
@@ -889,15 +769,11 @@ data_t some_q [$];
 
 <a id="parameterized-type-spacing"></a>
 
-#### Parameterized Types
+#### 参数化类型
 
-<span class="Summary">Add one space before type parameters, except when the type
-is part of a qualified name.</span>
+<span class="Summary">类型参数前加一个空格，除非该类型属于限定名的一部分。</span>
 
-A qualified name contains at least one scope `::` operator connecting its
-segments. A space in a qualified name would break the continuity of a reference
-to one symbol, so it must not be added. Parameter lists must follow the
-[space-after-comma](#comma-spacing) rule.
+限定名各部分之间至少有一个作用域运算符 `::`。在限定名中插入空格会割裂对同一符号的引用，因此不得加空格。参数列表必须遵循[逗号后加空格](#comma-spacing)的规则。
 
 <div class='goodcode'></div>
 
@@ -929,13 +805,11 @@ my_pkg::x_class #(8, 1) bar;  // package-qualified name
 
 <a id="label-spacing"></a>
 
-#### Labels
+#### 标签
 
-<span class="Summary">Code block labels have one space before and after the
-colon. Statement labels have no space before the colon and one space after the
-colon.</span>
+<span class="Summary">代码块标签的冒号前后各有一个空格。语句标签的冒号前没有空格，冒号后有一个空格。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -956,14 +830,13 @@ my_assert : assert(ptr > 0);  // Statement label must have no space before the c
 
 <a id="case-item-spacing"></a>
 
-#### Case items
+#### case 分支项
 
-There must be no whitespace before a case item's colon; there must be at least
-one space after the case item's colon.
+case 分支项的冒号之前不得留白，之后必须至少有一个空格。
 
-The `default` case item must include a colon.
+`default` 分支项必须带冒号。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -989,12 +862,11 @@ endcase
 
 <a id="module-header-spacing"></a>
 
-#### Module Header Spacing
+#### 模块头中的空格
 
-<span class="Summary">Module header definitions have spaces after the module
-name and between any parameter lists and port lists.</span>
+<span class="Summary">定义模块头时，模块名之后以及参数列表与端口列表之间都要加空格。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1026,12 +898,11 @@ module my_module #(
 
 <a id="module-instantiation-spacing"></a>
 
-#### Module Instantiation Spacing
+#### 模块实例化时的空格
 
-<span class="Summary">Module instances have spaces after the instance name and
-between any parameter lists and port lists.</span>
+<span class="Summary">实例化模块时，实例名之后以及参数列表与端口列表之间都要加空格。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1050,12 +921,11 @@ my_module my_module(...);
 
 <a id="function-task-call-spacing"></a>
 
-#### Function And Task Calls
+#### 函数和任务调用
 
-<span class="Summary">Function and task calls must not have any spaces between
-the function name or task name and the open parenthesis.</span>
+<span class="Summary">调用函数和任务时，函数名或任务名与左圆括号之间不得有空格。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1071,12 +941,11 @@ process_packet (pkt);  // There must not be a space before "("
 
 <a id="macro-call-spacing"></a>
 
-#### Macro Calls
+#### 宏调用
 
-<span class="Summary">Macro calls must not have any spaces between the macro
-name and the open parenthesis.</span>
+<span class="Summary">调用宏时，宏名与左圆括号之间不得有空格。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1094,15 +963,11 @@ For example:
 
 <a id="line-continuation"></a>
 
-#### Line Continuation
+#### 续行
 
-<span class="Summary">It is recommended to right-align line continuations.
-</span>
+<span class="Summary">推荐将续行符右对齐。</span>
 
-Aligning line continuations ('`\ `' character) helps visually mark the end of a
-multi-line macro. The position of alignment only needs to be beyond the
-rightmost extent of a multi-line macro by at least one space, when a space does
-not split a token, but must not exceed the maximum line length.
+对齐续行符（字符“`\ `”）有助于一眼看出多行宏的结束位置。在空格不会拆开记号的前提下，对齐位置只需在整个多行宏最右端再往右至少一个空格，但不得超过行长上限。
 
 <div class='goodcode'></div>
 
@@ -1115,20 +980,17 @@ not split a token, but must not exceed the maximum line length.
 
 <a id="parentheses"></a>
 
-### Parentheses
+### 圆括号
 
-<span class="Summary">Use parentheses to make operations unambiguous.</span>
+<span class="Summary">使用圆括号消除运算歧义。</span>
 
-In any instance where a reasonable human would need to expend thought or refer
-to an operator precedence chart, use parentheses instead to make the order of
-operations unambiguous.
+只要普通读者需要花时间思考或查阅运算符优先级表，就请用圆括号明确运算顺序。
 
 <a id="reduction-operator"></a>
 
-#### Reduction Operator
+#### 归约运算符
 
-<span class="Summary">Parentheses are required to isolate any reduction
-operation when immediately preceded by any other operator.</span>
+<span class="Summary">归约运算紧跟在其他任何运算符后时，必须用圆括号将该归约运算单独括起。</span>
 
 <div class='goodcode'></div>
 
@@ -1150,12 +1012,11 @@ assign c = b & &a;  // Bad: This can easily be a typo, still valid Systemverilog
 
 <a id="ternary-expressions"></a>
 
-#### Ternary Expressions
+#### 三元表达式
 
-<span class="Summary">Nested ternary expressions must be enclosed in
-parentheses.</span>
+<span class="Summary">嵌套的三元表达式必须用圆括号括起来。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1167,8 +1028,7 @@ assign state_next = condition_b
     : state;
 ```
 
-While the following nested ternary has only one meaning to the compiler, the
-meaning can be unclear and error-prone to humans:
+以下嵌套的三元表达式对编译器而言只有一种含义，但对人而言可能不够清楚，容易出错。
 
 <div class='badcode'></div>
 
@@ -1182,16 +1042,13 @@ assign state_next = condition_b
 
 <a id="comments"></a>
 
-### Comments
+### 注释
 
-<span class="Summary">C++ style comments (`// foo`) are strongly recommended for
-single and multi-line comments. The `/**` token is reserved for use with
-generators.</span>
+<span class="Summary">无论单行注释还是多行注释，都强烈推荐使用 C++ 风格（`// foo`）。`/**` 记号保留给生成器使用。</span>
 
-A standalone comment above a block of code explains that code. An inline comment
-explains the code that is on the same line as the comment.
+代码块上方的独立注释解释该代码块。行内注释解释与注释同行的代码。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1215,109 +1072,75 @@ localparam bit Baz = 1;  // This comment describes the item to the left. If
    That is confusing. */
 ```
 
-Comments that start with `/**` are reserved for use by generator directives.
+以 `/**` 开头的注释保留给生成器指令使用。
 
 <a id="spelling"></a>
 
-#### Punctuation, Spelling, and Grammar
+#### 标点、拼写和语法
 
-<span class="Summary">Maintain consistent and correct
-[punctuation, spelling, and grammar](https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar)
-within comments.</span>
+<span class="Summary">注释中的[标点、拼写和语法](https://google.github.io/styleguide/cppguide.html#Punctuation,_Spelling_and_Grammar)应当一致且正确。</span>
 
-Pay attention to punctuation, spelling, and grammar; it is easier to read
-well-written comments than badly written ones.
+注意标点、拼写和语法。写得好的注释读起来更轻松。
 
-Comments must be as readable as narrative text, with proper capitalization and
-punctuation. In many cases, complete sentences are more readable than sentence
-fragments. Shorter comments, such as comments at the end of a line of code, can
-sometimes be less formal as long as the style remains consistent.
+注释必须像叙述性文字一样易读，大小写和标点都要恰当。很多时候，完整的句子比句子片段更易读。较短的注释，例如代码行末的注释，有时可以不那么正式，只要风格保持一致即可。
 
-Although it can be frustrating to have a code reviewer point out that you are
-using a comma instead of a semicolon, it is very important that source code
-maintain a high level of clarity and readability. Proper punctuation, spelling,
-and grammar help with that goal.
+审查者指出你在该用分号的地方用了逗号，可能会令人沮丧，但让源码保持高度清晰易读非常重要。正确的标点、拼写和语法有助于实现这一目标。
 
 <a id="dead-code"></a>
 
-#### Dead code
+#### 死代码
 
-Do not keep commented out or unreachable code. Instead, rely on the version
-control system to preserve older versions of the code. In cases where the "dead
-code" might be there for special purposes, clearly document the intent.
+不要保留已注释掉或无法执行的代码。旧版代码交给版本控制系统保存。如果“死代码”可能有特殊用途，请清楚说明其意图。
 
 <a id="naming-conventions"></a>
 
-## Naming Conventions
+## 命名约定
 
-### Naming Overview
+### 命名概述
 
-<span class="Summary">All identifiers are styled `lower_snake_case` unless
-otherwise specified in the following table.</span>
+<span class="Summary">除下表另有规定外，所有标识符都采用 `lower_snake_case` 风格。</span>
 
-> "There are only two hard things in Computer Science: cache invalidation and
-> naming things." -- Phil Karlton
+> “计算机科学中只有两件难事，一件是让缓存失效，
+> 另一件是命名。”—— Phil Karlton
 
-All identifiers are styled `lower_snake_case`, except for the constructs
-summarized in the following table:
+所有标识符均采用 `lower_snake_case` 风格，下表列出的结构除外。
 
-Construct                                                                                          | Style
+结构 | 风格
 -------------------------------------------------------------------------------------------------- | -----
-[`` `define `` macros](#defines)                                                                   | `ALL_CAPS`
-[Tunable parameters for parameterized modules, classes, and interfaces](#naming-module-parameters) | `UpperCamelCase`
-[Constants](#naming-constants)                                                                     | `UpperCamelCase`
-[Type `parameter`](#naming-module-parameters)                                                      | `lower_snake_case_t`
-[Struct and union types](#structs-unions)                                                          | `lower_snake_case_t`
-[Constraints](#constraints)                                                                        | `lower_snake_case_c`
-Interface declarations                                                                             | `lower_snake_case_if`
-[Enumeration types](#enumerations)                                                                 | `lower_snake_case_t` or `lower_snake_case_e`
-[Enumerated value names](#enumerations)                                                            | `kUpperCamelCase`
-[Chip primary IOs](#signal-naming)                                                                 | `UPPER_SNAKE_CASE` or `lower_snake_case`
+[`` `define `` 宏](#defines) | `ALL_CAPS`
+[参数化模块、类和接口的可调参数](#naming-module-parameters) | `UpperCamelCase`
+[常量](#naming-constants) | `UpperCamelCase`
+[类型 `parameter`](#naming-module-parameters) | `lower_snake_case_t`
+[结构体和联合体类型](#structs-unions) | `lower_snake_case_t`
+[约束](#constraints) | `lower_snake_case_c`
+接口声明 | `lower_snake_case_if`
+[枚举类型](#enumerations) | `lower_snake_case_t` 或 `lower_snake_case_e`
+[枚举值名称](#enumerations) | `kUpperCamelCase`
+[芯片主 I/O](#signal-naming) | `UPPER_SNAKE_CASE` 或 `lower_snake_case`
 
-Everything else, including
-[declarations (module, class, package)](#module-names),
-[instance names](#module-instance-names),
-[signals (nets and ports)](#signal-naming), [genvars](#generate-constructs),
-[labels](#label-spacing), functions, tasks, and other variables, must be named
-consistent with the `lower_snake_case` convention.
+其余所有对象，包括[声明（模块、类、包）](#module-names)、[实例名](#module-instance-names)、[信号（线网和端口）](#signal-naming)、[生成变量](#generate-constructs)、[标签](#label-spacing)、函数、任务和其他变量，都必须遵循 `lower_snake_case` 命名约定。
 
-External library identifiers and their overrides in the user code that violate
-the preceding naming conventions are permitted. Example: UVM's
-`convert2string()` can be used without renaming.
+允许外部库标识符及其在用户代码中的重写不符合上述命名约定。例如，可以直接使用 UVM 的 `convert2string()`，无须改名。
 
-When an identifier is styled as `UpperCamelCase`, it is permissible to separate
-numeric values with an underscore. For example, `IndexedThing_5_12`.
+标识符采用 `UpperCamelCase` 风格时，允许用下划线分隔数值。例如 `IndexedThing_5_12`。
 
-Further, there are a number of naming conventions for signals, constants, and
-ports that are documented in more detail in the following sections.
+此外，信号、常量和端口还有一些命名约定，下文会详细介绍。
 
 <a id="signal-descriptive"></a>
 
 <a id="descriptive-names"></a>
 
-### Use Descriptive Names
+### 使用有描述性的名称
 
-Names must describe what an element's purpose is. Optimize for readability using
-names that would be clear even to people on a different team.
+名称必须说明元素的用途。应以易读为目标，即使其他团队的人也能看懂。
 
-Use names that describe the purpose or intent of the object. Do not worry about
-saving horizontal space as it is far more important to make your code
-immediately understandable by a new reader. Minimize the use of abbreviations
-that would likely be unknown to someone outside your project (especially
-acronyms and initialisms). Do not abbreviate by deleting letters within a word.
-As a rule of thumb, an abbreviation is probably OK if it's listed in Wikipedia.
-If additional abbreviations must be used, make sure your project has a glossary
-of acceptable abbreviations.
+使用能说明对象用途或意图的名称。不必刻意缩短名称来节省横向空间，让初次阅读的人马上看懂代码重要得多。尽量少用项目外的人可能不熟悉的缩写，尤其是首字母缩略词。不要通过删除单词中间的字母来缩写。凭经验看，维基百科收录的缩写通常可以接受。如果必须使用其他缩写，请确保项目中有一份列出允许使用的缩写的术语表。
 
-Descriptiveness is recommended to be proportional to the name's scope of
-visibility. For example, `n` may be a fine name within a 5-line function, but
-within the scope of a 1000-line module, it's likely too vague.
+推荐名称的可见范围越广，描述就越具体。例如，在 5 行的函数中，`n` 可能是个合适的名称，但在 1000 行的模块中，这个名称可能就太含糊了。
 
-When adding a comment to a signal declaration, consider whether an improved
-signal name would be more appropriate.
+给信号声明添加注释时，考虑一下是否改进信号名更合适。
 
-Don't reuse variables for convenience. Instead create a new variable with a
-unique, descriptive name.
+不要为了方便而复用变量。请创建一个新变量，取一个唯一且有描述性的名字。
 
 <div class='badcode'></div>
 
@@ -1340,17 +1163,13 @@ endfunction
 
 <a id="binary-parameters"></a>
 
-### Prefer Positive Enablement
+### 优先使用肯定形式表示使能
 
-<span class="Summary">Signals, ports, and parameters must be named
-positively.</span>
+<span class="Summary">信号、端口和参数都必须采用肯定形式命名。</span>
 
-All boolean signals are assumed to be active-high, unless explicitly named with
-a `_n` suffix to indicate that the [signal is active-low](#active-low-signals).
-Active-low signals are not recommended.
+所有布尔信号都视为高电平有效，除非名称显式带有 `_n` 后缀，表示[该信号低电平有效](#active-low-signals)。不推荐低电平有效信号。
 
-When naming boolean parameters, prefer positive enablement names ("Foo" or
-"EnableFoo") over disablement ("DisableFoo").
+命名布尔参数时，优先使用表示启用的肯定名称（“Foo”或“EnableFoo”），避免表示禁用的名称（“DisableFoo”）。
 
 <div class='goodcode'></div>
 
@@ -1372,52 +1191,39 @@ parameter bit DisableBar = 0;
 
 <a id="ports"></a>
 
-### Hierarchical consistency
+### 层次间的一致性
 
-<span class="Summary">The same signal must have the same name at any level of
-the hierarchy.</span>
+<span class="Summary">同一个信号在各个层次上必须同名。</span>
 
-A signal that connects to a port of an instance must have the same name as that
-port. By proceeding in this manner, signals that are directly connected must
-maintain the same name at any level of hierarchy.
+连接到实例端口的信号必须与该端口同名。依此做法，直接相连的信号在任何层次上都必须保持同名。
 
-Exceptions to this convention are expected, such as:
+预计这一约定会有例外，例如以下情况。
 
-*   When connecting a port to an element of an array of signals.
+*   把端口连接到信号数组的某个元素。
 
-*   When mapping a generic port name to something more specific to the design.
-    For example, two generic blocks, one with a `requester_bus` port and one
-    with a `completer_bus` port might be connected by a `foo_bar_bus` signal.
+*   将通用端口名映射到设计中更具体的名称。例如，两个通用模块分别有 `requester_bus` 端口和 `completer_bus` 端口，可以通过 `foo_bar_bus` 信号将它们连接起来。
 
-In each exceptional case, care must be taken to make the mapping of port names
-to signal names as unambiguous and consistent as possible.
+每种例外情况下，都必须尽量保证端口名与信号名之间的映射清晰无歧义且一致。
 
-A corollary of this principle is that signal names must change when that
-signal's meaning changes. For example, if a `write_address` signal means "byte
-index" at one level of hierarchy but "word index" within a sub-module, those
-signals must have different names to indicate their differences (for example,
-`write_byte_address` and `write_word_address`).
+由此也可以推知，信号的含义变化时，名称必须随之改变。例如，如果 `write_address` 信号在某一层表示“字节索引”，在子模块中表示“字索引”，这两个信号就必须用不同的名称表明其区别（如 `write_byte_address` 和 `write_word_address`）。
 
 <a id="clocks"></a>
 
 <a id="clock-and-reset-names"></a>
 
-### Clock and Reset
+### 时钟与复位
 
-<span class="Summary">These signals must be named `clk`, `rst`, and `arst`.
-</span>
+<span class="Summary">这些信号必须分别命名为 `clk`、`rst` 和 `arst`。</span>
 
-Clocks and resets must follow the following naming rules:
+时钟和复位信号必须遵守以下命名规则。
 
-*   Clock is named `clk`.
-*   Synchronous reset is named `rst` and is active high.
-*   Asynchronous reset is named `arst` and is active high.
+*   时钟命名为 `clk`。
+*   同步复位命名为 `rst`，高电平有效。
+*   异步复位命名为 `arst`，高电平有效。
 
-These names may optionally be prefixed to specify more specific use. Most
-commonly, these signals will be prefixed with a mnemonic indicating a clock
-domain, as required by the [Clock Domain Prefixes](#clock-domains) section.
+可以在这些名称前加前缀表示更具体的用途。最常见的是按[时钟域前缀](#clock-domains)一节的要求，加上表示时钟域的助记符。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1429,41 +1235,30 @@ input logic [7:0] smbus_byte,  // Synchronous with smbus_clk
 input logic       smbus_valid,  // Synchronous with smbus_clk
 ```
 
-### Avoid signal names that end with underscore-number
+### 避免信号名以下划线加数字结尾
 
-Signal names must never end with an underscore followed by a number (for
-example, `foo_1`, `foo_2`, etc.). Many synthesis tools map buses into nets using
-that naming convention, so similarly named nets can lead to confusion when
-examining a synthesized netlist.
+信号名绝不能以下划线后接数字的形式结尾（例如 `foo_1`、`foo_2` 等）。许多综合工具会按这种命名约定将总线映射为线网，因此名称类似的线网可能在查看综合后的网表时引起混淆。
 
-### Avoid reserved keywords as signal names
+### 避免使用保留关键字作为信号名
 
-Reserved Verilog or SystemVerilog keywords may never be used as names (see
-Tables 22.1-22.6 of [SystemVerilog-2017 standard] for the full list of reserved
-keywords).
+严禁把 Verilog 或 SystemVerilog 的保留关键字用作名称（完整列表见 [SystemVerilog-2017 标准][SystemVerilog-2017 standard]的表 22.1 至 22.6）。
 
-When interoperating with different languages, be mindful not to use keywords
-from other languages.
+不同语言互操作时，还要注意避开其他语言的关键字。
 
 <a id="signal-prefixes"></a>
 
-### Prefixes
+### 前缀
 
-Use common prefixes to identify groups of signals that operate together. For
-example, all elements of an AXI-S interface would share a prefix: `foo_valid`,
-`foo_ready`, and `foo_data`.
+用共同的前缀标识协同工作的一组信号。例如，AXI-S 接口的所有元素可共用一个前缀，如 `foo_valid`、`foo_ready` 和 `foo_data`。
 
-Additionally, prefixes must be used to clearly label which signal is in which
-clock group for any module with multiple clocks. See the section on
-[clock domains](#clock-domains) for more details.
+此外，对于任何含多个时钟的模块，都必须用前缀清楚标识各个信号属于哪个时钟组。详见[时钟域](#clock-domains)一节。
 
-Examples:
+示例如下。
 
--   Signals associated with controlling a blockram might share a `bram_` prefix.
--   Signals that are synchronous with `dram_clk` rather than `clk` must share a
-    `dram_` prefix.
+-   控制块 RAM 的相关信号可以共用 `bram_` 前缀。
+-   与 `dram_clk` 而非 `clk` 同步的信号必须共用 `dram_` 前缀。
 
-Code example:
+代码示例如下。
 
 <div class='goodcode'></div>
 
@@ -1491,27 +1286,19 @@ module fifo_controller (
 );
 ```
 
-This naming convention makes it easier to map port names onto similar signal
-names using simple and consistent rules. See the section on
-[Hierarchical Consistency](#ports) for more information.
+这种命名约定便于按简单一致的规则将端口名映射到相似的信号名。详见[层次间的一致性](#ports)一节。
 
 <a id="clock-domains"></a>
 
-#### Clock Domain Prefixes
+#### 时钟域前缀
 
-<span class="Summary">If a module contains multiple clocks, all signals must be
-prefixed by a clock domain mnemonic.</span>
+<span class="Summary">如果模块含有多个时钟，所有信号都必须以时钟域助记符为前缀。</span>
 
-Generally, it is recommended to structure modules so that most modules only have
-a single clock domain (fully synchronous). For modules that must span multiple
-clock domains, it is required that every port and signal within the module be
-labelled with a prefix that uniquely associates each signal with a clock domain.
-This prefix must be the same prefix used in the naming of the associated clock.
+一般推荐在划分模块时让大多数模块只包含一个时钟域（完全同步）。对于必须跨多个时钟域的模块，模块内每个端口和信号都必须带有能将各信号唯一关联到某个时钟域的前缀。该前缀必须与相应时钟名称的前缀相同。
 
-Even asynchronous resets must be de-asserted synchronously with a specific clock
-domain, and so must be named accordingly.
+即使异步复位也必须与特定时钟域同步释放，因此同样要按此规则命名。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1540,31 +1327,15 @@ wire foo_transfer = foo_payload_valid && foo_payload_ready;
 
 <a id="src-dest-prefix"></a>
 
-#### Source-Destination Prefixes
+#### 源端与目的端前缀
 
-It is sometimes useful to document the expected connectivity between modules in
-the signal name. The convention for indicating this connectivity is
-`<src>_<dest>__`, where `<src>` and `<dest>` are convenient abbreviations for
-the endpoints of the communication (at least, from a top-level perspective). The
-endpoint abbreviation must specify a specific instance, or a reasonable generic
-name if the specific instance is not known.
+有时可以在信号名中说明预期的模块连接关系。表示这种连接关系的约定是 `<src>_<dest>__`，其中 `<src>` 和 `<dest>` 是通信两端便于使用的缩写（至少从顶层看是如此）。端点缩写必须指明具体实例。如果尚不清楚具体实例，就用合理的通用名称。
 
-The `<src>` endpoint must always be the *producer* or *requester* of a given
-*communication* (which can either be an individual flow-controlled channel or a
-protocol-level group of individual flow-controlled channels). `<dest>` must
-always be the *consumer* or *completer* of the communication. A communication
-direction is not necessarily the same as each signal's direction. In this
-manner, a set of related signals that work together to form a distinct
-communication between modules always have the same naming prefix. The scope of
-the communication (in other words, channel or group of channels) must be
-explicitly documented using comments so that there is no naming ambiguity.
+`<src>` 端点必须始终是给定*通信*的*生产方*或*请求方*（一次通信可以是一条有流控的通道，也可以是协议层面上一组各自带流控的通道）。`<dest>` 必须始终是该通信的*消费方*或*完成方*。通信的方向不一定与每个信号的方向相同。这样，模块间协同构成一次独立通信的一组相关信号始终具有相同的命名前缀。必须用注释明确说明通信范围（即单条通道或一组通道），以消除命名歧义。
 
-Source-destination prefixes are never mandatory, and must only be used at levels
-of hierarchy where they clarify the intent of the design. When stripping this
-prefix from a signal name at a hierarchical boundary, the right-hand side of the
-`__` separator must remain unchanged.
+源端与目的端前缀始终是可选的，且只能用于有助于明确设计意图的层次。从层次边界上的信号名去掉这一前缀时，`__` 分隔符右侧的部分必须保持不变。
 
-An example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1618,20 +1389,15 @@ module foo (
 
 <a id="pipelines"></a>
 
-#### Pipeline Stage Prefixes
+#### 流水级前缀
 
-<span class="Summary">Clearly label your pipeline stage variables.</span>
+<span class="Summary">清楚标明变量所属的流水级。</span>
 
-When implementing a multi-stage pipeline, label your variables so that it is
-clear which pipeline stage each variable is associated with. For example, a
-three stage pipeline might use the prefixes `p1_`, `p2_`, and `p3_` to indicate
-which signal is associated with which stage.
+实现多级流水线时，请给变量加上标识，让人清楚地看出每个变量属于哪一级。例如，三级流水线可以用 `p1_`、`p2_` 和 `p3_` 前缀标明各信号所属的流水级。
 
-Clearly labelling which pipeline stage a signal is associated with helps to
-detect and avoid bugs where signals that are valid in one pipeline stage are
-accidentally used in a different pipeline stage.
+清楚标明信号所属的流水级，有助于发现并避免把仅在某一级有效的信号误用于其他级的错误。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1656,84 +1422,55 @@ always @(posedge clk) begin
 end
 ```
 
-NOTE: This guide makes a distinction between *delayed signals* and *pipelines*.
-A *delayed signal* is a stand-alone signal that is delayed by a number of
-cycles. A *pipeline* is a collection of signals across a number of cycles, as in
-the preceding example. In this example, the valid signal is a delayed version of
-the original in_valid signal, but the other signals are not delayed signals. The
-pipelining naming convention emphasizes the grouping of signals in the same
-stage, not their relative delays from their origin. The use of prefixes for
-pipeline stages and suffixes for delayed signals makes the distinction clear.
-See [Delayed Signal Suffix](#delayed-signal) for details.
+注意，本指南区分*延迟信号*和*流水线*。*延迟信号*是经若干周期延迟的独立信号。*流水线*则是跨多个周期的一组信号，如上例所示。该例中的 valid 信号是原始 in_valid 信号的延迟版本，其他信号则不是延迟信号。流水线命名约定侧重于将同一级的信号归在一起，无须强调各信号相对其来源的延迟。流水级用前缀，延迟信号用后缀，两者的区别一目了然。详见[延迟信号后缀](#delayed-signal)。
 
 <a id="signal-suffixes"></a>
 
-### Suffixes
+### 后缀
 
-There are some standard suffixes for signals that have special meanings. Signals
-must only end with these suffixes when the standard meanings are intended.
+有些标准信号后缀有特定含义。只有打算表达这些标准含义时，信号名才能以相应的后缀结尾。
 
-Some common conventions for suffixes are summarized here:
+以下是常用后缀约定的概述。
 
-*   [Specify units](#signal-units) as a suffix where possible.
-*   The `_n` suffix indicates an [active-low signal](#active-low-signals).
-*   When used as a pair, the `_n` and `_p` suffixes indicate a
-    [differential pair of signals](#differential-pairs).
-*   The `_ready`, `_valid`, and `_valid_next` suffixes are expected to follow
-    standardized [Ready/Valid semantics](#ready-valid).
-*   The `_req` and `_ack` suffixes are expected to follow standardized
-    [Request/Acknowledge semantics](#req-ack).
-*   The `_next` and `_le` suffixes indicate
-    [the data and load-enable inputs for a clocked register](#registers).
-*   The `_d` suffix indicates a
-    [clock-cycle delayed copy of a signal](#delayed-signal).
-*   The `_sMpN` and `_uMpN` suffixes (where M and N are integers) indicate a
-    [fixed-point signal](#fixed-point-signals).
-*   When combining multiple suffixes on a single signal, follow the standardized
-    [order of suffixes](#suffix-ordering).
+*   尽量用后缀[标明单位](#signal-units)。
+*   `_n` 后缀表示[低电平有效信号](#active-low-signals)。
+*   `_n` 和 `_p` 后缀成对使用时表示[一对差分信号](#differential-pairs)。
+*   `_ready`、`_valid` 和 `_valid_next` 后缀应遵循标准的 [Ready/Valid 语义](#ready-valid)。
+*   `_req` 和 `_ack` 后缀应遵循标准的[请求/应答语义](#req-ack)。
+*   `_next` 和 `_le` 后缀分别表示[时钟触发寄存器的数据输入和装载使能输入](#registers)。
+*   `_d` 后缀表示[信号延迟若干时钟周期后的副本](#delayed-signal)。
+*   `_sMpN` 和 `_uMpN` 后缀（其中 M 和 N 为整数）表示[定点信号](#fixed-point-signals)。
+*   同一个信号组合使用多个后缀时，遵循标准的[后缀顺序](#suffix-ordering)。
 
 <a id="signal-units"></a>
 
-#### Specify units
+#### 标明单位
 
-Just as with [constants](#constant-units), include the units for a signal in the
-signal's symbolic name. Counters must indicate what is being counted. Address
-signals must be named to indicate the word size of the thing being indexed.
+与[常量](#constant-units)一样，信号的符号名中应包含其单位。计数器必须指明统计的对象。地址信号的名称必须指明所索引对象的字长。
 
-Unitless signals (for example, `foo_is_enabled`) are excepted from this rule.
-Additionally, some standard interfaces (for example, AXI-M) have standardized
-naming of signals. In that context, the standardized signal names (`waddr`) are
-preferable to more precise names (`write_byte_address`).
+无量纲信号（如 `foo_is_enabled`）不受此规则限制。此外，一些标准接口（如 AXI-M）已经规定了信号的标准名称。在这种情况下，优先使用标准信号名（`waddr`），即使别的名称（`write_byte_address`）更精确。
 
-Prefer specifying units for logic-vector type signals assuming a 0-based
-least-significant bit. If that is not practical and a bit slice is required,
-then the signal name must encode the bit-vector range.
+对于逻辑向量类型的信号，优先假设最低有效位从 0 开始编号，并明确标明单位。如果这样做不切实际且需要位切片，信号名必须包含位向量的范围。
 
-Examples:
+示例如下。
 
-*   `write_byte_address` is clearer than `write_address`.
+*   `write_byte_address` 比 `write_address` 清楚。
 
-*   `max_mibytes_per_sec` is clearer than `max_rate`.
+*   `max_mibytes_per_sec` 比 `max_rate` 清楚。
 
-*   `packet_size_beats` or `packet_size_kibytes` is clearer than `packet_size`.
+*   `packet_size_beats` 或 `packet_size_kibytes` 比 `packet_size` 清楚。
 
-*   `cycle_counter` or `transfer_counter` is clearer than `counter`.
+*   `cycle_counter` 或 `transfer_counter` 比 `counter` 清楚。
 
-*   For a 64-bit signal `foo_byte_address`, it is assumed to be defined as
-    `logic [63:0] foo_byte_address`. A corresponding signal slice in units of 4B
-    address could then be defined as either `logic [61:0] foo_4byte_address` or
-    `logic [63:2] foo_63_2_byte_address`.
+*   对于 64 位信号 `foo_byte_address`，假定其定义为 `logic [63:0] foo_byte_address`。若以 4 字节为寻址单位，对应的信号切片可以定义为 `logic [61:0] foo_4byte_address` 或 `logic [63:2] foo_63_2_byte_address`。
 
 <a id="constant-units"></a>
 
-#### Units for Constants
+#### 常量的单位
 
-Just as with [signals](#signal-units), include the units for a constant in the
-constant's symbolic name (preferably, as a suffix). The exceptions to this rule
-are for constants that are inherently unitless, or if the constant is describing
-the default unit type, "bits."
+与[信号](#signal-units)一样，常量的符号名中应包含其单位（最好作为后缀）。如果常量本身无量纲，或单位为默认的“位”，则不受此规则限制。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1749,46 +1486,35 @@ localparam int SystemClockHz = 200 * Mega;
 
 <a id="active-low-signals"></a>
 
-#### Active-Low Signals
+#### 低电平有效信号
 
-<span class="Summary">The `_n` suffix indicates an active-low signal.</span>
+<span class="Summary">`_n` 后缀表示低电平有效信号。</span>
 
-It's recommended to avoid active-low signals. If active-low signals are used,
-they must have the `_n` suffix in their name. Otherwise, all signals are assumed
-to be active high.
+推荐避免使用低电平有效信号。如果使用，信号名必须带有 `_n` 后缀。否则，所有信号均视为高电平有效。
 
 <a id="differential-pairs"></a>
 
-#### Differential Pairs
+#### 差分对
 
-<span class="Summary">Use the `_p` and `_n` suffixes to indicate a differential
-pair.</span>
+<span class="Summary">用 `_p` 和 `_n` 后缀表示差分对。</span>
 
-For example, `in_p` and `in_n` comprise a differential pair set.
+例如，`in_p` 和 `in_n` 构成一对差分信号。
 
 <a id="valid"></a>
 
-#### Valid Qualifier Suffix
+#### 有效性限定后缀
 
-<span class="Summary">`foo_valid` indicates when `foo_*` signals are valid.
-</span>
+<span class="Summary">`foo_valid` 指示 `foo_*` 信号何时有效。</span>
 
-Signals named with the "\_valid" suffix indicate when a set of related signals
-are valid. The signals being labelled by the "foo\_valid" signal must all have
-the same "foo\_" prefix.
+带有“\_valid”后缀的信号指示一组相关信号何时有效。由“foo\_valid”标识的信号必须全部具有相同的“foo\_”前缀。
 
-Signals named with the "\_valid_next" suffix indicate when a set of related
-signals will be valid in the next clock cycle (distinct from the
-[`_next` register suffix](#registers)). An interface may use `_valid_next`
-instead of `_valid` to provide early valid indication; all of the following
-rules applied to `_valid` similarly apply to `_valid_next`.
+带有“\_valid_next”后缀的信号指示一组相关信号何时会在下一时钟周期有效（区别于[寄存器后缀 `_next`](#registers)）。接口可以用 `_valid_next` 代替 `_valid`，提前给出有效指示。下文适用于 `_valid` 的所有规则同样适用于 `_valid_next`。
 
-Signals in the "foo\_" group must be ignored when "foo\_valid" is not asserted.
+“foo\_valid”未置为有效时，必须忽略“foo\_”组中的信号。
 
-Note that the additional presence of a signal ending with `_ready` indicates the
-use of [ready/valid flow control semantics](#ready-valid).
+注意，如果还有信号以 `_ready` 结尾，就表示采用 [Ready/Valid 流控语义](#ready-valid)。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -1804,18 +1530,15 @@ output logic                    command_valid,
 
 <a id="registers"></a>
 
-#### Register Signal Suffixes
+#### 寄存器信号后缀
 
-<span class="Summary">The `_next` and `_le` suffixes have standard meanings
-related to registers.</span>
+<span class="Summary">`_next` 和 `_le` 后缀具有与寄存器相关的标准含义。</span>
 
-The `_next` suffix indicates a signal that is a D input into a register.
-Therefore, the `_next` suffix is permitted on interface signals and module ports
-to indicate next-state signals passing across hierarchical boundaries.
+`_next` 后缀表示寄存器的 D 端输入信号。因此，接口信号和模块端口可以使用 `_next` 后缀表示跨层次边界传递的次态信号。
 
-The `_le` suffix indicates an optional load-enable signal to a register.
+`_le` 后缀表示寄存器可选的装载使能信号。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1831,27 +1554,23 @@ always @(posedge clk) begin
 end
 ```
 
-Additionally:
+其他规则如下。
 
-The `_inc` suffix indicates an increment-enable signal when implementing a
-counter.
+实现计数器时，`_inc` 后缀表示递增使能信号。
 
-The `_clear` suffix indicates a register-specific synchronous clear operation.
+`_clear` 后缀表示针对特定寄存器的同步清零操作。
 
 <a id="delayed-signal"></a>
 
-#### Delayed Signal Suffix
+#### 延迟信号后缀
 
-<span class="Summary">Signals delayed by a single clock cycle must end in a `_d`
-suffix.</span>
+<span class="Summary">延迟一个时钟周期的信号必须以 `_d` 后缀结尾。</span>
 
-If one signal is only a delayed version of another signal, the `_d` suffix must
-be used to indicate this relationship.
+如果一个信号仅仅是另一个信号的延迟版本，就必须用 `_d` 后缀表示这种关系。
 
-If another signal is then delayed by another clock cycle, the next signal must
-be identified with the `_d2` suffix, and then `_d3` and so on.
+如果该信号再延迟一个时钟周期，得到的信号就必须用 `_d2` 后缀标识，再往后用 `_d3`，依此类推。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1863,29 +1582,19 @@ always @(posedge clk) begin
 end
 ```
 
-NOTE: This guide makes a distinction between *delayed signals* and *pipelines*.
-A *delayed signal* is a stand-alone signal that is delayed by a number of
-cycles. A *pipeline* is a collection of signals across a number of cycles.
-[Pipelines have a different style.](#pipelines)
+注意，本指南区分*延迟信号*和*流水线*。*延迟信号*是经若干周期延迟的独立信号。*流水线*是跨多个周期的一组信号。[流水线采用不同的命名风格。](#pipelines)
 
 <a id="fixed_point_signals"></a>
 
 <a id="fixed-point-signals"></a>
 
-#### Fixed-Point Signals
+#### 定点信号
 
-<span class="Summary">Signals used for fixed-point arithmetic may be suffixed to
-indicate their sign, number of integer bits (including sign bit for signed
-signals), and number of fractional bits.</span>
+<span class="Summary">用于定点运算的信号可以用后缀表示有无符号、整数位数（有符号信号包括符号位）和小数位数。</span>
 
-In modules with multiple fixed-point data types, adding a suffix to signal names
-may be useful to clearly capture intended design behavior. If a suffix is used,
-signal names must be in the form `_sMpN` for signed signals and `_uMpN` for
-unsigned signals. "N" indicates the number of fractional bits. "M" indicates the
-number of integer bits, including the sign bit for signed signals. This format
-is based on [Q Notation](https://en.wikipedia.org/wiki/Q_(number_format)).
+在包含多种定点数据类型的模块中，为信号名添加后缀有助于清楚表达预期的设计行为。如果使用后缀，有符号信号必须采用 `_sMpN` 形式，无符号信号必须采用 `_uMpN` 形式。“N”表示小数位数，“M”表示整数位数，有符号信号的整数位数包括符号位。这一格式基于 [Q 表示法](https://en.wikipedia.org/wiki/Q_(number_format))。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1903,23 +1612,19 @@ assign foo_bar_s6p12 = foo_s3p12 + signed'({1'b0, bar_u4p9, 3'd0});
 
 <a id="suffix-ordering"></a>
 
-#### Order of Suffixes
+#### 后缀顺序
 
-<span class="Summary">When combining multiple suffixes on a single signal, order
-them from inner semantic qualifiers to outer temporal qualifiers.</span>
+<span class="Summary">同一信号组合使用多个后缀时，应按从内层语义限定符到外层时序限定符的顺序排列。</span>
 
-When multiple standard suffixes apply to a single signal, they must be appended
-in the following order:
+如果同一信号适用多个标准后缀，必须按以下顺序追加。
 
-1.  **Units / Semantic Qualifiers**: Functional qualifiers and units (for
-    example, `_bytes`, `_valid`, `_ready`, `_req`, `_ack`).
-2.  **Fixed-Point Format**: Fixed-point format specifiers (`_sMpN`, `_uMpN`).
-3.  **Active-Low Polarity**: Active-low indicator (`_n`).
-4.  **Differential Polarity**: Differential pair polarity (`_p`, `_n`).
-5.  **Stage / Delay / Register Qualifiers**: Temporal qualifiers (`_next`,
-    `_le`, `_inc`, `_clear`, `_d`, `_d<N>`).
+1.  **单位与语义限定符**，包括功能限定符和单位（如 `_bytes`、`_valid`、`_ready`、`_req`、`_ack`）。
+2.  **定点格式**，即定点格式说明符（`_sMpN`、`_uMpN`）。
+3.  **低电平有效极性**，即低电平有效指示符（`_n`）。
+4.  **差分极性**，即差分对的极性（`_p`、`_n`）。
+5.  **流水级、延迟和寄存器限定符**，即各类时序限定符（`_next`、`_le`、`_inc`、`_clear`、`_d`、`_d<N>`）。
 
-Examples:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -1958,34 +1663,25 @@ logic sync_n_n,
 
 <a id="macros"></a>
 
-## Preprocessor Directives and Pragmas
+## 预处理指令与编译指示
 
-This section provides guidance on the use of verilog preprocessor directives and
-pragmas.
+本节介绍 Verilog 预处理指令和编译指示的使用准则。
 
 <a id="global-macro-files"></a>
 
-### Global Macro Files
+### 全局宏文件
 
-<span class="Summary">A global macro file is a file that contains only
-[global defines](#defines). Global defines are only permitted within global
-macro files.</span>
+<span class="Summary">全局宏文件是只包含[全局宏定义](#defines)的文件。全局宏定义只允许出现在全局宏文件中。</span>
 
-Global macro files are distinct from [include files](#include-files). Global
-macro files may not be included using `` `include ``. They are intended to be
-visible by all source files in a project.
+全局宏文件不同于[包含文件](#include-files)，不得使用 `` `include `` 包含。它们应对项目中的所有源文件可见。
 
 <a id="defines"></a>
 
-### Macro Definitions
+### 宏定义
 
-<span class="Summary">Macro names must be `ALL_CAPS` (in other words, consist of
-only capital letters, digits, or underscores).</span>
+<span class="Summary">宏名必须采用 `ALL_CAPS` 格式（即只含大写字母、数字或下划线）。</span>
 
-A **global define** is a tick-defined macro in a
-[global macro file](#global-macro-files) that is shared by all source files in a
-project. To reduce namespace collisions, global defines must be prefixed by the
-name of a group of related macros, followed by a pair of underscores:
+**全局宏定义**是用反引号指令在[全局宏文件](#global-macro-files)中定义的宏，由项目中的所有源文件共享。为减少命名空间冲突，全局宏定义的名称必须以一组相关宏的组名为前缀，后接两个下划线。
 
 <div class='goodcode'></div>
 
@@ -1996,24 +1692,15 @@ name of a group of related macros, followed by a pair of underscores:
     ...
 ```
 
-A global define that is a natural extension or abbreviation of a construct in
-the UVM library is exempt from these rules - it is acceptable to define such
-macros with the same convention as the UVM library (in other words,
-`lower_snake_case`).
+对 UVM 库中某个结构进行自然扩展或简写的全局宏定义不受这些规则限制，允许按 UVM 库的约定（即 `lower_snake_case`）来定义这类宏。
 
-<span class="Summary">Local macros must be prefixed with a single underscore.
-</span>
+<span class="Summary">局部宏必须以单个下划线为前缀。</span>
 
-A **local define** is a tick-defined macro that must only be used within the
-scope of a single local file. It must be explicitly undefined after use, to
-avoid polluting the global macro namespace. To indicate that a macro is only
-meant to be used in the local scope, the macro name must be prefixed with a
-single underscore.
+**局部宏定义**是用反引号指令定义且只能在单个文件的局部作用域内使用的宏。使用后必须显式取消定义，避免污染全局宏命名空间。为了表明宏仅供局部作用域使用，宏名必须以单个下划线为前缀。
 
-To ensure that local defines stay local, be careful not to `` `include `` other
-files between the macro definition and `` `undef ``.
+为确保局部宏只在局部生效，注意不要用 `` `include `` 包含其他文件，直至用 `` `undef `` 取消该宏定义。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -2028,20 +1715,17 @@ Example:
 
 <a id="standard-macros"></a>
 
-### Standard Macros
+### 标准宏
 
-<span class="Summary">Use standard macros when available.</span>
+<span class="Summary">有标准宏可用时，使用标准宏。</span>
 
-Whenever possible, reuse standard macro libraries rather than writing your own.
-This style guide provides a reference implementation for the following standard
-macros.
+尽可能复用标准宏库，避免自行编写。本指南为以下标准宏提供了参考实现。
 
 <a id="stringify-macro"></a>
 
-#### STRINGIFY Macro
+#### STRINGIFY 宏
 
-The `STRINGIFY` macro presents a standard way to convert a macro argument into a
-string.
+`STRINGIFY` 宏提供了将宏实参转换为字符串的标准方法。
 
 <div class='goodcode'></div>
 
@@ -2049,7 +1733,7 @@ string.
 `define STRINGIFY(_x) `"_x`"
 ```
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -2057,7 +1741,7 @@ For example:
 `define DISPLAY_VALUE(_x) $display("%s: %p", `STRINGIFY(_x), (_x))
 ```
 
-Don't invent alternative implementations:
+不要另创其他实现。
 
 <div class='badcode'></div>
 
@@ -2068,18 +1752,14 @@ Don't invent alternative implementations:
 
 <a id="bounded-lookup-macro"></a>
 
-#### BOUNDED\_LOOKUP Macro
+#### BOUNDED\_LOOKUP 宏
 
-The `BOUNDED_LOOKUP` macro presents a standard way to build an rvalue that
-indexes into an array, when the array size is smaller than maximum possible
-value of the index.
+当数组大小小于索引的最大可能值时，`BOUNDED_LOOKUP` 宏提供了一种标准写法，用于构造按索引访问数组的右值。
 
-The verilog expression `array[index]` would return `'X` for out-of-bound
-indices. This alternative has the following properties:
+Verilog 表达式 `array[index]` 在索引越界时会返回 `'X`。这一替代写法有以下特点。
 
-*   Efficient: unnecessary high bits of index are discarded (aliasing the
-    array).
-*   Safe: returns '0 for all other out-of-bound indices.
+*   高效。丢弃索引中不必要的高位（使不同索引映射到同一数组元素）。
+*   安全。对其他所有越界索引都返回 '0。
 
 <div class='goodcode'></div>
 
@@ -2093,9 +1773,9 @@ indices. This alternative has the following properties:
 
 <a id="x-of-type-macro"></a>
 
-#### X\_OF\_TYPE Macro
+#### X\_OF\_TYPE 宏
 
-The `X_OF_TYPE` macro presents a standard way to typecast `'X`.
+`X_OF_TYPE` 宏提供了对 `'X` 进行类型转换的标准方法。
 
 <div class='goodcode'></div>
 
@@ -2106,13 +1786,11 @@ The `X_OF_TYPE` macro presents a standard way to typecast `'X`.
 
 <a id="assertion-macros"></a>
 
-#### Assertion Macros
+#### 断言宏
 
-<span class="Summary">Use assertion libraries to enforce unified implementation
-throughout the design.</span>
+<span class="Summary">使用断言库，确保整个设计采用统一的实现。</span>
 
-Following is a reference implementation of standard assertion macros used in
-this document.
+以下是本文档使用的标准断言宏的参考实现。
 
 <div class='goodcode'></div>
 
@@ -2143,46 +1821,33 @@ this document.
 
 <a id="synthesis-pragmas"></a>
 
-### Synthesis Pragmas
+### 综合指示
 
-<span class="Summary">Do not use synthesis pragmas that can lead to
-simulation-synthesis differences.</span>
+<span class="Summary">不要使用可能导致仿真与综合结果不同的综合指示。</span>
 
-There are several pragmas that impact the creation of the design database
-leading to different tools inferring different functionality. These can lead to
-hard-to-debug simulation-synthesis mismatches that (depending on methodology)
-might not be caught by logical equivalence checks. These include `translate_off`
-and `translate_on`, `synthesis_off` and `synthesis_on`, `read_comments_as_hdl
-on` and `read_comments_as_hdl off`, `parallel case`, and `full case`. Do not use
-these pragmas.
+有些编译指示会影响设计数据库的创建，导致不同工具推断出不同的功能。这可能造成难以调试的仿真与综合不一致，而且根据所用方法的不同，逻辑等价性检查未必能发现问题。这些指示包括 `translate_off` 和 `translate_on`、`synthesis_off` 和 `synthesis_on`、`read_comments_as_hdl
+on` 和 `read_comments_as_hdl off`，以及 `parallel case` 和 `full case`。不要使用这些指示。
 
 <a id="ifdef-directives"></a>
 
-### `` `ifdef `` Directives
+### `` `ifdef `` 指令
 
-<span class="Summary">Do not use `` `ifdef ``, `` `else ``, `` `elsif ``, or ``
-`ifndef `` compiler directives except as prescribed.</span>
+<span class="Summary">除明确规定的情形外，不要使用 `` `ifdef ``、`` `else ``、`` `elsif `` 或 ``
+`ifndef `` 编译器指令。</span>
 
-Avoid `` `ifdef `` whenever possible. Misuse of `` `ifdef ``-style compiler
-directives can negatively impact code coverage, and can lead to a mismatch
-between simulation and synthesis. For most use cases, separate source units or
-generate-if statements provide a better solution.
+尽可能避免 `` `ifdef ``。误用 `` `ifdef `` 一类的编译器指令会降低代码覆盖率，还可能导致仿真和综合结果不一致。对大多数用途，独立的源文件单元或 generate-if 语句是更好的解决方案。
 
-The following exceptions are permitted.
+允许以下例外。
 
 <a id="ifdef-simulation"></a>
 
 #### `` `ifdef SIMULATION ``
 
-May only be used additively, to add debug logic or logging statements.
-SIMULATION will typically be defined in simulation environments, and will never
-be defined in any other environment.
+只能用于添加调试逻辑或日志语句。仿真环境通常会定义 SIMULATION，其他任何环境都不会定义它。
 
-Do not use the SIMULATION macro to select between RTL and behavioral models (see
-[anti-patterns](#ifdef-antipatterns)). Do not use the SIMULATION macro to wrap
-simple assertions (see [ASSERT_ON](#ifdef-assert_on)).
+不要用 SIMULATION 宏在 RTL 和行为模型之间选择（见[反模式](#ifdef-antipatterns)）。不要用 SIMULATION 宏包裹简单的断言（见 [ASSERT_ON](#ifdef-assert_on)）。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -2203,12 +1868,9 @@ end
 
 #### `` `ifdef ASSERT_ON ``
 
-May only be used additively, to add assertions or assertion-specific modeling
-code. This enables an easy path to disable assertions in cases where faster
-simulation is needed. See the [Assertion macros](#assertion-macros) section for
-macros that implement this switch.
+只能用于添加断言或断言专用的建模代码。这样在需要加快仿真时，可以轻松禁用断言。实现该开关的宏见[断言宏](#assertion-macros)一节。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -2233,23 +1895,20 @@ credits_never_underflow: assert property (
 
 #### `` `ifdef FPV_ON ``
 
-May only be used additively, to add monitors and logic used exclusively by
-formal property verification tools.
+只能用于添加形式化属性验证工具专用的监视器和逻辑。
 
 <a id="ifdef-simulator"></a>
 
 #### `` `ifdef <simulator> ``
 
-Some simulators have simulator-specific debug features that need preprocessor
-guards. No functional RTL must ever be enclosed by an `` `ifdef <simulator> ``
-block.
+一些仿真器有专用的调试功能，需要用预处理指令保护。绝不能将任何功能性 RTL 包在 `` `ifdef <simulator> `` 块中。
 
-The legal names to identify supported simulators are:
+标识受支持仿真器的合法名称如下。
 
-*   `VCS`: for Synopsys VCS simulators.
-*   `INCA`: for Cadence Incisive simulators.
-*   `XCELIUM`: for Cadence Xcelium simulators.
-*   `DSIM`: for Metrics DSim simulators.
+*   `VCS` 用于 Synopsys VCS 仿真器。
+*   `INCA` 用于 Cadence Incisive 仿真器。
+*   `XCELIUM` 用于 Cadence Xcelium 仿真器。
+*   `DSIM` 用于 Metrics DSim 仿真器。
 
 <div class='goodcode'></div>
 
@@ -2263,79 +1922,60 @@ The legal names to identify supported simulators are:
 
 #### `` `ifdef <technology> ``
 
-It is permitted to use `` `ifdef `` directives to select between implementations
-enabled by specific technologies (standard cell libraries, emulation, processes,
-FPGA architectures).
+允许用 `` `ifdef `` 指令在依赖特定技术（标准单元库、硬件仿真、工艺、FPGA 架构）的实现之间选择。
 
-If used, there must always be a valid `` `else `` clause that describes a default
-implementation. There must also be unit tests that exercise all technology
-cases.
+如果使用，必须始终提供一个有效的 `` `else `` 子句来描述默认实现。还必须有覆盖所有技术情形的单元测试。
 
-Some of the standard names are:
+部分标准名称如下。
 
-*   `EMULATION`: for emulation-specific code.
-*   `FPGA`: for FPGA-specific code.
+*   `EMULATION` 用于硬件仿真专用代码。
+*   `FPGA` 用于 FPGA 专用代码。
 
 <a id="ifdef-antipatterns"></a>
 
-#### `` `ifdef `` Anti-patterns
+#### `` `ifdef `` 反模式
 
-Do not enable features with `` `ifdef ``. Instead, use parameters and generate-if
-statements.
+不要用 `` `ifdef `` 启用功能。使用参数和 generate-if 语句。
 
-Do not use directives similar to `` `ifdef DISABLED `` to disable blocks of code.
-Delete dead code instead.
+不要用类似 `` `ifdef DISABLED `` 的指令禁用代码块。请直接删除死代码。
 
-Do not use include guards. Use a properly ordered compilation file list (flist)
-so that include guards are unnecessary. See the
-[Include Guards](#include-guards) section for more details.
+不要使用防重复包含的保护宏。使用顺序正确的编译文件列表（flist），即可免去保护宏。详见[包含保护宏](#include-guards)一节。
 
 <a id="ifdef-exceptions"></a>
 
-#### `` `ifdef `` Exceptions
+#### `` `ifdef `` 的例外
 
-There are always unanticipated exceptional scenarios. If your project must use
-non-standard `` `ifdef `` directives, follow the following guidelines:
+总会有意想不到的例外情形。如果项目必须使用非标准的 `` `ifdef `` 指令，请遵循以下准则。
 
-*   The canonical design that gets deployed is what is represented with no
-    defines set.
+*   不设置任何宏定义时得到的设计，才是实际部署的标准设计。
 
-*   Clearly document and justify your macro in the project documentation (no "ad
-    hoc" `` `ifdef `` macros).
+*   在项目文档中清楚地说明宏的用途和使用理由（禁止临时拼凑的 `` `ifdef `` 宏）。
 
-*   Prefix your macro names with a unique project namespace identifier. For
-    example, `FOOBAR__DEBUG` is preferable to `DEBUG` to avoid namespace
-    collisions between projects.
+*   宏名以唯一的项目命名空间标识符为前缀。例如，优先用 `FOOBAR__DEBUG` 代替 `DEBUG`，避免不同项目之间的命名空间冲突。
 
-*   Choose macro names that connote positive enablement. For example, prefer
-    `FOOBAR__PERF_COUNTERS` to `FOOBAR__DISABLE_PERF_COUNTERS`.
+*   选择表示启用的肯定形式宏名。例如，优先用 `FOOBAR__PERF_COUNTERS` 代替 `FOOBAR__DISABLE_PERF_COUNTERS`。
 
 <a id="includes"></a>
 
-### Includes
+### 文件包含
 
 <a id="include-files"></a>
 
-#### Include Files
+#### 包含文件
 
-<span class="Summary">Files intended for [`` `include ``](#include-directives)
-are referred to as "include files".</span>
+<span class="Summary">供 [`` `include ``](#include-directives) 使用的文件称为“包含文件”。</span>
 
 <a id="include-directives"></a>
 
-#### Include Directives
+#### 包含指令
 
-<span class="Summary">Use `` `include `` directives only to include files into a
-verilog package file or to include files with code snippets.</span>
+<span class="Summary">`` `include `` 指令仅用于将文件包含到 Verilog 包文件中，或包含存放代码片段的文件。</span>
 
-Include directives used for the purpose of compiling each file standalone are
-forbidden. Instead, use a properly ordered compilation file list and Multi-File
-Compilation Unit (MFCU) mode.
+禁止为了单独编译每个文件而使用包含指令。应采用顺序正确的编译文件列表和多文件编译单元（MFCU）模式。
 
-There are only a few cases where include directives are allowed:
+只在以下少数情况下允许使用包含指令。
 
-1.  Including files into a verilog package file is allowed. Each file must be
-    included into only one package.
+1.  允许把文件包含到 Verilog 包文件中。每个文件只能包含到一个包中。
 
     <div class='goodcode'></div>
     
@@ -2357,8 +1997,7 @@ There are only a few cases where include directives are allowed:
     endmodule
     ```
 
-1.  Including files with code snippets is allowed, only when the code snippet
-    cannot be wrapped into its own module or package.
+1.  只有当代码片段无法封装为独立的模块或包时，才允许包含存放该片段的文件。
 
     <div class='goodcode'></div>
     
@@ -2379,13 +2018,11 @@ There are only a few cases where include directives are allowed:
 
 <a id="include-guards"></a>
 
-#### Include Guards
+#### 包含保护宏
 
-<span class="Summary">Don't use include guards.</span>
+<span class="Summary">不要使用包含保护宏。</span>
 
-Include guards protect against repeated expansion within the same translation
-unit. They must not be used since the current style guide rule on the use of
-[includes](#include-directives) will prevent this from happening.
+包含保护宏用于防止在同一翻译单元中重复展开文件。本指南关于[文件包含](#include-directives)的规则已经能防止这种情况，因此不得使用保护宏。
 
 <div class='badcode'></div>
 
@@ -2399,14 +2036,11 @@ unit. They must not be used since the current style guide rule on the use of
 
 <a id="stopping-compilation"></a>
 
-### Stopping Compilation
+### 中止编译
 
-<span class="Summary">Use the `` `DIE() `` macro to fail compilation.</span>
+<span class="Summary">使用 `` `DIE() `` 宏使编译失败。</span>
 
-Using this (undefined) macro allows the source file to be parsed by tools that
-lack preprocessing, such as code search and IDE outline generators. Pass an
-explanation as a string to `` `DIE ``. This convention does not depend on any
-other macro files.
+使用这个未定义的宏，能让缺少预处理功能的工具（如代码搜索工具和 IDE 大纲生成器）解析源文件。将说明文字作为字符串传给 `` `DIE ``。该约定不依赖任何其他宏文件。
 
 <div class='goodcode'></div>
 
@@ -2432,40 +2066,30 @@ Error: intentional syntax error makes this unparseable without preprocessing
 
 <a id="modules"></a>
 
-## Modules
+## 模块
 
 <a id="module-header-definition"></a>
 
-### Module Header Definition
+### 模块头定义
 
-<span class="Summary">Use the Verilog-2001 full port declaration style, and use
-the following format.</span>
+<span class="Summary">采用 Verilog-2001 完整端口声明风格，并使用以下格式。</span>
 
-Use the Verilog-2001 combined port and I/O declaration style. Do not use the
-Verilog-95 list style. Port declarations in the module header must fully declare
-the port name, type, and direction.
+使用 Verilog-2001 将端口与 I/O 声明合并的风格。不要使用 Verilog-95 的列表风格。模块头中的端口声明必须完整给出端口名、类型和方向。
 
-The clock port(s) must be declared first in the port list, followed by any and
-all reset inputs.
+端口列表必须先声明所有时钟端口，紧接着声明所有复位输入。
 
-For port or parameter lists with declarations, the closing parenthesis of each
-list must be on its own line, in column zero. The opening parenthesis must occur
-on the same line as the module name or the previous list's closing parenthesis.
-The following are exceptions to these rules:
+对于包含声明的端口列表或参数列表，每个列表的右圆括号必须单独占一行，位于第 0 列。左圆括号必须与模块名或前一个列表的右圆括号在同一行。以下情况例外。
 
-*   If a list has no declarations, then the parentheses are optional. If used,
-    the opening and closing parenthesis must be on the same line.
-*   If import statements are used, then the opening parenthesis of the following
-    list must be on its own line.
+*   如果列表没有声明，可以省略圆括号。如果保留，左右圆括号必须在同一行。
+*   如果使用 import 语句，紧随其后的列表的左圆括号必须单独占一行。
 
-Each [import statement](#package-imports) must appear on its own dedicated line
-of code.
+每条 [import 语句](#package-imports)必须单独占一行。
 
 <a id="module-header-definition-examples"></a>
 
-#### Module Header Definition Examples
+#### 模块头定义示例
 
-Example of a module header without parameters:
+不带参数的模块头示例如下。
 
 <div class='goodcode'></div>
 
@@ -2478,8 +2102,7 @@ module foo (
 );
 ```
 
-Example of a module header with a
-[parameter declaration](#parameterized-module-declaration):
+带有[参数声明](#parameterized-module-declaration)的模块头示例如下。
 
 <div class='goodcode'></div>
 
@@ -2494,7 +2117,7 @@ module foo #(
 );
 ```
 
-Example of a module header with an [import statement](#package-imports):
+带有 [import 语句](#package-imports)的模块头示例如下。
 
 <div class='goodcode'></div>
 
@@ -2514,7 +2137,7 @@ module foo
 );
 ```
 
-Do not use Verilog-95 style:
+不要使用 Verilog-95 风格。
 
 <div class='badcode'></div>
 
@@ -2527,65 +2150,52 @@ module foo (a, b, c, d);
 
 <a id="module-names"></a>
 
-#### Module Names
+#### 模块名
 
-<span class="Summary">The top level module for a design `[design]` must be named
-`[design]_top`. Unit test module names end with `_test`.</span>
+<span class="Summary">设计 `[design]` 的顶层模块必须命名为 `[design]_top`。单元测试模块名以 `_test` 结尾。</span>
 
-Module names must use `lower_snake_case` and contain only lowercase alphanumeric
-characters and underscores. Use lowercase even when module-names contain proper
-nouns, such as the project's name.
+模块名必须采用 `lower_snake_case` 风格，且只能包含小写字母、数字和下划线。即使模块名包含项目名等专有名词，也要用小写。
 
-Top-level modules must be named `[design]_top`. For example, the top-level
-module for Snout must be named `snout_top`. In this context, the "top level
-module" is the highest possible level of a logic design's hierarchy, the
-pin-level interface.
+顶层模块必须命名为 `[design]_top`。例如，Snout 的顶层模块必须命名为 `snout_top`。这里的“顶层模块”指逻辑设计层次结构中的最高层，即引脚级接口。
 
-Unit test modules must end with the string "\_test". For example,
-`dma_controller_test`.
+单元测试模块名必须以字符串“\_test”结尾，例如 `dma_controller_test`。
 
 <a id="parameterized-objects"></a>
 
 <a id="parameterized-module-declaration"></a>
 
-#### Parameterized Modules
+#### 参数化模块
 
 <a id="when-to-parameterize"></a>
 
-#### When to parameterize
+#### 何时使用参数化
 
-Use module parameters to create customizable modules.
+使用模块参数创建可定制的模块。
 
-Examples of when to use parameterized modules:
+以下情况适合使用参数化模块。
 
--   When multiple instances of a module will be instantiated, and need to be
-    differentiated by a parameter.
--   As a means of specializing a module for a specific bus width.
--   As a means of documenting which design-wide parameters are permitted to
-    change within the module.
+-   同一模块要实例化多次，需要用参数区分不同实例。
+-   要针对特定总线宽度定制模块。
+-   要说明哪些设计全局参数允许在模块内更改。
 
-Do not use module parameters to transmit constants through a design hierarchy
-(use [package constants](#constants)) or to declare a constant whose scope is
-internal to the module (use [`localparam`](#constants)).
+不要用模块参数在设计层次之间传递常量（请用[包常量](#constants)），也不要用它声明作用域仅限模块内部的常量（请用 [`localparam`](#constants)）。
 
-For additional reading, see
-[New Verilog-2001 Techniques for Creating Parameterized Models](https://opencw.aprende.org/courses/electrical-engineering-and-computer-science/6-884-complex-digital-systems-spring-2005/related-resources/parameter_models.pdf).
+延伸阅读见[创建参数化模型的 Verilog-2001 新技术](https://opencw.aprende.org/courses/electrical-engineering-and-computer-science/6-884-complex-digital-systems-spring-2005/related-resources/parameter_models.pdf)。
 
 <a id="naming-module-parameters"></a>
 
-#### Naming module parameters
+#### 模块参数命名
 
-`UpperCamelCase` is the recommended style for module parameter names, except:
+模块参数名推荐采用 `UpperCamelCase` 风格，以下情况除外。
 
-*   `ALL_CAPS` may be permitted for historic reasons, and
-*   `lower_snake_case_t` is required for parameters that are types, for
-    consistency with [naming of other types](#structs-unions).
+*   出于历史原因，可以允许 `ALL_CAPS` 风格。
+*   类型参数必须采用 `lower_snake_case_t` 风格，以便与[其他类型的命名](#structs-unions)保持一致。
 
 <a id="parameter-port-lists"></a>
 
-#### Use ANSI-style parameter port lists
+#### 使用 ANSI 风格的参数端口列表
 
-Declare parameterized modules using a parameter port list, not with `defparam`.
+使用参数端口列表声明参数化模块，不要使用 `defparam`。
 
 <div class='goodcode'></div>
 
@@ -2600,32 +2210,23 @@ module foo #(
 
 <a id="parameter-defaults"></a>
 
-#### Parameter defaults
+#### 参数默认值
 
-Default values assigned to tunable parameters must be reasonable (in other
-words, default values must represent a valid design).
+为可调参数设置的默认值必须合理，即默认值必须对应有效的设计。
 
-Omitting a default value assignment to a parameter is permitted if it helps
-mitigate potential integration bugs.
+如果省略某个参数的默认值有助于减少潜在的集成错误，就允许省略。
 
-For example, a [reusable IP's](#reusable-ip) clock frequency parameter may be
-reassigned in the majority of instantiations. In this case, the designer may
-choose to omit the default value to eliminate the possibility of unintentionally
-leaving a parameter unassigned.
+例如，[可复用 IP](#reusable-ip) 的时钟频率参数在大多数实例中都可能要重新赋值。这时设计者可以选择省略默认值，避免无意间漏设某个参数。
 
-Omitting default values for composite type parameters is not permitted due to
-inconsistent tool support.
+由于工具支持不一致，不允许省略复合类型参数的默认值。
 
 <a id="parameter-data-type"></a>
 
-#### Specify parameter data types
+#### 指定参数的数据类型
 
-Explicitly declare the type for parameters. Use type "int" (signed integer) for
-all simple numeric parameters (for example, quantities). Always write assertions
-to validate parameters (bounds checks, etc.). See the
-[Assertion macros](#assertion-macros) section for a reference implementation.
+显式声明参数类型。所有简单数值参数（如数量）都用“int”类型（有符号整数）。务必编写断言验证参数（如边界检查）。参考实现见[断言宏](#assertion-macros)一节。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -2641,27 +2242,19 @@ module cdc_fifo #(
   `ASSERT_STATIC(depth_greater_than_1_A,   Depth > 1)
 ```
 
-### Module Instances
+### 模块实例
 
 <a id="module-instance-names"></a>
 
-#### Module Instance Names
+#### 模块实例名
 
-<span class="Summary">All module instance names must start with the name of the
-module being instantiated.</span>
+<span class="Summary">所有模块实例名都必须以被实例化的模块名开头。</span>
 
-All module instance names must be equal to the module name, plus an optional
-unique suffix. This unique suffix may be a string or a number, as appropriate.
-The intent of this naming convention is to make it easier to map from instance
-names to module names, especially in contexts where the module name is not
-readily available (for example, synthesis reports, assertions, etc.).
+所有模块实例名都必须由模块名和可选的唯一后缀组成。唯一后缀可以酌情使用字符串或数字。这项命名约定旨在便于从实例名找到模块名，尤其是在不容易直接获得模块名的场合（如综合报告、断言等）。
 
-Exceptions can be made in instances where this style decreases the overall
-legibility of the code (for example, when working with long, hard to read
-library module names). In such cases, the module name must follow a project
-specific pattern that readily identifies the original module.
+如果这种风格降低代码的整体可读性（如库中的模块名很长且难读），可以破例。这时，模块名必须遵循项目特有的模式，让人能轻松识别原模块。
 
-Some examples of legal instance names:
+以下是一些合法的实例名。
 
 <div class='goodcode'></div>
 
@@ -2685,13 +2278,11 @@ sram sram_bar (.address(bar_address), .data(bar_data), .clk, .rst);
 
 <a id="module-instance-named-ports"></a>
 
-#### Use named ports
+#### 按名称连接端口
 
-<span class="Summary">Use named ports to fully specify all instantiations.
-</span>
+<span class="Summary">所有实例化都要使用具名端口完整指定连接。</span>
 
-When connecting signals to ports for an instantiation, use the named port style,
-like this:
+实例化时，将信号连接到端口要采用以下按名称连接的写法。
 
 <div class='goodcode'></div>
 
@@ -2704,8 +2295,7 @@ my_module my_module(
 );
 ```
 
-If the port and the connecting signal have the same name, you can use the
-`.port` syntax (without brackets) to indicate connectivity. For example:
+如果端口和所连接的信号同名，可以用 `.port` 语法（不带括号）表示连接。例如下面的写法。
 
 <div class='goodcode'></div>
 
@@ -2718,27 +2308,23 @@ my_module my_module(
 );
 ```
 
-All declared ports must be present in the instantiation blocks. Unused outputs
-must be explicitly written as no-connects (for example: `.output_port()`), and
-unused inputs must be explicitly tied to ground (for example:
-`.unused_input_port(8'd0)`).
+所有已声明的端口都必须出现在实例化块中。未使用的输出必须显式写成不连接的形式（如 `.output_port()`），未使用的输入必须显式接地（如 `.unused_input_port(8'd0)`）。
 
-`.*` is not permitted.
+不允许使用 `.*`。
 
-Do not use positional arguments to connect signals to ports.
+不要用位置实参将信号连接到端口。
 
-Instantiate ports in the same order as they are defined in the module.
+实例化时的端口顺序应与模块中的定义顺序一致。
 
 <a id="port-connections-on-module-instances-must-always-match-widths-correctly"></a>
 
-#### Instance connection widths
+#### 实例连接的位宽
 
-Port connections on module instances must always match widths correctly.
+模块实例的端口连接必须始终正确匹配位宽。
 
-It is recommended to use explicit widths, rather than relying on Verilog's
-implicit zero-extension and truncation operations, whenever practical.
+只要可行，推荐显式指定位宽，避免依赖 Verilog 的隐式零扩展和截断操作。
 
-Examples:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -2759,15 +2345,13 @@ my_module my_module (
 
 <a id="module-instantiation"></a>
 
-#### Parameterized Module Instantiation
+#### 参数化模块的实例化
 
-<span class="Summary">Use named parameters for all instantiations.</span>
+<span class="Summary">所有实例化均使用具名参数。</span>
 
-Instances must be named as specified in
-[Module Instance Names](#module-instance-names).
+实例必须按[模块实例名](#module-instance-names)一节的规定命名。
 
-When parameterizing an instance, do not specify parameters positionally. Specify
-parameters using the named parameter style, as follows:
+为实例设置参数时，不要按位置指定。要按名称指定参数，如下所示。
 
 <div class='goodcode'></div>
 
@@ -2784,31 +2368,27 @@ my_module #(
 my_module #(5, 10) my_module (...);
 ```
 
-Do not use `defparam`.
+不要使用 `defparam`。
 
-#### Recursive Instantiation
+#### 递归实例化
 
-<span class="Summary">Do not instantiate recursively.</span>
+<span class="Summary">不要递归实例化。</span>
 
-Modules may not instantiate themselves recursively.
+模块不得递归地实例化自身。
 
 <a id="generate-constructs"></a>
 
-### Generate Constructs
+### generate 结构
 
-<span class="Summary">Always name generate construct blocks. The block name must
-start with the "gen_" prefix.</span>
+<span class="Summary">必须为 generate 结构中的块命名。块名必须以“gen_”为前缀。</span>
 
-When using a generate construct, always explicitly name each block of generated
-code. Name each possible outcome of the generating if statement, and name the
-iterated block of a generating for statement.
+使用 generate 结构时，务必显式命名每个生成代码块。生成式 if 语句的每个可能分支以及生成式 for 语句的迭代块都要命名。
 
-All generate construct block names must start with the "gen_" prefix.
+所有 generate 结构的块名都必须以“gen_”为前缀。
 
-This ensures that generated hierarchical signal names are consistent across
-different tools.
+这样能保证不同工具生成的层次化信号名保持一致。
 
-Example of a conditional generate construct:
+条件生成结构示例如下。
 
 <div class='goodcode'></div>
 
@@ -2820,7 +2400,7 @@ end else begin : gen_negedge_type
 end
 ```
 
-Example of a loop generate construct:
+循环生成结构示例如下。
 
 <div class='goodcode'></div>
 
@@ -2830,18 +2410,15 @@ for (genvar bus = 0; bus < NumberOfBuses; bus++) begin : gen_my_buses
 end
 ```
 
-Do not wrap a generate construct with an additional `begin` block.
+不要用额外的 `begin` 块包裹 generate 结构。
 
-Do not use generate regions {`generate`, `endgenerate`}.
+不要使用生成区域 {`generate`, `endgenerate`}。
 
 <a id="problematic-floating-begin-end"></a>
 
-#### Floating begin-end blocks
+#### 独立的 begin-end 块
 
-The use of generate blocks other than for `loop`, `if`, or `case` generate
-constructs is not LRM compliant. While such usage might be accepted by some
-tools, this guide prohibits such "bare" generate blocks. Note that the similar
-"sequential block" construct is LRM compliant and allowed.
+在 `loop`、`if` 或 `case` 生成结构之外使用生成块，不符合语言参考手册（LRM）。尽管有些工具可能接受这种用法，本指南禁止使用这种“裸”生成块。注意，类似的“顺序块”结构符合 LRM，允许使用。
 
 <div class='badcode'></div>
 
@@ -2858,35 +2435,29 @@ endmodule
 
 <a id="packages"></a>
 
-## Packages
+## 包
 
 <a id="package-declaration"></a>
 
-### Package Declaration
+### 包声明
 
-There is no special guidance for declaring packages.
+对包的声明没有特殊要求。
 
 <a id="package-names"></a>
 
-#### Package Names
+#### 包名
 
-Package names must use `lower_snake_case` and contain only lowercase
-alphanumeric characters and underscores. A package name must end with the suffix
-`_pkg`.
+包名必须采用 `lower_snake_case` 风格，只能包含小写字母、数字和下划线。包名必须以 `_pkg` 后缀结尾。
 
 <a id="package-dependencies"></a>
 
-### Package Dependencies
+### 包依赖关系
 
-<span class="Summary">Packages must not have cyclic dependencies.</span>
+<span class="Summary">包之间不得存在循环依赖。</span>
 
-Package files may depend on constants and types in other package files, but
-there must not be any cyclic dependencies. That is: if package A depends on a
-constant from package B, package B must not depend on anything from package A.
-While cyclic dependencies are permitted by the SystemVerilog language
-specification, their use can break some tools.
+包文件可以依赖其他包文件中的常量和类型，但不得有任何循环依赖。也就是说，如果包 A 依赖包 B 中的某个常量，包 B 就不得依赖包 A 中的任何内容。虽然 SystemVerilog 语言规范允许循环依赖，但这可能导致某些工具无法正常工作。
 
-For example:
+例如以下写法。
 
 <div class='badcode'></div>
 
@@ -2906,15 +2477,11 @@ endpackage
 
 <a id="package-imports"></a>
 
-### Package imports
+### 导入包
 
-Package imports are permitted within a local scope, like a module or package.
-Explicit imports are recommended because it is clear where everything comes
-from. Wildcard imports are permitted if there is a reasonable argument that the
-reduced verbosity enhances readability.
+允许在模块或包等局部作用域中导入包。推荐显式导入，以便清楚看出各项内容的来源。如果有充分理由认为减少冗余能提高可读性，也允许使用通配符导入。
 
-Packages must not be imported into the global scope, as this increases the risk
-of conflicts.
+不得将包导入全局作用域，因为这会增加冲突风险。
 
 <div class='goodcode'></div>
 
@@ -2943,78 +2510,60 @@ module foo
 
 <a id="interfaces"></a>
 
-## Interfaces
+## 接口
 
 <a id="interfaces-overview"></a>
 
-### Overview
+### 概述
 
-There is a general desire to adopt interfaces in synthesizable code (DV code can
-and does use interfaces). However, in practice, projects have found that there
-are several quirks and challenges when working with interfaces. These include:
+大家普遍希望在可综合代码中采用接口（设计验证代码可以使用接口，实际也在使用）。不过各项目在实践中发现，使用接口有一些特殊问题和挑战，包括以下几项。
 
--   Tool support (although this continues to get better).
--   Global scope (how does one fix just one block with an interface ECO).
--   Challenging interactions with top level Physical Design flows (for example,
-    forced bit-blasting).
--   Large amount of "extra typing" to declare and instantiate.
+-   工具支持问题（尽管一直在改善）。
+-   全局作用域问题（如何通过接口工程变更 ECO 只修改一个块）。
+-   与顶层物理设计流程配合困难（如被迫按位展开）。
+-   声明和实例化需要额外输入大量代码。
 
-Since many of the benefits of interfaces can be realized with structs, the cost
-of allowing interfaces outweighs their benefits. There is likely a set of best
-practices that can be defined that would realize the potential of interfaces.
-Adoption of interfaces would require including such best practices in the style
-guide.
+接口的很多好处用结构体也能实现，因此允许使用接口的代价超过其收益。我们很可能可以制定一套最佳实践，发挥接口的潜力。要采用接口，需要先把这样的最佳实践纳入本指南。
 
 <a id="declarations"></a>
 
 <a id="ports-and-signals"></a>
 
-## Ports, Signals, and Constants
+## 端口、信号和常量
 
-### Overview
+### 概述
 
-*   [Declare all signals](#declare-all-signals) and
-    [use `logic`](#use-logic-for-synthesis): `logic foo;`
-*   [Signals are named using lower_snake_case](#signal-naming).
-*   [Avoid default port values](#port-defaults).
-*   [How to declare constants](#constants).
-*   [How to declare structs and unions](#structs-unions).
-*   [How to declare enumerations](#enumerations).
-*   [Use packed arrays and structs](#packed-unpacked).
-*   [Packed arrays are little-endian](#packed-ordering): `logic [7:0] byte;`
-*   [Unpacked arrays are big-endian](#unpacked-ordering): `byte_t arr[0:N-1];`
+*   [声明所有信号](#declare-all-signals)并[使用 `logic`](#use-logic-for-synthesis)，如 `logic foo;`
+*   [信号采用 lower_snake_case 命名](#signal-naming)。
+*   [避免使用端口默认值](#port-defaults)。
+*   [如何声明常量](#constants)。
+*   [如何声明结构体和联合体](#structs-unions)。
+*   [如何声明枚举](#enumerations)。
+*   [使用打包数组和打包结构体](#packed-unpacked)。
+*   [打包数组采用小端序](#packed-ordering)，如 `logic [7:0] byte;`
+*   [非打包数组采用大端序](#unpacked-ordering)，如 `byte_t arr[0:N-1];`
 
-Additionally, the semantics of specific naming conventions are elaborated on in
-the separate [Naming Conventions](#naming-conventions) section.
+此外，[命名约定](#naming-conventions)一节单独详细介绍了具体命名约定的语义。
 
 <a id="declare-all-signals"></a>
 
-### Declare all signals
+### 声明所有信号
 
-<span class="Summary">Signals must be declared before they are used. This means
-that implicit net declarations must not be used.</span>
+<span class="Summary">信号必须先声明再使用。这意味着不得使用隐式线网声明。</span>
 
-All signals must be explicitly declared before use. All declared signals must
-specify a data type. A correct design contains no inferred nets.
+所有信号都必须在使用前显式声明。声明信号时必须指定数据类型。正确的设计中不会有推断出来的线网。
 
-Within modules, it is recommended that signals, types, enums, and localparams be
-declared close to their first use. This makes it easier for the reader to find
-the declaration and see the signal type.
+在模块内，推荐在接近首次使用的位置声明信号、类型、枚举和 localparam。这样读者更容易找到声明并看出信号的类型。
 
 <a id="use-logic-for-synthesis"></a>
 
-### Use `logic` for synthesis
+### 综合时使用 `logic`
 
-<span class="Summary">Use `logic` for synthesis. `wire` is allowed when
-necessary.</span>
+<span class="Summary">综合时使用 `logic`。必要时允许使用 `wire`。</span>
 
-All signals in synthesizable RTL must be implemented in terms of 4-state data
-types. This means that all signals must ultimately be constructed of nets with
-the storage type of `logic`. While SystemVerilog does provide other data
-primitives with 4-state storage (for example, `integer`), those primitives are
-prone to misunderstandings and misuse.
+可综合 RTL 中的所有信号都必须用四态数据类型实现。这意味着所有信号最终都必须由存储类型为 `logic` 的线网构成。虽然 SystemVerilog 也提供其他支持四态存储的数据原语（如 `integer`），但这些原语容易被误解和误用。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -3030,9 +2579,7 @@ bit signed [63:0] stars_in_the_sky;  // 2-state logic doesn't belong in RTL
 int grains_of_sand;  // Or wait, did I mean integer?  Easy to confuse!
 ```
 
-It is permissible to use wire as a short-hand to both declare a net and perform
-continuous assignment. Take care not to confuse continuous assignment with
-initialization. For example:
+允许用 wire 简写，同时声明线网并进行连续赋值。注意不要混淆连续赋值与初始化。示例如下。
 
 <div class='goodcode'></div>
 
@@ -3042,29 +2589,23 @@ wire [7:0] sum = a + b;  // Continuous assignment
 logic [7:0] acc = '0;  // Initialization
 ```
 
-There are exceptions for places where `logic` is inappropriate. For example,
-nets that connect to bidirectional (`inout`) ports must be declared with `wire`.
-These exceptions must be justified with a short comment.
+不适合使用 `logic` 的地方可以破例。例如，连接到双向（`inout`）端口的线网必须用 `wire` 声明。这些例外必须用简短的注释说明理由。
 
-It is permissible for DV to make use of 2-state logic, but all interfaces
-between 4-state and 2-state signals must assert a check for `X` on the 4-state
-net before resolving to a 2-state variable.
+设计验证（DV）允许使用二态逻辑，但所有四态信号与二态信号的接口都必须在转换为二态变量前，用断言检查四态线网上是否存在 `X`。
 
 <a id="signal-conventions"></a>
 
 <a id="signal-naming"></a>
 
-### Signal Naming
+### 信号命名
 
-<span class="Summary">Use `lower_snake_case` when naming signals.</span>
+<span class="Summary">使用 `lower_snake_case` 为信号命名。</span>
 
-In this context, a **signal** is meant to mean a net, variable, or port within a
-SystemVerilog design.
+这里的**信号**指 SystemVerilog 设计中的线网、变量或端口。
 
-Signal names may contain lowercase alphanumeric characters and underscores.
+信号名可以包含小写字母、数字和下划线。
 
-Ports which connect **directly** to chip primary IO pads (for example, die IOs,
-ASIC package IOs, or FPGA IO buffers) may use `UPPER_SNAKE_CASE`.
+**直接**连接到芯片主 I/O 焊盘（例如裸片 I/O、ASIC 封装 I/O 或 FPGA I/O 缓冲器）的端口可以使用 `UPPER_SNAKE_CASE`。
 
 <div class='goodcode'></div>
 
@@ -3076,19 +2617,15 @@ module chip_top (
 );
 ```
 
-There are a number of naming conventions associated with naming signals, which
-are complicated enough to warrant their own
-[section of the style guide](#naming-conventions).
+信号命名涉及不少约定，较为复杂，因此在[本指南的专门章节](#naming-conventions)中介绍。
 
 <a id="port-defaults"></a>
 
-### Default Port Values
+### 端口默认值
 
-<span class="Summary">Do not use default port values.</span>
+<span class="Summary">不要使用端口默认值。</span>
 
-A default port value is a constant expression that is assigned to an input port
-of a module. Output ports that are assigned constant expressions are not
-considered default values and are permitted.
+端口默认值是赋给模块输入端口的常量表达式。赋给输出端口的常量表达式不算默认值，允许使用。
 
 <div class='goodcode'></div>
 
@@ -3113,57 +2650,46 @@ module foo (
 
 <a id="constants"></a>
 
-### Constants
+### 常量
 
-<span class="Summary">Declare design-wide constants using parameters in the
-design package file. Declare local constants using `localparam`.</span>
+<span class="Summary">使用设计包文件中的参数声明整个设计通用的常量。使用 `localparam` 声明局部常量。</span>
 
-In this context, **constants** are distinct from tunable parameters for objects
-such as [parameterized modules](#parameterized-module-declaration), classes,
-etc.
+这里的**常量**不同于[参数化模块](#parameterized-module-declaration)、类等对象的可调参数。
 
-#### Declaring Constants
+#### 声明常量
 
-When declaring a constant:
+声明常量时请遵循以下规则。
 
-*   Within a package, use `parameter`.
-*   Within a module or class, use `localparam`.
+*   在包内，使用 `parameter`。
+*   在模块或类内，使用 `localparam`。
 
-The recommended method of defining constants is to declare a `package` and
-declare all constants as a `parameter` within that package.
+推荐先声明一个 `package`，再在该包内将所有常量声明为 `parameter`。
 
-Define design-wide constants in the design's [package file](#standard-files).
+在设计的[包文件](#standard-files)中定义整个设计通用的常量。
 
-Other packages may also be declared with their own `parameter` constants to
-facilitate the creation of [reusable IP](#reusable-ip).
+也可以声明其他包并在其中定义各自的 `parameter` 常量，以方便创建[可复用 IP](#reusable-ip)。
 
 <a id="naming-constants"></a>
 
-#### Naming Constants
+#### 常量命名
 
-`UpperCamelCase` is the recommended style for immutable constants. The
-exceptions are:
+不可变常量推荐使用 `UpperCamelCase` 风格。以下情况例外。
 
-*   When declaring an [enumerated type](#enumerations), use `kCamelCase` to
-    declare enumeration constants.
+*   声明[枚举类型](#enumerations)时，用 `kCamelCase` 声明枚举常量。
 
 <a id="constant-data-type"></a>
 
-#### Specify constant data types
+#### 指定常量的数据类型
 
-Explicitly declare the type for constants. Use type "int" (signed integer) for
-all simple numeric parameters (for example, quantities).
+显式声明常量类型。所有简单数值参数（如数量）都用“int”类型（有符号整数）。
 
 <a id="magic-numbers"></a>
 
-#### Avoid Magic Numbers
+#### 避免魔数
 
-<span class="Summary">It is recommended to use symbolically named
-[constants](#constants) instead of unnamed numerical constants (aka magic
-numbers).</span>
+<span class="Summary">推荐使用有符号名的[常量](#constants)代替无名数值常量（也称魔数）。</span>
 
-Try to give commonly used constants symbolic names rather than repeatedly typing
-magic numbers.
+尽量给常用常量起符号名，避免反复写魔数。
 
 <div class='goodcode'></div>
 
@@ -3186,8 +2712,7 @@ if (data == 8'hD5) begin
 end
 ```
 
-Unnamed numerical constants may be acceptable in cases where adding a symbolic
-name adds no value. These type of constants are not considered magic numbers.
+如果添加符号名没有任何好处，可以接受无名数值常量。这类常量不视为魔数。
 
 <div class='goodcode'></div>
 
@@ -3196,15 +2721,9 @@ name adds no value. These type of constants are not considered magic numbers.
 cycle_cnt <= cycle_cnt + 1;
 ```
 
-#### `localparam` in parameter port lists
+#### 参数端口列表中的 `localparam`
 
-Generally, module scoped constants, including those derived from
-[module parameters](#parameterized-module-declaration) are declared as
-localparam within the module body [close to first use](#declare-all-signals). It
-can be useful to have module scoped constants (potentially derived from module
-parameters) that control module port dimensions. Declare and define these
-constants as `localparam` in the module port list to prevent them from being
-overridden when the module is instantiated.
+通常，模块作用域的常量（包括从[模块参数](#parameterized-module-declaration)推导出的常量）应在模块体内[靠近首次使用的位置](#declare-all-signals)声明为 localparam。有时需要用模块作用域常量（可能源自模块参数）控制模块端口的维度。请在模块端口列表中将这类常量声明并定义为 `localparam`，避免它们在模块实例化时被覆盖。
 
 <div class='goodcode'></div>
 
@@ -3237,16 +2756,15 @@ endmodule
 
 <a id="packed-unpacked"></a>
 
-### Packed vs. Unpacked
+### 打包与非打包
 
-Use packed arrays and structs for synthesizable signals. Unpacked arrays are
-appropriate for behavioral models of SRAMs and DV code.
+可综合信号使用打包数组和打包结构体。非打包数组适合 SRAM 的行为模型和设计验证代码。
 
 <a id="positive-array-bounds"></a>
 
-### Positive Array Bounds
+### 非负数组边界
 
-When declaring vectors and arrays, the msb and lsb must be non-negative.
+声明向量和数组时，最高有效位和最低有效位的索引必须非负。
 
 <div class='goodcode'></div>
 
@@ -3262,17 +2780,13 @@ logic [13:-1] foo;
 
 <a id="packed-ordering"></a>
 
-### Packed Ordering
+### 打包数组的顺序
 
-<span class="Summary">Bit vectors and packed arrays must be little-endian.
-</span>
+<span class="Summary">位向量和打包数组必须采用小端序。</span>
 
-When declaring bit vectors and packed arrays, the index of the most-significant
-bound (left of the colon) must be greater than or equal to the least-significant
-bound (right of the colon). This style of bit vector declaration keeps packed
-variables little-endian.
+声明位向量和打包数组时，最高有效位边界的索引（冒号左侧）必须大于或等于最低有效位边界的索引（冒号右侧）。这种位向量声明风格使打包变量保持小端序。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -3287,23 +2801,15 @@ assign u32_word = {byte3, byte2, u16_word};
 
 <a id="unpacked-ordering"></a>
 
-### Unpacked Ordering
+### 非打包数组的顺序
 
-<span class="Summary">Unpacked arrays must be big-endian.</span>
+<span class="Summary">非打包数组必须采用大端序。</span>
 
-When declaring unpacked arrays, the index to the left of the colon must be less
-than or equal to the index to the right of the colon.
+声明非打包数组时，冒号左侧的索引必须小于或等于右侧的索引。
 
-Declare zero-based unpacked arrays using the shorter notation `[size]`. It is
-understood that `[size]` is equivalent to the big-endian declaration
-`[0:size-1]`.
+声明从零开始编号的非打包数组时，使用更简短的 `[size]` 写法。约定 `[size]` 等价于大端序声明 `[0:size-1]`。
 
-Assigning directly to an unpacked array as a whole is acceptable, but not
-recommended, because mixing big-endian unpacked arrays with little-endian packed
-arrays is prone to reversed-ordering mistakes. Prefer assigning elements
-individually by index when possible (for parameter arrays, where
-element-by-element assignment is not possible without constant functions,
-initializing the unpacked array directly is acceptable with caution).
+允许但不推荐直接对整个非打包数组赋值，因为混用大端序非打包数组和小端序打包数组，很容易把顺序弄反。尽可能按索引逐个元素赋值（对于参数数组，如果不用常量函数就无法逐个元素赋值，可以谨慎地直接初始化整个非打包数组）。
 
 <div class='goodcode'></div>
 
@@ -3325,31 +2831,24 @@ assign word_array = '{word0, word1, word2};
 parameter int Vec[4] = '{0, 1, 2, 3};
 ```
 
-*Rationale:* Big-endian ordering was selected for unpacked arrays over
-little-endian because:
+*理由* 为非打包数组选择大端序而非小端序，有以下原因。
 
-*   The C-like `[size]` declaration is preferred for unpacked arrays and is
-    equivalent to `[0:size-1]`.
-*   Big-endian is required for typical use of the `foreach` construct, which
-    creates a loop variable with a positive increment.
+*   非打包数组优先使用类似 C 语言的 `[size]` 声明，它等价于 `[0:size-1]`。
+*   `foreach` 结构的典型用法要求大端序，因为该结构会创建正向递增的循环变量。
 
-This rule only applies to variables and parameters, not to other things such as
-arrays of instances. Instance arrays must be declared so that the order of
-instances is correct for the ordering of packed ports.
+这条规则只适用于变量和参数，不适用于实例数组等其他对象。声明实例数组时，必须保证实例的顺序与打包端口的顺序正确对应。
 
 <a id="struct-union-conventions"></a>
 
 <a id="structs-unions"></a>
 
-### Structs and Unions
+### 结构体和联合体
 
-#### Declaring Structs and Unions
+#### 声明结构体和联合体
 
-<span class="Summary">Name structs and unions with a typedef.</span>
+<span class="Summary">用 typedef 为结构体和联合体命名。</span>
 
-Always name `struct` and `union` types using `typedef`. Anonymous types are not
-allowed because they are not reusable. Struct type names must contain only
-lowercase alphanumeric characters and underscores and end with `_t`.
+所有 `struct` 和 `union` 类型都必须用 `typedef` 命名。匿名类型无法复用，因此不允许使用。结构体类型名只能包含小写字母、数字和下划线，并以 `_t` 结尾。
 
 <div class='goodcode'></div>
 
@@ -3371,13 +2870,11 @@ struct packed {  // Typedef is missing
 } packet;  // anonymous struct type
 ```
 
-#### Naming Union Members
+#### 联合体成员命名
 
-<span class="Summary">Union member names must be prefixed with as_*.</span>
+<span class="Summary">联合体成员名必须带有 as_* 前缀。</span>
 
-Always prefix union member names with `as_*`. A consistent naming convention
-reduces the effort required to understand RTL with deeply nested struct or union
-type hierarchies by making the type-cast like behavior of unions explicit.
+联合体成员名一律加 `as_*` 前缀。统一的命名约定能明确体现联合体类似类型转换的行为，降低理解含有深层嵌套结构体或联合体类型的 RTL 所需的精力。
 
 <div class='goodcode'></div>
 
@@ -3403,25 +2900,17 @@ assign write_id = cmd.id.write_id;
 
 <a id="enumerations"></a>
 
-### Enumerations
+### 枚举
 
-<span class="Summary">Name enumeration types `snake_case_t` (or `snake_case_e`).
-Name enumeration constants `kCamelCase`.</span>
+<span class="Summary">枚举类型采用 `snake_case_t`（或 `snake_case_e`）命名。枚举常量采用 `kCamelCase` 命名。</span>
 
-Always name `enum` types using `typedef`. The storage type of any enumerated
-type must be specified. For synthesizable enums, the storage type must be a
-4-state data type (`logic` rather than `bit`).
+所有 `enum` 类型都必须用 `typedef` 命名。每种枚举类型都必须指定存储类型。对于可综合的枚举，存储类型必须为四态数据类型（使用 `logic`，不用 `bit`）。
 
-Anonymous `enum` types are not allowed as they make it harder to use the type in
-other places throughout the project and across projects.
+不允许匿名 `enum` 类型，因为这样会使项目中其他地方以及其他项目更难使用该类型。
 
-Enumeration type names must contain only lowercase alphanumeric characters and
-underscores. You can suffix enumeration type names with `_t` or `_e`, as long as
-the suffix is consistent within the project.
+枚举类型名只能包含小写字母、数字和下划线。枚举类型名可以用 `_t` 或 `_e` 作为后缀，只要项目内保持一致即可。
 
-Enumeration value names (constants) must be `kCamelCase`, for example,
-`kReadyToSend`. This indicates that the values are neither overrideable nor
-assignable.
+枚举值名称（常量）必须采用 `kCamelCase` 风格，例如 `kReadyToSend`。这表明这些值既不能被覆盖，也不能被赋值。
 
 <div class='goodcode'></div>
 
@@ -3444,18 +2933,13 @@ enum {  // Typedef is missing, storage type is missing.
 
 <a id="vector-typedefs"></a>
 
-### Vector Typedefs
+### 向量类型定义
 
-<span class="Summary">Prefer no single vector typedefs unless they are broadly
-used.</span>
+<span class="Summary">除非广泛使用，否则尽量不要为单个向量定义类型别名。</span>
 
-Do not use `typedef` to define local or single-use vector types. Defining a new
-type for a vector that is only used in a limited scope adds unnecessary
-redirection. Instead, use the raw vector type directly.
+不要用 `typedef` 定义局部或仅使用一次的向量类型。为仅在有限范围内使用的向量定义新类型，会引入不必要的间接层。请直接使用原始向量类型。
 
-For vectors that are used broadly across multiple modules or packages (for
-example, a global address type), defining a named type using `typedef` is
-recommended to ensure consistency.
+对于在多个模块或包中广泛使用的向量（例如全局地址类型），推荐用 `typedef` 定义具名类型，确保一致性。
 
 <div class='goodcode'></div>
 
@@ -3487,10 +2971,7 @@ module my_module (
 endmodule
 ```
 
-An exception is made when defining signed packed arrays, where a `typedef` is
-necessary to apply signedness to the elements of the array rather than the array
-as a whole (see
-[mixed-sign arithmetic operations](#mixed-sign-arithmetic-operations)).
+定义有符号打包数组时例外。此时需要用 `typedef` 把符号性赋予数组元素，而非整个数组（见[混合符号算术运算](#mixed-sign-arithmetic-operations)）。
 
 <div class='goodcode'></div>
 
@@ -3509,34 +2990,26 @@ logic signed [NumChannels - 1:0][DataWidth - 1:0] my_channel_data;
 
 <a id="functions-and-tasks"></a>
 
-## Functions and Tasks
+## 函数与任务
 
 <a id="choosing-function-task-module"></a>
 
-### Choosing Between Functions, Tasks, and Modules
+### 如何选择函数、任务或模块
 
-<span class="Summary">In synthesizable RTL, use modules as the default construct
-to encapsulate behavior. Tasks must not be used in synthesizable RTL. Functions
-may be used for short, simple combinational logic with a single output.</span>
+<span class="Summary">在可综合 RTL 中，默认使用模块封装行为。不得在可综合 RTL 中使用任务。对于只有一个输出的简短组合逻辑，可以使用函数。</span>
 
-*   **Modules**: Use modules as the default mechanism to encapsulate design
-    behavior.
-*   **Tasks**: Do not use tasks in synthesizable RTL; use modules instead. Tasks
-    are permitted in testbenches.
-*   **Functions**: Functions are useful as a lightweight alternative to modules
-    for simple combinational logic.
-    *   Prefer functions over modules when there is a single output and the
-        relationship between inputs and output can be expressed with a direct
-        assignment (for example, `assign foo = check_foo(bar);`).
-    *   Prefer modules over functions when there are multiple outputs.
-    *   Functions can be defined in a package for wider reuse.
+*   **模块** 默认使用模块封装设计行为。
+*   **任务** 可综合 RTL 中不要使用任务，请改用模块。测试平台中允许使用任务。
+*   **函数** 对于简单的组合逻辑，函数是模块的轻量替代方案。
+    *   如果只有一个输出，且输入与输出之间的关系可以直接用赋值表达（如 `assign foo = check_foo(bar);`），优先使用函数。
+    *   有多个输出时，优先使用模块。
+    *   函数可以定义在包中，便于更广泛地复用。
 
 <a id="function-task-templates"></a>
 
-### Templates
+### 模板
 
-<span class="Summary">Function and task definitions must follow the template in
-the following example.</span>
+<span class="Summary">函数和任务定义必须遵循下例中的模板。</span>
 
 <div class='goodcode'></div>
 
@@ -3561,45 +3034,32 @@ task automatic bar(input logic x, output logic y);
 endtask : bar
 ```
 
-Some points about the function template to note in addition to the following
-sections:
+除了后面各节的内容，关于函数模板还有几点需要注意。
 
--   The function was declared with the formal arguments in parentheses (matching
-    module style).
--   [No assignment in the function body to the input variables](#descriptive-names)
-    .
+-   声明函数时，形式参数写在圆括号内（与模块风格一致）。
+-   [函数体内不得给输入变量赋值](#descriptive-names)。
 
 <a id="function-latches"></a>
 
-### Latches inside functions
+### 函数内的锁存器
 
-Do not infer a latch inside a function, as this may cause a simulation-synthesis
-mismatch.
+不要在函数内推断出锁存器，否则可能导致仿真和综合结果不一致。
 
 <a id="function-task-explicit-lifetime"></a>
 
-### Lifetime
+### 生命周期
 
-<span class="Summary">Explicitly declare functions and tasks defined outside of
-a class as static or automatic, preferring automatic. Functions must be
-automatic in synthesizable RTL.</span>
+<span class="Summary">在类外定义函数和任务时，应显式声明为 static 或 automatic，优先使用 automatic。在可综合 RTL 中，函数必须是 automatic。</span>
 
-Depending on their declaration context, functions and tasks have different
-default lifetimes. Within a class, they are always automatic, whereas the
-default is static in modules, interfaces, programs, and packages. To prevent
-potential confusion, functions and tasks declared outside of a class must always
-explicitly specify their lifetime. Automatic is generally the proper lifetime
-because it allows a function or task to be independently called from different
-contexts.
+函数和任务的默认生命周期取决于声明所在的上下文。在类中始终是 automatic，而在模块、接口、程序和包中默认为 static。为避免混淆，类外声明的函数和任务必须始终显式指定生命周期。通常适合使用 automatic，因为它允许从不同的上下文独立调用函数或任务。
 
-In synthesizable RTL, functions must always be declared as automatic.
+在可综合 RTL 中，函数必须始终显式声明为 automatic。
 
 <a id="function-data-types"></a>
 
-### Function Data Types
+### 函数数据类型
 
-<span class="Summary">Explicitly declare the data type for a function, or
-declare the function as `void`.</span>
+<span class="Summary">显式声明函数的数据类型，或将函数声明为 `void`。</span>
 
 <div class='goodcode'></div>
 
@@ -3619,12 +3079,11 @@ function automatic foo(int a);
 
 <a id="function-task-argument-types"></a>
 
-### Argument Types
+### 参数类型
 
-<span class="Summary">Explicitly declare storage types for all arguments in
-function and task arguments lists.</span>
+<span class="Summary">在函数和任务的参数列表中，显式声明所有参数的存储类型。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -3642,13 +3101,11 @@ task automatic foo(int a, b);
 
 <a id="function-task-argument-directions"></a>
 
-### Argument Directions
+### 参数方向
 
-<span class="Summary">Argument directions for functions and tasks are optional
-and considered inputs by default. If a direction is specified for *any*
-argument, then it must be specified for *all* arguments.</span>
+<span class="Summary">函数和任务的参数方向可以省略，默认为输入。如果为*任意一个*参数指定了方向，就必须为*所有*参数指定方向。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -3664,80 +3121,61 @@ function automatic bit foo(input int a, output int b, inout int c, ref int d);
 task automatic foo(ref int a, int b);
 ```
 
-## Sequential Logic
+## 时序逻辑
 
 <a id="always_ff-vs-always"></a>
 
-### `always_ff` vs `always`
+### `always_ff` 与 `always`
 
-There is no preference between `always_ff` and `always` for clocked processes,
-other than consistency within a project.
+对于时钟触发的过程，`always_ff` 和 `always` 均可，只要求在项目内保持一致。
 
 <a id="blocking-and-non-blocking-assignments"></a>
 
 <a id="seq-logic-use-non-blocking"></a>
 
-### Use Non-Blocking Assignments
+### 使用非阻塞赋值
 
-<span class="Summary">Sequential logic must use non-blocking assignments.
-</span>
+<span class="Summary">时序逻辑必须使用非阻塞赋值。</span>
 
-Never mix assignment types within a block declaration.
+绝不在同一个块声明中混用不同类型的赋值。
 
-A sequential block (a block that latches state on a clock edge) must exclusively
-use non-blocking assignments, as shown in the section on declaring
-[Registers](#sequential-logic-registers).
+时序块（在时钟边沿锁存状态的块）只能使用非阻塞赋值，如[寄存器](#sequential-logic-registers)声明一节所示。
 
-This stands in contrast to combinational logic, which
-[must use blocking assignments in process blocks](#comb-logic-use-blocking-assignments).
+与此相对，组合逻辑的[过程块必须使用阻塞赋值](#comb-logic-use-blocking-assignments)。
 
-This is one of Clifford Cummings's
-[Golden Rules of Verilog](http://www.sunburst-design.com/papers/CummingsSNUG2000SJ_NBA.pdf).
+这是 Clifford Cummings 提出的 [Verilog 黄金法则](http://www.sunburst-design.com/papers/CummingsSNUG2000SJ_NBA.pdf)之一。
 
 <a id="sequential-logic-latches"></a>
 
-### Sequential Logic (Latches)
+### 时序逻辑（锁存器）
 
-<span class="Summary">The use of latches is not recommended - use flip-flops
-when possible.</span>
+<span class="Summary">不推荐使用锁存器，尽可能使用触发器。</span>
 
-Unless absolutely necessary, use flip-flops or registers instead of latches.
+除非确实必要，请用触发器或寄存器代替锁存器。
 
-If you must use a latch, use `always_latch` over `always`, and use non-blocking
-assignments (`<=`). Never use blocking assignments (`=`).
+如果必须使用锁存器，优先用 `always_latch` 代替 `always`，并使用非阻塞赋值（`<=`）。绝不使用阻塞赋值（`=`）。
 
 <a id="sequential-logic-registers"></a>
 
-### Sequential Logic (Registers)
+### 时序逻辑（寄存器）
 
-<span class="Summary">Use the standard format for declaring sequential blocks.
-</span>
+<span class="Summary">按标准格式声明时序块。</span>
 
-In a sequential always block, only use non-blocking assignments (`<=`). Never
-use blocking assignments (`=`).
+时序 always 块中只能使用非阻塞赋值（`<=`），绝不使用阻塞赋值（`=`）。
 
-Designs that mix blocking and non-blocking assignments for registers simulate
-incorrectly because simulators evaluate blocking assignments in a different
-simulation event region than non-blocking assignments. This causes race
-conditions where signals bypass pipeline stages, leading to simulation-synthesis
-mismatches.
+如果设计中对寄存器混用阻塞赋值和非阻塞赋值，仿真结果就会有误，因为仿真器会在不同的仿真事件区域中处理这两种赋值。这会产生竞态条件，使信号绕过流水级，导致仿真与综合结果不一致。
 
-If your next-state generation logic requires blocking assignments to state
-clearly, use a separate combinational-only block to generate that next-state
-value.
+如果次态生成逻辑需要用阻塞赋值才能表达清楚，请使用单独的纯组合逻辑块生成次态值。
 
-For reusable IP, it is recommended that registers support all three forms of
-reset so integrators can tie off unused resets:
+对于可复用 IP，推荐寄存器支持以下三种复位形式，方便集成人员将未使用的复位端固定到无效电平。
 
--   Synchronous reset
--   Asynchronous reset
--   Initialization (configuration-time initial values for FPGA designs)
+-   同步复位
+-   异步复位
+-   初始化（在 FPGA 设计中为配置时的初始值）
 
-Initialization is commonly recommended for SRAM-based FPGAs, whereas synchronous
-reset is recommended for ASICs.
+对于基于 SRAM 的 FPGA，通常推荐初始化。对于 ASIC，推荐同步复位。
 
-A correctly implemented 8-bit register with an initial value of "0xAB" would be
-implemented as follows:
+初始值为“0xAB”的 8 位寄存器的正确实现如下。
 
 <div class='goodcode'></div>
 
@@ -3757,9 +3195,9 @@ always @(posedge clk or posedge arst) begin
 end
 ```
 
-Do not allow multiple non-blocking assignments to the same bit.
+不允许对同一位进行多次非阻塞赋值。
 
-Example:
+示例如下。
 
 <div class='badcode'></div>
 
@@ -3773,17 +3211,13 @@ if (cond2) begin
 end
 ```
 
-If both cond1 and cond2 are true, the Verilog standard says that the second
-assignment will take effect, but this is a style violation.
+如果 cond1 和 cond2 都为真，Verilog 标准规定第二次赋值生效，但这种写法违反了风格要求。
 
-Even if cond1 and cond2 are mutually exclusive, make the second "if" into an
-"else if".
+即使 cond1 和 cond2 互斥，也要把第二个“if”改成“else if”。
 
-Exception: It is fine to set default values first, then specific values.
-However, it is recommended to do this work in a separate combinational block
-with explicit blocking assignments.
+也有例外。可以先设置默认值，再设置具体值。不过，推荐在单独的组合逻辑块中用显式阻塞赋值完成这一工作。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -3809,41 +3243,29 @@ always @(posedge clk) begin
 end
 ```
 
-Keep work in sequential blocks simple. If a sequential block becomes
-sufficiently complicated, consider splitting the combinational logic into a
-separate combinational (`always_comb`) block. It's recommended for a sequential
-block to contain only a register instantiation, with perhaps a load enable or an
-increment.
+时序块中的工作应保持简单。如果时序块变得过于复杂，可以考虑将组合逻辑拆分到单独的组合逻辑块（`always_comb`）中。推荐时序块只包含一个寄存器实例，最多再加上装载使能或递增操作。
 
 <a id="resets"></a>
 
-### Resets
+### 复位
 
-[Reusable IP](#reusable-ip) must consistently implement all three varieties of
-reset (synchronous reset, asynchronous reset, and configuration-time
-initialization) so that the non-preferred reset schemes can be disabled at
-implementation time. See [Sequential Logic](#sequential-logic-registers) for
-more details.
+[可复用 IP](#reusable-ip) 必须统一实现三种复位形式（同步复位、异步复位和配置时初始化），以便在实现时可以禁用非首选复位方案。详见[时序逻辑](#sequential-logic-registers)。
 
 <a id="delays"></a>
 
-### Delay Modeling
+### 延迟建模
 
-<span class="Summary">Do not use `#delay` in synthesizable design modules.
-</span>
+<span class="Summary">可综合设计模块中不要使用 `#delay`。</span>
 
-Synthesizable design modules must be designed around a zero-delay simulation
-methodology. All forms of `#delay`, including `#0`, are not permitted.
+可综合设计模块必须围绕零延迟仿真方法进行设计。不允许使用任何形式的 `#delay`，包括 `#0`。
 
 <a id="delay-units"></a>
 
-#### Delays and Time Units
+#### 延迟与时间单位
 
-<span class="Summary">In non-synthesizable code always specify a time unit if
-`#delay` is used, except for `#0`.</span>
+<span class="Summary">在不可综合的代码中使用 `#delay` 时，必须指定时间单位，`#0` 除外。</span>
 
-Whenever using non-zero pound `#` delays, always specify a time unit in addition
-to the raw number, to avoid timescale issues.
+只要使用非零的井号 `#` 延迟，就必须在数值之外指定时间单位，以免出现时间尺度问题。
 
 <div class='goodcode'></div>
 
@@ -3861,71 +3283,48 @@ q <= #10 d;
 #wait_in_ns;
 ```
 
-Note that specifying time units alone does not guarantee proper behavior. Use
-project-wide `timeunit` and `timeprecision` settings in your module, package, or
-interface to ensure the proper behavior (see section 3.14.2.2 of the 1800-2017
-LRM for more details).
+注意，单独指定时间单位不能保证行为正确。请在模块、包或接口中使用项目统一的 `timeunit` 和 `timeprecision` 设置来保证行为正确（详见 1800-2017 语言参考手册第 3.14.2.2 节）。
 
 <a id="finite-state-machines"></a>
 
-### Finite State Machines
+### 有限状态机
 
-<span class="Summary">State machines use an enum to define states, and are
-implemented with two process blocks: a combinational block and a clocked block.
-</span>
+<span class="Summary">状态机使用枚举定义状态，用两个过程块实现，即一个组合逻辑块和一个时钟触发块。</span>
 
-Every state machine description has three parts:
+每个状态机的描述分三部分。
 
-1.  An enum that declares and describes the states.
-1.  A combinational process block that decodes state to produce next state and
-    other combinational outputs.
-1.  A clocked process block that updates state from next state.
+1.  声明并描述各状态的枚举。
+1.  对状态译码、生成次态和其他组合输出的组合过程块。
+1.  用次态更新当前状态的时钟触发过程块。
 
-*Enumerating States*
+*枚举状态*
 
-The enum statement for the state machine must list each state in the state
-machine. Comments describing the states must be deferred to the case statement
-in the combinational process block, as shown in the following example.
+状态机的 enum 语句必须列出状态机的每个状态。说明各状态的注释必须留到组合过程块中的 case 语句处再写，如下例所示。
 
-States must be named in `kCamelCase`, like other
-[enumeration constants](#enumerations).
+与其他[枚举常量](#enumerations)一样，状态必须采用 `kCamelCase` 风格命名。
 
-Barring special circumstances, the initial idle state of the state machines will
-be named `kIdle`. (Alternate names are acceptable if they improve clarity.)
+除特殊情况外，状态机的初始空闲状态命名为 `kIdle`。（如果能提高清晰度，也可以使用其他名称。）
 
-It's recommended for each module to only contain one state machine. If your
-module needs more than one state machine, you will need to add a unique prefix
-(or suffix) to the states of each state machine, to distinguish which state is
-associated with which state machine. For example, a module with a "reader"
-machine and a "writer" machine might have a `kRdIdle` state and a `kWrIdle`
-state.
+推荐每个模块只包含一个状态机。如果模块需要多个状态机，就要为各状态机的状态添加唯一的前缀（或后缀），以区分每个状态属于哪个状态机。例如，一个模块具有“读”和“写”两个状态机，可分别设有 `kRdIdle` 和 `kWrIdle` 状态。
 
-*Combinational Decode of State*
+*状态的组合逻辑译码*
 
-The combinational process block must contain:
+组合过程块必须包含以下内容。
 
--   A case statement that decodes state to produce next state and combinational
-    outputs. For clarity, only cases where the output value deviates from the
-    default must be coded.
--   Before the case statement must be a block of code that defines default
-    values for every combinational output, including "next state."
--   The default value for the "next state" variable must be the current state.
-    The case statement that decodes state will then only assign to "next state"
-    when transitioning between states.
--   Within the case statement, each state alternative must be preceded with a
-    comment that describes the function of that state within the state machine.
+-   用一条 case 语句对状态译码，产生次态和组合输出。为清晰起见，只需编写输出值偏离默认值的情况。
+-   case 语句之前必须有一段代码，为包括“次态”在内的每个组合输出定义默认值。
+-   “次态”变量的默认值必须是当前状态。这样，状态译码的 case 语句只在发生状态转换时才给“次态”赋值。
+-   在 case 语句中，每个状态分支之前都必须有一条注释，说明该状态在状态机中的功能。
 
-*The State Register*
+*状态寄存器*
 
-No logic except for reset must be performed in this process. The state variable
-must latch the value of the "next state" variable.
+该过程不得执行复位以外的任何逻辑。状态变量必须锁存“次态”变量的值。
 
-*Other Guidelines*
+*其他准则*
 
-When possible, try to choose state names that differ near the beginning of their
-name, to make them more readable when viewing waveform traces.
+尽可能让不同状态名在靠近开头的部分就有所区别，方便查看波形轨迹时辨认。
 
-*Example*
+*示例*
 
 <div class='goodcode'></div>
 
@@ -3990,49 +3389,41 @@ end
 
 <a id="comb-logic"></a>
 
-## Combinational Logic
+## 组合逻辑
 
 <a id="comb-logic-use-always-comb"></a>
 
-### Use `always_comb` or `assign`
+### 使用 `always_comb` 或 `assign`
 
-<span class="Summary">Avoid sensitivity lists.</span>
+<span class="Summary">避免使用敏感列表。</span>
 
-Use either `always_comb` blocks or `assign` statements for combinational logic.
+组合逻辑使用 `always_comb` 块或 `assign` 语句。
 
 <a id="comb-logic-use-blocking-assignments"></a>
 
-### Use blocking assignments
+### 使用阻塞赋值
 
-<span class="Summary">Synthesizable combinational process blocks must only use
-blocking assignments.</span>
+<span class="Summary">可综合的组合过程块只能使用阻塞赋值。</span>
 
-All assignments within a synthesizable
-[`always_comb` block](#comb-logic-use-always-comb) must be blocking assignments.
+可综合的 [`always_comb` 块](#comb-logic-use-always-comb)内的所有赋值都必须是阻塞赋值。
 
-Non-blocking assignments are used only in
-[sequential logic blocks](#seq-logic-use-non-blocking).
+非阻塞赋值只用于[时序逻辑块](#seq-logic-use-non-blocking)。
 
 <a id="x-propagation"></a>
 
-### X Propagation
+### X 传播
 
-<span class="Summary">Either propagate `X`'s, or catch them via assertions. Do
-not silently squash `X` in logic.</span>
+<span class="Summary">要么传播 `X`，要么用断言捕获它们。不要在逻辑中悄无声息地消除 `X`。</span>
 
-Write logic that will either propagate `X` or assert when your inputs are `X`.
-Avoid silently squashing `X` by writing logic that resolves an `X` input to a
-non-`X` output. Instead, write logic that either explicitly propagates the `X`
-or uses an assertion to raise an exception when an input is `X`.
+编写逻辑时，要确保输入为 `X` 时能够传播 `X` 或触发断言。避免让逻辑把 `X` 输入不声不响地转换为非 `X` 输出，从而吞掉 `X`。应明确传播 `X`，或在输入为 `X` 时通过断言报错。
 
 <a id="logical-operations-and-if-statements"></a>
 
-#### Logical operations and `if` statements
+#### 逻辑运算与 `if` 语句
 
-Note that logical operations involving `X` will propagate `X` in a way that
-accurately represents silicon behavior.
+注意，涉及 `X` 的逻辑运算会传播 `X`，传播方式能准确反映实际芯片的行为。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -4046,11 +3437,9 @@ $display("%b", 1'bx | 1'b1);   // produces 1'b1
 $display("%b", !(1'bx));       // produces 1'bx.
 ```
 
-However, when evaluated in a boolean context, `X` always evaluates to false. As
-a result, typical `if`/`else` statements do not propagate `X` in a way that
-accurately represents silicon behavior.
+然而，在布尔上下文中，`X` 的求值结果始终为假。因此，典型的 `if`/`else` 语句传播 `X` 的方式无法准确反映实际芯片行为。
 
-Example:
+示例如下。
 
 <div class='badcode'></div>
 
@@ -4061,11 +3450,9 @@ always_comb begin
 end
 ```
 
-This can mask subtle problems in code and produce a mismatch between simulation
-and synthesis.
+这可能掩盖代码中不易察觉的问题，导致仿真和综合结果不一致。
 
-Instead, use conditional operators, which will propagate an `X`. If that hurts
-readability, an alternative is to use assertions to catch `X`.
+请改用会传播 `X` 的条件运算符。如果这会降低可读性，也可以用断言捕获 `X`。
 
 <div class='goodcode'></div>
 
@@ -4085,8 +3472,7 @@ always_comb begin
 end
 ```
 
-Another alternative is to have explicit `if` and `else if` clauses for `0` and
-`1`. However, this is verbose and more difficult to maintain.
+另一个办法是显式编写 `if` 和 `else if` 子句，分别处理 `0` 和 `1`。不过这种写法冗长，更难维护。
 
 <div class='goodcode'></div>
 
@@ -4102,18 +3488,17 @@ end
 
 <a id="x-prop-case-statements"></a>
 
-#### X Propagation in Case Statements
+#### case 语句中的 X 传播
 
-See [Case Statements](#case-statements) for guidance and examples.
+准则和示例见 [case 语句](#case-statements)。
 
 <a id="x_prop_array_indexing"></a>
 
 <a id="x-prop-array-indexing"></a>
 
-#### Array indexing
+#### 数组索引
 
-Writing into an array when the index is `X` does not propagate the `X` to the
-array contents.
+索引为 `X` 时写入数组，不会把 `X` 传播到数组内容中。
 
 <div class='badcode'></div>
 
@@ -4122,7 +3507,7 @@ array contents.
 assign buf[index] = foo;
 ```
 
-Instead, assertions must be used to catch `X` in the array index.
+因此必须使用断言捕获数组索引中的 `X`。
 
 <div class='goodcode'></div>
 
@@ -4135,55 +3520,36 @@ assign buf[index] = foo;
 
 <a id="x-prop-clocks-and-resets"></a>
 
-#### Clocks and Resets
+#### 时钟与复位
 
-The preceding X propagation guidelines do not apply to clocks and resets.
-Instead, extra care must be taken at each clock-domain level in the hierarchy to
-ensure clocks and resets are never driven to `X` along with `!$isunknown()`
-assertions.
+前述 X 传播准则不适用于时钟和复位信号。必须在层次结构中的每个时钟域格外小心，确保时钟和复位信号绝不会被驱动为 `X`，并配合使用 `!$isunknown()` 断言。
 
-The reason for this is that the recommended coding styles for sequential logic
-do not propagate `X` on clocks and resets. For example, `posedge clk` still
-triggers on a `0` to `X` transition. Also, synthesis tools recommend using `if`
-statements for asynchronous resets instead of conditional operators.
+原因是推荐的时序逻辑写法不会传播时钟和复位信号上的 `X`。例如，`posedge clk` 在信号从 `0` 跳变为 `X` 时仍会触发。此外，对于异步复位，综合工具推荐使用 `if` 语句而非条件运算符。
 
 <a id="further-discussion"></a>
 
-#### Further discussion
+#### 进一步讨论
 
--   ["I'm Still In Love With My X!"](http://sutherland-hdl.com/papers/2013-DVCon_In-love-with-my-X_paper.pdf)
-    by Stuart Sutherland
--   ["Being Assertive With Your X"](http://lcdm-eng.com/papers/snug04_assertiveX.pdf)
-    by Don Mills
+-   [《我依然爱着我的 X！》](http://sutherland-hdl.com/papers/2013-DVCon_In-love-with-my-X_paper.pdf)，Stuart Sutherland 著
+-   [《用断言检查你的 X》](http://lcdm-eng.com/papers/snug04_assertiveX.pdf)，Don Mills 著
 
 <a id="dont-care-assignments"></a>
 
-### Don't-Care Assignments
+### 无关项赋值
 
-<span class="Summary">Do not specify don't-care logic in synthesizable code.
-</span>
+<span class="Summary">可综合代码中不要指定无关项逻辑。</span>
 
-For the purposes of this document, don't-care logic is defined as the explicit
-or implicit assignment to `X` based on known (non-`X`) inputs. Don't-care logic
-is a subset of unknown logic values, and not all assignments to `X` are
-considered don't-care logic. For examples of allowed assignments to `X`, see
-[X Propagation](#x-propagation).
+在本文档中，无关项逻辑是指根据已知输入（非 `X`）显式或隐式地赋值为 `X`。无关项逻辑是未知逻辑值的子集，并非所有赋值为 `X` 的操作都属于无关项逻辑。允许赋值为 `X` 的示例见 [X 传播](#x-propagation)。
 
-Don't-care assignments are problematic for automated engineering change orders
-(ECOs) and complicate Logic Equivalence Checking (LEC) between netlists because
-synthesis can produce netlists that have chosen conflicting interpretations of
-the don't-care states. If designers need to take advantage of don't-care space
-for optimizations, there are external tools like [Espresso][espresso] that can
-be used instead.
+无关项赋值会给自动化工程变更（ECO）带来麻烦，也会使网表间的逻辑等价性检查（LEC）变得复杂，因为综合可能生成对无关状态采用相互冲突的解释的网表。如果设计者需要利用无关项空间进行优化，可以改用 [Espresso][espresso] 等外部工具。
 
 [espresso]: https://en.wikipedia.org/wiki/Espresso_heuristic_logic_minimizer
 
 <a id="dont-care-explicit-assignments"></a>
 
-##### Don't-Care in Explicit Assignments
+##### 显式赋值中的无关项
 
-Do not assign don't-care logic. A signal must be known if the signals driving it
-are known.
+不要进行无关项逻辑赋值。如果驱动某信号的所有信号均为已知，该信号也必须为已知。
 
 <div class='badcode'></div>
 
@@ -4202,18 +3568,15 @@ assign we = valid;
 
 <a id="dont-care-in-case-statements"></a>
 
-##### Don't-Care in Case Statements
+##### case 语句中的无关项
 
-See [Case Statements](#case-statements) for guidance on how to avoid introducing
-don't-care logic in case statements.
+如何避免在 case 语句中引入无关项逻辑，见 [case 语句](#case-statements)。
 
 <a id="dont-care-in-array-indexing"></a>
 
-##### Don't-Care in Array Indexing
+##### 数组索引中的无关项
 
-Do not access an index that is outside the bounds of an array. This can happen
-if the array size is not a power-of-two, or if the index contains superfluous
-MSBs.
+不要访问超出数组边界的索引。如果数组大小不是 2 的幂，或索引包含多余的高位，就可能发生越界。
 
 <div class='badcode'></div>
 
@@ -4226,8 +3589,7 @@ logic [4:0] buffer;
 assign foo = buffer[index];
 ```
 
-Instead, specify behavior for out-of-range indices or explicitly pad arrays up
-to power-of-two sizes. Also, add an assertion to catch out-of-range indices.
+应指定索引越界时的行为，或显式填充数组，使其大小达到 2 的幂。此外，还应添加断言来捕获越界索引。
 
 <div class='goodcode'></div>
 
@@ -4251,9 +3613,7 @@ assign buffer_padded = {3'b0, buffer};  // zero-pad the array
 assign bar = buffer_padded[index];
 ```
 
-Properly handling arbitrary array sizes is complex. It is recommended that
-projects use the standard [`BOUNDED_LOOKUP` macro](#bounded-lookup-macro) for
-the general case.
+正确处理任意大小的数组比较复杂。推荐项目在一般情况下使用标准的 [`BOUNDED_LOOKUP` 宏](#bounded-lookup-macro)。
 
 <div class='goodcode'></div>
 
@@ -4263,22 +3623,19 @@ assign foo = `BOUNDED_LOOKUP(buffer, index)
 
 <a id="tri-state-logic"></a>
 
-### Tri-State Logic
+### 三态逻辑
 
-Do not use three-state logic (`Z` state) to accomplish on-chip logic such as
-muxing.
+不要用三态逻辑（`Z` 状态）实现多路选择等片上逻辑。
 
 <a id="case_statements"></a>
 
 <a id="case-statements"></a>
 
-### Case Statements
+### case 语句
 
-<span class="Summary">Use `unique case` in synthesizable RTL. Always define a
-default case-item. Do not specify [don't-care](#dont-care-assignments) behavior.
-Do not use case-modifying pragmas.</span>
+<span class="Summary">可综合 RTL 中使用 `unique case`。务必定义默认分支项。不要指定[无关项](#dont-care-assignments)行为。不要使用改变 case 语义的编译指示。</span>
 
-Here is an example of a style-compliant case statement:
+以下 case 语句符合风格要求。
 
 <div class='goodcode'></div>
 
@@ -4294,39 +3651,23 @@ always_comb begin
 end
 ```
 
-The `unique` prefix is recommended before all case statements, as it creates
-simulation assertions that can catch certain mistakes. In some cases, `priority`
-may be used instead of `unique`, though `if-else-if` structures are a more
-readable representation for priority encoders. Code other than synthesizable RTL
-can use `case` without `unique` or `priority` if necessary.
+推荐在所有 case 语句前添加 `unique` 前缀，因为它可以生成仿真断言，捕获某些错误。有时可用 `priority` 代替 `unique`，但优先编码器用 `if-else-if` 结构表达更易读。可综合 RTL 以外的代码必要时可以使用 `case` 而不加 `unique` 或 `priority`。
 
-Be sure to use `unique case` correctly. In particular, outputs for any
-unspecified case-items are treated as don't-care by the synthesis tools. This
-can lead to a simulation-synthesis mismatch as described in
-[Don Mills' paper][yalagp]. Including a `default` case-item ensures the case
-statement is always fully defined, which helps avoid unintuitive don't-care
-behavior.
+确保正确使用 `unique case`。尤其要注意，综合工具会把未指明的分支项的输出当作无关项。这可能导致仿真和综合结果不一致，详见 [Don Mills 的论文][yalagp]。加入 `default` 分支项能确保 case 语句始终定义完整，有助于避免不符合直觉的无关项行为。
 
-The `default` case-item is also required to avoid accidental inference of
-latches, even if all cases are covered. In simulation, a case expression that
-evaluates to `X` will not match any case and will behave as a latch, leading to
-different behavior than synthesis. Instead, in most scenarios, the best choice
-is to propagate the `X` by assigning all output variables to `X` by default.
+即使已覆盖所有情况，也需要 `default` 分支项，避免意外推断出锁存器。仿真中，若 case 表达式求值为 `X`，它就不匹配任何分支，表现为锁存器，导致行为与综合不同。多数情况下，最好的做法是传播 `X`，将所有输出变量的默认值设为 `X`。
 
-Note that the SystemVerilog-2009 `unique0` keyword is not currently supported by
-all tools.
+注意，并非所有工具目前都支持 SystemVerilog-2009 的 `unique0` 关键字。
 
 <a id="wildcards-in-case-items"></a>
 
-#### Wildcards in case items
+#### case 分支项中的通配符
 
-Use `case` instead of `casez` whenever wildcard operator behavior is not
-required. When wildcard behavior is needed, use `casez`.
+不需要通配符行为时，用 `case` 代替 `casez`。需要通配符行为时，使用 `casez`。
 
-When expressing a wildcard in a case item, use the '?' character since it more
-clearly expresses the intent.
+在 case 分支项中表示通配符时，使用字符“?”，它能更清楚地表达意图。
 
-Here is an example of a style-compliant `casez` statement:
+以下 `casez` 语句符合风格要求。
 
 <div class='goodcode'></div>
 
@@ -4343,24 +3684,15 @@ always_comb begin
 end
 ```
 
-`casex` must not be used. `casex` implements a symmetric wildcard operator such
-that an `X` in the case expression may match one or more case items. `casez`
-only treats high-impedance states (`Z` or `?`) as a wildcard, and performs exact
-matches for undriven `X` inputs. While this does not completely fix the problems
-with symmetric wildcard matching, it is harder to accidentally produce a `Z`
-input than an `X` input, so this form is preferred.
+不得使用 `casex`。`casex` 实现的是对称通配运算，case 表达式中的 `X` 可能匹配一个或多个分支项。`casez` 只将高阻态（`Z` 或 `?`）视为通配符，对于未驱动的 `X` 输入则精确匹配。虽然这不能完全解决对称通配匹配的问题，但意外产生 `Z` 输入比产生 `X` 输入更难，因此优先使用这种形式。
 
 <a id="dont-care-in-case-statements2"></a>
 
-##### Don't-care in case statements
+##### case 语句中的无关项
 
-[Don’t-care](#dont-care-assignments) behavior is introduced anytime `X`
-assignments are made from a don’t-care branch of a case statement.
+只要在 case 语句的无关分支中赋值为 `X`，就会引入[无关项](#dont-care-assignments)行为。
 
-To avoid don't-care behavior, specify non-`X` behavior for all outputs, across
-the full range of values in the case-expression. If this prevents x-propagation,
-assertions must be used to ensure `X`'s in the case-expression are not silently
-squashed.
+要避免无关项行为，必须针对 case 表达式的完整取值范围，给所有输出规定非 `X` 的行为。如果这会阻止 X 传播，则必须使用断言，确保 case 表达式中的 `X` 不被悄悄吞掉。
 
 <div class='badcode'></div>
 
@@ -4395,9 +3727,7 @@ always_comb begin
 end
 ```
 
-Note that assigning to `X` from the default case-item of an otherwise
-fully-specified case statement does not introduce don’t-care logic. In this
-case, using the default for x-propagation is the recommended style.
+注意，如果 case 语句已完整指定所有其他情况，那么在默认分支项中赋值为 `X` 不会引入无关项逻辑。这时推荐使用默认分支实现 X 传播。
 
 <div class='goodcode'></div>
 
@@ -4417,9 +3747,7 @@ always_comb begin
 end
 ```
 
-If assigning X to an enumerated type in the default case-item, then the
-assignment must be typecast. It is recommended that projects use a
-[macro](#x-of-type-macro) to safely contain this cast.
+在默认分支项中给枚举类型赋 X 时，必须进行类型转换。推荐项目使用[宏](#x-of-type-macro)安全地封装该转换。
 
 <div class='goodcode'></div>
 
@@ -4438,10 +3766,7 @@ always_comb begin
 end
 ```
 
-With multiple outputs, it can be convenient to specify default values outside of
-the case statement. If this is done, the `unique case` statement must be fully
-specified, otherwise these outputs are treated as don't-cares for any
-unspecified case-items.
+有多个输出时，在 case 语句外指定默认值可能很方便。这样做时必须把 `unique case` 语句中的所有情况都写全，否则在未指定的分支项中，这些输出将被当作无关项。
 
 <div class='goodcode'></div>
 
@@ -4462,16 +3787,9 @@ end
 
 <a id="upside-down-unique-case-statements"></a>
 
-##### Upside-down unique case statements
+##### 反向 unique case 语句
 
-Upside-down unique case statements are another way of introducing don't-care
-behavior. If multiple conditions of the upside-down case statement are true, the
-output assignment is not explicitly provided in the code, effectively leading to
-a don't-care assignment. This will cause the same LEC and ECO issues as if the
-condition was explicitly coded as an X output. See
-[Don't-Care Assignments](#dont-care-assignments). It is recommended to rewrite
-the code as a non-upside-down case statement, or do manual logic reduction if
-timing is a concern.
+反向 unique case 语句也是引入无关项行为的一种方式。如果反向 case 语句的多个条件同时为真，代码就没有明确给出这种情况下的输出赋值，实际上会导致无关项赋值。这与显式地把该条件下的输出写为 X 一样，会引发相同的 LEC 和 ECO 问题。见[无关项赋值](#dont-care-assignments)。推荐将代码改写为普通方向的 case 语句，如果担心时序问题，也可以手动化简逻辑。
 
 <div class='badcode'></div>
 
@@ -4501,19 +3819,15 @@ end
 
 <a id="synthesis-pragmas-in-case"></a>
 
-##### Synthesis Pragmas
+##### 综合指示
 
-Never use either the `full_case` or `parallel_case` pragmas. These pragmas can
-easily cause synthesis-simulation mismatches. This is a subset of the
-[general guidance to avoid synthesis pragmas](#synthesis-pragmas).
+绝不要使用 `full_case` 或 `parallel_case` 编译指示。它们很容易导致综合与仿真结果不一致。这条要求属于[避免使用综合指示的一般准则](#synthesis-pragmas)。
 
-References:
+参考文献
 
-*   Don Mills, [Yet Another Latch and Gotchas Paper][yalagp]
-*   Clifford Cummings,
-    [SystemVerilog-2009 Enhancements: ‘priority’, ‘unique’, ‘unique0’][priuniq]
-*   Sutherland, Mills, and Spear,
-    [Gotcha Again: More Subtleties in the Verilog and SystemVerilog Standards...][gotagain]
+*   Don Mills，[《再谈锁存器与常见陷阱》][yalagp]
+*   Clifford Cummings，[《SystemVerilog-2009 增强功能之 priority、unique 和 unique0》][priuniq]
+*   Sutherland、Mills 和 Spear，[《又踩坑了！再谈 Verilog 和 SystemVerilog 标准中的细微之处……》][gotagain]
 
 [yalagp]: http://lcdm-eng.com/papers/snug12_Paper_final.pdf
 [priuniq]: https://dvcon-proceedings.org/wp-content/uploads/systemverilog-2009-enhancements-priority-unique-unique.pdf
@@ -4521,27 +3835,19 @@ References:
 
 <a id="signed-arithmetic"></a>
 
-### Signed Operations
+### 有符号运算
 
-<span class="Summary">Use the available signed operator constructs wherever
-signed operations are used.</span>
+<span class="Summary">凡是涉及有符号运算，都应使用可用的有符号运算符结构。</span>
 
-Mixing signed and unsigned signals in an operation can result in unexpected
-behavior and, in some cases, simulation-synthesis mismatches. For all operations
-where signed and unsigned signals need to be used together, the unsigned signals
-must first be explicitly cast to signed, using the `signed'` cast operator.
+在同一运算中混用有符号和无符号信号，可能产生意外行为，有时还会导致仿真与综合结果不一致。凡是需要混用两类信号的运算，都必须先用 `signed'` 转换运算符把无符号信号显式转换为有符号信号。
 
-If any operand in a calculation is unsigned, Verilog implicitly casts all
-operands to unsigned and generates a warning. There must not be any
-signed-to-unsigned warnings from either the simulation or synthesis tools if all
-unsigned variables are properly cast.
+如果计算中有任一操作数为无符号数，Verilog 就会隐式地将所有操作数转换为无符号数并发出警告。如果正确转换了所有无符号变量，仿真工具和综合工具都不应再给出任何从有符号转为无符号的警告。
 
 <a id="mixed-sign-arithmetic-operations"></a>
 
-##### Mixed-Sign Arithmetic Operations
+##### 混合符号算术运算
 
-Explicitly cast unsigned values to signed before use in mixed-sign arithmetic
-operations.
+在混合符号算术运算中使用无符号值之前，先将其显式转换为有符号值。
 
 <div class='goodcode'></div>
 
@@ -4570,10 +3876,9 @@ end
 
 <a id="mixed-sign-comparison-operations"></a>
 
-##### Mixed-Sign Comparison Operations
+##### 混合符号比较运算
 
-Explicitly cast unsigned values to signed before use in mixed-sign comparison
-operations.
+在混合符号比较运算中使用无符号值之前，先将其显式转换为有符号值。
 
 <div class='goodcode'></div>
 
@@ -4610,17 +3915,11 @@ end
 
 <a id="arithmetic-right-shift-operations"></a>
 
-##### Arithmetic Right Shift Operations
+##### 算术右移运算
 
-Always use the `>>>` operator instead of the `>>` operator when arithmetically
-right shifting signed values.
+对有符号值进行算术右移时，始终使用 `>>>` 运算符，不要用 `>>` 运算符。
 
-It is common practice to use right arithmetic shift operators to divide by
-powers of 2. With signed operands, care must be taken that the correct shift
-operator is used to preserve sign. The `>>` operator inserts a 0 at the most
-significant bit location. If the argument is a negative value, this will flip
-the sign. By using the `>>>` operator, the bit inserted at the most significant
-bit location is determined by the sign of the argument and will not flip.
+通常用算术右移来实现除以 2 的幂。操作数有符号时，必须留意选择正确的移位运算符以保留符号。`>>` 运算符会在最高有效位补 0，如果操作数为负，就会使符号翻转。使用 `>>>` 运算符时，最高有效位的填充值由操作数的符号决定，符号不会翻转。
 
 <div class='goodcode'></div>
 
@@ -4646,38 +3945,26 @@ end
 
 <a id="signal-widths"></a>
 
-### Bit Widths
+### 位宽
 
-<span class="Summary">Be careful about signal and expression widths.</span>
+<span class="Summary">谨慎处理信号与表达式的位宽。</span>
 
 <a id="number-literals"></a>
 
-#### Always be explicit about the widths of number literals.
+#### 始终显式指定数值字面量的位宽
 
-Always explicitly size number literals to match their final width. Verilog's
-implicit zero-extension and truncation operations can lead to subtle bugs.
+始终显式指定数值字面量的位宽，使其与最终位宽一致。Verilog 的隐式零扩展和截断操作可能导致难以察觉的错误。
 
-If the literal is specified in a binary format then all digits must be
-explicitly written out to avoid unintentional zero-extension in the most
-significant bits. This can catch subtle bugs if an intermediate bit is dropped.
-Literals written in decimal and hexadecimal formats do not need to explicitly
-include all significant digits because they tend not to be used for hard-to-read
-patterns.
+如果用二进制格式指定字面量，必须显式写出所有数位，防止意外在高位补零。这样有助于发现漏掉中间某一位造成的隐蔽错误。十进制和十六进制字面量不必显式写出所有有效数位，因为它们通常不用来表示难以辨认的位模式。
 
-Exceptions:
+例外情况如下。
 
-*   When using literals in expressions with parameterized widths, it is
-    acceptable to use integers without an explicit width (for example, `foo =
-    bar + 1`) to avoid contrivances such as `{{(Bus_width-1){1'b0}},1'b1}`. The
-    language will properly pad 0s if the literal is narrower than the expression
-    width and lint tools typically raise an error if the literal is wider than
-    the expression width.
-*   It is acceptable to use the `'0` or `'1` literals to automatically create
-    correctly sized (context-determined) zero or "all ones".
-*   For literals assigned to integer variants (for example, `bit`, `byte`,
-    `shortint`, `int`, `integer`, and `longint`) the explicit width is optional.
+*   在位宽参数化的表达式中使用字面量时，允许使用没有显式位宽的整数（如 `foo =
+    bar + 1`），避免 `{{(Bus_width-1){1'b0}},1'b1}` 之类生硬的写法。如果字面量比表达式窄，语言会正确补零。如果字面量比表达式宽，静态检查工具通常会报错。
+*   可用 `'0` 或 `'1` 字面量自动生成位宽正确（由上下文决定）的全零或全一值。
+*   给各种整数类型（如 `bit`、`byte`、`shortint`、`int`、`integer` 和 `longint`）赋值的字面量，可以选择是否显式指定位宽。
 
-Examples:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -4715,13 +4002,11 @@ assign foo4 = 8'b001_1111;  // MSb is missing and has implicit zero-extension
 
 <a id="do-not-use-multi-bit-signals-in-a-boolean-context"></a>
 
-#### Do not use multi-bit signals in a boolean context
+#### 不要在布尔上下文中使用多位信号
 
-Rather than letting boolean operations and if expressions reduce a multi-bit
-signal to a single bit, explicitly compare the multi-bit signal to 0. The
-implicit conversion can hide subtle logic bugs.
+应显式地将多位信号与 0 比较，避免让布尔运算和 if 表达式自动将其归约为一位。隐式转换可能掩盖细微的逻辑错误。
 
-Examples:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -4769,11 +4054,9 @@ end
 
 <a id="prefer-logical-operators-single-bit-signals"></a>
 
-#### Prefer Logical Operators for Single-Bit Signals
+#### 单比特信号优先使用逻辑运算符
 
-<span class="Summary">When performing logical operations on single bit signals,
-it is recommended to use the logical operators (for example, &&, ||, !) instead
-of bitwise operators (for example, &, |, ~).</span>
+<span class="Summary">对单比特信号执行逻辑运算时，推荐用逻辑运算符（如 &&、||、!）代替按位运算符（如 &、|、~）。</span>
 
 <div class='goodcode'></div>
 
@@ -4796,17 +4079,13 @@ assign c = a & b; // Not recommended
 
 <a id="handling-width-overflow"></a>
 
-#### Handling Width Overflow
+#### 处理位宽溢出
 
-Beware of shift operations, which can produce a result wider than the operand.
-Bit-selection and concatenation may be clearer than shifting by a constant
-amount.
+注意移位操作，结果的位宽可能大于操作数。与移位固定的位数相比，位选择和拼接有时更清晰。
 
-Addition and negation operations produce a result one bit wider than the
-operands, due to carry. An allowable exception to the rule about matching widths
-is to silently drop the carry on assignment.
+由于进位，加法和取负操作的结果比操作数宽一位。允许在赋值时直接丢弃进位，这是位宽匹配规则的一个例外。
 
-Example:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -4816,12 +4095,11 @@ assign abc_next = abc + 4'h1;
 
 <a id="bit-slicing"></a>
 
-### Bit Slicing
+### 位切片
 
-Only use the bit slicing operator when the intent is to refer to a portion of a
-bit vector.
+只有在确实想引用位向量的一部分时，才使用位切片运算符。
 
-Examples:
+示例如下。
 
 <div class='goodcode'></div>
 
@@ -4846,37 +4124,26 @@ assign a = b[7:0];     // Bad: redundant and masks linter warnings.
 
 <a id="alias-statement"></a>
 
-### Alias statement
+### alias 语句
 
-<span class="Summary">Do not use `alias`, use port connection if possible or
-`tran` if you must.</span>
+<span class="Summary">不要使用 `alias`。尽可能使用端口连接，实在必要时使用 `tran`。</span>
 
-`Alias` statement can be used to connect `inout` nets, but there is a history
-for `alias` statement to not be supported by EDA tools (as of 2019). Hence do
-not use `alias`. The recommended alternatives are using conventional port
-connections, if possible, or `tran` (a bidirectional pass switch) to connect
-ports.
+`Alias` 语句可用来连接 `inout` 线网，但 EDA 工具过去常不支持 `alias` 语句（截至 2019 年）。因此不要使用 `alias`。推荐尽可能使用常规端口连接，或用 `tran`（双向传输开关）连接端口。
 
 <a id="implicitly-sized-expressions"></a>
 
-### Implicitly Sized Expressions
+### 隐式确定位宽的表达式
 
-<span class="Summary">Do not rely on the width of implicitly sized
-sub-expressions.</span>
+<span class="Summary">不要依赖隐式确定位宽的子表达式的位宽。</span>
 
-Instead, when requiring that a sub-expression produce a result of a specific
-width, either:
+当要求子表达式产生特定位宽的结果时，请采用以下一种做法。
 
-*   Cast the sub-expressions to specific widths (note that this may cause a
-    truncation).
-*   Break compound expressions into separate partial result variables.
+*   将子表达式转换为特定位宽（注意，这可能造成截断）。
+*   将复合表达式拆分，用独立的变量保存各部分结果。
 
-The bit lengths of self-determined expressions (summarized in Table 11-21 of the
-[SystemVerilog-2017 standard]) are counter-intuitive (for example, `a * b`
-produces a result of length `max($bits(a), $bits(b))`). To avoid these gotchas,
-it is best to not rely on implicitly sized results at all.
+自决表达式的位长（汇总于 [SystemVerilog-2017 标准][SystemVerilog-2017 standard]的表 11-21）不符合直觉。例如，`a * b` 产生的结果长度为 `max($bits(a), $bits(b))`。为避免这些陷阱，最好完全不依赖隐式确定位宽的结果。
 
-For example, the following code is wrong:
+例如，以下代码有误。
 
 <div class='badcode'></div>
 
@@ -4891,12 +4158,9 @@ module compose_bitmap (
 endmodule
 ```
 
-The expression in the preceding example synthesizes to zero, because
-(surprisingly) the length of the implicitly sized expression `en_a << 4` is 1
-(`$bits(en_a)`).
+上例中的表达式综合结果为零，因为隐式确定位宽的表达式 `en_a << 4` 的长度出人意料地只有 1（`$bits(en_a)`）。
 
-A correct implementation would explicitly size each expression, either by adding
-explicit sizes to the sub-expressions:
+正确的实现应显式指定各表达式的位宽。可以直接给子表达式加上显式位宽，如下所示。
 
 <div class='goodcode'></div>
 
@@ -4904,7 +4168,7 @@ explicit sizes to the sub-expressions:
 assign en_bitmap = {4'(en_a << 3), 4'(en_b << 3)};
 ```
 
-Or by decomposing the expression into explicitly sized partial results:
+也可以将表达式拆分为显式指定位宽的各部分结果。
 
 <div class='goodcode'></div>
 
@@ -4918,78 +4182,56 @@ assign en_bitmap = {en_a_bitmap, en_b_bitmap};
 
 <a id="conventions"></a>
 
-## Design Conventions
+## 设计约定
 
 <a id="design-conventions-summary"></a>
 
-### Summary
+### 概述
 
-The key ideas in this section include:
+本节的要点如下。
 
-*   Use a consistent [timescale](#timescale) for all RTL.
-*   [Use flow control consistently](#flow-control).
-*   [Use clock domain crossing consistently](#synchronization).
-*   [Rules for top-level implementation](#top-level-implementation).
-*   [Prefer to register module outputs](#registered-inputs-and-outputs).
+*   所有 RTL 使用一致的[时间尺度](#timescale)。
+*   [统一使用流控机制](#flow-control)。
+*   [统一处理跨时钟域传输](#synchronization)。
+*   [顶层实现规则](#top-level-implementation)。
+*   [优先将模块输出寄存](#registered-inputs-and-outputs)。
 
 <a id="timescale"></a>
 
-### Timescale
+### 时间尺度
 
-<span class="Summary">Every project must define a consistent way of specifying
-timescale.</span>
+<span class="Summary">每个项目都必须规定统一的时间尺度指定方式。</span>
 
-There are multiple ways to specify the timescale, each with pros and cons. Each
-project must define a single way to specify the timescale for the entire
-project. Individuals must not implement one-off timescale solutions.
+有多种指定时间尺度的方式，各有利弊。每个项目必须为整个项目选定一种统一的方式。个人不得自行采用一次性的时间尺度设置方案。
 
 <a id="bus-protocol-naming"></a>
 
-### Bus Protocols
+### 总线协议
 
-Bus protocols are commonly used to connect components of the chip. When using an
-industry standard protocol, use the terminology established by that protocol.
-When designing a new protocol, the agent that controls the bus or initiates
-transactions is named the `requester` while the agent that services the
-transaction is the `completer`.
+芯片的各个组件通常通过总线协议连接。使用行业标准协议时，采用协议中确立的术语。设计新协议时，将控制总线或发起事务的一方称为 `requester`（请求方），处理事务的一方称为 `completer`（完成方）。
 
-*   Be sure to follow the
-    [guidance on inclusive language in external IP](#non-inclusive-language-in-external-ip).
-    Change non-inclusive industry standard names as appropriate.
-*   If a communication protocol has a pattern that doesn't map to
-    `requester/completer` it is ok to use more accurate names (for example,
-    leader and follower). This guidance is intended to standardize the common
-    case.
+*   务必遵循[外部 IP 中包容性用语的准则](#non-inclusive-language-in-external-ip)，酌情替换行业标准中不具包容性的名称。
+*   如果某个通信协议的模式无法映射为 `requester/completer`，可以使用更准确的名称（例如 leader 和 follower）。这项准则旨在规范常见情况。
 
 <a id="flow-control"></a>
 
-### Flow Control
+### 流量控制
 
-<span class="Summary">Standardize flow control using Ready/Valid semantics
-wherever possible.</span>
+<span class="Summary">尽可能统一采用 Ready/Valid 语义进行流量控制。</span>
 
-Flow control is often used to facilitate back pressure as data moves through a
-pipeline.
+在数据流经流水线时，经常用流量控制（流控）实现反压。
 
-The recommended flow control semantic is the [Ready/Valid](#ready-valid)
-semantic. Experience shows that connecting two modules with inconsistent flow
-control semantics is a common source of hard-to-catch errors.
+推荐的流控语义是 [Ready/Valid](#ready-valid)。经验表明，将流控语义不一致的两个模块连接起来，是导致难以发现的错误的常见原因。
 
-If an interface is defined without flow control, a comment must explain why flow
-control and back pressure are unnecessary in that particular case.
+如果接口定义中没有流控，必须用注释解释为什么这种特定情况无须流控和反压。
 
 <a id="struct-usage"></a>
 
-#### Struct Usage
+#### 结构体用法
 
-<span class="Summary">Do not group flow control and data signals in the same
-struct. All data signals in a struct must share the same flow control.</span>
+<span class="Summary">不要将流控信号和数据信号放入同一个结构体。结构体中的所有数据信号必须共用同一套流控。</span>
 
-When grouping data signals, flow control signals must not be included in the
-same structure as the data they are qualifying. Additionally, all data signals
-in the structure must have the same flow control behavior and be qualified by
-the same external flow control signals. Otherwise, use of the structure could
-easily lead to data propagation bugs.
+对数据信号分组时，不得把流控信号与其控制的数据放入同一个结构体。此外，结构体中的所有数据信号都必须有相同的流控行为，并受相同的外部流控信号控制。否则使用该结构体很容易引起数据传播错误。
 
 <div class='goodcode'></div>
 
@@ -5023,58 +4265,33 @@ foo_t foo;
 
 #### Ready/Valid
 
-<span class="Summary">Ready/Valid semantics express the recommended method of
-flow control.</span>
+<span class="Summary">推荐的流控方法采用 Ready/Valid 语义。</span>
 
-Ready/Valid semantics mimic the requirements of the AXI handshake process, as
-defined in the
-[AMBA AXI Protocol Specification](https://developer.arm.com/documentation/ihi0022/latest/).
+Ready/Valid 语义仿照 [AMBA AXI 协议规范](https://developer.arm.com/documentation/ihi0022/latest/)中定义的 AXI 握手过程的要求。
 
-With Ready/Valid semantics, the sender uses the Valid signal to advertise that a
-data transfer is available. The receiver generates the Ready signal to indicate
-that it can accept a data transfer. The transfer only occurs on any cycle where
-Ready and Valid are both asserted.
+采用 Ready/Valid 语义时，发送方通过 Valid 信号表明有数据可传输。接收方产生 Ready 信号，表明可以接收数据。只有在 Ready 和 Valid 同时有效的周期才会发生传输。
 
-The Ready signal must be identified with the "\_ready" suffix. The Valid signal
-must be identified with the "\_valid" suffix. The other signals in the data
-transfer must share a prefix with the Ready and Valid signals (for example:
-"foo\_ready", "foo\_valid", "foo\_data1", "foo\_data2", etc.).
+Ready 信号必须以“\_ready”为后缀。Valid 信号必须以“\_valid”为后缀。参与数据传输的其他信号必须与 Ready 和 Valid 信号共用前缀（例如“foo\_ready”“foo\_valid”“foo\_data1”“foo\_data2”等）。
 
-Once Valid is asserted it must remain asserted until the data transfer occurs.
-For interfaces using `_valid_next`, once `_valid_next` is asserted in a given
-cycle, the data transfer is scheduled for the next clock cycle; if `_ready` is
-not asserted on that next cycle, the data transfer remains pending and the data
-must remain held constant until the transfer completes.
+Valid 一旦有效，就必须保持有效直到数据传输发生。对于使用 `_valid_next` 的接口，若某周期内 `_valid_next` 有效，就计划在下一时钟周期传输数据。如果下一周期 `_ready` 未生效，数据传输就保持待处理状态，数据必须保持不变直到传输完成。
 
-Once Valid is asserted, the data bus must be held constant until the data
-transfer occurs.
+Valid 一旦有效，数据总线必须保持不变，直到数据传输发生。
 
-Once Ready is asserted, the receiver is permitted to deassert Ready at any time.
+Ready 生效后，接收方可以随时撤销 Ready。
 
-On the sender interface, there may be no combinational path between input and
-output signals. The receiver, however, is permitted to produce `ready`
-combinationally from inputs such as `valid` or data.
+发送方接口的输入和输出信号之间不得有组合路径。但接收方可以通过组合逻辑生成 `ready`，输入可以是 `valid` 或数据等。
 
-NOTE: This is at odds with the AXI4 specification, which forbids combinational
-paths between inputs and outputs.
+注意，这与 AXI4 规范不一致。AXI4 禁止在输入和输出之间存在组合路径。
 
-Some modules might have important reasons to change this protocol. If the
-assumptions of this protocol are violated, use a different signal name
-convention to clearly indicate that the standard Ready/Valid semantics are not
-in force. For example, if your protocol permits a "skid" of an extra data
-transfer after Valid gets de-asserted, consider documenting this in the signal
-name (for example, "foo\_valid\_for\_two").
+有些模块可能有充分的理由更改这项协议。如果违反了协议的假设，请改用不同的信号命名约定，明确表明标准的 Ready/Valid 语义并不适用。例如，如果协议允许在撤销 Valid 后再“滑行”一次，额外传输一笔数据，可以考虑在信号名中体现这一点（如“foo\_valid\_for\_two”）。
 
-`wr_en` or `rd_en` are acceptable proxies for Valid, when appropriate.
+合适时，可以用 `wr_en` 或 `rd_en` 代替 Valid。
 
 <a id="credit-valid"></a>
 
 #### Credit/Valid
 
-Credit/Valid flow control decouples data transmission from flow-control feedback
-using a credit counter, making it suitable for long-distance, wide, or
-high-frequency pipelines where single-cycle Ready/Valid backpressure is
-impractical.
+Credit/Valid 流控使用信用计数器将数据发送与流控反馈解耦，适用于难以实现单周期 Ready/Valid 反压的长距离、大位宽或高频流水线。
 
 <a id="req_ack"></a>
 
@@ -5082,34 +4299,20 @@ impractical.
 
 #### Req/Ack
 
-<span class="Summary">Req/Ack semantics express an alternate method of flow
-control.</span>
+<span class="Summary">Req/Ack 语义提供了另一种流控方法。</span>
 
-Req/Ack semantics are functionally equivalent to
-[Ready/valid semantics](#ready-valid). [Ready/Valid](#ready-valid) is the
-recommended style for most new code. [Credit/Valid](#credit-valid) is
-recommended to be considered for very long, very wide, or very high-speed buses.
+Req/Ack 语义在功能上等同于 [Ready/Valid 语义](#ready-valid)。大多数新代码推荐使用 [Ready/Valid](#ready-valid)。对于特别长、特别宽或速度极高的总线，推荐考虑 [Credit/Valid](#credit-valid)。
 
-A request and acknowledge interface is always defined by two signals:
+请求与应答接口始终由两个信号定义。
 
--   foo\_req: the request signal, which is asserted to request an event, and is
-    held active until the posedge of a clock cycle in which foo\_ack is
-    asserted.
--   foo\_ack: the acknowledge signal, which is asserted on the cycle in which
-    the request is acknowledged. It is possible (likely, even) for foo\_ack to
-    be asserted within the same cycle that foo\_req is asserted.
+-   foo\_req 是请求信号。将它置为有效以请求发生某个事件，并保持有效，直至 foo\_ack 有效的那个周期的时钟上升沿。
+-   foo\_ack 是应答信号，在请求得到应答的周期置为有效。foo\_ack 可能（甚至很可能）与 foo\_req 在同一周期生效。
 
-Additional signals associated with this interface (in other words, information
-that accompanies the request) must share a signal name prefix with the request
-and acknowledge pair. These signals must be kept valid the entire time that
-request is asserted.
+与该接口相关的其他信号（即请求附带的信息）必须与请求和应答信号对共用名称前缀。它们在请求有效的整个期间都必须保持有效。
 
-If foo\_req is not asserted, no assumptions can be made about foo\_ack (the
-receiver might choose to tie foo\_ack to 1'b1 if it can never stall) -- the
-transmitter must only care about the state of foo\_ack on cycles where foo\_req
-is valid.
+foo\_req 无效时，不能对 foo\_ack 作任何假设（如果接收方绝不会停顿，可能会选择将 foo\_ack 固定连接到 1'b1）。发送方只能在 foo\_req 有效的周期关注 foo\_ack 的状态。
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -5121,29 +4324,17 @@ input  logic        write_to_fifo_ack
 
 <a id="synchronization"></a>
 
-### Synchronization
+### 同步
 
-<span class="Summary">Users must avoid implementing their own CDC synchronizers
-and instead rely upon a proven library implementation.</span>
+<span class="Summary">使用者必须避免自行实现跨时钟域（CDC）同步器，应采用经过验证的库实现。</span>
 
-<span class="Summary">Any module that contains CDC synchronizers must separate
-and encapsulate logic for each clock domain in separate sub-modules.</span>
+<span class="Summary">包含 CDC 同步器的模块必须把各个时钟域的逻辑分开，分别封装在不同的子模块中。</span>
 
-It is not acceptable to have combinational or sequential code written in the
-same level of hierarchy that includes a CDC instantiation. If there are multiple
-clock domains in a module, then all logic that belongs to each domain must be
-separated from the others and encapsulated within one or more sub-modules.
+不允许在实例化 CDC 的同一层次编写组合或时序逻辑代码。如果模块有多个时钟域，就必须把每个时钟域的全部逻辑与其他域分开，封装到一个或多个子模块中。
 
-*Exception:* CDC implementations (for example, from a design library) are not
-subject to this rule. By design, they are required to mix logic from multiple
-clock domains within the same module (at some level of hierarchy).
+*例外* CDC 实现本身（如来自设计库的实现）不受这条规则限制。它们在设计上就需要在某个层次的同一模块中混合多个时钟域的逻辑。
 
-*Rationale:* Mixing functional logic from multiple clock domains in the same
-module results in poor readability of combinational and sequential logic (for
-example, extra [clock name prefix](#clock-domains) on signals in logical
-expressions) and can increase the risk of accidental CDC bugs (for example,
-crossing clock domains without a synchronizer). This style rule enforces
-structural separation of logic that belongs to different clock domains.
+*理由* 在同一模块中混合多个时钟域的功能逻辑会降低组合和时序逻辑的可读性（如逻辑表达式中的信号需要额外的[时钟名前缀](#clock-domains)），还可能增加意外产生 CDC 错误的风险（如未用同步器就跨时钟域传输）。这条风格规则强制在结构上分离属于不同时钟域的逻辑。
 
 <div class='goodcode'></div>
 
@@ -5194,138 +4385,97 @@ endmodule
 
 <a id="top-level-implementation"></a>
 
-### Top-level Implementation
+### 顶层实现
 
-<span class="Summary">A set of guidelines that emphasize maintainability of the
-top-level implementation.</span>
+<span class="Summary">以下准则强调顶层实现的可维护性。</span>
 
-The top-level implementation is a pain point for many designs. The following
-recommendations focus on keeping top-level implementations simple and
-maintainable.
+顶层实现是许多设计中的难点。以下建议着眼于让顶层实现保持简单且易于维护。
 
-The following practices are recommended:
+推荐采用以下做法。
 
--   *No logic or registers* in the top-level instance. All logic is implemented
-    within sub-modules. The top level instance contains nothing but instances of
-    sub-modules.
--   *Simple mapping of ports to signals*. The goal is to make the mapping of
-    ports onto signals as simple (and automatable) as possible. The best
-    practice is to have top-level signal names that are identical to port names.
-    When this is not practical, the following simple and consistent mapping
-    schemes represent the next best thing:
-    -   a consistent renaming that maps all ports with one prefix to signals
-        with another prefix. For example, a set of "m\_axi\_\*" ports might be
-        mapped consistently to a set of "s05\_axi\_\*" wires.
-    -   mapping a port to a slice of a larger bus. For example, an
-        `access_requestN` port might be connected to an `access_request[5]`
-        wire.
-    -   if interfaces are being used, it may be necessary to create a consistent
-        instance name that is distinct from the interface name or modport name.
--   Consider *automating* the production of your top-level block, using
-    automatic tools such as [verilogpp](https://github.com/google/verilogpp) .
+-   顶层实例*不含逻辑或寄存器*。所有逻辑都在子模块中实现，顶层实例只包含子模块的实例。
+-   *端口到信号的映射要简单*。目标是让映射尽可能简单，便于自动化。最佳做法是让顶层信号名与端口名完全相同。如果不可行，可以退而采用以下简单一致的映射方案。
+    -   统一重命名，将带有某个前缀的所有端口映射到带另一个前缀的信号。例如，将一组“m\_axi\_\*”端口统一映射到一组“s05\_axi\_\*”线网。
+    -   将端口映射到更宽总线的一个切片。例如，`access_requestN` 端口可以连接到 `access_request[5]` 线网。
+    -   如果采用接口，可能需要创建统一且有别于接口名或 modport 名的实例名。
+-   可以考虑使用 [verilogpp](https://github.com/google/verilogpp) 等自动化工具来*自动生成*顶层设计块。
 
 <a id="registered-inputs-and-outputs"></a>
 
-### Registered Inputs and Outputs
+### 输入与输出寄存器
 
-<span class="Summary">Strongly prefer to place module-boundary registers on
-outputs.</span>
+<span class="Summary">强烈建议把模块边界寄存器放在输出端。</span>
 
-When placing module-boundary registers, it is strongly recommended that the
-registers be placed on the module outputs, rather than the module inputs.
+放置模块边界寄存器时，强烈推荐放在模块的输出端而非输入端。
 
-If the outputs of a non-trivial module aren't registered, this must be clearly
-documented in the header comment of the module.
+如果非平凡模块的输出未经寄存，必须在模块的文件头注释中明确说明。
 
-Top-level modules must have registered inputs and outputs for maximum top-level
-routing flexibility.
+顶层模块的输入和输出都必须经过寄存，以便最大限度地提高顶层布线的灵活性。
 
-It is assumed that inputs to all modules come from the output flops of a
-previous module, so it is generally not required to register the inputs of a
-module, with the following two exceptions:
+假定所有模块的输入均来自前一个模块的输出触发器，因此通常无须寄存模块的输入，以下两种情况除外。
 
--   Inputs from an external pin must be registered (retimed) before use.
--   Top-level blocks may register both inputs and outputs, to maximize routing
-    flexibility.
+-   来自外部引脚的输入必须先寄存（重新定时）再使用。
+-   顶层设计块可以同时寄存输入和输出，以获得最大的布线灵活性。
 
 <a id="verification"></a>
 
-## Verification
+## 验证
 
 <a id="verification-summary"></a>
 
-### Summary
+### 概述
 
-<span class="Summary">This section documents guidelines for writing Design
-Verification (DV) code in Verilog.</span>
+<span class="Summary">本节介绍使用 Verilog 编写设计验证（DV）代码的准则。</span>
 
 <a id="assertions"></a>
 
-### Assertions
+### 断言
 
-<span class="Summary">Assumptions and invariants in logic must be formally
-expressed as runtime assertions.</span>
+<span class="Summary">必须将逻辑中的假设和不变量正式表达为运行时断言。</span>
 
-Assertions must represent behaviors that ALWAYS happen (and not be used to flag
-error conditions that might be exercised in simulation).
+断言表达的必须是始终成立的行为，不得用来标记仿真中可能特意触发的错误条件。
 
-Assertions must be placed within RTL files so that assertions and their related
-logic are close together.
+断言必须放在 RTL 文件中，以便断言与相关逻辑彼此靠近。
 
-Assertions must be placed in a design according to these guidelines:
+设计中必须按以下准则布置断言。
 
--   All input ports to a block (except clocks, resets, test, debug or
-    unconstrained data ports) must be included in at least one assertion that
-    describes the protocol.
--   All output ports of a block (except test and debug) must be included in at
-    least one assertion that describes the functionality of the block and the
-    protocol of the signals.
--   All synthesized functional registers in a block must be within the cone of
-    influence of an assertion. Further, they must be within three static levels
-    of logic from the assertion.
--   Important end-to-end behaviors of a block must be described with an
-    assertion.
--   Any minimum levels of performance for a block must be described with an
-    assertion. Some performance measuring debug logic may be needed to
-    supplement the assertions.
+-   设计块的所有输入端口（时钟、复位、测试、调试或无约束数据端口除外）必须至少包含在一条描述协议的断言中。
+-   设计块的所有输出端口（测试和调试端口除外）必须至少包含在一条描述该块功能及信号协议的断言中。
+-   设计块内所有综合出的功能寄存器都必须在某条断言的影响锥内。此外，它们与断言之间的静态逻辑深度不得超过三级。
+-   设计块的重要端到端行为必须用断言描述。
+-   设计块的任何最低性能要求都必须用断言描述。可能需要一些测量性能的调试逻辑来补充断言。
 
-Use [standardized assertion macros](#assertion-macros) whenever possible.
+尽可能使用[标准化断言宏](#assertion-macros)。
 
 <a id="unit-tests"></a>
 
-### Unit Tests and Designer Tests
+### 单元测试和设计者测试
 
-<span class="Summary">Thorough unit tests are required for shared libraries and
-[reusable IP](#reusable-ip) design blocks. All other design blocks require
-designer tests.</span>
+<span class="Summary">共享库和[可复用 IP](#reusable-ip) 设计块必须进行全面的单元测试。其他设计块都需要设计者测试。</span>
 
-#### Naming Unit Tests
+#### 单元测试命名
 
-Unit test modules must end with the string "\_test". For example,
-`dma_controller_test`.
+单元测试模块名必须以字符串“\_test”结尾，例如 `dma_controller_test`。
 
 <a id="minimum-testing-requirements"></a>
 
-#### Minimum Testing Requirements
+#### 最低测试要求
 
-If the RTL is a [reusable IP](#reusable-ip), every feature must be exhaustively
-tested.
+如果 RTL 是[可复用 IP](#reusable-ip)，必须对每一项功能进行穷尽测试。
 
-Otherwise:
+其他情况下应满足以下要求。
 
-1.  The design block must elaborate and pass lint checks.
-1.  The design block must come out of reset with no X's on the outputs.
-1.  At least one transaction must be sent through the block and observed
-    correctly.
+1.  设计块必须能完成展开（elaboration）并通过静态检查。
+1.  设计块退出复位后，输出不得出现 X。
+1.  必须让至少一笔事务通过该块并观察到正确结果。
 
-The second category is also referred to as "designer tests".
+第二类测试也称为“设计者测试”。
 
 <a id="constraints"></a>
 
-### Constraints
+### 约束
 
-<span class="Summary">Use `lower_snake_case` when naming constraints with an
-`_c` suffix.</span>
+<span class="Summary">约束采用 `lower_snake_case` 命名，并加上 `_c` 后缀。</span>
 
 <div class='goodcode'></div>
 
@@ -5345,16 +4495,15 @@ constraint c_My_Constraint { // c_ at the beginning.  Not lower_snake_case.
 
 <a id="plusargs"></a>
 
-### Plusargs
+### 加号参数（plusargs）
 
 <a id="plusarg-value-assignment"></a>
 
-#### Plusarg Value Assignment
+#### 加号参数赋值
 
-<span class="Summary">Plusargs must specify a value to be assigned to a variable
-(for example, use +en_foo=1, not +en_foo). Do not use $test$plusargs.</span>
+<span class="Summary">加号参数必须指定要赋给变量的值（例如使用 +en_foo=1，不用 +en_foo）。不要使用 $test$plusargs。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -5377,13 +4526,11 @@ end
 
 <a id="plusarg-naming"></a>
 
-#### Plusarg Naming
+#### 加号参数命名
 
-<span class="Summary">The plusarg name must match the variable that stores the
-passed plusarg, exclusive of any prefix or suffix of either the plusarg or the
-variable.</span>
+<span class="Summary">去掉加号参数名和变量名各自的前缀及后缀后，加号参数名必须与保存传入参数的变量名一致。</span>
 
-For example:
+例如以下写法。
 
 <div class='goodcode'></div>
 
@@ -5410,27 +4557,23 @@ string file_name;
 
 <a id="text-formatting"></a>
 
-### Text Formatting
+### 文本格式
 
 <a id="number-formatting"></a>
 
-#### Displayed Number Format
+#### 数字显示格式
 
-<span class="Summary">Printed numbers must be prefixed with their radix as shown
-in the following examples.</span>
+<span class="Summary">打印数字时，必须像以下示例一样添加表示进制的前缀。</span>
 
-When formatting text representations of numbers for log files, make it clear
-what data you are including.
+设置日志文件中数字的文本表示格式时，要让人清楚地知道其中包含什么数据。
 
-Make the base of a printed number clear. Print decimal numbers without the
-radix.
+明确表明打印数字的进制。十进制数字不加进制前缀。
 
-Binary: `0b` or `'b`
+二进制使用 `0b` 或 `'b`。
 
-Hexadecimal: `0x` or `'h`
+十六进制使用 `0x` 或 `'h`。
 
-Decode individual fields of large structures individually, instead of expecting
-the user to manually decode raw values.
+对于大型结构体，逐个解码各字段，不要指望用户手动解码原始值。
 
 <div class='goodcode'></div>
 
@@ -5453,14 +4596,11 @@ $display("'d%0d", some_decimal_value);
 
 <a id="string-formatting"></a>
 
-#### String Formatting
+#### 字符串格式化
 
-<span class="Summary">Use `$sformatf()` for string type formatting. Avoid using
-`$display()` to format string types.</span>
+<span class="Summary">用 `$sformatf()` 格式化字符串类型，避免用 `$display()` 格式化字符串类型。</span>
 
-The [SystemVerilog-2017 standard] is vague on how string type formatting must be
-handled by `$display()`. Simulator implementation of this functionality varies.
-`$sformatf()` has a more consistent interpretation and implementation.
+[SystemVerilog-2017 标准][SystemVerilog-2017 standard]对 `$display()` 应如何处理字符串类型格式化的规定比较含糊，各仿真器对该功能的实现有所不同。`$sformatf()` 的解释和实现更一致。
 
 <div class='goodcode'></div>
 
@@ -5491,10 +4631,9 @@ $display(str_type, "world!");
 
 <a id="forbid-line-continuations"></a>
 
-#### Line Continuation of String Literals
+#### 字符串字面量的续行
 
-Do not use a '\' (backslash) character to continue a long string literal to the
-next line, use `{}` string concatenation operator instead.
+不要用“\”（反斜杠）字符将较长的字符串字面量延续到下一行，请改用 `{}` 字符串拼接运算符。
 
 <div class='goodcode'></div>
 
@@ -5512,12 +4651,11 @@ long long quoted string");  // Bad: continuation of a string literal
 
 <a id="loops"></a>
 
-### Loop operators
+### 循环语句
 
-<span class="Summary">Prefer foreach loops.</span>
+<span class="Summary">优先使用 foreach 循环。</span>
 
-Where possible, prefer foreach loops over equivalent loop operators. They are
-concise and less prone to subtle errors.
+尽可能用 foreach 循环代替其他等效的循环语句。它更简洁，也不容易产生隐蔽的错误。
 
 <div class='goodcode'></div>
 
@@ -5541,17 +4679,11 @@ for (int byte_i = 0; byte_i <= data.size(); byte_i++) begin
 end
 ```
 
-### Code Within Asserts
+### 断言中的代码
 
-Do not assert on calls to `randomize`. More broadly, do not place any expression
-with side effects into an assert statement.
+不要对 `randomize` 调用使用断言。更一般地说，不要把任何有副作用的表达式放入 assert 语句。
 
-SystemVerilog has a couple ways to disable all assertions such as `$assertoff`
-or `$assertkill`. When an assertion is disabled, future assertion attempts will
-not evaluate the assertion expression, as per the LRM (not until the assertion
-is re-enabled via `$asserton` or one of its alternatives). This is particularly
-bad when randomize is used within the assertion expression, because disabled
-assertions result in unrandomized objects.
+SystemVerilog 提供了几种禁用所有断言的办法，例如 `$assertoff` 或 `$assertkill`。根据语言参考手册，断言一旦禁用，随后尝试执行断言时就不会对断言表达式求值（直到通过 `$asserton` 或其他等效方式重新启用）。在断言表达式中使用 randomize 时，后果尤其严重，因为禁用断言会导致对象没有随机化。
 
 <div class='goodcode'></div>
 
@@ -5568,11 +4700,10 @@ assert(item.randomize() with {<constraints>});
 assert(function_with_side_effects());
 ```
 
-### Wait and Fork
+### wait 与 fork
 
-Always put `wait fork` or `disable fork` constructs inside of an isolation `fork
-... join` block, or the environment can end up waiting on other, earlier forks
-it was not intending to wait for.
+务必将 `wait fork` 或 `disable fork` 结构放在起隔离作用的 `fork
+... join` 块内，否则验证环境最终可能还会等待先前启动、本来不打算等待的其他 fork。
 
 <div class='goodcode'></div>
 
@@ -5593,12 +4724,11 @@ join
 
 <a id="void-casts"></a>
 
-### Void Casts
+### void 转换
 
-Do not void cast calls that have useful or important return values. This
-includes calls to `uvm_config_db::get`, `uvm_hdl_read`, `randomize`, etc.
+如果调用的返回值有用或很重要，就不要把结果转换为 void。这类调用包括 `uvm_config_db::get`、`uvm_hdl_read`、`randomize` 等。
 
-For example, **do not do the following**:
+例如，**不要这样做**。
 
 <div class='badcode'></div>
 
@@ -5609,8 +4739,7 @@ void'(uvm_config_db#(<object>)::get(<parameters>));
 void'(uvm_hdl_read($sformatf("%sglink_gsw_link_down", glink_path), rd_lnk_dwn));
 ```
 
-Instead, check the return value of calls to `randomize` and similar calls in
-order to handle the potential error.
+应检查 `randomize` 等调用的返回值，以便处理可能出现的错误。
 
 <div class='goodcode'></div>
 
@@ -5626,13 +4755,11 @@ end
 
 <a id="associative-arrays"></a>
 
-### Associative arrays
+### 关联数组
 
-<span class="Summary">Do not use wildcard indexed [*] associative arrays.</span>
+<span class="Summary">不要使用通配符索引 [*] 的关联数组。</span>
 
-Associative arrays with wildcard index are hard to use because the item type
-could be anything. Always specify a particular index type for associative
-arrays:
+使用通配符索引的关联数组很难使用，因为索引项可以是任意类型。务必为关联数组指定具体的索引类型。
 
 <div class='goodcode'></div>
 
@@ -5648,38 +4775,32 @@ int object_count[index_type];
 int object_count[*];  // Bad: wildcard indexed array
 ```
 
-### Bind Statements
+### bind 语句
 
-`bind` statements may be used in verification. This is the preferred approach
-for using assertion based monitors.
+验证中可以使用 `bind` 语句。对于基于断言的监视器，这是首选方法。
 
-".\*" is allowed for making implicit port declarations when binding a module
-whose ports are all inputs.
+绑定所有端口均为输入的模块时，允许使用“.\*”进行隐式端口声明。
 
 <a id="program-block"></a>
 
-### Program block
+### program 块
 
-<span class="Summary">Do not use `program` and `endprogram` blocks.</span>
+<span class="Summary">不要使用 `program` 和 `endprogram` 块。</span>
 
-It provides the false sense of security. Use `module` and clocking blocks to
-avoid DUT race conditions instead.
+这种结构会让人产生虚假的安全感。请改用 `module` 和时钟块来避免与被测设计（DUT）之间的竞态条件。
 
 <a id="simulator-specific"></a>
 
-### Simulator-specific code
+### 仿真器专用代码
 
-<span class="Summary">All simulator-specific code must be wrapped inside
-preprocessor guards.</span>
+<span class="Summary">所有仿真器专用代码都必须用预处理保护指令包裹起来。</span>
 
-The following macro names are always defined by each simulator. These names must
-be used to wrap all simulator-specific code, so the code can be compiled for
-every simulator.
+各仿真器始终会定义各自对应的以下宏名。必须用这些名称包裹所有仿真器专用代码，这样代码才能在每种仿真器下编译。
 
--   `VCS` - for VCS
--   `INCA` - for Incisive/NCsim/Irun
--   `XCELIUM` - for Xcelium/xrun
--   `DSIM` - for DSim
+-   `VCS` 用于 VCS
+-   `INCA` 用于 Incisive/NCsim/Irun
+-   `XCELIUM` 用于 Xcelium/xrun
+-   `DSIM` 用于 DSim
 
 <div class='goodcode'></div>
 
@@ -5691,29 +4812,19 @@ every simulator.
 
 <a id="forbidden-system-functions"></a>
 
-### Forbidden System Tasks and Functions
+### 禁用的系统任务和函数
 
-Do not use the following functions.
+不要使用下列函数。
 
-*   `$psprintf`: `$psprintf` is supported by a number of tools because it was
-    legal in older versions of the language. However, it is not in the language
-    reference manual. Replace with SystemVerilog's `$sformatf`.
+*   `$psprintf`。许多工具支持 `$psprintf`，因为它在较早的语言版本中是合法的。但它并未列入语言参考手册，请用 SystemVerilog 的 `$sformatf` 代替。
 
-*   `$random` and `$dist_*`: these functions must not be used as they are not
-    part of the SystemVerilog random stability model and may break simulation
-    reproducibility. Use $urandom or randomize() instead.
+*   `$random` 和 `$dist_*`。这些函数不属于 SystemVerilog 随机稳定性模型，可能破坏仿真的可复现性，因此不得使用。请改用 $urandom 或 randomize()。
 
-*   `$srandom`: `$srandom` must not be used as it is not part of the
-    SystemVerilog standard. Use `process::self().srandom()` instead.
+*   `$srandom`。不得使用 `$srandom`，因为它不属于 SystemVerilog 标准。请改用 `process::self().srandom()`。
 
-*   `$display`, `$displayb/o/h`, `$write`, `$writeb/o/h`: Do not use `$display`
-    or similar "display" system tasks to display messages in UVM environments,
-    instead use standard [UVM logging](#uvm-logging) macros for a consistent and
-    controllable way of message logging.
+*   `$display`、`$displayb/o/h`、`$write`、`$writeb/o/h`。在 UVM 环境中不要用 `$display` 或类似的显示类系统任务输出消息，请使用标准 [UVM 日志](#uvm-logging)宏，以统一且可控的方式记录消息。
 
-*   `$info`, `$fatal`, `$error`, `$warning`: Do not use "severity" system tasks
-    in UVM environments, instead use corresponding [UVM logging](#uvm-logging)
-    macros.
+*   `$info`、`$fatal`、`$error`、`$warning`。不要在 UVM 环境中使用这些表示严重程度的系统任务，请改用对应的 [UVM 日志](#uvm-logging)宏。
 
 <a id="uvm"></a>
 
@@ -5721,20 +4832,13 @@ Do not use the following functions.
 
 <a id="uvm-phase-super-convention"></a>
 
-#### Phase Methods
+#### 阶段方法
 
-<span class="Summary">Always call `super.<phase_name>(phase)` when overriding
-UVM phase methods in derived classes.</span>
+<span class="Summary">在派生类中重写 UVM 阶段方法时，务必调用 `super.<phase_name>(phase)`。</span>
 
-When overriding UVM phase methods (such as `build_phase`, `connect_phase`,
-`run_phase`, etc.) in a class derived from a UVM component, you must call the
-parent class's implementation using `super.<phase_name>(phase)`. This ensures
-that any setup or configuration performed by the parent class is executed.
+在 UVM 组件的派生类中重写 UVM 阶段方法（如 `build_phase`、`connect_phase`、`run_phase` 等）时，必须通过 `super.<phase_name>(phase)` 调用父类的实现，确保父类中的所有设置和配置操作都得到执行。
 
-Exceptions are allowed if the base class is a direct UVM library class (like
-`uvm_component`, `uvm_test`, `uvm_env`, etc.) where the default implementation
-is known to be empty, BUT it is still recommended to call it for consistency and
-future-proofing. For user-defined base classes, it is mandatory.
+如果基类直接来自 UVM 库（如 `uvm_component`、`uvm_test`、`uvm_env` 等），且已知其默认实现为空，允许破例。不过为了保持一致并适应今后的变化，仍推荐调用它。对于用户定义的基类，必须调用。
 
 <div class='goodcode'></div>
 
@@ -5760,27 +4864,21 @@ endclass
 
 <a id="uvm-logging"></a>
 
-#### UVM Logging
+#### UVM 日志
 
-<span class="Summary">Only use `` `uvm_info ``, `` `uvm_error ``, and ``
-`uvm_fatal `` UVM messaging macros for message logging in UVM
-environments.</span>
+<span class="Summary">在 UVM 环境中，只能用 `` `uvm_info ``、`` `uvm_error `` 和 ``
+`uvm_fatal `` 这三个 UVM 消息宏记录日志。</span>
 
-Only use the following UVM macros to display log messages in UVM environments:
+在 UVM 环境中，只用下列 UVM 宏显示日志消息。
 
--   `` `uvm_info(ID, message, verbosity) ``: For informational messages.
--   `` `uvm_error(ID, message) ``: For messages indicating a problem that needs
-    to be addressed.
--   `` `uvm_fatal(ID, message) ``: For messages indicating a critical problem
-    that stops the simulation.
+-   `` `uvm_info(ID, message, verbosity) `` 用于提示性消息。
+-   `` `uvm_error(ID, message) `` 用于指出需要处理的问题。
+-   `` `uvm_fatal(ID, message) `` 用于指出导致仿真停止的严重问题。
 
-Do not call underlying UVM functions like `uvm_report_*`. Macros provide better
-control over verbosity, timestamping, and component identification.
+不要调用 `uvm_report_*` 等底层 UVM 函数。宏能更好地控制消息的详细程度、时间戳和组件标识。
 
-Do not use the `` `uvm_warning `` macro. Categorize messages as informational
-(info) or as conveying an issue that needs to be addressed (error or fatal).
-Although forbidden, it's recommended to setup your infrastructure to treat ``
-`uvm_warning `` as errors.
+不要使用 `` `uvm_warning `` 宏。消息应归类为提示信息（info）或需要处理的问题（error 或 fatal）。尽管禁止使用该宏，仍推荐将基础设施配置为把 ``
+`uvm_warning `` 视为错误。
 
 <div class='goodcode'></div>
 
@@ -5798,14 +4896,11 @@ uvm_report_info("ID", "Debug message", UVM_LOW)
 
 <a id="uvm-macro-semicolon"></a>
 
-#### UVM Macro Semicolons
+#### UVM 宏的分号
 
-<span class="Summary">Do not append a semicolon to UVM macro calls.</span>
+<span class="Summary">不要在 UVM 宏调用后加分号。</span>
 
-UVM macros (including messaging macros like `` `uvm_info `` and sequence action
-macros like `` `uvm_do ``) must not be followed by a semicolon. Appending a
-semicolon can result in an empty statement, which can cause syntax errors in
-contexts like `if` statements without `begin` / `end` blocks.
+UVM 宏（包括 `` `uvm_info `` 等消息宏和 `` `uvm_do `` 等序列操作宏）后面不得加分号。添加分号可能产生空语句，导致某些场景出现语法错误，例如 `if` 语句没有 `begin` / `end` 块时。
 
 <div class='goodcode'></div>
 
@@ -5825,29 +4920,21 @@ contexts like `if` statements without `begin` / `end` blocks.
 
 <a id="sequences-and-sequence_items"></a>
 
-#### Sequences and Sequence_items
+#### 序列与序列项
 
-Call the `randomize()` or `randomize() with {}` function of the sequence before
-executing the sequence.
+执行序列前，调用该序列的 `randomize()` 或 `randomize() with {}` 函数。
 
 <a id="uvm-create"></a>
 
-#### Creating Objects and Components
+#### 创建对象和组件
 
-<span class="Summary">Use the `create()` API to create UVM objects and
-components.</span>
+<span class="Summary">用 `create()` API 创建 UVM 对象和组件。</span>
 
-Use the `type_id::create()` API to instantiate all UVM objects and components.
-This is standard UVM programming practice and is necessary to take advantage of
-UVM factory features, such as type and instance overrides.
+使用 `type_id::create()` API 实例化所有 UVM 对象和组件。这是 UVM 编程的标准做法，也是使用 UVM 工厂的类型覆盖和实例覆盖等功能的必要条件。
 
-Exceptions are permitted for objects or components that are not intended for
-reuse (such as TLM ports, exports, and analysis ports) or when significant
-performance gains can be achieved. In such exceptional cases, `new()` may be
-used directly.
+对于不打算复用的对象或组件（如 TLM 端口、导出端口和分析端口），或能显著提升性能的情况，允许破例直接使用 `new()`。
 
-When creating classes derived from `uvm_component`, pass `this` as the `parent`
-argument so that the component hierarchy is built properly.
+创建派生自 `uvm_component` 的类的实例时，将 `this` 作为 `parent` 实参传入，以正确构建组件层次结构。
 
 <div class='goodcode'></div>
 
@@ -5866,17 +4953,13 @@ ip_pkt = new("ip_pkt");
 
 <a id="uvm-naming"></a>
 
-#### UVM Naming
+#### UVM 命名
 
-<span class="Summary">When creating a UVM object or component using
-`type_id::create()`, the string name argument must match the name of the
-variable to which it is assigned.</span>
+<span class="Summary">使用 `type_id::create()` 创建 UVM 对象或组件时，表示名称的字符串实参必须与接收该对象或组件的变量同名。</span>
 
-For array assignments, the string name must include the index in square brackets
-(for example, `[<index>]`).
+给数组元素赋值时，名称字符串必须包含用方括号括起的索引（如 `[<index>]`）。
 
-This ensures consistency and helps with debugging, as the hierarchical path in
-UVM will match the variable names in the code.
+这样能确保一致性，使 UVM 中的层次路径与代码中的变量名匹配，便于调试。
 
 <div class='goodcode'></div>
 
@@ -5899,19 +4982,14 @@ my_agents[i] = my_agent_type::type_id::create($sformatf("my_agents_%0d", i), thi
 
 <a id="uvm-class-constructor-default-values"></a>
 
-#### Class Constructor Default Values
+#### 类构造函数的默认值
 
-<span class="Summary">For classes derived from `uvm_object`, the constructor
-parameter `name` must default to `""`. For classes derived from `uvm_component`,
-the constructor must not specify default values.</span>
+<span class="Summary">对于派生自 `uvm_object` 的类，构造函数参数 `name` 必须默认为 `""`。对于派生自 `uvm_component` 的类，构造函数不得指定默认值。</span>
 
-When defining a constructor for a UVM class:
+为 UVM 类定义构造函数时应遵循以下规则。
 
--   Classes extending `uvm_object` must define the constructor parameter as
-    `string name = ""` (empty string) and pass it to `super.new(name)`. Do not
-    provide non-empty default object names.
--   Classes extending `uvm_component` must define the constructor parameters as
-    `(string name, uvm_component parent)` without default argument values.
+-   继承 `uvm_object` 的类必须将构造函数参数定义为 `string name = ""`（空字符串），并将它传给 `super.new(name)`。不要提供非空的默认对象名。
+-   继承 `uvm_component` 的类必须将构造函数参数定义为 `(string name, uvm_component parent)`，不设默认实参值。
 
 <div class='goodcode'></div>
 
@@ -5935,12 +5013,11 @@ function new (string name = "my_component", uvm_component parent = this);
 
 <a id="uvm-test-execution"></a>
 
-#### Test Execution
+#### 测试执行
 
-<span class="Summary">Do not pass arguments to `run_test()`.</span>
+<span class="Summary">不要向 `run_test()` 传递实参。</span>
 
-Always call `run_test()` without arguments. Specify the test name on the command
-line using `+UVM_TESTNAME=test_name` instead of hardcoding it in the code.
+始终无参调用 `run_test()`。使用命令行参数 `+UVM_TESTNAME=test_name` 指定测试名，不要在代码中硬编码测试名。
 
 <div class='goodcode'></div>
 

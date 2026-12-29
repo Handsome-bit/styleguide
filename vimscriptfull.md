@@ -1,4 +1,4 @@
-# Google Vimscript Guide
+# Google Vimscript 完整指南
 
 *   Nate Soares
 *   Artemis Sparks
@@ -6,119 +6,82 @@
 
 <!-- mdformat on -->
 
-## Background
+## 背景
 
-This is the in-depth vimscript guide. If you're just a casual user looking to
-write a plugin, the [abbreviated style guide](./vimscriptguide.md) is for you.
+这是深入介绍 Vimscript 的指南。如果你只是偶尔用 Vimscript 写个插件，[简版风格指南](./vimscriptguide.md)更适合你。
 
-This rather rotund guide dives into justifications and clarifications. It
-provides an idealized set of rules that are rather too draconian to push on
-casual scripters.
+这份篇幅颇长的指南详细说明了各种规则的依据和细节。它给出了一套理想化的规则，对于偶尔编写脚本的人来说未免过于严格。
 
-It's for users who want to know why certain decisions were made in the
-abbreviated guide and who want to learn a thing or two about using vimscript
-safely.
+本指南适合希望了解简版指南为何作出某些决定，并想学习如何安全使用 Vimscript 的读者。
 
-Fair warning: Vimscript is a maddening abyss. When you gaze into it, it gazes
-also into you. Proceed with caution.
+先提醒一句，Vimscript 是令人抓狂的深渊。当你凝视它时，它也在凝视你。请小心前行。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Portability
+## 可移植性
 
-Vim is highly configurable. Users can change many of the default settings,
-including the case sensitivity, the regular expression rules, the substitution
-rules, and more. In order for your vimscript to work for all users, follow these
-guidelines:
+Vim 的可配置性很高。用户可以更改许多默认设置，包括是否区分大小写、正则表达式规则、替换规则等。要让 Vimscript 适用于所有用户，请遵循以下准则。
 
-*   Always prefix regular expressions with one of `\m`, `\v`, `\M`, or `\V`
-    (prefer tersity)
+*   正则表达式始终要加上 `\m`、`\v`、`\M` 或 `\V` 之一作为前缀（以简洁为宜）。
 
-    *   Users can change the global "magic level" of regular expressions. This
-        changes how atoms are parsed in regular expressions, including `.`, `*`,
-        and `{`.
-    *   Even if your regular expression does not contain characters which are
-        affected by the `magic` setting you must prefix it with one of the magic
-        control atoms. This future-proofs your regular expression against other
-        devs modifying it and forgetting to add the control atom.
-    *   This is recommended, but not required, when using regexes in a context
-        where the "magic level" is not used (e.g., calls to `substitute()`)
-        since it makes the pattern self-contained and future-proofs against the
-        same pattern being used in other contexts.
-    *   If you have no opinion about what type of regular expression to use,
-        prefer the one which makes your regular expression most concise.
+    *   用户可以更改正则表达式的全局 magic 级别。这会改变正则表达式中原子的解析方式，包括 `.`、`*` 和 `{`。
+    *   即使正则表达式不含任何受 `magic` 设置影响的字符，也必须在开头加上控制 magic 级别的原子之一。这样将来其他开发者修改正则表达式时，即使忘记添加控制原子也不会出问题。
+    *   在不使用 magic 级别的场景（如调用 `substitute()`）中，建议这样做，但不强制。这样模式就能自成一体，将来用于其他场景也不易出错。
+    *   对正则表达式的类型没有偏好时，选择能使其最简洁的那种。
 
-*   Avoid using `:s[ubstitute]` in scripts.
+*   避免在脚本中使用 `:s[ubstitute]`。
 
-    *   `:substitute` moves the cursor.
-    *   `:substitute` outputs an error message when the match does not exist.
-    *   The meaning of the `g` flag depends upon the `gdefault` setting. If you
-        do use `:substitute` you must save `gdefault`, set it to `0` or `1`,
-        perform the substitution, and then restore it.
-    *   Script authors who want a safe way to replace text in the buffer are
-        encouraged to use `maktaba#buffer#Replace`.
+    *   `:substitute` 会移动光标。
+    *   `:substitute` 在找不到匹配项时会输出错误消息。
+    *   `g` 标志的含义取决于 `gdefault` 设置。如果确实要用 `:substitute`，必须先保存 `gdefault`，将其设为 `0` 或 `1`，完成替换后再恢复原值。
+    *   如需安全地替换缓冲区中的文字，建议使用 `maktaba#buffer#Replace`。
 
-*   Always use case-explicit operators for strings (`=~#` and `=~?`, never
-    `=~`).
+*   处理字符串时，始终使用明确指定大小写规则的运算符（`=~#` 和 `=~?`，绝不用 `=~`）。
 
-    *   This also applies to `!~ == != > >= < <= is` and `isnot`.
-    *   This only applies for strings. `==` and `>=` are fine for numbers, but
-        `==#` and `>=#` must be used for comparing values that may be strings.
-    *   The behavior of `=~` and friends is dependent upon the `ignorecase`
-        setting.
-    *   You may break this rule when you explicitly want to obey the user's
-        `ignorecase` setting. Be prepared to justify your reasoning.
+    *   这也适用于 `!~ == != > >= < <= is` 和 `isnot`。
+    *   本条仅适用于字符串。比较数字时可以用 `==` 和 `>=`，比较可能是字符串的值时则必须用 `==#` 和 `>=#`。
+    *   `=~` 等运算符的行为取决于 `ignorecase` 设置。
+    *   明确希望遵循用户的 `ignorecase` 设置时可以例外，但要能说明理由。
 
-*   When using regular expressions as arguments to functions, prepend them with
-    `\c` or `\C`.
+*   把正则表达式作为函数参数时，加上 `\c` 或 `\C` 前缀。
 
-    *   This forces case to be either explicitly matched or ignored.
-    *   This is recommended, but not required, when comparing regexes with
-        operators that specify case sensitivity (`=~#`, etc.).
-    *   This rule applies when your regexes are matching syntax, external APIs,
-        external messages, and most other cases.
-    *   It does not apply when matching text in the buffer. When matching text
-        in the buffer you should honor the `ignorecase` setting.
-    *   You may also ignore this rule any time that you explicitly want to honor
-        the `ignorecase` setting. Be prepared to justify your reasoning.
+    *   这样就能明确指定区分还是忽略大小写。
+    *   使用明确指定大小写规则的运算符（如 `=~#`）比较正则表达式时，建议这样做，但不强制。
+    *   这条规则适用于匹配语法、外部 API、外部消息等大多数场景。
+    *   匹配缓冲区文本时不适用。此时应遵循 `ignorecase` 设置。
+    *   其他明确希望遵循 `ignorecase` 设置的情况也可例外，但要能说明理由。
 
-*   Always use `normal!` instead of `normal`.
+*   始终使用 `normal!` 代替 `normal`。
 
-    *   If you forgo the `!` the command will use the user's key mappings and
-        you have literally no idea what your macro will do.
+    *   如果省去 `!`，该命令就会使用用户的按键映射，你根本无法预测宏会做什么。
 
-*   Always use the `noremap` family of commands.
+*   始终使用 `noremap` 系列命令。
 
-    *   Your plugins generally shouldn't introduce mappings, but if they do, the
-        `map` command respects the users existing mappings and could do
-        anything.
+    *   插件通常不应引入映射。确有必要时要注意，`map` 命令会遵循用户已有的映射，结果难以预料。
 
-*   When using `catch`, match the error code rather than the error text.
+*   使用 `catch` 时，匹配错误码，避免匹配错误文本。
 
-    *   The error text may be locale-dependent.
-    *   See `:help error-messages`.
+    *   错误文本可能随语言区域设置而变化。
+    *   参见 `:help error-messages`。
 
-In general, guard all commands and functions against user settings.
+总之，要防止用户设置影响各个命令和函数的行为。
 
-## Language Guide
+## 语言特性指南
 
-*   Line continuations: **Yes**
+*   续行**可以使用**
 
-    *   Plugins that support vi compatibility mode must save and restore
-        compatibility options as described in the **Errata section** so line
-        continuations work properly.
+    *   支持 vi 兼容模式的插件必须按**勘误一节**所述保存和恢复兼容选项，以便续行正常工作。
 
-*   Exceptions: **Yes, with caution**
+*   异常**可以使用，但要谨慎**
 
-    *   Always use an error code in thrown exception messages.
-    *   Prefer the `maktaba#error` codes found in `maktaba`.
-    *   Fall back to the vim error codes. See `:help error-messages`.
-    *   Generate custom error messages using `maktaba#error#Message`.
-    *   Public user commands and functions should catch and echo known errors
-        (via echomsg or `maktaba#error#Shout`) before they reach the user.
+    *   抛出异常时，消息中始终要包含错误码。
+    *   优先使用 `maktaba#error` 错误码，见 `maktaba`。
+    *   其次选用 Vim 错误码。参见 `:help error-messages`。
+    *   用 `maktaba#error#Message` 生成自定义错误消息。
+    *   对用户公开的命令和函数应捕获已知错误，在错误直接传到用户之前用 echomsg 或 `maktaba#error#Shout` 显示出来。
 
         <div class='goodcode'></div>
 
@@ -130,100 +93,78 @@ In general, guard all commands and functions against user settings.
         endtry
         ```
 
-    *   Library functions are encouraged to throw errors to callers instead of
-        shouting them so the caller can manage error conditions. Always document
-        thrown errors in vimdoc doc comments with the `@throws` directive.
+    *   建议库函数向调用者抛出错误，由调用者处理出错情况，避免直接显示错误。务必在 vimdoc 文档注释中用 `@throws` 指令说明会抛出的错误。
 
-*   Global Variables: **As configuration only**
+*   全局变量**仅用于配置**
 
-    *   See the plugin guide.
+    *   参见插件指南。
 
-*   Messaging: **As little as possible.**
+*   消息提示**越少越好。**
 
-    *   Loud scripts are annoying.
-    *   Message the user when an error has occurred.
-    *   Message the user when an operation which takes a long time has begun
-        work.
-    *   Avoid messaging otherwise.
+    *   频繁提示的脚本很烦人。
+    *   出错时提示用户。
+    *   耗时较长的操作开始时提示用户。
+    *   其他时候尽量不提示。
 
-*   Type checking: **Use strict and explicit checks where possible.**
+*   类型检查**尽量进行严格且显式的检查。**
 
-    *   Vimscript has unsafe, unintuitive behavior when dealing with some types.
-        For instance, `0 == 'foo'` evaluates to true.
-    *   Use strict comparison operators where possible. When comparing against a
-        string literal, use the `is#` operator. Otherwise, prefer
-        `maktaba#value#IsEqual` or check `type()` explicitly.
-    *   Check variable types explicitly before using them. Use functions from
-        `maktaba#ensure`, or check `maktaba#value` or `type()` and throw your
-        own errors.
-    *   Use `:unlet` for variables that may change types, particularly those
-        assigned inside loops.
+    *   Vimscript 对某些类型的处理既不安全也不符合直觉。例如，`0 == 'foo'` 的求值结果为真。
+    *   尽可能使用严格比较运算符。与字符串字面量比较时使用 `is#` 运算符。其他情况下优先使用 `maktaba#value#IsEqual` 或显式检查 `type()`。
+    *   使用变量前显式检查其类型。可以使用 `maktaba#ensure` 中的函数，或自行检查 `maktaba#value` 或 `type()` 并抛出错误。
+    *   对类型可能变化的变量使用 `:unlet`，尤其是在循环内赋值的变量。
 
-*   FuncRefs: **No in most cases.**
+*   函数引用（FuncRef）**大多数情况下不用。**
 
-    *   FuncRefs have inconsistently enforced naming restrictions. (Functions
-        can have names that FuncRefs can not.)
-    *   FuncRefs have inconsistent ability to be reassigned (in Vim 7.2 and
-        before you must unlet a FuncRef before assigning it).
-    *   In most instances where a FuncRef is needed a string works just as well:
-        just pass the string that you would use to make the FuncRef.
-    *   Consider using `maktaba#function` instead to create and manipulate
-        handles to functions.
+    *   FuncRef 的命名限制执行得不一致。有些函数名不能用作 FuncRef 名。
+    *   不同版本对 FuncRef 重新赋值的支持不一致。Vim 7.2 及更早版本必须先用 unlet 解除 FuncRef 的绑定才能重新赋值。
+    *   大多数需要 FuncRef 的场合用字符串也能达到同样的效果，直接传入原本用于创建 FuncRef 的字符串即可。
+    *   可以考虑改用 `maktaba#function` 创建和操作函数句柄。
 
-*   Python: **Sparingly**
+*   Python **谨慎使用**
 
-    *   Hurts code reuse since python code embedded in python plugins is awkward
-        to share between plugins.
-    *   Using python introduces python language version dependencies, which are
-        likely to get stale.
-    *   Exception: It's reasonable to use python for plugin functionality that
-        needs to do work in the background, as vimscript can not do this.
+    *   嵌入 Python 插件的 Python 代码很难在插件间共享，不利于代码复用。
+    *   使用 Python 会引入对 Python 版本的依赖，这些版本很可能过时。
+    *   例外情况是插件需要在后台执行任务。Vimscript 做不到这一点，因此可以使用 Python。
 
-*   Ruby: **No**
+*   Ruby **不用**
 
-    *   We can not assume ruby interoperability.
-    *   You shouldn't depend upon the version of the ruby language that the user
-        has installed.
+    *   不能假设 Vim 支持与 Ruby 互操作。
+    *   不应依赖用户安装的 Ruby 语言版本。
 
-*   Lua: **No**
+*   Lua **不用**
 
-    *   For the same reasons an Ruby.
+    *   原因与 Ruby 相同。
 
-*   Dict Functions: **Encouraged**
+*   字典函数**鼓励使用**
 
-    *   Vimscript can attach functions to dictionaries. Such functions have
-        access to the `self` parameter which access the dict state.
-    *   Use these where you would use a class in python.
-    *   Do not over-use this feature; it is not necessary for helper functions
-        or API functions, only for encapsulated objects.
+    *   Vimscript 可以将函数附加到字典上。这些函数可以通过 `self` 参数访问字典的状态。
+    *   在 Python 中适合用类的地方，可以使用字典函数。
+    *   不要滥用这项特性。只有封装对象需要它，辅助函数或 API 函数无须使用。
 
-All other language features are fair game.
+其他语言特性均可自由使用。
 
-## Structure
+## 结构
 
-*   Provided functionality should be packed into modular plugins.
+*   把提供的功能组织为模块化插件。
 
-    *   Every function in your plugin should be specific to your plugin.
-    *   General utility functions should be abstracted into library plugins.
-    *   Manage dependencies with `maktaba`.
+    *   插件中的每个函数都应服务于该插件的特定需求。
+    *   通用工具函数应抽取到库插件中。
+    *   用 `maktaba` 管理依赖。
 
 *   `plugin-names-like-this`
 
-    *   Plugin names should be descriptive and concise.
+    *   插件名应简洁且能说明用途。
 
-*   Each plugin must consist of one directory (or code repository), sharing a
-    name with the plugin (with a "vim-" prefix or ".vim" suffix if desired).
+*   每个插件必须独占一个与插件同名的目录或代码仓库。需要时可加“vim-”前缀或“.vim”后缀。
 
-*   Plugin metadata should be declared in the addon-info.json format (see the
-    [VAM documentation](https://goo.gl/CUXJZC) for details).
+*   插件元数据应按 addon-info.json 格式声明（详见 [VAM 文档](https://goo.gl/CUXJZC)）。
 
-*   Functions should go in the `autoload/` subdirectory of your plugin.
+*   函数应放在插件的 `autoload/` 子目录中。
 
-    *   This allows them to be late-loaded, which speeds up startup time.
-    *   This helps vim enforce namespacing conventions.
+    *   这样可延迟加载函数，缩短启动时间。
+    *   这也便于 Vim 强制执行命名空间约定。
 
-*   Each file in the `plugin/` or `instant/` directory should begin with the
-    boilerplate
+*   `plugin/` 或 `instant/` 目录下的每个文件都应以下面的样板代码开头。
 
     <div class='goodcode'></div>
 
@@ -234,52 +175,38 @@ All other language features are fair game.
     endif
     ```
 
-    (This prevents re-entry and allows users to selectively disable
-    functionality.)
+    （这样可防止重复进入，并允许用户选择性地禁用功能。）
 
-*   User configuration should be via plugin flags defined in
-    `instant/flags.vim`.
+*   用户应通过 `instant/flags.vim` 中定义的插件标志来配置插件。
 
-    *   Define flags with `call s:plugin.Flag('FLAGNAME', DEFAULT_VALUE)`.
-    *   Users can configure these flags using the `:Glaive` command (see
-        [glaive](https://github.com/google/glaive)).
+    *   使用 `call s:plugin.Flag('FLAGNAME', DEFAULT_VALUE)` 定义标志。
+    *   用户可以用 `:Glaive` 命令配置这些标志（参见 [glaive](https://github.com/google/glaive)）。
 
-*   Commands, autocommands, mappings, and settings changes should occur either
-    in the `plugin/` or the `ftplugin/` subdirectories.
+*   命令、自动命令、映射和设置更改应放在 `plugin/` 或 `ftplugin/` 子目录中。
 
-    *   All commands should be defined in `plugin/commands.vim` or `ftplugin/`
-        files.
-    *   Autocommands should be defined in `plugin/autocmds.vim`, inside an
-        augroup.
-    *   Mappings should be defined in `plugin/mappings.vim` and will be disabled
-        unless explicitly enabled by users.
-    *   If the plugin configures any standard vim settings, those should be
-        configured in `plugin/settings.vim` or `instant/settings.vim`.
+    *   所有命令都应在 `plugin/commands.vim` 或 `ftplugin/` 文件中定义。
+    *   自动命令应在 `plugin/autocmds.vim` 内的自动命令组中定义。
+    *   映射应在 `plugin/mappings.vim` 中定义，默认禁用，由用户显式启用。
+    *   如果插件配置了标准 Vim 设置，应在 `plugin/settings.vim` 或 `instant/settings.vim` 中完成。
 
-*   Avoid using the `after/` subdirectory.
+*   避免使用 `after/` 子目录。
 
-    *   `after/` should be reserved for the user.
-    *   It is difficult for the user to add their own overrides when plugins use
-        `after/`.
+    *   `after/` 应留给用户使用。
+    *   插件使用 `after/` 后，用户很难再覆盖其中的设置。
 
-### Libraries vs. Functionality
+### 库与用户功能
 
-Separate library-providing plugins from command-providing plugins.
+把提供库的插件与提供命令的插件分开。
 
-Many plugins provide either user functionality (commands, autocommands, etc) or
-an API (of autoloaded functions) but not both. This separation is encouraged, as
-it allows other plugins to pull in a library without also pulling in commands,
-setting changes, and other plugin functionality that affects the end user.
+许多插件只提供用户功能（命令、自动命令等），或只提供 API（自动加载的函数）。建议将两者分开，这样其他插件就能单独引入库，避免同时引入命令、设置变更及其他影响最终用户的功能。
 
-### Configuration
+### 配置
 
-Don't clobber user settings. Provide as much configurability as possible: that's
-what Vim's all about.
+不要覆盖用户设置。尽可能提供丰富的配置选项，这是 Vim 的精髓。
 
-*   Use maktaba flags for plugin configuration. Users can configure them using
-    the `:Glaive` command.
+*   用 maktaba 标志配置插件。用户可用 `:Glaive` 命令配置这些标志。
 
-*   Check if configuration variables exist before setting them.
+*   设置配置变量前先检查变量是否存在。
 
     <div class='goodcode'></div>
 
@@ -289,30 +216,25 @@ what Vim's all about.
     endif
     ```
 
-## Style Guide
+## 风格指南
 
-Follow google-wide style conventions. Mimic google python style when in doubt.
+遵循 Google 通用风格约定。拿不准时参照 Google Python 风格。
 
-### Documentation
+### 文档
 
-Use [vimdoc](https://github.com/google/vimdoc).
+使用 [vimdoc](https://github.com/google/vimdoc)。
 
-Provide help files generated by [vimdoc](https://github.com/google/vimdoc).
-Write documentation in .vim files in conformance with the vimdoc standards and
-include fields like "description" and "author" in the addon-info.json file (see
-the [VAM documentation](https://goo.gl/CUXJZC)).
+提供由 [vimdoc](https://github.com/google/vimdoc) 生成的帮助文件。在 .vim 文件中按 vimdoc 标准编写文档，并在 addon-info.json 文件中加入“description”“author”等字段（参见 [VAM 文档](https://goo.gl/CUXJZC)）。
 
-### Whitespace
+### 空白
 
-Follow google-wide conventions.
+遵循 Google 通用约定。
 
-*   Use two spaces for indents.
-*   Do not use tabs.
-*   Use spaces around operators except for arguments to commands.
+*   缩进两个空格。
+*   不用制表符。
+*   除命令参数外，运算符两侧都加空格。
 
-    *   Using spaces around operators for commands is often invalid syntax. This
-        is inconsistently enforced by vimscript. To be safe, always omit
-        whitespace around arguments to commands.
+    *   在命令中给运算符两侧加空格往往不符合语法。Vimscript 对此检查不一。为稳妥起见，命令参数内部的运算符两侧一律不加空白。
 
         <div class='goodcode'></div>
 
@@ -328,13 +250,13 @@ Follow google-wide conventions.
         command -range = % MyCommand
         ```
 
-*   Do not introduce trailing whitespace.
+*   不要引入行尾空白。
 
-    *   You need not go out of your way to remove it.
+    *   无须刻意清理已有的行尾空白。
 
-*   Restrict lines to 80 columns wide.
+*   每行最多 80 列。
 
-*   Indent continued lines by four spaces.
+*   续行缩进四个空格。
 
     <div class='goodcode'></div>
 
@@ -343,8 +265,7 @@ Follow google-wide conventions.
         \ 'arg1', 0, ['XXXXX'], {'somekey': 9999999999})
     ```
 
-*   Do not waste whitespace aligning common segments of similar commands. It is
-    both difficult and expensive to maintain.
+*   不要浪费空格去对齐相似命令中的相同部分。这既难维护，成本又高。
 
     <div class='goodcode'></div>
 
@@ -360,9 +281,9 @@ Follow google-wide conventions.
     command       MyCommand2 call myplugin#bar()
     ```
 
-#### Line Continuations
+#### 续行
 
-*   Prefer line continuations on semantic boundaries.
+*   优先在语义边界处换行。
 
     <div class='goodcode'></div>
 
@@ -378,12 +299,11 @@ Follow google-wide conventions.
         \ some#function()
     ```
 
-    Use your best judgement.
+    请自行判断。
 
-*   Place one space after the backslash denoting a line continuation.
+*   表示续行的反斜杠后留一个空格。
 
-    *   When continuing a multi-line command a pipe can be substituted for this
-        space as necessary, as follows:
+    *   多行命令续行时，可根据需要用管道符替换这个空格，如下所示。
 
         <div class='goodcode'></div>
 
@@ -396,12 +316,11 @@ Follow google-wide conventions.
             \|endif
         ```
 
-*   Do not continue multi-line commands when you can avoid it. Prefer function
-    calls.
+*   能避免就不要将命令拆成多行。优先使用函数调用。
 
-#### Comments
+#### 注释
 
-*   Place a space after the `"` before the comment text.
+*   在 `"` 与注释文字之间加一个空格。
 
     <div class='goodcode'></div>
 
@@ -410,15 +329,11 @@ Follow google-wide conventions.
     call call(s:my_function)
     ```
 
-*   Do not use inline comments.
+*   不要使用行内注释。
 
-    *   Some commands treat them as comments and others as unclosed quotes.
-        There are many edge cases. It's difficult to get right and difficult to
-        maintain.
-    *   Where you would use an inline comment, put a line comment on the line
-        above.
-    *   When leaving blank lines in comments, include the quote in the blank
-        line.
+    *   有些命令将它们视为注释，有些却将它们视为未闭合的引号。边界情况很多，难写对，也难维护。
+    *   需要行内注释时，在上一行单独写注释。
+    *   注释中留空行时，空行也要写引号。
 
         <div class='goodcode'></div>
 
@@ -428,124 +343,108 @@ Follow google-wide conventions.
         " comment block
         ```
 
-### Variables
+### 变量
 
-`plugin-names-like-this`, `FunctionNamesLikeThis`, `CommandNamesLikeThis`,
-`augroup_names_like_this`, `variable_names_like_this`. Prefix all variables with
-their scope.
+`plugin-names-like-this`、`FunctionNamesLikeThis`、`CommandNamesLikeThis`、`augroup_names_like_this`、`variable_names_like_this`。所有变量都加上作用域前缀。
 
 *   `variable_names_like_this`
 
-    *   FuncRef variables count as functions and should be named like functions.
-    *   This (pathological) convention is enforced by vim itself.
+    *   FuncRef 变量按函数看待，也按函数命名。
+    *   这条古怪的约定由 Vim 本身强制执行。
 
-*   Prefix global variables with `g:`
+*   全局变量加 `g:` 前缀
 
-    *   Vimscript allows you to create global variables without prefixing them.
-    *   It is very bad practice to introduce non-prefixed global variables into
-        scope.
-    *   Global variables should only be used for plugin configuration.
-    *   This does not apply to functions defined in `autoload` directories.
+    *   Vimscript 允许创建不加前缀的全局变量。
+    *   在作用域中引入无前缀的全局变量是非常糟糕的做法。
+    *   全局变量只应用于插件配置。
+    *   此条不适用于 `autoload` 目录中定义的函数。
 
-*   Prefix script-local variables with `s:`
+*   脚本局部变量加 `s:` 前缀
 
-    *   This prevents namespace collisions between plugins.
-    *   This also applies to script-local functions.
+    *   这样可避免插件间的命名空间冲突。
+    *   脚本局部函数同样适用。
 
-*   Prefix function arguments with `a:`
+*   函数参数加 `a:` 前缀
 
-    *   This is enforced by vim itself.
+    *   这是 Vim 本身强制执行的。
 
-*   Prefix function-local variables with `l:`
+*   函数局部变量加 `l:` 前缀
 
-    *   This is not enforced by vimscript but is good practice.
-    *   It helps you remember that all other variables must be prefixed with
-        scope.
-    *   `l:` disambiguates between function-local and vim-predefined variables.
-        For example, `count` refers to `v:count`, not `l:count`.
-    *   It future proofs your scripts against the introduction of new
-        vim-predefined variables.
+    *   Vimscript 不强制执行，但这是个好习惯。
+    *   有助于提醒你其他所有变量都必须加作用域前缀。
+    *   `l:` 能消除函数局部变量与 Vim 预定义变量之间的歧义。例如，`count` 指的是 `v:count`，并非 `l:count`。
+    *   这样将来 Vim 增加预定义变量时也不会影响你的脚本。
 
-*   Prefix pre-defined vim variables with `v:`
+*   Vim 预定义变量加 `v:` 前缀
 
-    *   This is not enforced by vimscript but is good practice.
-    *   It provides context as to where the (undeclared) variable is coming
-        from.
-    *   It reminds you that the variable can not be assigned to.
+    *   Vimscript 不强制执行，但这是个好习惯。
+    *   这样能说明未声明的变量来自哪里。
+    *   也能提醒你这个变量不能赋值。
 
-*   Prefix buffer-local or window-local variables with `b:` or `w:`
+*   缓冲区或窗口局部变量分别加 `b:` 或 `w:` 前缀
 
-    *   This is useful for plugins that keep per-buffer or per-window state.
+    *   这对按缓冲区或窗口分别维护状态的插件很有用。
 
-### Strings
+### 字符串
 
-Prefer single quotes.
+优先使用单引号。
 
-Prefer single quoted strings. Specifically, in order of precedence:
+优先使用单引号字符串。具体按以下优先级选择。
 
-*   Always use single quotes for regular expressions.
+*   正则表达式一律使用单引号。
 
-    *   `'\s*'` is not the same as `"\s*"`
-    *   Single quotes will prevent the need for excessive backslashes.
-    *   Double single quotes escape to one single quote in single quoted
-        strings: `'example ('')'` represents the string `example (')`
+    *   `'\s*'` 与 `"\s*"` 不同。
+    *   使用单引号可以避免过多的反斜杠。
+    *   在单引号字符串中，两个连续单引号表示一个单引号。例如，`'example ('')'` 表示字符串 `example (')`。
 
-*   If your string requires escape characters (`\n`, `\t`, etc.) use double
-    quotes.
+*   如果字符串需要转义字符（`\n`、`\t` 等），使用双引号。
 
-    *   Escapes can not be expressed in single quoted strings.
-    *   Remember that `'\n'` in a regex does not represent a newline, but rather
-        "\n". You only need to use double quotes when you want to embed the
-        represented character itself (e.g. a newline) in the string.
+    *   单引号字符串无法表示这些转义序列。
+    *   记住，正则表达式中的 `'\n'` 代表的是“\n”这两个字符，并非换行符本身。只有要在字符串中嵌入转义所代表的字符本身（例如换行符）时，才需要用双引号。
 
-*   If your string contains no escapes nor single quotes, use single quoted
-    strings.
+*   如果字符串中既无转义也无单引号，使用单引号字符串。
 
-    *   Most strings in vimscript are regexes, so this provides maximum
-        consistency.
+    *   Vimscript 中大多数字符串都是正则表达式，这样最能保持一致。
 
-*   If your non-regex string contains single quotes but no double quotes, use
-    double quotes.
+*   如果非正则表达式字符串含有单引号但没有双引号，就使用双引号。
 
-    *   Don't bother escaping strings if you don't have to.
-    *   This is similar to the python string rules.
+    *   能不转义就不必费心转义。
+    *   这与 Python 字符串规则相似。
 
-*   If your string contains both single and double quotes, use whichever quoting
-    style requires less escaping.
+*   如果字符串同时包含单引号和双引号，选择所需转义较少的引号。
 
-    *   Break ties in favor of single quotes.
+    *   两者相同时选单引号。
 
-### Settings
+### 设置
 
-Prefer long names. Set settings locally.
+优先用全名。尽量在局部修改设置。
 
-*   Prefer long names of built in settings (i.e. `tabstop` over `ts`).
-*   Set local settings unless you explicitly want to set global settings.
+*   内置设置优先用全名（即用 `tabstop` 代替 `ts`）。
+*   除非明确要修改全局设置，否则请设置局部选项。
 
-    *   Use `setlocal` and `&l:` instead of `set` and `&`.
+    *   用 `setlocal` 和 `&l:` 代替 `set` 和 `&`。
 
-## Usage Guide
+## 使用指南
 
-Vim plugins should provide any or all of the following: **Commands**,
-**Autocommands**, **Functions**, **Statusline Flags**, and **Mappings**.
+Vim 插件应提供以下一项或多项功能，乃至全部功能。**命令**、**自动命令**、**函数**、**状态栏标志**和**映射**。
 
-### Commands
+### 命令
 
 <div>
 
-*   Define in `plugin/commands.vim`.
+*   在 `plugin/commands.vim` 中定义。
 *   CommandNamesLikeThis.
-*   Prefer semantic names to a unified prefix.
-*   Do not use `[!]`
-*   Extract logic into functions.
+*   优先选用能说明含义的名称，不必统一前缀。
+*   不要使用 `[!]`
+*   把逻辑提取到函数中。
 
 </div>
 
 *   `CommandNamesLikeThis`
 
-*   Commands should be defined in one block with no whitespace between them.
+*   集中在一个代码块中定义命令，命令之间不留空行。
 
-    *   Name commands semantically at the expense of a common prefix.
+    *   根据含义给命令命名，即使不能保持统一前缀也无妨。
 
         <div class='badcode'></div>
 
@@ -561,286 +460,228 @@ Vim plugins should provide any or all of the following: **Commands**,
         command FixIndentation
         ```
 
-*   Use `command` without a bang.
+*   使用 `command`，不要加感叹号。
 
-    *   This notifies users to command name conflicts immediately at startup.
-    *   Command name collisions are an error and should not fail silently.
-    *   Plugins are guarded against re-entry, so a single vim session should
-        never attempt to re-define defined commands.
+    *   这样在启动时就能立即告知用户命令名冲突。
+    *   命令名冲突属于错误，不应悄无声息地失败。
+    *   插件有防止重复进入的保护，因此同一 Vim 会话中不应尝试重新定义已有命令。
 
-*   Do not put logic in commands.
+*   不要在命令中编写逻辑。
 
-    *   Delegate to functions instead.
-    *   Pass non-argument command parameters (`<bang>`, `<register>`, etc.)
-        before argument parameters (`<f-args>`, etc.).
-    *   Otherwise variable-length argument functions are difficult to implement.
+    *   交给函数处理。
+    *   先传入命令的非实参参数（`<bang>`、`<register>` 等），再传入实参参数（`<f-args>` 等）。
+    *   否则很难实现可变参数函数。
 
-*   Do not autoload commands.
+*   不要自动加载命令。
 
-    *   Autoloaded commands will not be available until after a function in the
-        same file is called.
-    *   Commands intended to be used in the .vimrc should be defined in a
-        `instant/commands.vim` file in plugins using maktaba, or explicitly
-        installed via an autoload function in non-maktaba plugins.
+    *   自动加载的命令要等到同一文件中的函数被调用后才能使用。
+    *   供 .vimrc 使用的命令，在采用 maktaba 的插件中应定义在 `instant/commands.vim` 文件中，其他插件则应通过自动加载函数显式安装。
 
 <a id="commands-conventions"></a>
 
-#### Conventions
+#### 约定
 
-*   Pass `<bang>` to functions with `'<bang>' == '!'`.
+*   将 `<bang>` 通过 `'<bang>' == '!'` 传给函数。
 
-    *   The function should receive a boolean parameter, not a string.
+    *   函数应接收布尔参数，避免使用字符串。
 
-### Autocommands
+### 自动命令
 
 <div>
 
-*   Define in `plugin/autocmds.vim`.
-*   Use augroups.
+*   在 `plugin/autocmds.vim` 中定义。
+*   使用自动命令组。
 *   `augroup_names_like_this`.
-*   Clear the augroup first.
-*   Extract logic into functions.
+*   先清空自动命令组。
+*   把逻辑提取到函数中。
 
 </div>
 
-*   All autocommands should be defined in the `plugin/autocmds.vim` file.
+*   所有自动命令都应在 `plugin/autocmds.vim` 文件中定义。
 
-    *   This allows users to disable your autocommands with
-        `Glaive myplugin !plugin[autocmds]`.
+    *   这样用户就能用 `Glaive myplugin !plugin[autocmds]` 禁用你的自动命令。
 
-*   Declare all autocommands in an `augroup` block.
+*   在 `augroup` 块中声明所有自动命令。
 
-    *   This allows your autocommands to be cleared with `autocmd!`.
+    *   这样就能用 `autocmd!` 清除这些自动命令。
 
-    *   If your plugin only has one `augroup`, the `augroup` name should be the
-        same as your plugin name, with underscores in place of any hyphens.
+    *   如果插件只有一个 `augroup`，则 `augroup` 的名称应与插件名相同，但连字符换成下划线。
 
-    *   Otherwise `augroup` names should start with your plugin name followed by
-        an underscore.
+    *   否则，`augroup` 名称应以插件名加下划线开头。
 
-*   Do not put logic in autocommands.
+*   不要在自动命令中编写逻辑。
 
-    *   Delegate to functions instead.
+    *   交给函数处理。
 
-*   When creating a new `augroup`, clear it with `autocmd!`
+*   新建 `augroup` 时，先用 `autocmd!` 清空它。
 
-    *   This allows your plugins to be re-enterable.
+    *   这样插件就可以重入。
 
-### Functions
+### 函数
 
 <div>
 
 *   FunctionNamesLikeThis.
-*   Autoload all functions.
-*   Prefix script-local functions with `s:`
-*   Use `[!]`.
-*   Use `[abort]`.
+*   自动加载所有函数。
+*   脚本局部函数加 `s:` 前缀
+*   使用 `[!]`。
+*   使用 `[abort]`。
 
 </div>
 
 *   `FunctionNamesLikeThis`
 
-    *   Prefix all script-local functions with `s:`
+    *   所有脚本局部函数都加 `s:` 前缀
 
-*   Do not provide global functions. Use autoloaded functions instead.
+*   不要提供全局函数。请使用自动加载的函数。
 
-*   Place two blank lines between top-level functions.
+*   顶层函数之间空两行。
 
-*   Declare all functions with `abort`.
+*   所有函数声明都要加 `abort`。
 
-    *   If you do not do this, the function's behavior depends upon whether it
-        is called within a `try..endtry` block somewhere on the stack.
-    *   The `abort` keyword forces the function to act consistently.
-    *   Without it, the function may (or may not) attempt to continue execution
-        after an error occurs.
+    *   否则，函数的行为会取决于调用栈中是否存在包围此次调用的 `try..endtry` 块。
+    *   `abort` 关键字能确保函数行为一致。
+    *   缺少它时，函数出错后有时会尝试继续执行，有时不会。
 
-*   Use `function!` with a bang.
+*   使用 `function!` 并加感叹号。
 
-    *   This allows developers to re-source their scripts and have the functions
-        reloaded without complaint.
-    *   Function names should never collide because functions should always be
-        either script-local or defined in an `autoload` directory.
-    *   Failing to use a bang in any function in an autoload file will lead to
-        cryptic errors if vim tries to re-source the file (e.g., if you refer to
-        an nonexistent autoload function).
+    *   这样开发者可以重新载入脚本，重新加载函数时也不会报错。
+    *   函数应一律为脚本局部函数或在 `autoload` 目录中定义，因此函数名不应冲突。
+    *   自动加载文件中只要有函数没加感叹号，Vim 尝试重新载入文件时就会产生晦涩的错误，例如引用不存在的自动加载函数时。
 
-*   Use `...` for optional arguments, not for lists of arguments.
+*   用 `...` 表示可选参数，不要用它传递参数列表。
 
-    *   Vimscript functions take at most 20 arguments.
-    *   Lists have no such length restriction.
-    *   Your function is likely to break when given too many arguments if you
-        use `...` for a list of arguments.
+    *   Vimscript 函数最多接受 20 个参数。
+    *   列表没有这样的长度限制。
+    *   如果用 `...` 表示参数列表，传入参数过多时函数就可能出错。
 
-*   Throw exceptions rather than printing errors.
+*   抛出异常，避免直接打印错误。
 
-    *   Printed errors can not be caught.
-    *   Top-level functions expecting errors may catch them and print error
-        messages, but even those should throw their own errors when they choke.
+    *   打印出来的错误无法捕获。
+    *   预料到可能出错的顶层函数可以捕获错误并打印消息，但即使是这些函数，自身处理失败时也应抛出错误。
 
-### Mappings
+### 映射
 
 <div>
 
-*   Provide opt-in key mappings in `plugin/mappings.vim`.
-*   `<Plug>` mappings can be defined in `plugin/plugs.vim` (unlike mappings.vim,
-    plugs.vim is opt-out).
+*   在 `plugin/mappings.vim` 中提供由用户主动启用的按键映射。
+*   `<Plug>` 映射可以定义在 `plugin/plugs.vim` 中（与 mappings.vim 不同，plugs.vim 默认启用，用户可以选择禁用）。
 
 </div>
 
-*   Define key mappings in `plugin/mappings.vim`, using
-    `maktaba#plugin#MapPrefix` to get a prefix.
+*   在 `plugin/mappings.vim` 中定义按键映射，用 `maktaba#plugin#MapPrefix` 获取前缀。
 
-    *   Mappings defined in the special `plugin/mappings.vim` file will be
-        disabled by default (by the standard `maktaba#plugin#Enter()`
-        boilerplate).
-    *   Users can enable key mappings with `Glaive myplugin plugin[mappings]`.
+    *   在特殊文件 `plugin/mappings.vim` 中定义的映射默认禁用（由标准的 `maktaba#plugin#Enter()` 样板代码控制）。
+    *   用户可以用 `Glaive myplugin plugin[mappings]` 启用按键映射。
 
-*   Make all mappings with `<unique>`.
+*   所有映射都使用 `<unique>`。
 
-    *   This will inform the user when they have a mapping conflict instead of
-        silently clobbering their existing mappings.
+    *   这样映射冲突时会提示用户，避免无声地覆盖已有映射。
 
-*   You may provide pseudo-mappings using `<Plug>` and your plugin's name in
-    `plugin/plugs.vim` (separate from standard key mappings).
+*   可以使用 `<Plug>` 和插件名，在 `plugin/plugs.vim` 中提供伪映射，与标准按键映射分开。
 
-    *   `<Plug>` is a sequence which can not be typed.
-    *   You can do something like
-        `noremap <Plug>namespace#MappingName some_key_sequence` and then users
-        can do `noremap <leader>x <Plug>namespace#MappingName` to take advantage
-        of your pseudo-mapping.
-    *   Pseudo-mappings should **not** be in `plugin/mappings.vim` or they will
-        be disabled by default.
-    *   Such pseudo-mappings should be named `<Plug>` followed by your plugin
-        name, a pound sign, and a unique mapping name (CamelCased like a
-        function).
+    *   `<Plug>` 是无法通过键盘输入的序列。
+    *   例如，你可以写 `noremap <Plug>namespace#MappingName some_key_sequence`，用户就能通过 `noremap <leader>x <Plug>namespace#MappingName` 使用这个伪映射。
+    *   伪映射**不应**放在 `plugin/mappings.vim` 中，否则会被默认禁用。
+    *   伪映射的名称应依次由 `<Plug>`、插件名、井号和唯一的映射名组成，映射名像函数名一样采用大驼峰命名法。
 
-*   Always use the `noremap` family of commands. Never use the `map` family.
+*   始终使用 `noremap` 系列命令。绝不使用 `map` 系列。
 
-    *   `map` depends upon the user's existing mappings, and could do anything.
+    *   `map` 依赖用户已有的映射，结果难以预测。
 
-*   Only use `noremap` for commands that both make a motion and take a range.
+*   只有既能移动光标又能接受范围的命令才用 `noremap`。
 
-    *   `noremap` makes mappings in normal, visual, and operator-pending modes.
-    *   If you don't want all these use `nnoremap` `onoremap` or `vnoremap`
-        explicitly.
+    *   `noremap` 同时在普通、可视和操作符等待模式中创建映射。
+    *   如果不需要全部模式，请显式使用 `nnoremap`、`onoremap` 或 `vnoremap`。
 
-*   Always use `<SID>` in place of `s:` when accessing script locals in
-    mappings.
+*   在映射中访问脚本局部对象时，始终用 `<SID>` 代替 `s:`。
 
-    *   Using `s:` will often fail as the mapping attempts to type a literal s
-        and colon.
+    *   使用 `s:` 往往会失败，因为映射会尝试逐字输入 s 和冒号。
 
-## Conventions
+## 约定
 
-### Dependency Checking
+### 依赖检查
 
-Declare dependencies in addon-info.json and use `maktaba`.
+在 addon-info.json 中声明依赖，并使用 `maktaba`。
 
-Declaring dependencies in addon-info.json allows conformant plugin managers
-(like VAM) to ensure dependencies are installed. See the
-[VAM documentation](https://goo.gl/CUXJZC) for details.
+在 addon-info.json 中声明依赖，能让遵循规范的插件管理器（如 VAM）确保依赖已安装。详见 [VAM 文档](https://goo.gl/CUXJZC)。
 
-Calling `maktaba#library#Require` from dependent code at runtime ensures that
-dependencies have been installed and that they don't include unsafe non-library
-files.
+有依赖的代码在运行时调用 `maktaba#library#Require`，可以确保依赖已安装且不含不安全的非库文件。
 
-### Statusline Flags
+### 状态栏标志
 
-Use `<plugin-name>#status#Status()` or its finer-grained variants to provide
-statusline flags.
+用 `<plugin-name>#status#Status()` 或其粒度更细的变体提供状态栏标志。
 
-Following is a convention for exposing statusline flags to the user. A plugin
-should never modify the user's statusline except for when that is the only
-purpose of the plugin (powerline, etc.).
+下文介绍向用户提供状态栏标志的约定。除非修改状态栏就是插件的唯一用途（如 powerline），否则插件绝不应修改用户的状态栏。
 
-*   Provide the `Info`, `Alert`, `Warning`, and `Error` functions under the
-    `<plugin-name>#status` namespace.
-*   `Info`should provide information about the state of the buffer.
-    *   Example: The current git branch.
-*   `Alert` should provide a quiet reminder that the buffer is non-standard.
-    *   Example: The readonly setting is on.
-*   `Warning`should provide a warning about the current state of the buffer.
-    *   Example: The file has been edited elsewhere.
-*   `Error` should bring to attention a loud issue with the buffer.
-    *   Example: The file does not pass the syntax checker.
-*   By following these conventions, users can easily build up their own
-    statusline customizing the verbosity and colors to their tastes.
-*   All functions should take no arguments and should return either empty
-    strings or strings enclosed by square brackets, e.g. `[Google]`. For
-    example:
-    *   A trailing whitespace plugin might return `[$]` if the file contains
-        trailing whitespace
-    *   A prose writing plugin might return `[write]` if vim is in writing mode.
-*   Consider providing the `<plugin-name>#status#Status` function.
-    *   It should return the first non-empty of `Error`, `Warning`, `Alert`, or
-        `Info`.
-    *   This is useful for users who want only the most relevant flag and do not
-        have a colored statusline.
+*   提供 `Info`、`Alert`、`Warning` 和 `Error` 函数，置于 `<plugin-name>#status` 命名空间下。
+*   `Info` 应提供缓冲区的状态信息。
+    *   例如当前 Git 分支。
+*   `Alert` 应轻声提醒用户缓冲区处于非标准状态。
+    *   例如开启了只读设置。
+*   `Warning` 应针对缓冲区的当前状态发出警告。
+    *   例如文件已在其他地方被编辑。
+*   `Error` 应醒目地提示缓冲区存在严重问题。
+    *   例如文件未通过语法检查。
+*   遵循这些约定，用户就能轻松构建自己的状态栏，按喜好设置详细程度和颜色。
+*   所有函数都应无参数，返回空字符串或用方括号包围的字符串，如 `[Google]`。示例如下。
+    *   如果文件含行尾空白，检查行尾空白的插件可能返回 `[$]`。
+    *   如果 Vim 处于写作模式，写作插件可能返回 `[write]`。
+*   考虑提供 `<plugin-name>#status#Status` 函数。
+    *   它应返回 `Error`、`Warning`、`Alert` 和 `Info` 中第一个非空的结果。
+    *   这对只想看最相关标志且状态栏没有颜色的用户很有帮助。
 
-## Forbidden Commands
+## 禁止使用的命令
 
-These are commands which can only be used by a limited number of plugins, and
-should not in general be used by yours.
+只有少数插件可以使用这些命令。一般来说，你的插件不应使用。
 
-*   Do not use `:match :2match` or `:3match`
-    *   These are reserved for the user and for vim itself.
-    *   Use `matchadd()` to create a matchlevel unique to your plugin.
-*   Do not use `echoerr`.
-    *   `echoerr` does not print the red error message that you might think it
-        does.
-    *   `echoerr` prints an error message as well as context about the code
-        where `echoerr` was called.
-    *   `echoerr` is best suited for debugging.
-    *   Use `echohl` in tandem with `echomsg` if you want the red error bar.
-*   Use `echomsg` instead of `echo`.
-    *   `echomsg` messages can be reviewed with the `:messages` command.
-    *   `echo` messages disappear permanently on redraw, which can be very
-        annoying to users who failed to read the message in time.
+*   不要使用 `:match :2match` 或 `:3match`
+    *   它们留给用户和 Vim 本身使用。
+    *   用 `matchadd()` 创建插件独有的匹配级别。
+*   不要使用 `echoerr`。
+    *   `echoerr` 不会像你想的那样只显示一条红色错误消息。
+    *   `echoerr` 除了显示错误消息，还会显示调用 `echoerr` 处的代码上下文。
+    *   `echoerr` 最适合调试。
+    *   如果想显示红色错误栏，请将 `echohl` 与 `echomsg` 配合使用。
+*   用 `echomsg` 代替 `echo`。
+    *   `echomsg` 输出的消息可以通过 `:messages` 命令回顾。
+    *   `echo` 输出的消息在重绘时会永久消失，没来得及读完的用户会很困扰。
 
-## Layout
+## 布局
 
-Lay out `plugin/` files in the following sections, if applicable, separated by
-two blank lines:
+`plugin/` 文件按以下顺序安排适用的部分，各部分之间留两个空行。
 
-*   Declaration of script constants
-*   Declaration of configuration variables
-*   Other declarations (commands in `commands.vim` file, autocommands in
-    `autocmds.vim` file, etc.)
+*   脚本常量声明
+*   配置变量声明
+*   其他声明（`commands.vim` 文件中的命令、`autocmds.vim` 文件中的自动命令等）
 
-Lay out `autoload/` files in the following sections, if applicable, separated by
-two blank lines:
+`autoload/` 文件按以下顺序安排适用的部分，各部分之间留两个空行。
 
-*   `maktaba#library#Require` calls
-*   Script-local variables
-*   Script-local functions
-*   Private autoloaded functions
-*   Public autoloaded functions
+*   `maktaba#library#Require` 调用
+*   脚本局部变量
+*   脚本局部函数
+*   私有自动加载函数
+*   公开自动加载函数
 
-This is recommended convention and is not enforced.
+这只是推荐约定，不强制执行。
 
-## Recommended Shortcuts
+## 推荐的简写
 
-Use the following shortcuts:
+使用以下简写。
 
-*   `catch` over `catch /.*/`
-*   `return` over `return 0` when the return value has no semantic purpose.
+*   优先用 `catch` 代替 `catch /.*/`
+*   当返回值不具语义时，优先用 `return` 代替 `return 0`。
 
-## Errata
+## 勘误
 
-This section plumbs some of the darker corners of vimscript, explaining the
-language pathologies that you wish you didn't have to know.
+本节深入 Vimscript 鲜为人知的角落，解释一些你可能宁愿不必知道的语言怪癖。
 
-### Compatibility Mode
+### 兼容模式
 
-If you don't support vi-compatibility mode, fail gracefully.
+如果不支持 vi 兼容模式，请妥善处理失败情况。
 
-When `compatible` is set, many vim features are not available. The vim feature
-which most commonly affects vimscript authors is line continuations.
+设置了 `compatible` 时，许多 Vim 功能不可用。其中对 Vimscript 作者影响最广的是续行。
 
-If you want your plugin to work in vim with vi compatibility on, you will need
-to save the compatibility options at the beginning of each plugin file, clear
-them, and restore them at the end of each plugin file. See `:help use-cpo-save`
-for details.
+若要让插件在开启 vi 兼容模式的 Vim 中工作，需要在每个插件文件开头保存兼容选项并清空它们，在文件末尾再恢复。详见 `:help use-cpo-save`。
 
-Plugins that depend on maktaba generally don't need to worry about compatible
-mode since maktaba currently just disables it, printing a warning.
+依赖 maktaba 的插件一般不用担心兼容模式，因为 maktaba 目前会直接禁用它并输出警告。

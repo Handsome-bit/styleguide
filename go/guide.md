@@ -1,11 +1,11 @@
 <!--* toc_depth: 3 *-->
 
-# Go Style Guide
+# Go 风格指南
 
 https://google.github.io/styleguide/go/guide
 
-[Overview](index) | [Guide](guide) | [Decisions](decisions) |
-[Best practices](best-practices)
+[概览](index) | [指南](guide) | [风格决策](decisions) |
+[最佳实践](best-practices)
 
 <!--
 
@@ -13,26 +13,19 @@ https://google.github.io/styleguide/go/guide
 
 {% raw %}
 
-**Note:** This is part of a series of documents that outline [Go Style](index)
-at Google. This document is **[normative](index#normative) and
-[canonical](index#canonical)**. See [the overview](index#about) for more
-information.
+**注意** 本文是介绍 Google [Go 代码风格](index)的系列文档之一，**兼具[规范性](index#normative)和[权威性](index#canonical)**。详情请参阅[概览](index#about)。
 
 <a id="principles"></a>
 
-## Style principles
+## 风格原则
 
-There are a few overarching principles that summarize how to think about writing
-readable Go code. The following are attributes of readable code, in order of
-importance:
+编写易读的 Go 代码时，可以从几条总原则出发。以下是易读代码应具备的特性，按重要性排序。
 
-1.  **[Clarity]**: The code's purpose and rationale is clear to the reader.
-1.  **[Simplicity]**: The code accomplishes its goal in the simplest way
-    possible.
-1.  **[Concision]**: The code has a high signal-to-noise ratio.
-1.  **[Maintainability]**: The code is written such that it can be easily
-    maintained.
-1.  **[Consistency]**: The code is consistent with the broader Google codebase.
+1.  **[清晰性][Clarity]** 读者能看懂代码的用途，也知道为什么要这样写。
+1.  **[简单性][Simplicity]** 代码以尽可能简单的方式达成目标。
+1.  **[简洁性][Concision]** 代码的信噪比高。
+1.  **[可维护性][Maintainability]** 代码易于维护。
+1.  **[一致性][Consistency]** 代码与 Google 整体代码库保持一致。
 
 [Clarity]: #clarity
 [Simplicity]: #simplicity
@@ -42,202 +35,111 @@ importance:
 
 <a id="clarity"></a>
 
-### Clarity
+### 清晰性
 
-The core goal of readability is to produce code that is clear to the reader.
+可读性的核心目标是让读者看懂代码。
 
-Clarity is primarily achieved with effective naming, helpful commentary, and
-efficient code organization.
+要让代码清晰，关键在于恰当的命名、有用的注释和合理的代码组织方式。
 
-Clarity is to be viewed through the lens of the reader, not the author of the
-code. It is more important that code be easy to read than easy to write. Clarity
-in code has two distinct facets:
+要从读者的角度衡量代码是否清晰，不能只看作者自己的感受。易读比易写更重要。代码的清晰性体现在两个不同的方面。
 
-*   [What is the code actually doing?](#clarity-purpose)
-*   [Why is the code doing what it does?](#clarity-rationale)
+*   [代码究竟做了什么？](#clarity-purpose)
+*   [代码为什么这样做？](#clarity-rationale)
 
 <a id="clarity-purpose"></a>
 
-#### What is the code actually doing?
+#### 代码究竟做了什么？
 
-Go is designed such that it should be relatively straightforward to see what the
-code is doing. In cases of uncertainty or where a reader may require prior
-knowledge in order to understand the code, it is worth investing time in order
-to make the code's purpose clearer for future readers. For example, it may help
-to:
+按照 Go 的设计，读者应该比较容易看出代码在做什么。如果代码含义不够明确，或读者可能需要具备某些背景知识才能理解，就值得花时间让后来的读者更容易看清代码的目的。例如，可以尝试以下做法。
 
-*   Use more descriptive variable names
-*   Add additional commentary
-*   Break up the code with whitespace and comments
-*   Refactor the code into separate functions/methods to make it more modular
+*   使用表意更明确的变量名
+*   补充注释
+*   用空行和注释把代码分段
+*   将代码重构为独立的函数或方法，提高模块化程度
 
-There is no one-size-fits-all approach here, but it is important to prioritize
-clarity when developing Go code.
+这里没有放之四海而皆准的办法，但开发 Go 代码时务必优先考虑清晰性。
 
 <a id="clarity-rationale"></a>
 
-#### Why is the code doing what it does?
+#### 代码为什么这样做？
 
-The code's rationale is often sufficiently communicated by the names of
-variables, functions, methods, or packages. Where it is not, it is important to
-add commentary. The "Why?" is especially important when the code contains
-nuances that a reader may not be familiar with, such as:
+变量、函数、方法或包的名称往往足以说明编写代码的理由。否则，务必添加注释。如果代码涉及读者可能不熟悉的细节，解释“为什么”尤为重要。例如，可能涉及以下细节。
 
-*   A nuance in the language, e.g., a closure will be capturing a loop variable,
-    but the closure is many lines away
-*   A nuance of the business logic, e.g., an access control check that needs to
-    distinguish between the actual user and someone impersonating a user
+*   语言细节，例如闭包会捕获某个循环变量，但闭包与该变量的声明相隔很多行
+*   业务逻辑细节，例如访问控制检查需要区分用户本人和冒用其身份的人
 
-An API might require care to use correctly. For example, a piece of code may be
-intricate and difficult to follow for performance reasons, or a complex sequence
-of mathematical operations may use type conversions in an unexpected way. In
-these cases and many more, it is important that accompanying commentary and
-documentation explain these aspects so that future maintainers don't make a
-mistake and so that readers can understand the code without needing to
-reverse-engineer it.
+有些 API 需要格外小心才能正确使用。例如，一段代码可能为了性能而写得复杂难懂，一连串复杂的数学运算也可能以出人意料的方式进行类型转换。在这些以及许多类似情况下，配套的注释和文档必须解释清楚这些细节，以免日后的维护者出错，也让读者无须反向推导就能理解代码。
 
-It is also important to be aware that some attempts to provide clarity (such as
-adding extra commentary) can actually obscure the code's purpose by adding
-clutter, restating what the code already says, contradicting the code, or adding
-maintenance burden to keep the comments up-to-date. Allow the code to speak for
-itself (e.g., by making the symbol names themselves self-describing) rather than
-adding redundant comments. It is often better for comments to explain why
-something is done, not what the code is doing.
+还要注意，有些旨在提高清晰度的做法（如补充注释）反而可能掩盖代码的目的。注释可能使代码杂乱，重复代码已经表达的内容，与代码相矛盾，或给维护者增添同步更新注释的负担。应让代码自己说话（如让符号名称本身就能说明含义），避免添加多余的注释。通常，解释为什么这样做，比复述代码在做什么更有用。
 
-The Google codebase is largely uniform and consistent. It is often the case that
-code that stands out (e.g., by using an unfamiliar pattern) is doing so for a
-good reason, typically for performance. Maintaining this property is important
-to make it clear to readers where they should focus their attention when reading
-a new piece of code.
+Google 代码库整体上风格统一。某段代码格外显眼（例如使用了不常见的模式），往往有充分的理由，通常是出于性能考虑。保持这一特点很重要，这样读者在阅读陌生代码时就能看出哪里需要重点关注。
 
-The standard library contains many examples of this principle in action. Among
-them:
+标准库中有很多运用这条原则的例子，以下是其中几个。
 
-*   Maintainer comments in
-    [`package sort`](https://cs.opensource.google/go/go/+/refs/tags/go1.19.2:src/sort/sort.go).
-*   Good
-    [runnable examples in the same package](https://cs.opensource.google/go/go/+/refs/tags/go1.19.2:src/sort/example_search_test.go),
-    which benefit both users (they
-    [show up in godoc](https://pkg.go.dev/sort#pkg-examples)) and maintainers
-    (they [run as part of tests](decisions#examples)).
-*   [`strings.Cut`](https://pkg.go.dev/strings#Cut) is only four lines of code,
-    but they improve the
-    [clarity and correctness of callsites](https://github.com/golang/go/issues/46336).
+*   [`package sort`](https://cs.opensource.google/go/go/+/refs/tags/go1.19.2:src/sort/sort.go) 中写给维护者的注释。
+*   [同一个包中优秀的可运行示例](https://cs.opensource.google/go/go/+/refs/tags/go1.19.2:src/sort/example_search_test.go)，既方便用户（示例会[显示在 godoc 中](https://pkg.go.dev/sort#pkg-examples)），也方便维护者（示例会[随测试一起运行](decisions#examples)）。
+*   [`strings.Cut`](https://pkg.go.dev/strings#Cut) 只有四行代码，却能提高[调用处代码的清晰性和正确性](https://github.com/golang/go/issues/46336)。
 
 <a id="simplicity"></a>
 
-### Simplicity
+### 简单性
 
-Your Go code should be simple for those using, reading, and maintaining it.
+你的 Go 代码应该易于使用、阅读和维护。
 
-Go code should be written in the simplest way that accomplishes its goals, both
-in terms of behavior and performance. Within the Google Go codebase, simple
-code:
+Go 代码应以满足行为和性能目标的最简单方式编写。在 Google 的 Go 代码库中，简单的代码具有以下特点。
 
-*   Is easy to read from top to bottom
-*   Does not assume that you already know what it is doing
-*   Does not assume that you can memorize all of the preceding code
-*   Does not have unnecessary levels of abstraction
-*   Does not have names that call attention to something mundane
-*   Makes the propagation of values and decisions clear to the reader
-*   Has comments that explain why, not what, the code is doing to avoid future
-    deviation
-*   Has documentation that stands on its own
-*   Has useful errors and useful test failures
-*   May often be mutually exclusive with "clever" code
+*   易于从上到下顺序阅读
+*   不假定读者事先知道代码的作用
+*   不假定读者能记住前面的全部代码
+*   没有不必要的抽象层次
+*   不会用醒目的名字来强调寻常之处
+*   让读者清楚地看出值和决策结果如何传递
+*   注释解释为什么这样做，避免将来偏离原意，无须复述代码的行为
+*   文档可以独立阅读
+*   错误信息和测试失败信息都有用
+*   往往很难同时做到简单和“巧妙”
 
-Tradeoffs can arise between code simplicity and API usage simplicity. For
-example, it may be worthwhile to have the code be more complex so that the end
-user of the API may more easily call the API correctly. In contrast, it may also
-be worthwhile to leave a bit of extra work to the end user of the API so that
-the code remains simple and easy to understand.
+实现简单和 API 使用简单之间可能需要权衡。例如，为了让 API 的最终用户更容易正确调用 API，让实现复杂一些或许值得。反过来，为了让代码保持简单易懂，让 API 的最终用户多做一点工作也可能值得。
 
-When code needs complexity, the complexity should be added deliberately. This is
-typically necessary if additional performance is required or where there are
-multiple disparate customers of a particular library or service. Complexity may
-be justified, but it should come with accompanying documentation so that clients
-and future maintainers are able to understand and navigate the complexity. This
-should be supplemented with tests and examples that demonstrate its correct
-usage, especially if there is both a "simple" and a "complex" way to use the
-code.
+当代码确实需要更复杂时，应有意识地引入复杂性。通常，只有需要更高性能，或某个库或服务有多个需求差异很大的客户时，才有这样的必要。复杂性可以有正当理由，但应配有文档，帮助使用者和日后的维护者理解并处理这些复杂之处。还应辅以测试和示例来演示正确用法，尤其是当代码同时有“简单”和“复杂”两种用法时。
 
-This principle does not imply that complex code cannot or should not be written
-in Go or that Go code is not allowed to be complex. We strive for a codebase
-that avoids unnecessary complexity so that when complexity does appear, it
-indicates that the code in question requires care to understand and maintain.
-Ideally, there should be accompanying commentary that explains the rationale and
-identifies the care that should be taken. This often arises when optimizing code
-for performance; doing so often requires a more complex approach, like
-preallocating a buffer and reusing it throughout a goroutine lifetime. When a
-maintainer sees this, it should be a clue that the code in question is
-performance-critical, and that should influence the care that is taken when
-making future changes. If employed unnecessarily, on the other hand, this
-complexity is a burden on those who need to read or change the code in the
-future.
+这条原则并不限制你用 Go 解决复杂问题，也不排斥复杂的 Go 代码。我们力求避免代码库中出现不必要的复杂性。这样，一旦出现复杂代码，就意味着需要格外用心地理解和维护它。理想情况下，应有配套注释说明原因并指出注意事项。性能优化时常遇到这种情况，往往需要采用更复杂的做法，例如预先分配缓冲区，并在 goroutine 的整个生命周期内重复使用。维护者看到这种做法，就应意识到这段代码对性能至关重要，并在日后修改时相应地多加小心。反之，无谓的复杂性会给日后阅读或修改代码的人增添负担。
 
-If code turns out to be very complex when its purpose should be simple, this is
-often a signal to revisit the implementation to see if there is a simpler way to
-accomplish the same thing.
+如果一段代码目的本应很简单，实现却很复杂，通常就该重新审视实现，看看能否以更简单的方式达到相同目的。
 
 <a id="least-mechanism"></a>
 
-#### Least mechanism
+#### 尽量少用复杂机制
 
-Where there are several ways to express the same idea, prefer the one that uses
-the most standard tools. Sophisticated machinery often exists, but should not be
-employed without reason. It is easy to add complexity to code as needed, whereas
-it is much harder to remove existing complexity after it has been found to be
-unnecessary.
+如果同一想法有多种表达方式，优先选择使用最常规工具的那一种。即使有更精巧的机制可用，也不应无故采用。按需增加代码的复杂性很容易，等到发现已有的复杂性毫无必要时，再消除它就难得多了。
 
-1.  Aim to use a core language construct (for example a channel, slice, map,
-    loop, or struct) when sufficient for your use case.
-2.  If there isn't one, look for a tool within the standard library (like an
-    HTTP client or a template engine).
-3.  Finally, consider whether there is a core library in the Google codebase
-    that is sufficient before introducing a new dependency or creating your own.
+1.  如果语言的基本构造（例如通道、切片、映射、循环或结构体）足以满足需求，就尽量使用它。
+2.  如果没有合适的基本构造，就在标准库中寻找工具（例如 HTTP 客户端或模板引擎）。
+3.  最后，在引入新依赖或自行实现之前，先考虑 Google 代码库中是否已有能满足需求的核心库。
 
-As an example, consider production code that contains a flag bound to a variable
-with a default value which must be overridden in tests. Unless intending to test
-the program's command-line interface itself (say, with `os/exec`), it is simpler
-and therefore preferable to override the bound value directly rather than by
-using `flag.Set`.
+例如，生产代码中有个命令行标志绑定到带默认值的变量，测试时必须覆盖这个默认值。除非要测试程序的命令行接口本身（例如使用 `os/exec`），直接覆盖绑定变量的值比使用 `flag.Set` 更简单，应优先采用。
 
-Similarly, if a piece of code requires a set membership check, a boolean-valued
-map (e.g., `map[string]bool`) often suffices. Libraries that provide set-like
-types and functionality should only be used if more complicated operations are
-required that are impossible or overly complicated with a map.
+同样，要检查某个元素是否属于集合，通常用值为布尔类型的映射（如 `map[string]bool`）就够了。只有在需要更复杂的操作，而用映射无法实现或实现起来过于复杂时，才应使用提供类似集合的类型和功能的库。
 
 <a id="concision"></a>
 
-### Concision
+### 简洁性
 
-Concise Go code has a high signal-to-noise ratio. It is easy to discern the
-relevant details, and the naming and structure guide the reader through these
-details.
+简洁的 Go 代码信噪比高，读者容易辨认相关细节，命名和结构也能引导读者理解这些细节。
 
-There are many things that can get in the way of surfacing the most salient
-details at any given time:
+许多因素都可能妨碍最重要的细节在需要时凸显出来。
 
-*   Repetitive code
-*   Extraneous syntax
-*   [Opaque names](#naming)
-*   Unnecessary abstraction
-*   Whitespace
+*   重复的代码
+*   多余的语法
+*   [含义不明的名称](#naming)
+*   不必要的抽象
+*   空白字符
 
-Repetitive code especially obscures the differences between each
-nearly-identical section, and requires a reader to visually compare similar
-lines of code to find the changes. [Table-driven testing] is a good example of a
-mechanism that can concisely factor out the common code from the important
-details of each repetition, but the choice of which pieces to include in the
-table will have an impact on how easy the table is to understand.
+重复代码尤其容易掩盖几段几乎相同的代码之间的差异，迫使读者逐行比对才能找出变化。[表驱动测试][Table-driven testing]就是一个很好的例子，说明如何简洁地把公共代码和每次重复中的重要细节分离开来。不过，选择哪些内容放入表中，会影响表格是否易懂。
 
-When considering multiple ways to structure code, it is worth considering which
-way makes important details the most apparent.
+考虑多种代码组织方式时，值得想一想哪种方式能让重要的细节最显眼。
 
-Understanding and using common code constructions and idioms are also important
-for maintaining a high signal-to-noise ratio. For example, the following code
-block is very common in [error handling], and the reader can quickly understand
-the purpose of this block.
+理解并运用常见的代码结构和惯用法，对于保持高信噪比也很重要。例如，下面这段代码在[错误处理][error handling]中很常见，读者可以很快理解其目的。
 
 <div class='goodcode'></div>
 
@@ -247,9 +149,7 @@ if err := doSomething(); err != nil {
 }
 ```
 
-If code looks very similar to this but is subtly different, a reader may not
-notice the change. In cases like this, it is worth intentionally ["boosting"]
-the signal of the error check by adding a comment to call attention to it.
+如果代码与此非常相似，却有细微差别，读者可能注意不到变化。此时，值得有意添加注释来[突出]["boosting"]错误检查，引起读者注意。
 
 <div class='goodcode'></div>
 
@@ -265,36 +165,21 @@ if err := doSomething(); err == nil { // if NO error
 
 <a id="maintainability"></a>
 
-### Maintainability
+### 可维护性
 
-Code is edited many more times than it is written. Readable code not only makes
-sense to a reader who is trying to understand how it works, but also to the
-programmer who needs to change it. Clarity is key.
+代码的修改次数远多于编写次数。易读的代码既要让想了解其工作原理的读者看得懂，也要让需要修改它的程序员看得懂。清晰性是关键。
 
-Maintainable code:
+易于维护的代码有以下特点。
 
-*   Is easy for a future programmer to modify correctly
-*   Has APIs that are structured so that they can grow gracefully
-*   Is clear about the assumptions that it makes and chooses abstractions that
-    map to the structure of the problem, not to the structure of the code
-*   Avoids unnecessary coupling and doesn't include features that are not used
-*   Has a comprehensive test suite to ensure promised behaviors are maintained
-    and important logic is correct, and the tests provide clear, actionable
-    diagnostics in case of failure
+*   后来的程序员容易正确修改代码
+*   API 的结构便于平稳扩展
+*   清楚说明所做的假设，选择与问题结构相符的抽象，避免受代码结构左右
+*   避免不必要的耦合，不包含用不到的功能
+*   有全面的测试套件，确保承诺的行为保持不变、重要逻辑正确，并在测试失败时提供清楚且可据以采取行动的诊断信息
 
-When using abstractions like interfaces and types which by definition remove
-information from the context in which they are used, it is important to ensure
-that they provide sufficient benefit. Editors and IDEs can connect directly to a
-method definition and show the corresponding documentation when a concrete type
-is used, but can only refer to an interface definition otherwise. Interfaces are
-a powerful tool, but come with a cost, since the maintainer may need to
-understand the specifics of the underlying implementation in order to correctly
-use the interface, which must be explained within the interface documentation or
-at the call-site.
+接口和类型等抽象本就会从使用它们的上下文中隐去一些信息，采用时务必确保收益足够大。使用具体类型时，编辑器和 IDE 可以直接跳转到方法定义并显示相应文档，否则只能定位到接口定义。接口功能强大，但也有代价。维护者可能需要了解底层实现的细节才能正确使用接口，因此必须在接口文档或调用处说明这些细节。
 
-Maintainable code also avoids hiding important details in places that are easy
-to overlook. For example, in each of the following lines of code, the presence
-or lack of a single character is critical to understand the line:
+易于维护的代码还会避免把重要细节藏在容易忽略的地方。例如，要理解以下两行代码中的任意一行，关键都在于有没有某个字符。
 
 <div class='badcode'></div>
 
@@ -312,9 +197,7 @@ if user, err = db.UserByID(userID); err != nil {
 leap := (year%4 == 0) && (!(year%100 == 0) || (year%400 == 0))
 ```
 
-Neither of these are incorrect, but both could be written in a more explicit
-fashion, or could have an accompanying comment that calls attention to the
-important behavior:
+这两种写法都没有错，但都可以写得更明确，或者加上注释，提醒读者留意重要行为。
 
 <div class='goodcode'></div>
 
@@ -339,154 +222,106 @@ var (
 leap := leap4 && (!leap100 || leap400)
 ```
 
-In the same way, a helper function that hides critical logic or an important
-edge-case could make it easy for a future change to fail to account for it
-properly.
+同样，如果辅助函数隐藏了关键逻辑或重要的边界情况，日后修改时就很容易考虑不周。
 
-Predictable names are another feature of maintainable code. A user of a package
-or a maintainer of a piece of code should be able to predict the name of a
-variable, method, or function in a given context. Function parameters and
-receiver names for identical concepts should typically share the same name, both
-to keep documentation understandable and to facilitate refactoring code with
-minimal overhead.
+易于预测的名称也是代码易于维护的一个特点。包的使用者或代码的维护者应当能根据上下文推测出变量、方法或函数的名称。表达相同概念的函数参数和接收者通常应使用相同的名称，既让文档易懂，也能以尽可能小的代价重构代码。
 
-Maintainable code minimizes its dependencies (both implicit and explicit).
-Depending on fewer packages means fewer lines of code that can affect behavior.
-Avoiding dependencies on internal or undocumented behavior makes code less
-likely to impose a maintenance burden when those behaviors change in the future.
+易于维护的代码尽量减少依赖，包括隐式和显式依赖。依赖的包越少，可能影响行为的代码就越少。避免依赖内部行为或文档未说明的行为，可以减少日后这些行为变化时带来的维护负担。
 
-When considering how to structure or write code, it is worth taking the time to
-think through ways in which the code may evolve over time. If a given approach
-is more conducive to easier and safer future changes, that is often a good
-trade-off, even if it means a slightly more complicated design.
+考虑如何组织或编写代码时，值得花时间想一想代码日后可能如何演变。即便设计稍微复杂一些，只要某种做法能让未来的修改更容易、更安全，往往就值得。
 
 <a id="consistency"></a>
 
-### Consistency
+### 一致性
 
-Consistent code is code that looks, feels, and behaves like similar code
-throughout the broader codebase, within the context of a team or package, and
-even within a single file.
+一致的代码与整个代码库、团队或包，乃至单个文件中的同类代码在外观、读起来的感觉和行为上都相似。
 
-Consistency concerns do not override any of the principles above, but if a tie
-must be broken, it is often beneficial to break it in favor of consistency.
+一致性不能凌驾于上述任何原则之上，但其他方面难分高下时，优先考虑一致性通常有益。
 
-Consistency within a package is often the most immediately important level of
-consistency. It can be very jarring if the same problem is approached in
-multiple ways throughout a package, or if the same concept has many names within
-a file. However, even this should not override documented style principles or
-global consistency.
+包内一致性往往是最直接、最重要的一层一致性。如果同一个包里用多种方法处理同一个问题，或者同一个文件中同一个概念有许多名称，读起来会很别扭。不过，即使是包内一致性也不能凌驾于明文规定的风格原则或全局一致性之上。
 
 <a id="core"></a>
 
-## Core guidelines
+## 核心准则
 
-These guidelines collect the most important aspects of Go style that all Go code
-is expected to follow. We expect that these principles be learned and followed
-by the time readability is granted. These are not expected to change frequently,
-and new additions will have to clear a high bar.
+这些准则汇集了所有 Go 代码都应遵循的最重要的风格要求。我们希望程序员在获得可读性资格时已经掌握并遵循这些原则。预计它们不会频繁变动，新增条目也必须达到很高的标准。
 
-The guidelines below expand on the recommendations in [Effective Go], which
-provide a common baseline for Go code across the entire community.
+以下准则进一步阐述了 [Effective Go] 中的建议。该文档为整个 Go 社区的代码提供了共同基准。
 
 [Effective Go]: https://go.dev/doc/effective_go
 
 <a id="formatting"></a>
 
-### Formatting
+### 格式
 
-All Go source files must conform to the format outputted by the `gofmt` tool.
-This format is enforced by a presubmit check in the Google codebase.
-[Generated code] should generally also be formatted (e.g., by using
-[`format.Source`]), as it is also browsable in Code Search.
+所有 Go 源文件都必须符合 `gofmt` 工具输出的格式。Google 代码库通过提交前检查强制执行这一要求。[生成的代码][Generated code]也能在 Code Search 中浏览，通常也应格式化（例如使用 [`format.Source`]）。
 
 [Generated code]: https://docs.bazel.build/versions/main/be/general.html#genrule
 [`format.Source`]: https://pkg.go.dev/go/format#Source
 
 <a id="mixed-caps"></a>
 
-### MixedCaps
+### 混合大小写
 
-Go source code uses `MixedCaps` or `mixedCaps` (camel case) rather than
-underscores (snake case) when writing multi-word names.
+Go 源代码中的多单词名称使用 `MixedCaps` 或 `mixedCaps`（驼峰命名法），不用下划线分隔单词（蛇形命名法）。
 
-This applies even when it breaks conventions in other languages. For example, a
-constant is `MaxLength` (not `MAX_LENGTH`) if exported and `maxLength` (not
-`max_length`) if unexported.
+即使与其他语言的惯例冲突，也适用这条规则。例如，导出的常量写作 `MaxLength`（不用 `MAX_LENGTH`），未导出的常量写作 `maxLength`（不用 `max_length`）。
 
-Local variables are considered [unexported] for the purpose of choosing the
-initial capitalization.
+决定首字母大小写时，局部变量视为[未导出][unexported]。
 
-> **Note:** The following are exempt from this rule:
+> **注意** 以下情况不受此规则限制。
 >
-> *   Generated Protocol Buffer API
-> *   Standard library interface to the operating system, e.g.
->     https://pkg.go.dev/syscall#pkg-constants
+> *   自动生成的 Protocol Buffer API
+> *   标准库提供的操作系统接口，例如 https://pkg.go.dev/syscall#pkg-constants
 >
-> **Human-written code is held to a higher standard.**
+> **手写代码须遵守更高的标准。**
 
 [unexported]: https://go.dev/ref/spec#Exported_identifiers
 
 <a id="line-length"></a>
 
-### Line length
+### 行长
 
-There is no fixed line length for Go source code. If a line feels too long,
-prefer refactoring instead of splitting it. If it is already as short as it is
-practical for it to be, the line should be allowed to remain long.
+Go 源代码没有固定的行长限制。如果觉得某一行太长，优先考虑重构，避免直接拆行。如果已经尽可能缩短，就允许保留长行。
 
-Do not split a line:
+以下情况不要拆行。
 
-*   Before an [indentation change](decisions#indentation-confusion) (e.g.,
-    function declaration, conditional)
-*   To make a long string (e.g., a URL) fit into multiple shorter lines
+*   在[缩进即将变化](decisions#indentation-confusion)之前（例如函数声明、条件语句）
+*   为了把长字符串（如 URL）放入多行较短的代码中
 
 <a id="naming"></a>
 
-### Naming
+### 命名
 
-Naming is more art than science. In Go, names tend to be somewhat shorter than
-in many other languages, but the same [general guidelines] apply. Names should:
+命名与其说是科学，不如说是艺术。Go 中的名称通常比许多其他语言中的略短，但同样的[通用准则][general guidelines]仍然适用。命名应符合以下要求。
 
-*   Not feel [repetitive](decisions#repetition) when they are used
-*   Take the context into consideration
-*   Not repeat concepts that are already clear
+*   使用时不显得[重复](decisions#repetition)
+*   考虑上下文
+*   不重复已明确表达的概念
 
-You can find more specific guidance on naming in [decisions](decisions#naming).
+更具体的命名建议见[风格决策](decisions#naming)。
 
 [general guidelines]: https://testing.googleblog.com/2017/10/code-health-identifiernamingpostforworl.html
 
 <a id="local-consistency"></a>
 
-### Local consistency
+### 局部一致性
 
-Where the style guide has nothing to say about a particular point of style,
-authors are free to choose the style that they prefer, unless the code in close
-proximity (usually within the same file or package, but sometimes within a team
-or project directory) has taken a consistent stance on the issue.
+对于风格指南没有涉及的细节，作者可以自由选择喜欢的风格，除非附近代码在这个问题上已有一致的做法。附近代码通常指同一文件或包中的代码，有时也指同一团队或项目目录中的代码。
 
-Examples of **valid** local style considerations:
+以下是**可以**依据局部风格决定的事项。
 
-*   Use of `%s` or `%v` for formatted printing of errors
-*   Usage of buffered channels in lieu of mutexes
+*   格式化输出错误时用 `%s` 还是 `%v`
+*   是否用带缓冲的通道代替互斥锁
 
-Examples of **invalid** local style considerations:
+以下是**不能**依据局部风格决定的事项。
 
-*   Line length restrictions for code
-*   Use of assertion-based testing libraries
+*   限制代码行长
+*   使用基于断言的测试库
 
-If the local style disagrees with the style guide but the readability impact is
-limited to one file, it will generally be surfaced in a code review for which a
-consistent fix would be outside the scope of the CL in question. At that point,
-it is appropriate to file a bug to track the fix.
+如果局部风格与指南不符，但对可读性的影响仅限于一个文件，通常会在代码审查中发现问题，而统一修正又超出了当前变更（CL）的范围。此时适合提交一个缺陷报告来跟踪修复情况。
 
-If a change would worsen an existing style deviation, expose it in more API
-surfaces, expand the number of files in which the deviation is present, or
-introduce an actual bug, then local consistency is no longer a valid
-justification for violating the style guide for new code. In these cases, it is
-appropriate for the author to clean up the existing codebase in the same CL,
-perform a refactor in advance of the current CL, or find an alternative that at
-least does not make the local problem worse.
+如果某次变更会加剧已有的风格偏差，让更多 API 暴露这种偏差，使受影响的文件增多，或引入实际缺陷，就不能再以局部一致性为由让新代码违反指南。此时，作者可以在同一 CL 中清理已有代码，在当前 CL 之前先做重构，或另找一种至少不会让局部问题恶化的方案。
 
 <!--
 

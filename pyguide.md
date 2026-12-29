@@ -4,7 +4,7 @@ Prefer only GitHub-flavored Markdown in external text.
 See README.md for details.
 -->
 
-# Google Python Style Guide
+# Google Python 风格指南
 
 <!-- mdformat off -->
 * TOC
@@ -16,78 +16,67 @@ See README.md for details.
 
 <a id="background"></a>
 
-## 1 Background
+## 1 背景
 
-Python is the main dynamic language used at Google. This style guide is a list
-of *dos and don'ts* for Python programs.
+Python 是 Google 使用的主要动态语言。本风格指南列出了编写 Python 程序时的*推荐做法和注意事项*。
 
-To help you format code correctly, we've created a
-[settings file for Vim](google_python_style.vim). For Emacs, the default
-settings should be fine.
+为帮助你正确排版代码，我们准备了一份 [Vim 配置文件](google_python_style.vim)。使用 Emacs 时，默认设置应该就够了。
 
-Many teams use the [Black](https://github.com/psf/black) or
-[Pyink](https://github.com/google/pyink) auto-formatter to avoid arguing over
-formatting.
+很多团队使用 [Black](https://github.com/psf/black) 或 [Pyink](https://github.com/google/pyink) 自动格式化工具，以免为排版争论。
 
 <a id="s2-python-language-rules"></a>
 <a id="2-python-language-rules"></a>
 
 <a id="python-language-rules"></a>
 
-## 2 Python Language Rules
+## 2 Python 语言规则
 
 <a id="s2.1-lint"></a>
 <a id="21-lint"></a>
 
 <a id="lint"></a>
 
-### 2.1 Lint
+### 2.1 静态代码检查
 
-Run `pylint` over your code using this
-[pylintrc](https://google.github.io/styleguide/pylintrc).
+使用这份 [pylintrc](https://google.github.io/styleguide/pylintrc) 配置对代码运行 `pylint`。
 
 <a id="s2.1.1-definition"></a>
 <a id="211-definition"></a>
 
 <a id="lint-definition"></a>
 
-#### 2.1.1 Definition
+#### 2.1.1 定义
 
-`pylint` is a tool for finding bugs and style problems in Python source code. It
-finds problems that are typically caught by a compiler for less dynamic
-languages like C and C++. Because of the dynamic nature of Python, some warnings
-may be incorrect; however, spurious warnings should be fairly infrequent.
+`pylint` 是查找 Python 源代码中缺陷和风格问题的工具。它能发现一些在 C 和 C++ 等动态性较弱的语言中通常由编译器发现的问题。由于 Python 的动态特性，某些警告可能有误，但误报应该很少。
 
 <a id="s2.1.2-pros"></a>
 <a id="212-pros"></a>
 
 <a id="lint-pros"></a>
 
-#### 2.1.2 Pros
+#### 2.1.2 优点
 
-Catches easy-to-miss errors like typos, using-vars-before-assignment, etc.
+能发现容易忽略的错误，如拼写错误、赋值前使用变量等。
 
 <a id="s2.1.3-cons"></a>
 <a id="213-cons"></a>
 
 <a id="lint-cons"></a>
 
-#### 2.1.3 Cons
+#### 2.1.3 缺点
 
-`pylint` isn't perfect. To take advantage of it, sometimes we'll need to write
-around it, suppress its warnings or fix it.
+`pylint` 并不完美。为了发挥其作用，有时需要调整写法来避开它的局限，抑制它的警告或修复它。
 
 <a id="s2.1.4-decision"></a>
 <a id="214-decision"></a>
 
 <a id="lint-decision"></a>
 
-#### 2.1.4 Decision
+#### 2.1.4 结论
 
-Make sure you run `pylint` on your code.
+务必对代码运行 `pylint`。
 
-Suppress warnings if they are inappropriate so that other issues are not hidden.
-To suppress warnings, you can set a line-level comment:
+抑制不恰当的警告，免得它们掩盖其他问题。可以用行级注释抑制警告。
 
 <div class='goodcode'></div>
 
@@ -96,32 +85,27 @@ def do_PUT(self):  # WSGI name, so pylint: disable=invalid-name
   ...
 ```
 
-`pylint` warnings are each identified by symbolic name (`empty-docstring`)
-Google-specific warnings start with `g-`.
+`pylint` 的每条警告都有一个符号名称（`empty-docstring`）。Google 专有的警告名以 `g-` 开头。
 
-If the reason for the suppression is not clear from the symbolic name, add an
-explanation.
+如果从符号名称看不出抑制警告的原因，请加以解释。
 
-Suppressing in this way has the advantage that we can easily search for
-suppressions and revisit them.
+这种方式的好处是便于搜索被抑制的警告，并重新审视它们。
 
-You can get a list of `pylint` warnings by doing:
+用以下命令获取 `pylint` 的警告列表。
 
 ```shell
 pylint --list-msgs
 ```
 
-To get more information on a particular message, use:
+用以下命令查看某条消息的详细信息。
 
 ```shell
 pylint --help-msg=invalid-name
 ```
 
-Prefer `pylint: disable` to the deprecated older form `pylint: disable-msg`.
+优先使用 `pylint: disable`，旧形式 `pylint: disable-msg` 已弃用。
 
-Unused argument warnings can be suppressed by deleting the variables at the
-beginning of the function. Always include a comment explaining why you are
-deleting it. "Unused." is sufficient. For example:
+在函数开头删除变量可以抑制参数未使用的警告。务必用注释解释删除原因，写一句“Unused.”即可。例如：
 
 <div class='goodcode'></div>
 
@@ -131,73 +115,62 @@ def viking_cafe_order(spam: str, beans: str, eggs: str | None = None) -> str:
     return spam + spam + spam
 ```
 
-Other common forms of suppressing this warning include using '`_`' as the
-identifier for the unused argument or prefixing the argument name with
-'`unused_`', or assigning them to '`_`'. These forms are allowed but no longer
-encouraged. These break callers that pass arguments by name and do not enforce
-that the arguments are actually unused.
+其他常见做法包括用“`_`”作为未使用参数的标识符，给参数名加“`unused_`”前缀，或将这些参数赋给“`_`”。这些做法仍然允许，但不再鼓励。它们会破坏按名称传参的调用，也无法保证参数确实未使用。
 
 <a id="s2.2-imports"></a>
 <a id="22-imports"></a>
 
 <a id="imports"></a>
 
-### 2.2 Imports
+### 2.2 导入
 
-Use `import` statements for packages and modules only, not for individual types,
-classes, or functions.
+只用 `import` 语句导入包和模块，不要导入单个类型、类或函数。
 
 <a id="s2.2.1-definition"></a>
 <a id="221-definition"></a>
 
 <a id="imports-definition"></a>
 
-#### 2.2.1 Definition
+#### 2.2.1 定义
 
-Reusability mechanism for sharing code from one module to another.
+让模块之间共享代码的复用机制。
 
 <a id="s2.2.2-pros"></a>
 <a id="222-pros"></a>
 
 <a id="imports-pros"></a>
 
-#### 2.2.2 Pros
+#### 2.2.2 优点
 
-The namespace management convention is simple. The source of each identifier is
-indicated in a consistent way; `x.Obj` says that object `Obj` is defined in
-module `x`.
+命名空间的管理约定简单。所有标识符的来源都有统一表示方式，例如 `x.Obj` 表明对象 `Obj` 定义在模块 `x` 中。
 
 <a id="s2.2.3-cons"></a>
 <a id="223-cons"></a>
 
 <a id="imports-cons"></a>
 
-#### 2.2.3 Cons
+#### 2.2.3 缺点
 
-Module names can still collide. Some module names are inconveniently long.
+模块名仍可能冲突。有些模块名太长，使用不便。
 
 <a id="s2.2.4-decision"></a>
 <a id="224-decision"></a>
 
 <a id="imports-decision"></a>
 
-#### 2.2.4 Decision
+#### 2.2.4 结论
 
-*   Use `import x` for importing packages and modules.
-*   Use `from x import y` where `x` is the package prefix and `y` is the module
-    name with no prefix.
-*   Use `from x import y as z` in any of the following circumstances:
-    -   Two modules named `y` are to be imported.
-    -   `y` conflicts with a top-level name defined in the current module.
-    -   `y` conflicts with a common parameter name that is part of the public
-        API (e.g., `features`).
-    -   `y` is an inconveniently long name.
-    -   `y` is too generic in the context of your code (e.g.,
-        `from storage.file_system import options as fs_options`).
-*   Use `import y as z` only when `z` is a standard abbreviation (e.g.,
-    `import numpy as np`).
+*   用 `import x` 导入包和模块。
+*   使用 `from x import y`，其中 `x` 为包前缀，`y` 为不带前缀的模块名。
+*   以下任一情况使用 `from x import y as z`。
+    -   需要导入两个都名为 `y` 的模块。
+    -   `y` 与当前模块定义的顶层名称冲突。
+    -   `y` 与公开 API 中常用的参数名冲突（如 `features`）。
+    -   `y` 太长，使用不便。
+    -   `y` 在当前代码中太过笼统（如 `from storage.file_system import options as fs_options`）。
+*   只有当 `z` 是标准缩写时，才使用 `import y as z`（如 `import numpy as np`）。
 
-For example the module `sound.effects.echo` may be imported as follows:
+例如，模块 `sound.effects.echo` 可以这样导入：
 
 <div class='goodcode'></div>
 
@@ -207,60 +180,55 @@ from sound.effects import echo
 echo.EchoFilter(input, output, delay=0.7, atten=4)
 ```
 
-Do not use relative names in imports. Even if the module is in the same package,
-use the full package name. This helps prevent unintentionally importing a
-package twice.
+不要在导入语句中使用相对名称。即使模块位于同一个包中，也要使用完整包名。这有助于防止意外重复导入同一个包。
 
 <a id="imports-exemptions"></a>
 
-##### 2.2.4.1 Exemptions
+##### 2.2.4.1 例外
 
-Symbols from the following modules, used to support static analysis and type
-checking, are exempt from this rule:
+以下用于支持静态分析和类型检查的模块中的符号不受本规则限制。
 
-*   [`typing` module](#typing-imports)
-*   [`collections.abc` module](#typing-imports)
-*   [`typing_extensions` module](https://github.com/python/typing_extensions/blob/main/README.md)
+*   [`typing` 模块](#typing-imports)
+*   [`collections.abc` 模块](#typing-imports)
+*   [`typing_extensions` 模块](https://github.com/python/typing_extensions/blob/main/README.md)
 
 <a id="s2.3-packages"></a>
 <a id="23-packages"></a>
 
 <a id="packages"></a>
 
-### 2.3 Packages
+### 2.3 包
 
-Import each module using the full pathname location of the module.
+导入每个模块时，使用该模块的完整路径名。
 
 <a id="s2.3.1-pros"></a>
 <a id="231-pros"></a>
 
 <a id="packages-pros"></a>
 
-#### 2.3.1 Pros
+#### 2.3.1 优点
 
-Avoids conflicts in module names or incorrect imports due to the module search
-path not being what the author expected. Makes it easier to find modules.
+避免因模块搜索路径与作者预期不符而引发模块名冲突或导入错误。也更容易找到模块。
 
 <a id="s2.3.2-cons"></a>
 <a id="232-cons"></a>
 
 <a id="packages-cons"></a>
 
-#### 2.3.2 Cons
+#### 2.3.2 缺点
 
-Makes it harder to deploy code because you have to replicate the package
-hierarchy. Not really a problem with modern deployment mechanisms.
+由于需要复制包的层次结构，部署代码会更麻烦。使用现代部署机制时，这基本不成问题。
 
 <a id="s2.3.3-decision"></a>
 <a id="233-decision"></a>
 
 <a id="packages-decision"></a>
 
-#### 2.3.3 Decision
+#### 2.3.3 结论
 
-All new code should import each module by its full package name.
+所有新代码都应使用完整包名导入每个模块。
 
-Imports should be as follows:
+导入应采用以下形式。
 
 <div class='goodcode'></div>
 
@@ -284,7 +252,7 @@ Yes:
   _FOO = flags.DEFINE_string(...)
 ```
 
-*(assume this file lives in `doctor/who/` where `jodie.py` also exists)*
+*（假设此文件位于 `doctor/who/`，该目录中还存在 `jodie.py`。）*
 
 <div class='badcode'></div>
 
@@ -296,72 +264,56 @@ No:
   import jodie
 ```
 
-The directory the main binary is located in should not be assumed to be in
-`sys.path` despite that happening in some environments. This being the case,
-code should assume that `import jodie` refers to a third-party or top-level
-package named `jodie`, not a local `jodie.py`.
+虽然某些环境确实如此，但不应假定主程序所在的目录包含在 `sys.path` 中。因此代码应假定 `import jodie` 指向名为 `jodie` 的第三方包或顶层包，而非本地的 `jodie.py`。
 
 <a id="s2.4-exceptions"></a>
 <a id="24-exceptions"></a>
 
 <a id="exceptions"></a>
 
-### 2.4 Exceptions
+### 2.4 异常
 
-Exceptions are allowed but must be used carefully.
+允许使用异常，但必须谨慎。
 
 <a id="s2.4.1-definition"></a>
 <a id="241-definition"></a>
 
 <a id="exceptions-definition"></a>
 
-#### 2.4.1 Definition
+#### 2.4.1 定义
 
-Exceptions are a means of breaking out of normal control flow to handle errors
-or other exceptional conditions.
+异常提供了一种跳出正常控制流来处理错误或其他异常情况的机制。
 
 <a id="s2.4.2-pros"></a>
 <a id="242-pros"></a>
 
 <a id="exceptions-pros"></a>
 
-#### 2.4.2 Pros
+#### 2.4.2 优点
 
-The control flow of normal operation code is not cluttered by error-handling
-code. It also allows the control flow to skip multiple frames when a certain
-condition occurs, e.g., returning from N nested functions in one step instead of
-having to plumb error codes through.
+正常操作的控制流不会被错误处理代码打乱。在特定情况下，控制流还能一次跳过多个栈帧，例如一次从 N 层嵌套函数中返回，无须逐层传递错误码。
 
 <a id="s2.4.3-cons"></a>
 <a id="243-cons"></a>
 
 <a id="exceptions-cons"></a>
 
-#### 2.4.3 Cons
+#### 2.4.3 缺点
 
-May cause the control flow to be confusing. Easy to miss error cases when making
-library calls.
+可能使控制流难以理解。调用库函数时容易遗漏错误情况。
 
 <a id="s2.4.4-decision"></a>
 <a id="244-decision"></a>
 
 <a id="exceptions-decision"></a>
 
-#### 2.4.4 Decision
+#### 2.4.4 结论
 
-Exceptions must follow certain conditions:
+使用异常必须满足以下条件。
 
--   Make use of built-in exception classes when it makes sense. For example,
-    raise a `ValueError` to indicate a programming mistake like a violated
-    precondition, such as may happen when validating function arguments.
+-   在适当的情况下使用内置异常类。例如，抛出 `ValueError` 表明程序设计有误，如验证函数参数时发现违反前置条件。
 
--   Do not use `assert` statements in place of conditionals or validating
-    preconditions. They must not be critical to the application logic. A litmus
-    test would be that the `assert` could be removed without breaking the code.
-    `assert` conditionals are
-    [not guaranteed](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)
-    to be evaluated. For [pytest](https://pytest.org) based tests, `assert` is
-    okay and expected to verify expectations. For example:
+-   不要用 `assert` 语句替代条件判断或前置条件验证。应用逻辑不得依赖它们。检验标准是即使去掉 `assert`，代码也应能正常工作。`assert` 条件[不保证](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)会被求值。对于基于 [pytest](https://pytest.org) 的测试，可以且应该用 `assert` 验证预期结果。例如：
 
     <div class='goodcode'></div>
 
@@ -415,31 +367,18 @@ Exceptions must follow certain conditions:
         return port
     ```
 
--   Libraries or packages may define their own exceptions. When doing so they
-    must inherit from an existing exception class. Exception names should end in
-    `Error` and should not introduce repetition (`foo.FooError`).
+-   库或包可以自行定义异常，但必须继承已有的异常类。异常名称应以 `Error` 结尾，并避免重复（`foo.FooError`）。
 
--   Never use catch-all `except:` statements, or catch `Exception` or
-    `StandardError`, unless you are
+-   除以下情况外，切勿用 `except:` 语句兜底捕获所有异常，也不要捕获 `Exception` 或 `StandardError`。
 
-    -   re-raising the exception, or
-    -   creating an isolation point in the program where exceptions are not
-        propagated but are recorded and suppressed instead, such as protecting a
-        thread from crashing by guarding its outermost block.
+    -   重新抛出异常；或
+    -   在程序中设置隔离点，记录并抑制异常，阻止其继续传播。例如，保护线程最外层代码块，避免线程崩溃。
 
-    Python is very tolerant in this regard and `except:` will really catch
-    everything including misspelled names, sys.exit() calls, Ctrl+C interrupts,
-    unittest failures and all kinds of other exceptions that you simply don't
-    want to catch.
+    Python 对此非常宽容，`except:` 确实会捕获一切，包括名称拼写错误、sys.exit() 调用、Ctrl+C 中断、unittest 失败，以及各种你根本不想捕获的其他异常。
 
--   Minimize the amount of code in a `try`/`except` block. The larger the body
-    of the `try`, the more likely that an exception will be raised by a line of
-    code that you didn't expect to raise an exception. In those cases, the
-    `try`/`except` block hides a real error.
+-   尽量减少 `try`/`except` 块中的代码。`try` 的主体越大，就越可能有某行代码意外抛出异常。在这种情况下，`try`/`except` 块就会掩盖真正的错误。
 
--   Use the `finally` clause to execute code whether or not an exception is
-    raised in the `try` block. This is often useful for cleanup, i.e., closing a
-    file.
+-   无论 `try` 块是否抛出异常都要执行的代码，放在 `finally` 子句中。这通常适用于清理工作，例如关闭文件。
 
 <a id="s2.5-global-variables"></a>
 <a id="25-global-variables"></a>
@@ -448,121 +387,96 @@ Exceptions must follow certain conditions:
 
 <a id="global-variables"></a>
 
-### 2.5 Mutable Global State
+### 2.5 可变全局状态
 
-Avoid mutable global state.
+避免可变全局状态。
 
 <a id="s2.5.1-definition"></a>
 <a id="251-definition"></a>
 
 <a id="global-variables-definition"></a>
 
-#### 2.5.1 Definition
+#### 2.5.1 定义
 
-Module-level values or class attributes that can get mutated during program
-execution.
+程序执行期间可能被修改的模块级值或类属性。
 
 <a id="s2.5.2-pros"></a>
 <a id="252-pros"></a>
 
 <a id="global-variables-pros"></a>
 
-#### 2.5.2 Pros
+#### 2.5.2 优点
 
-Occasionally useful.
+偶尔有用。
 
 <a id="s2.5.3-cons"></a>
 <a id="253-cons"></a>
 
 <a id="global-variables-cons"></a>
 
-#### 2.5.3 Cons
+#### 2.5.3 缺点
 
-*   Breaks encapsulation: Such design can make it hard to achieve valid
-    objectives. For example, if global state is used to manage a database
-    connection, then connecting to two different databases at the same time
-    (such as for computing differences during a migration) becomes difficult.
-    Similar problems easily arise with global registries.
+*   破坏封装。这样的设计会使一些合理目标难以实现。例如，如果使用全局状态管理数据库连接，就很难同时连接两个不同的数据库（比如迁移时计算差异）。使用全局注册表也很容易遇到类似问题。
 
-*   Has the potential to change module behavior during the import, because
-    assignments to global variables are done when the module is first imported.
+*   由于首次导入模块时会给全局变量赋值，因此可能在导入过程中改变模块行为。
 
 <a id="s2.5.4-decision"></a>
 <a id="254-decision"></a>
 
 <a id="global-variables-decision"></a>
 
-#### 2.5.4 Decision
+#### 2.5.4 结论
 
-Avoid mutable global state.
+避免可变全局状态。
 
-In those rare cases where using global state is warranted, mutable global
-entities should be declared at the module level or as a class attribute and made
-internal by prepending an `_` to the name. If necessary, external access to
-mutable global state must be done through public functions or class methods. See
-[Naming](#s3.16-naming) below. Please explain the design reasons why mutable
-global state is being used in a comment or a doc linked to from a comment.
+在少数确有理由使用全局状态的情况下，应将可变全局实体声明在模块级别或作为类属性，并在名称前加 `_` 标为内部使用。若确需从外部访问可变全局状态，必须通过公开函数或类方法。参见下文[命名](#s3.16-naming)。请在注释或注释链接的文档中解释采用可变全局状态的设计理由。
 
-Module-level constants are permitted and encouraged. For example:
-`_MAX_HOLY_HANDGRENADE_COUNT = 3` for an internal use constant or
-`SIR_LANCELOTS_FAVORITE_COLOR = "blue"` for a public API constant. Constants
-must be named using all caps with underscores. See [Naming](#s3.16-naming)
-below.
+允许并鼓励使用模块级常量。例如，`_MAX_HOLY_HANDGRENADE_COUNT = 3` 表示内部常量，`SIR_LANCELOTS_FAVORITE_COLOR = "blue"` 表示公开 API 常量。常量名必须全大写，单词间用下划线分隔。参见下文[命名](#s3.16-naming)。
 
 <a id="s2.6-nested"></a>
 <a id="26-nested"></a>
 
 <a id="nested-classes-functions"></a>
 
-### 2.6 Nested/Local/Inner Classes and Functions
+### 2.6 嵌套、局部和内部类与函数
 
-Nested local functions or classes are fine when used to close over a local
-variable. Inner classes are fine.
+为捕获局部变量而嵌套定义局部函数或类是可以的。也允许使用内部类。
 
 <a id="s2.6.1-definition"></a>
 <a id="261-definition"></a>
 
 <a id="nested-classes-functions-definition"></a>
 
-#### 2.6.1 Definition
+#### 2.6.1 定义
 
-A class can be defined inside of a method, function, or class. A function can be
-defined inside a method or function. Nested functions have read-only access to
-variables defined in enclosing scopes.
+类可以定义在方法、函数或类中。函数可以定义在方法或函数中。嵌套函数能以只读方式访问外围作用域中定义的变量。
 
 <a id="s2.6.2-pros"></a>
 <a id="262-pros"></a>
 
 <a id="nested-classes-functions-pros"></a>
 
-#### 2.6.2 Pros
+#### 2.6.2 优点
 
-Allows definition of utility classes and functions that are only used inside of
-a very limited scope. Very
-[ADT](https://en.wikipedia.org/wiki/Abstract_data_type)-y. Commonly used for
-implementing decorators.
+可以定义仅限极小作用域使用的工具类和函数。这很符合[抽象数据类型（ADT）](https://en.wikipedia.org/wiki/Abstract_data_type)的思路，常用于实现装饰器。
 
 <a id="s2.6.3-cons"></a>
 <a id="263-cons"></a>
 
 <a id="nested-classes-functions-cons"></a>
 
-#### 2.6.3 Cons
+#### 2.6.3 缺点
 
-Nested functions and classes cannot be directly tested. Nesting can make the
-outer function longer and less readable.
+无法直接测试嵌套函数和类。嵌套可能使外层函数更长、更难读。
 
 <a id="s2.6.4-decision"></a>
 <a id="264-decision"></a>
 
 <a id="nested-classes-functions-decision"></a>
 
-#### 2.6.4 Decision
+#### 2.6.4 结论
 
-They are fine with some caveats. Avoid nested functions or classes except when
-closing over a local value other than `self` or `cls`. Do not nest a function
-just to hide it from users of a module. Instead, prefix its name with an \_ at
-the module level so that it can still be accessed by tests.
+允许使用，但有几点要注意。除非需要捕获 `self` 或 `cls` 以外的局部值，否则避免嵌套函数或类。不要只为了向模块使用者隐藏函数而将其嵌套。请将函数定义在模块级别，并给名称加上 \_ 前缀，以便测试仍能访问它。
 
 <a id="s2.7-comprehensions"></a>
 <a id="s2.7-list_comprehensions"></a>
@@ -572,50 +486,45 @@ the module level so that it can still be accessed by tests.
 
 <a id="comprehensions"></a>
 
-### 2.7 Comprehensions & Generator Expressions
+### 2.7 推导式和生成器表达式
 
-Okay to use for simple cases.
+简单情况下可以使用。
 
 <a id="s2.7.1-definition"></a>
 <a id="271-definition"></a>
 
 <a id="comprehensions-definition"></a>
 
-#### 2.7.1 Definition
+#### 2.7.1 定义
 
-List, Dict, and Set comprehensions as well as generator expressions provide a
-concise and efficient way to create container types and iterators without
-resorting to the use of traditional loops, `map()`, `filter()`, or `lambda`.
+列表、字典、集合推导式和生成器表达式提供了简洁高效的方式，用于创建容器类型和迭代器，无须使用传统循环、`map()`、`filter()` 或 `lambda`。
 
 <a id="s2.7.2-pros"></a>
 <a id="272-pros"></a>
 
 <a id="comprehensions-pros"></a>
 
-#### 2.7.2 Pros
+#### 2.7.2 优点
 
-Simple comprehensions can be clearer and simpler than other dict, list, or set
-creation techniques. Generator expressions can be very efficient, since they
-avoid the creation of a list entirely.
+简单的推导式可能比创建字典、列表或集合的其他方式更清晰简洁。生成器表达式完全省去了创建列表的过程，因此可以非常高效。
 
 <a id="s2.7.3-cons"></a>
 <a id="273-cons"></a>
 
 <a id="comprehensions-cons"></a>
 
-#### 2.7.3 Cons
+#### 2.7.3 缺点
 
-Complicated comprehensions or generator expressions can be hard to read.
+复杂的推导式或生成器表达式可能难以阅读。
 
 <a id="s2.7.4-decision"></a>
 <a id="274-decision"></a>
 
 <a id="comprehensions-decision"></a>
 
-#### 2.7.4 Decision
+#### 2.7.4 结论
 
-Comprehensions are allowed, however multiple `for` clauses or filter expressions
-are not permitted. Optimize for readability, not conciseness.
+允许使用推导式，但不允许多个 `for` 子句或多个筛选表达式。优先考虑可读性，不要一味追求简短。
 
 <div class='goodcode'></div>
 
@@ -672,53 +581,45 @@ No:
 
 <a id="default-iterators-operators"></a>
 
-### 2.8 Default Iterators and Operators
+### 2.8 默认迭代器和运算符
 
-Use default iterators and operators for types that support them, like lists,
-dictionaries, and files.
+列表、字典和文件等支持默认迭代器和运算符的类型，应使用这些默认机制。
 
 <a id="s2.8.1-definition"></a>
 <a id="281-definition"></a>
 
 <a id="default-iterators-operators-definition"></a>
 
-#### 2.8.1 Definition
+#### 2.8.1 定义
 
-Container types, like dictionaries and lists, define default iterators and
-membership test operators ("in" and "not in").
+字典、列表等容器类型定义了默认迭代器和成员测试运算符（“in”和“not in”）。
 
 <a id="s2.8.2-pros"></a>
 <a id="282-pros"></a>
 
 <a id="default-iterators-operators-pros"></a>
 
-#### 2.8.2 Pros
+#### 2.8.2 优点
 
-The default iterators and operators are simple and efficient. They express the
-operation directly, without extra method calls. A function that uses default
-operators is generic. It can be used with any type that supports the operation.
+默认迭代器和运算符简单高效，直接表达操作，无须额外的方法调用。使用默认运算符的函数具有通用性，可用于任何支持相应操作的类型。
 
 <a id="s2.8.3-cons"></a>
 <a id="283-cons"></a>
 
 <a id="default-iterators-operators-cons"></a>
 
-#### 2.8.3 Cons
+#### 2.8.3 缺点
 
-You can't tell the type of objects by reading the method names (unless the
-variable has type annotations). This is also an advantage.
+无法从方法名看出对象类型（除非变量带有类型注解）。这也是一个优点。
 
 <a id="s2.8.4-decision"></a>
 <a id="284-decision"></a>
 
 <a id="default-iterators-operators-decision"></a>
 
-#### 2.8.4 Decision
+#### 2.8.4 结论
 
-Use default iterators and operators for types that support them, like lists,
-dictionaries, and files. The built-in types define iterator methods, too. Prefer
-these methods to methods that return lists, except that you should not mutate a
-container while iterating over it.
+列表、字典和文件等支持默认迭代器和运算符的类型，应使用这些默认机制。内置类型也定义了迭代器方法。优先使用这些方法，少用返回列表的方法，但注意不要在迭代容器时修改它。
 
 <div class='goodcode'></div>
 
@@ -741,160 +642,141 @@ No:   for key in adict.keys(): ...
 
 <a id="generators"></a>
 
-### 2.9 Generators
+### 2.9 生成器
 
-Use generators as needed.
+按需使用生成器。
 
 <a id="s2.9.1-definition"></a>
 <a id="291-definition"></a>
 
 <a id="generators-definition"></a>
 
-#### 2.9.1 Definition
+#### 2.9.1 定义
 
-A generator function returns an iterator that yields a value each time it
-executes a yield statement. After it yields a value, the runtime state of the
-generator function is suspended until the next value is needed.
+生成器函数返回一个迭代器，每执行一次 yield 语句就产出一个值。产出值后，生成器函数的运行状态会挂起，直到需要下一个值。
 
 <a id="s2.9.2-pros"></a>
 <a id="292-pros"></a>
 
 <a id="generators-pros"></a>
 
-#### 2.9.2 Pros
+#### 2.9.2 优点
 
-Simpler code, because the state of local variables and control flow are
-preserved for each call. A generator uses less memory than a function that
-creates an entire list of values at once.
+每次调用都能保留局部变量和控制流的状态，代码更简单。与一次性创建完整值列表的函数相比，生成器占用的内存更少。
 
 <a id="s2.9.3-cons"></a>
 <a id="293-cons"></a>
 
 <a id="generators-cons"></a>
 
-#### 2.9.3 Cons
+#### 2.9.3 缺点
 
-Local variables in the generator will not be garbage collected until the
-generator is either consumed to exhaustion or itself garbage collected.
+在生成器耗尽或其自身被垃圾回收之前，其中的局部变量不会被垃圾回收。
 
 <a id="s2.9.4-decision"></a>
 <a id="294-decision"></a>
 
 <a id="generators-decision"></a>
 
-#### 2.9.4 Decision
+#### 2.9.4 结论
 
-Fine. Use "Yields:" rather than "Returns:" in the docstring for generator
-functions.
+可以使用。生成器函数的文档字符串用“Yields:”代替“Returns:”。
 
-If the generator manages an expensive resource, make sure to force the clean up.
+如果生成器管理开销较大的资源，请务必强制执行清理。
 
-A good way to do the clean up is by wrapping the generator with a context
-manager [PEP-0533](https://peps.python.org/pep-0533/).
+用上下文管理器包装生成器是一种很好的清理方式，参见 [PEP-0533](https://peps.python.org/pep-0533/)。
 
 <a id="s2.10-lambda-functions"></a>
 <a id="210-lambda-functions"></a>
 
 <a id="lambdas"></a>
 
-### 2.10 Lambda Functions
+### 2.10 Lambda 函数
 
-Okay for one-liners. Prefer generator expressions over `map()` or `filter()`
-with a `lambda`.
+适用于单行代码。优先使用生成器表达式，少将 `map()` 或 `filter()` 与 `lambda` 搭配使用。
 
 <a id="s2.10.1-definition"></a>
 <a id="2101-definition"></a>
 
 <a id="lambdas-definition"></a>
 
-#### 2.10.1 Definition
+#### 2.10.1 定义
 
-Lambdas define anonymous functions in an expression, as opposed to a statement.
+Lambda 用表达式定义匿名函数，无须使用语句。
 
 <a id="s2.10.2-pros"></a>
 <a id="2102-pros"></a>
 
 <a id="lambdas-pros"></a>
 
-#### 2.10.2 Pros
+#### 2.10.2 优点
 
-Convenient.
+方便。
 
 <a id="s2.10.3-cons"></a>
 <a id="2103-cons"></a>
 
 <a id="lambdas-cons"></a>
 
-#### 2.10.3 Cons
+#### 2.10.3 缺点
 
-Harder to read and debug than local functions. The lack of names means stack
-traces are more difficult to understand. Expressiveness is limited because the
-function may only contain an expression.
+比局部函数更难阅读和调试。没有名称使堆栈跟踪更难理解。由于函数只能包含一个表达式，表达能力有限。
 
 <a id="s2.10.4-decision"></a>
 <a id="2104-decision"></a>
 
 <a id="lambdas-decision"></a>
 
-#### 2.10.4 Decision
+#### 2.10.4 结论
 
-Lambdas are allowed. If the code inside the lambda function spans multiple lines
-or is longer than 60-80 chars, it might be better to define it as a regular
-[nested function](#lexical-scoping).
+允许使用 lambda。如果 lambda 函数内的代码跨越多行或长度超过 60 到 80 个字符，定义成普通[嵌套函数](#lexical-scoping)可能更好。
 
-For common operations like multiplication, use the functions from the `operator`
-module instead of lambda functions. For example, prefer `operator.mul` to
-`lambda x, y: x * y`.
+对于乘法等常见运算，用 `operator` 模块中的函数替代 lambda 函数。例如，优先使用 `operator.mul`，少用 `lambda x, y: x * y`。
 
 <a id="s2.11-conditional-expressions"></a>
 <a id="211-conditional-expressions"></a>
 
 <a id="conditional-expressions"></a>
 
-### 2.11 Conditional Expressions
+### 2.11 条件表达式
 
-Okay for simple cases.
+简单情况下可以使用。
 
 <a id="s2.11.1-definition"></a>
 <a id="2111-definition"></a>
 
 <a id="conditional-expressions-definition"></a>
 
-#### 2.11.1 Definition
+#### 2.11.1 定义
 
-Conditional expressions (sometimes called a “ternary operator”) are mechanisms
-that provide a shorter syntax for if statements. For example:
-`x = 1 if cond else 2`.
+条件表达式（有时称为“三元运算符”）提供了比 if 语句更简短的语法。例如 `x = 1 if cond else 2`。
 
 <a id="s2.11.2-pros"></a>
 <a id="2112-pros"></a>
 
 <a id="conditional-expressions-pros"></a>
 
-#### 2.11.2 Pros
+#### 2.11.2 优点
 
-Shorter and more convenient than an if statement.
+比 if 语句更简短方便。
 
 <a id="s2.11.3-cons"></a>
 <a id="2113-cons"></a>
 
 <a id="conditional-expressions-cons"></a>
 
-#### 2.11.3 Cons
+#### 2.11.3 缺点
 
-May be harder to read than an if statement. The condition may be difficult to
-locate if the expression is long.
+可能比 if 语句更难阅读。表达式很长时，条件可能不易找到。
 
 <a id="s2.11.4-decision"></a>
 <a id="2114-decision"></a>
 
 <a id="conditional-expressions-decision"></a>
 
-#### 2.11.4 Decision
+#### 2.11.4 结论
 
-Okay to use for simple cases. Each portion must fit on one line:
-true-expression, if-expression, else-expression. Use a complete if statement
-when things get more complicated.
+简单情况下可以使用。各部分（真值表达式、if 表达式、else 表达式）都必须各自能写在一行内。情况更复杂时使用完整的 if 语句。
 
 <div class='goodcode'></div>
 
@@ -926,58 +808,47 @@ No:
 
 <a id="default-arguments"></a>
 
-### 2.12 Default Argument Values
+### 2.12 参数默认值
 
-Okay in most cases.
+大多数情况下可以使用。
 
 <a id="s2.12.1-definition"></a>
 <a id="2121-definition"></a>
 
 <a id="default-arguments-definition"></a>
 
-#### 2.12.1 Definition
+#### 2.12.1 定义
 
-You can specify values for variables at the end of a function's parameter list,
-e.g., `def foo(a, b=0):`. If `foo` is called with only one argument, `b` is set
-to 0. If it is called with two arguments, `b` has the value of the second
-argument.
+可以为函数参数列表末尾的变量指定值，如 `def foo(a, b=0):`。如果调用 `foo` 时只传一个实参，`b` 就设为 0。如果传入两个实参，`b` 的值就是第二个实参。
 
 <a id="s2.12.2-pros"></a>
 <a id="2122-pros"></a>
 
 <a id="default-arguments-pros"></a>
 
-#### 2.12.2 Pros
+#### 2.12.2 优点
 
-Often you have a function that uses lots of default values, but on rare
-occasions you want to override the defaults. Default argument values provide an
-easy way to do this, without having to define lots of functions for the rare
-exceptions. As Python does not support overloaded methods/functions, default
-arguments are an easy way of "faking" the overloading behavior.
+函数通常会使用许多默认值，偶尔才需要覆盖。参数默认值让这件事变得简单，无须为少数例外定义大量函数。由于 Python 不支持方法或函数重载，默认参数也是“模拟”重载行为的简单方式。
 
 <a id="s2.12.3-cons"></a>
 <a id="2123-cons"></a>
 
 <a id="default-arguments-cons"></a>
 
-#### 2.12.3 Cons
+#### 2.12.3 缺点
 
-Default arguments are evaluated once at module load time. This may cause
-problems if the argument is a mutable object such as a list or a dictionary. If
-the function modifies the object (e.g., by appending an item to a list), the
-default value is modified.
+默认参数只在模块加载时求值一次。如果参数是列表或字典等可变对象，可能产生问题。如果函数修改了对象（如在列表中追加元素），默认值也随之改变。
 
 <a id="s2.12.4-decision"></a>
 <a id="2124-decision"></a>
 
 <a id="default-arguments-decision"></a>
 
-#### 2.12.4 Decision
+#### 2.12.4 结论
 
-Okay to use with the following caveat:
+可以使用，但要注意以下限制。
 
-Do not use mutable objects as default values in the function or method
-definition.
+不要在函数或方法定义中用可变对象作为默认值。
 
 <div class='goodcode'></div>
 
@@ -1013,137 +884,108 @@ No:  def foo(a, b: Mapping = {}):  # Could still get passed to unchecked code.
 
 <a id="properties"></a>
 
-### 2.13 Properties
+### 2.13 属性（property）
 
-Properties may be used to control getting or setting attributes that require
-trivial computations or logic. Property implementations must match the general
-expectations of regular attribute access: that they are cheap, straightforward,
-and unsurprising.
+对于获取或设置时只需简单计算或逻辑的属性，可以用 property 控制访问。property 的实现必须符合人们对普通属性访问的普遍预期，即开销小、逻辑直接、行为不出人意料。
 
 <a id="s2.13.1-definition"></a>
 <a id="2131-definition"></a>
 
 <a id="properties-definition"></a>
 
-#### 2.13.1 Definition
+#### 2.13.1 定义
 
-A way to wrap method calls for getting and setting an attribute as a standard
-attribute access.
+将获取和设置属性的方法调用包装成标准属性访问的方式。
 
 <a id="s2.13.2-pros"></a>
 <a id="2132-pros"></a>
 
 <a id="properties-pros"></a>
 
-#### 2.13.2 Pros
+#### 2.13.2 优点
 
-*   Allows for an attribute access and assignment API rather than
-    [getter and setter](#getters-and-setters) method calls.
-*   Can be used to make an attribute read-only.
-*   Allows calculations to be lazy.
-*   Provides a way to maintain the public interface of a class when the
-    internals evolve independently of class users.
+*   可以提供属性访问和赋值的 API，无须调用[取值和设值](#getters-and-setters)方法。
+*   可以用来将属性设为只读。
+*   允许延迟计算。
+*   当类的内部实现独立于使用者演进时，可以保持公开接口不变。
 
 <a id="s2.13.3-cons"></a>
 <a id="2133-cons"></a>
 
 <a id="properties-cons"></a>
 
-#### 2.13.3 Cons
+#### 2.13.3 缺点
 
-*   Can hide side-effects much like operator overloading.
-*   Can be confusing for subclasses.
+*   与运算符重载类似，可能隐藏副作用。
+*   可能使子类的行为难以理解。
 
 <a id="s2.13.4-decision"></a>
 <a id="2134-decision"></a>
 
 <a id="properties-decision"></a>
 
-#### 2.13.4 Decision
+#### 2.13.4 结论
 
-Properties are allowed, but, like operator overloading, should only be used when
-necessary and match the expectations of typical attribute access; follow the
-[getters and setters](#getters-and-setters) rules otherwise.
+允许使用 property，但与运算符重载一样，只应在必要时使用，且行为应符合一般属性访问的预期。其他情况遵循[取值器和设值器](#getters-and-setters)的规则。
 
-For example, using a property to simply both get and set an internal attribute
-isn't allowed: there is no computation occurring, so the property is unnecessary
-([make the attribute public instead](#getters-and-setters)). In comparison,
-using a property to control attribute access or to calculate a *trivially*
-derived value is allowed: the logic is simple and unsurprising.
+例如，不能只用 property 获取和设置某个内部属性。这里没有任何计算，property 就没有必要（[直接公开属性即可](#getters-and-setters)）。相比之下，可以用 property 控制属性访问或计算*简单*的派生值，因为其逻辑简单，行为符合预期。
 
-Properties should be created with the `@property`
-[decorator](#s2.17-function-and-method-decorators). Manually implementing a
-property descriptor is considered a [power feature](#power-features).
+应使用 `@property` [装饰器](#s2.17-function-and-method-decorators)创建 property。手动实现属性描述符属于[高级特性](#power-features)。
 
-Inheritance with properties can be non-obvious. Do not use properties to
-implement computations a subclass may ever want to override and extend.
+涉及 property 的继承行为可能不够直观。对于子类可能需要重写和扩展的计算，不要用 property 实现。
 
 <a id="s2.14-truefalse-evaluations"></a>
 <a id="214-truefalse-evaluations"></a>
 
 <a id="truefalse-evaluations"></a>
 
-### 2.14 True/False Evaluations
+### 2.14 真值判断
 
-Use the "implicit" false if at all possible (with a few caveats).
+尽量利用“隐式”假值（有几项注意事项）。
 
 <a id="s2.14.1-definition"></a>
 <a id="2141-definition"></a>
 
 <a id="truefalse-evaluations-definition"></a>
 
-#### 2.14.1 Definition
+#### 2.14.1 定义
 
-Python evaluates certain values as `False` when in a boolean context. A quick
-"rule of thumb" is that all "empty" values are considered false, so
-`0, None, [], {}, ''` all evaluate as false in a boolean context.
+在布尔上下文中，Python 会将某些值视为 `False`。一条简单的经验法则是，所有“空”值都视为假，因此 `0, None, [], {}, ''` 在布尔上下文中均为假。
 
 <a id="s2.14.2-pros"></a>
 <a id="2142-pros"></a>
 
 <a id="truefalse-evaluations-pros"></a>
 
-#### 2.14.2 Pros
+#### 2.14.2 优点
 
-Conditions using Python booleans are easier to read and less error-prone. In
-most cases, they're also faster.
+利用 Python 布尔语义的条件更易读，也更不容易出错。大多数情况下，执行速度也更快。
 
 <a id="s2.14.3-cons"></a>
 <a id="2143-cons"></a>
 
 <a id="truefalse-evaluations-cons"></a>
 
-#### 2.14.3 Cons
+#### 2.14.3 缺点
 
-May look strange to C/C++ developers.
+C/C++ 开发者可能觉得这种写法奇怪。
 
 <a id="s2.14.4-decision"></a>
 <a id="2144-decision"></a>
 
 <a id="truefalse-evaluations-decision"></a>
 
-#### 2.14.4 Decision
+#### 2.14.4 结论
 
-Use the "implicit" false if possible, e.g., `if foo:` rather than
-`if foo != []:`. There are a few caveats that you should keep in mind though:
+尽可能使用“隐式”假值，如用 `if foo:` 代替 `if foo != []:`。不过请记住以下注意事项。
 
--   Always use `if foo is None:` (or `is not None`) to check for a `None` value.
-    E.g., when testing whether a variable or argument that defaults to `None`
-    was set to some other value. The other value might be a value that's false
-    in a boolean context!
+-   始终用 `if foo is None:`（或 `is not None`）检查值是否为 `None`。例如，检查默认值为 `None` 的变量或参数是否被设成了其他值时，应这样做。新值在布尔上下文中也可能是假值！
 
--   Never compare a boolean variable to `False` using `==`. Use `if not x:`
-    instead. If you need to distinguish `False` from `None` then chain the
-    expressions, such as `if not x and x is not None:`.
+-   绝不要用 `==` 将布尔变量与 `False` 比较。请改用 `if not x:`。如果需要区分 `False` 和 `None`，就把表达式组合起来，例如 `if not x and x is not None:`。
 
--   For sequences (strings, lists, tuples), use the fact that empty sequences
-    are false, so `if seq:` and `if not seq:` are preferable to `if len(seq):`
-    and `if not len(seq):` respectively.
+-   对于序列（字符串、列表、元组），利用空序列为假这一特性。因此，相比 `if len(seq):` 和 `if not len(seq):`，分别优先使用 `if seq:` 和 `if not seq:`。
 
--   When handling integers, implicit false may involve more risk than benefit
-    (i.e., accidentally handling `None` as 0). You may compare a value which is
-    known to be an integer (and is not the result of `len()`) against the
-    integer 0.
+-   处理整数时，使用隐式假值的风险可能大于收益（例如意外把 `None` 当成 0）。如果已知某个值是整数（且并非 `len()` 的结果），可以直接将其与整数 0 比较。
 
     <div class='goodcode'></div>
 
@@ -1172,36 +1014,29 @@ Use the "implicit" false if possible, e.g., `if foo:` rather than
              x = x or []
     ```
 
--   Note that `'0'` (i.e., `0` as string) evaluates to true.
+-   注意，`'0'`（即字符串形式的 `0`）的真值为真。
 
--   Note that Numpy arrays may raise an exception in an implicit boolean
-    context. Prefer the `.size` attribute when testing emptiness of a `np.array`
-    (e.g. `if not users.size`).
+-   注意，NumPy 数组在隐式布尔上下文中可能抛出异常。检查 `np.array` 是否为空时，优先使用 `.size` 属性（如 `if not users.size`）。
 
 <a id="s2.16-lexical-scoping"></a>
 <a id="216-lexical-scoping"></a>
 
 <a id="lexical-scoping"></a>
 
-### 2.16 Lexical Scoping
+### 2.16 词法作用域
 
-Okay to use.
+可以使用。
 
 <a id="s2.16.1-definition"></a>
 <a id="2161-definition"></a>
 
 <a id="lexical-scoping-definition"></a>
 
-#### 2.16.1 Definition
+#### 2.16.1 定义
 
-A nested Python function can refer to variables defined in enclosing functions,
-but cannot assign to them. Variable bindings are resolved using lexical scoping,
-that is, based on the static program text. Any assignment to a name in a block
-will cause Python to treat all references to that name as a local variable, even
-if the use precedes the assignment. If a global declaration occurs, the name is
-treated as a global variable.
+Python 的嵌套函数可以引用外围函数中定义的变量，但不能给它们赋值。变量绑定按词法作用域解析，即由静态程序文本决定。块内只要有对某个名称的赋值，Python 就会把对该名称的所有引用都视为对局部变量的引用，即使用法出现在赋值之前。如果存在 global 声明，该名称则被视为全局变量。
 
-An example of the use of this feature is:
+下面是使用这一特性的例子。
 
 <div class='goodcode'></div>
 
@@ -1219,20 +1054,18 @@ def get_adder(summand1: float) -> Callable[[float], float]:
 
 <a id="lexical-scoping-pros"></a>
 
-#### 2.16.2 Pros
+#### 2.16.2 优点
 
-Often results in clearer, more elegant code. Especially comforting to
-experienced Lisp and Scheme (and Haskell and ML and ...) programmers.
+往往能使代码更清晰、更优雅。熟悉 Lisp 和 Scheme（以及 Haskell、ML 等）的程序员尤其会感到亲切。
 
 <a id="s2.16.3-cons"></a>
 <a id="2163-cons"></a>
 
 <a id="lexical-scoping-cons"></a>
 
-#### 2.16.3 Cons
+#### 2.16.3 缺点
 
-Can lead to confusing bugs, such as this example based on
-[PEP-0227](https://peps.python.org/pep-0227/):
+可能导致令人困惑的错误，如下面这个基于 [PEP-0227](https://peps.python.org/pep-0227/) 的例子。
 
 <div class='badcode'></div>
 
@@ -1249,16 +1082,16 @@ def foo(x: Iterable[int]):
     bar()
 ```
 
-So `foo([1, 2, 3])` will print `1 2 3 3`, not `1 2 3 4`.
+因此 `foo([1, 2, 3])` 会打印 `1 2 3 3`，而非 `1 2 3 4`。
 
 <a id="s2.16.4-decision"></a>
 <a id="2164-decision"></a>
 
 <a id="lexical-scoping-decision"></a>
 
-#### 2.16.4 Decision
+#### 2.16.4 结论
 
-Okay to use.
+可以使用。
 
 <a id="s2.17-function-and-method-decorators"></a>
 <a id="217-function-and-method-decorators"></a>
@@ -1266,23 +1099,18 @@ Okay to use.
 
 <a id="decorators"></a>
 
-### 2.17 Function and Method Decorators
+### 2.17 函数和方法装饰器
 
-Use decorators judiciously when there is a clear advantage. Avoid `staticmethod`
-and limit use of `classmethod`.
+仅在有明确好处时审慎使用装饰器。避免使用 `staticmethod`，限制使用 `classmethod`。
 
 <a id="s2.17.1-definition"></a>
 <a id="2171-definition"></a>
 
 <a id="decorators-definition"></a>
 
-#### 2.17.1 Definition
+#### 2.17.1 定义
 
-[Decorators for Functions and Methods](https://docs.python.org/3/glossary.html#term-decorator)
-(a.k.a "the `@` notation"). One common decorator is `@property`, used for
-converting ordinary methods into dynamically computed attributes. However, the
-decorator syntax allows for user-defined decorators as well. Specifically, for
-some function `my_decorator`, this:
+[函数和方法装饰器](https://docs.python.org/3/glossary.html#term-decorator)（又称“`@` 记法”）。一种常见装饰器是 `@property`，用于把普通方法转换为动态计算的属性。装饰器语法也允许用户自定义装饰器。具体来说，对于某个函数 `my_decorator`，以下写法：
 
 <div class='goodcode'></div>
 
@@ -1293,7 +1121,7 @@ class C:
         # method body ...
 ```
 
-is equivalent to:
+等价于：
 
 <div class='goodcode'></div>
 
@@ -1309,189 +1137,146 @@ class C:
 
 <a id="decorators-pros"></a>
 
-#### 2.17.2 Pros
+#### 2.17.2 优点
 
-Elegantly specifies some transformation on a method; the transformation might
-eliminate some repetitive code, enforce invariants, etc.
+可以优雅地指定对方法的某种变换，如消除重复代码、强制维持不变量等。
 
 <a id="s2.17.3-cons"></a>
 <a id="2173-cons"></a>
 
 <a id="decorators-cons"></a>
 
-#### 2.17.3 Cons
+#### 2.17.3 缺点
 
-Decorators can perform arbitrary operations on a function's arguments or return
-values, resulting in surprising implicit behavior. Additionally, decorators
-execute at object definition time. For module-level objects (classes, module
-functions, ...) this happens at import time. Failures in decorator code are
-pretty much impossible to recover from.
+装饰器可以对函数的参数或返回值执行任意操作，产生出人意料的隐式行为。另外，装饰器在对象定义时执行。对于模块级对象（类、模块函数等），这发生在导入时。装饰器代码一旦失败，几乎无法恢复。
 
 <a id="s2.17.4-decision"></a>
 <a id="2174-decision"></a>
 
 <a id="decorators-decision"></a>
 
-#### 2.17.4 Decision
+#### 2.17.4 结论
 
-Use decorators judiciously when there is a clear advantage. Decorators should
-follow the same import and naming guidelines as functions. A decorator docstring
-should clearly state that the function is a decorator. Write unit tests for
-decorators.
+仅在有明确好处时审慎使用装饰器。装饰器应遵循与函数相同的导入和命名规则。装饰器的文档字符串应明确说明该函数是装饰器。为装饰器编写单元测试。
 
-Avoid external dependencies in the decorator itself (e.g. don't rely on files,
-sockets, database connections, etc.), since they might not be available when the
-decorator runs (at import time, perhaps from `pydoc` or other tools). A
-decorator that is called with valid parameters should (as much as possible) be
-guaranteed to succeed in all cases.
+避免在装饰器本身引入外部依赖（如文件、套接字、数据库连接等），因为装饰器运行时（导入时，可能由 `pydoc` 或其他工具触发）这些依赖未必可用。传入有效参数调用装饰器时，应尽可能保证在所有情况下都能成功。
 
-Decorators are a special case of "top-level code" - see [main](#s3.17-main) for
-more discussion.
+装饰器是“顶层代码”的一种特例。更多讨论见 [main](#s3.17-main)。
 
-Never use `staticmethod` unless forced to in order to integrate with an API
-defined in an existing library. Write a module-level function instead.
+除非为了与现有库定义的 API 集成而别无选择，否则切勿使用 `staticmethod`。请改写为模块级函数。
 
-Use `classmethod` only when writing a named constructor, or a class-specific
-routine that modifies necessary global state such as a process-wide cache.
+只有在编写具名构造函数或修改必要全局状态（如进程级缓存）的类专属例程时，才使用 `classmethod`。
 
 <a id="s2.18-threading"></a>
 <a id="218-threading"></a>
 
 <a id="threading"></a>
 
-### 2.18 Threading
+### 2.18 多线程
 
-Do not rely on the atomicity of built-in types.
+不要依赖内置类型操作的原子性。
 
-While Python's built-in data types such as dictionaries appear to have atomic
-operations, there are corner cases where they aren't atomic (e.g. if `__hash__`
-or `__eq__` are implemented as Python methods) and their atomicity should not be
-relied upon. Neither should you rely on atomic variable assignment (since this
-in turn depends on dictionaries).
+虽然字典等 Python 内置数据类型的操作看起来具有原子性，但在某些边界情况下并非如此（如 `__hash__` 或 `__eq__` 实现为 Python 方法时），因此不要依赖其原子性。也不要依赖变量赋值的原子性（因为它又依赖字典）。
 
-Use the `queue` module's `Queue` data type as the preferred way to communicate
-data between threads. Otherwise, use the `threading` module and its locking
-primitives. Prefer condition variables and `threading.Condition` instead of
-using lower-level locks.
+线程间传递数据优先使用 `queue` 模块的 `Queue` 数据类型。否则，使用 `threading` 模块及其锁原语。优先使用条件变量和 `threading.Condition`，少用更底层的锁。
 
 <a id="s2.19-power-features"></a>
 <a id="219-power-features"></a>
 
 <a id="power-features"></a>
 
-### 2.19 Power Features
+### 2.19 高级特性
 
-Avoid these features.
+避免使用这些特性。
 
 <a id="s2.19.1-definition"></a>
 <a id="2191-definition"></a>
 
 <a id="power-features-definition"></a>
 
-#### 2.19.1 Definition
+#### 2.19.1 定义
 
-Python is an extremely flexible language and gives you many fancy features such
-as custom metaclasses, access to bytecode, on-the-fly compilation, dynamic
-inheritance, object reparenting, import hacks, reflection (e.g. some uses of
-`getattr()`), modification of system internals, `__del__` methods implementing
-customized cleanup, etc.
+Python 是一种极其灵活的语言，提供许多高级特性，如自定义元类、访问字节码、即时编译、动态继承、更改对象的父级、导入技巧、反射（如 `getattr()` 的某些用法）、修改系统内部机制，以及用 `__del__` 方法实现自定义清理等。
 
 <a id="s2.19.2-pros"></a>
 <a id="2192-pros"></a>
 
 <a id="power-features-pros"></a>
 
-#### 2.19.2 Pros
+#### 2.19.2 优点
 
-These are powerful language features. They can make your code more compact.
+这些语言特性功能强大，可以使代码更紧凑。
 
 <a id="s2.19.3-cons"></a>
 <a id="2193-cons"></a>
 
 <a id="power-features-cons"></a>
 
-#### 2.19.3 Cons
+#### 2.19.3 缺点
 
-It's very tempting to use these "cool" features when they're not absolutely
-necessary. It's harder to read, understand, and debug code that's using unusual
-features underneath. It doesn't seem that way at first (to the original author),
-but when revisiting the code, it tends to be more difficult than code that is
-longer but is straightforward.
+即使并非绝对必要，人们也很容易被这些“酷炫”的特性吸引。底层使用少见特性的代码更难阅读、理解和调试。原作者一开始可能不觉得，但回过头再看时，往往会发现它比更长却更直白的代码更难处理。
 
 <a id="s2.19.4-decision"></a>
 <a id="2194-decision"></a>
 
 <a id="power-features-decision"></a>
 
-#### 2.19.4 Decision
+#### 2.19.4 结论
 
-Avoid these features in your code.
+避免在代码中使用这些特性。
 
-Standard library modules and classes that internally use these features are okay
-to use (for example, `abc.ABCMeta`, `dataclasses`, and `enum`).
+可以使用内部采用这些特性的标准库模块和类（如 `abc.ABCMeta`、`dataclasses` 和 `enum`）。
 
 <a id="s2.20-modern-python"></a>
 <a id="220-modern-python"></a>
 
 <a id="modern-python"></a>
 
-### 2.20 Modern Python: from \_\_future\_\_ imports
+### 2.20 现代 Python 中的 from \_\_future\_\_ 导入
 
-New language version semantic changes may be gated behind a special future
-import to enable them on a per-file basis within earlier runtimes.
+新版语言的语义变化可能需要通过特殊的 future 导入才能启用，这样可以在旧版运行时中按文件启用。
 
 <a id="s2.20.1-definition"></a>
 <a id="2201-definition"></a>
 
 <a id="modern-python-definition"></a>
 
-#### 2.20.1 Definition
+#### 2.20.1 定义
 
-Being able to turn on some of the more modern features via
-`from __future__ import` statements allows early use of features from expected
-future Python versions.
+通过 `from __future__ import` 语句开启一些较新的特性，可以提前使用预期会在未来 Python 版本中出现的功能。
 
 <a id="s2.20.2-pros"></a>
 <a id="2202-pros"></a>
 
 <a id="modern-python-pros"></a>
 
-#### 2.20.2 Pros
+#### 2.20.2 优点
 
-This has proven to make runtime version upgrades smoother as changes can be made
-on a per-file basis while declaring compatibility and preventing regressions
-within those files. Modern code is more maintainable as it is less likely to
-accumulate technical debt that will be problematic during future runtime
-upgrades.
+实践证明，这能让运行时版本升级更加平稳，因为可以逐个文件修改，同时声明兼容性并防止这些文件出现功能回退。现代写法更易维护，因为不容易积累会在日后升级运行时时造成麻烦的技术债务。
 
 <a id="s2.20.3-cons"></a>
 <a id="2203-cons"></a>
 
 <a id="modern-python-cons"></a>
 
-#### 2.20.3 Cons
+#### 2.20.3 缺点
 
-Such code may not work on very old interpreter versions prior to the
-introduction of the needed future statement. The need for this is more common in
-projects supporting an extremely wide variety of environments.
+在引入所需 future 语句之前的老版本解释器上，这类代码可能无法运行。需要兼顾老版本的情况更常见于必须支持极多种环境的项目。
 
 <a id="s2.20.4-decision"></a>
 <a id="2204-decision"></a>
 
 <a id="modern-python-decision"></a>
 
-#### 2.20.4 Decision
+#### 2.20.4 结论
 
 <a id="from-future-imports"></a>
 
-##### from \_\_future\_\_ imports
+##### from \_\_future\_\_ 导入
 
-Use of `from __future__ import` statements is encouraged. It allows a given
-source file to start using more modern Python syntax features today. Once you no
-longer need to run on a version where the features are hidden behind a
-`__future__` import, feel free to remove those lines.
+鼓励使用 `from __future__ import` 语句，让特定源文件现在就能使用更现代的 Python 语法特性。不再需要支持必须通过 `__future__` 导入才能启用这些特性的版本时，可以随时删除相应代码行。
 
-In code that may execute on versions as old as 3.5 rather than >= 3.7, import:
+如果代码可能在低至 3.5 的版本上执行，而非仅在 3.7 及以上版本执行，请导入以下内容。
 
 <div class='goodcode'></div>
 
@@ -1499,17 +1284,11 @@ In code that may execute on versions as old as 3.5 rather than >= 3.7, import:
 from __future__ import generator_stop
 ```
 
-For more information read the
-[Python future statement definitions](https://docs.python.org/3/library/__future__.html)
-documentation.
+更多信息参见 [Python future 语句定义](https://docs.python.org/3/library/__future__.html)文档。
 
-Please don't remove these imports until you are confident the code is only ever
-used in a sufficiently modern environment. Even if you do not currently use the
-feature a specific future import enables in your code today, keeping it in place
-in the file prevents later modifications of the code from inadvertently
-depending on the older behavior.
+在确信代码只会用于足够新的环境之前，请不要删除这些导入。即使当前代码尚未使用某个 future 导入启用的特性，在文件中保留它也能防止后续修改无意间依赖旧版行为。
 
-Use other `from __future__` import statements as you see fit.
+其他 `from __future__` 导入语句可酌情使用。
 
 <a id="s2.21-type-annotated-code"></a>
 <a id="s2.21-typed-code"></a>
@@ -1518,24 +1297,18 @@ Use other `from __future__` import statements as you see fit.
 
 <a id="typed-code"></a>
 
-### 2.21 Type Annotated Code
+### 2.21 带类型注解的代码
 
-You can annotate Python code with
-[type hints](https://docs.python.org/3/library/typing.html). Type-check the code
-at build time with a type checking tool like [pyrefly](https://pyrefly.org/). In
-most cases, when feasible, type annotations are in source files. For third-party
-or extension modules, annotations can be in
-[stub `.pyi` files](https://peps.python.org/pep-0484/#stub-files).
+可以用[类型提示](https://docs.python.org/3/library/typing.html)标注 Python 代码。构建时使用 [pyrefly](https://pyrefly.org/) 等工具检查类型。大多数情况下，只要可行，就将类型注解写在源文件中。对于第三方模块或扩展模块，注解可以写在[存根 `.pyi` 文件](https://peps.python.org/pep-0484/#stub-files)中。
 
 <a id="s2.21.1-definition"></a>
 <a id="2211-definition"></a>
 
 <a id="typed-code-definition"></a>
 
-#### 2.21.1 Definition
+#### 2.21.1 定义
 
-Type annotations (or "type hints") are for function or method arguments and
-return values:
+类型注解（也称“类型提示”）用于函数或方法的参数和返回值。
 
 <div class='goodcode'></div>
 
@@ -1543,7 +1316,7 @@ return values:
 def func(a: int) -> list[int]:
 ```
 
-You can also declare the type of a variable using similar syntax:
+也可以用类似语法声明变量类型。
 
 <div class='goodcode'></div>
 
@@ -1556,82 +1329,65 @@ a: SomeType = some_func()
 
 <a id="typed-code-pros"></a>
 
-#### 2.21.2 Pros
+#### 2.21.2 优点
 
-Type annotations improve the readability and maintainability of your code. The
-type checker will convert many runtime errors to build-time errors, and reduce
-your ability to use [Power Features](#power-features).
+类型注解提高代码的可读性和可维护性。类型检查器能在构建时提前发现许多运行时错误，并限制对[高级特性](#power-features)的使用。
 
 <a id="s2.21.3-cons"></a>
 <a id="2213-cons"></a>
 
 <a id="typed-code-cons"></a>
 
-#### 2.21.3 Cons
+#### 2.21.3 缺点
 
-You will have to keep the type declarations up to date. You might see type
-errors that you think are valid code. Use of a type checker may reduce your
-ability to use [Power Features](#power-features).
+必须及时更新类型声明。你认为正确的代码可能会被报告类型错误。使用类型检查器也可能限制对[高级特性](#power-features)的使用。
 
 <a id="s2.21.4-decision"></a>
 <a id="2214-decision"></a>
 
 <a id="typed-code-decision"></a>
 
-#### 2.21.4 Decision
+#### 2.21.4 结论
 
-You are strongly encouraged to enable Python type analysis when updating code.
-When adding or modifying public APIs, include type annotations and enable
-type-checking in the build system. As static analysis is relatively new to
-Python, we acknowledge that undesired side-effects (such as wrongly inferred
-types) may prevent adoption by some projects. In those situations, authors are
-encouraged to add a comment with a TODO or link to a bug describing the issue(s)
-currently preventing type annotation adoption in the BUILD file or in the code
-itself as appropriate.
+强烈建议在更新代码时启用 Python 类型分析。添加或修改公开 API 时，请加入类型注解并在构建系统中启用类型检查。由于静态分析对 Python 来说还比较新，我们理解某些项目可能因不希望出现的副作用（如类型推断错误）而无法采用它。在这种情况下，鼓励作者酌情在 BUILD 文件或代码本身中添加带 TODO 或缺陷链接的注释，说明当前阻碍采用类型注解的问题。
 
 <a id="s3-python-style-rules"></a>
 <a id="3-python-style-rules"></a>
 
 <a id="python-style-rules"></a>
 
-## 3 Python Style Rules
+## 3 Python 风格规则
 
 <a id="s3.1-semicolons"></a>
 <a id="31-semicolons"></a>
 
 <a id="semicolons"></a>
 
-### 3.1 Semicolons
+### 3.1 分号
 
-Do not terminate your lines with semicolons, and do not use semicolons to put
-two statements on the same line.
+不要用分号结束一行，也不要用分号将两条语句写在同一行。
 
 <a id="s3.2-line-length"></a>
 <a id="32-line-length"></a>
 
 <a id="line-length"></a>
 
-### 3.2 Line length
+### 3.2 行长
 
-Maximum line length is *80 characters*.
+每行最多 *80 个字符*。
 
-Explicit exceptions to the 80 character limit:
+以下情况明确不受 80 个字符的限制。
 
--   Long import statements.
--   URLs, pathnames, or long flags in comments.
--   Long string module-level constants not containing whitespace that would be
-    inconvenient to split across lines such as URLs or pathnames.
--   Pylint disable comments. (e.g.: `# pylint: disable=invalid-name`)
+-   很长的导入语句。
+-   注释中的网址、路径名或长选项。
+-   不含空白且不便跨行拆分的模块级长字符串常量，如网址或路径名。
+-   禁用 Pylint 检查的注释（如 `# pylint: disable=invalid-name`）。
 
-Do not use a backslash for
-[explicit line continuation](https://docs.python.org/3/reference/lexical_analysis.html#explicit-line-joining).
+不要用反斜杠[显式续行](https://docs.python.org/3/reference/lexical_analysis.html#explicit-line-joining)。
 
-Instead, make use of Python's
-[implicit line joining inside parentheses, brackets and braces](http://docs.python.org/reference/lexical_analysis.html#implicit-line-joining).
-If necessary, you can add an extra pair of parentheses around an expression.
+请利用 Python 在[圆括号、方括号和花括号内隐式拼接行](http://docs.python.org/reference/lexical_analysis.html#implicit-line-joining)的机制。必要时，可以在表达式外多加一对圆括号。
 
-Note that this rule doesn't prohibit backslash-escaped newlines within strings
-(see [below](#strings)).
+注意，此规则不禁止在字符串内用反斜杠转义换行符（见[下文](#strings)）。
 
 <div class='goodcode'></div>
 
@@ -1674,8 +1430,7 @@ No:  if width == 0 and height == 0 and \
        place_order(eggs, beans, spam, beans)
 ```
 
-When a literal string won't fit on a single line, use parentheses for implicit
-line joining.
+字符串字面量无法写在一行内时，用圆括号隐式拼接各行。
 
 <div class='goodcode'></div>
 
@@ -1684,8 +1439,7 @@ x = ('This will build a very long long '
      'long long long long long long string')
 ```
 
-Prefer to break lines at the highest possible syntactic level. If you must break
-a line twice, break it at the same syntactic level both times.
+优先在尽可能高的语法层级断行。如果必须断行两次，两次都应在同一语法层级断开。
 
 <div class='goodcode'></div>
 
@@ -1719,7 +1473,7 @@ No: bridgekeeper.answer(name="Arthur", quest=questlib.find(
 
 ```
 
-Within comments, put long URLs on their own line if necessary.
+注释中的长网址必要时可独占一行。
 
 <div class='goodcode'></div>
 
@@ -1736,31 +1490,22 @@ No:  # See details at
      # v2.0/csv_file_name_extension_full_specification.html
 ```
 
-Make note of the indentation of the elements in the line continuation examples
-above; see the [indentation](#s3.4-indentation) section for explanation.
+请留意上面续行示例中各元素的缩进，解释见[缩进](#s3.4-indentation)一节。
 
-[Docstring](#docstrings) summary lines must remain within the 80 character
-limit.
+[文档字符串](#docstrings)的摘要行必须遵守 80 个字符的限制。
 
-In all other cases where a line exceeds 80 characters, and the
-[Black](https://github.com/psf/black) or
-[Pyink](https://github.com/google/pyink) auto-formatter does not help bring the
-line below the limit, the line is allowed to exceed this maximum. Authors are
-encouraged to manually break the line up per the notes above when it is
-sensible.
+其他情况下，如果某行超过 80 个字符，且 [Black](https://github.com/psf/black) 或 [Pyink](https://github.com/google/pyink) 自动格式化工具也无法将其缩短到限制之内，则允许该行超出上限。鼓励作者在合理时参照以上说明手动断行。
 
 <a id="s3.3-parentheses"></a>
 <a id="33-parentheses"></a>
 
 <a id="parentheses"></a>
 
-### 3.3 Parentheses
+### 3.3 圆括号
 
-Use parentheses sparingly.
+谨慎使用圆括号。
 
-It is fine, though not required, to use parentheses around tuples. Do not use
-them in return statements or conditional statements unless using parentheses for
-implied line continuation or to indicate a tuple.
+可以用圆括号括起元组，但不强制要求。除非用于隐式续行或表示元组，否则不要在 return 语句或条件语句中使用圆括号。
 
 <div class='goodcode'></div>
 
@@ -1796,15 +1541,11 @@ No:  if (x):
 
 <a id="indentation"></a>
 
-### 3.4 Indentation
+### 3.4 缩进
 
-Indent your code blocks with *4 spaces*.
+代码块用 *4 个空格*缩进。
 
-Never use tabs. Implied line continuation should align wrapped elements
-vertically (see [line length examples](#s3.2-line-length)), or use a hanging
-4-space indent. Closing (round, square or curly) brackets can be placed at the
-end of the expression, or on separate lines, but then should be indented the
-same as the line with the corresponding opening bracket.
+切勿使用制表符。隐式续行时，折行后的元素应垂直对齐（见[行长示例](#s3.2-line-length)），或使用 4 个空格的悬挂缩进。右括号（圆括号、方括号或花括号）可以放在表达式末尾，也可以独占一行，独占一行时应与对应左括号所在行的缩进一致。
 
 <div class='goodcode'></div>
 
@@ -1882,16 +1623,9 @@ No:    # Stuff on first line forbidden.
 
 <a id="trailing-comma"></a>
 
-#### 3.4.1 Trailing commas in sequences of items?
+#### 3.4.1 元素序列需要尾随逗号吗？
 
-Trailing commas in sequences of items are recommended only when the closing
-container token `]`, `)`, or `}` does not appear on the same line as the final
-element, as well as for tuples with a single element. The presence of a trailing
-comma is also used as a hint to our Python code auto-formatter
-[Black](https://github.com/psf/black) or
-[Pyink](https://github.com/google/pyink) to direct it to auto-format the
-container of items to one item per line when the `,` after the final element is
-present.
+仅当容器的结束符 `]`、`)` 或 `}` 与最后一个元素不在同一行，或元组只有一个元素时，才建议在元素序列末尾加逗号。尾随逗号也是给 Python 自动格式化工具 [Black](https://github.com/psf/black) 或 [Pyink](https://github.com/google/pyink) 的提示。最后一个元素后出现 `,` 时，工具会自动把容器格式化为每行一个元素。
 
 <div class='goodcode'></div>
 
@@ -1920,27 +1654,22 @@ No:    golomb4 = [
 
 <a id="blank-lines"></a>
 
-### 3.5 Blank Lines
+### 3.5 空行
 
-Two blank lines between top-level definitions, be they function or class
-definitions. One blank line between method definitions and between the docstring
-of a `class` and the first method. No blank line following a `def` line. Use
-single blank lines as you judge appropriate within functions or methods.
+顶层定义之间留两个空行，无论定义的是函数还是类。方法定义之间，以及 `class` 的文档字符串和第一个方法之间，留一个空行。`def` 所在行之后不留空行。函数或方法内部可酌情留单个空行。
 
-Blank lines need not be anchored to the definition. For example, related
-comments immediately preceding function, class, and method definitions can make
-sense. Consider if your comment might be more useful as part of the docstring.
+空行无须紧挨定义。例如，紧挨在函数、类或方法定义前放置相关注释就很合理。也请考虑把注释放入文档字符串是否更有用。
 
 <a id="s3.6-whitespace"></a>
 <a id="36-whitespace"></a>
 
 <a id="whitespace"></a>
 
-### 3.6 Whitespace
+### 3.6 空白
 
-Follow standard typographic rules for the use of spaces around punctuation.
+标点周围的空格遵循标准排版规则。
 
-No whitespace inside parentheses, brackets or braces.
+圆括号、方括号或花括号的内侧不留空格。
 
 <div class='goodcode'></div>
 
@@ -1954,8 +1683,7 @@ Yes: spam(ham[1], {'eggs': 2}, [])
 No:  spam( ham[ 1 ], { 'eggs': 2 }, [ ] )
 ```
 
-No whitespace before a comma, semicolon, or colon. Do use whitespace after a
-comma, semicolon, or colon, except at the end of the line.
+逗号、分号或冒号前不留空格。除非位于行尾，否则逗号、分号或冒号后要留空格。
 
 <div class='goodcode'></div>
 
@@ -1973,8 +1701,7 @@ No:  if x == 4 :
      x , y = y , x
 ```
 
-No whitespace before the open paren/bracket that starts an argument list,
-indexing or slicing.
+开始参数列表、索引或切片的左圆括号或左方括号前不留空格。
 
 <div class='goodcode'></div>
 
@@ -2000,12 +1727,9 @@ Yes: dict['key'] = list[index]
 No:  dict ['key'] = list [index]
 ```
 
-No trailing whitespace.
+行尾不留空白。
 
-Surround binary operators with a single space on either side for assignment
-(`=`), comparisons (`==, <, >, !=, <>, <=, >=, in, not in, is, is not`), and
-Booleans (`and, or, not`). Use your better judgment for the insertion of spaces
-around arithmetic operators (`+`, `-`, `*`, `/`, `//`, `%`, `**`, `@`).
+赋值（`=`）、比较（`==, <, >, !=, <>, <=, >=, in, not in, is, is not`）和布尔运算（`and, or, not`）的二元运算符两侧各留一个空格。算术运算符（`+`、`-`、`*`、`/`、`//`、`%`、`**`、`@`）两侧是否加空格，请自行判断。
 
 <div class='goodcode'></div>
 
@@ -2019,10 +1743,7 @@ Yes: x == 1
 No:  x<1
 ```
 
-Never use spaces around `=` when passing keyword arguments or defining a default
-parameter value, with one exception:
-[when a type annotation is present](#typing-default-values), *do* use spaces
-around the `=` for the default parameter value.
+传递关键字实参或定义参数默认值时，绝不在 `=` 两侧加空格。唯一的例外是[存在类型注解时](#typing-default-values)，参数默认值前的 `=` 两侧*要*加空格。
 
 <div class='goodcode'></div>
 
@@ -2038,8 +1759,7 @@ No:  def complex(real, imag = 0.0): return Magic(r = real, i = imag)
 No:  def complex(real, imag: float=0.0): return Magic(r = real, i = imag)
 ```
 
-Don't use spaces to vertically align tokens on consecutive lines, since it
-becomes a maintenance burden (applies to `:`, `#`, `=`, etc.):
+不要用空格将相邻几行的词法单元垂直对齐，这会增加维护负担（适用于 `:`、`#`、`=` 等）。
 
 <div class='goodcode'></div>
 
@@ -2073,15 +1793,11 @@ No:
 
 <a id="shebang-line"></a>
 
-### 3.7 Shebang Line
+### 3.7 Shebang 行
 
-Most `.py` files do not need to start with a `#!` line. Start the main file of a
-program with `#!/usr/bin/env python3` (to support virtualenvs) or
-`#!/usr/bin/python3` per [PEP-394](https://peps.python.org/pep-0394/).
+大多数 `.py` 文件无须以 `#!` 行开头。根据 [PEP-394](https://peps.python.org/pep-0394/)，程序的主文件以 `#!/usr/bin/env python3`（支持虚拟环境）或 `#!/usr/bin/python3` 开头。
 
-This line is used by the kernel to find the Python interpreter, but is ignored
-by Python when importing modules. It is only necessary on a file intended to be
-executed directly.
+内核用此行找到 Python 解释器，而 Python 在导入模块时会忽略它。只有计划直接执行的文件才需要此行。
 
 <a id="s3.8-comments-and-docstrings"></a>
 <a id="s3.8-comments"></a>
@@ -2089,10 +1805,9 @@ executed directly.
 
 <a id="documentation"></a>
 
-### 3.8 Comments and Docstrings
+### 3.8 注释和文档字符串
 
-Be sure to use the right style for module, function, method docstrings and
-inline comments.
+务必为模块、函数、方法的文档字符串和行内注释采用正确的风格。
 
 <a id="s3.8.1-comments-in-doc-strings"></a>
 <a id="381-docstrings"></a>
@@ -2100,19 +1815,9 @@ inline comments.
 
 <a id="docstrings"></a>
 
-#### 3.8.1 Docstrings
+#### 3.8.1 文档字符串
 
-Python uses *docstrings* to document code. A docstring is a string that is the
-first statement in a package, module, class or function. These strings can be
-extracted automatically through the `__doc__` member of the object and are used
-by `pydoc`. (Try running `pydoc` on your module to see how it looks.) Always use
-the three-double-quote `"""` format for docstrings (per
-[PEP 257](https://peps.python.org/pep-0257/)). A docstring should be organized
-as a summary line (one physical line not exceeding 80 characters) terminated by
-a period, question mark, or exclamation point. When writing more (encouraged),
-this must be followed by a blank line, followed by the rest of the docstring
-starting at the same cursor position as the first quote of the first line. There
-are more formatting guidelines for docstrings below.
+Python 使用*文档字符串*为代码编写说明。文档字符串是作为包、模块、类或函数的第一条语句出现的字符串。这些字符串可以通过对象的 `__doc__` 成员自动提取，供 `pydoc` 使用。（试着对模块运行 `pydoc`，看看效果。）文档字符串一律采用三个双引号 `"""` 的格式（依照 [PEP 257](https://peps.python.org/pep-0257/)）。开头应有一行摘要（不超过 80 个字符的一个物理行），以句号、问号或感叹号结尾。若要补充更多内容（鼓励这样做），必须先留一个空行，再从与首行第一个引号相同的列开始写其余内容。下文还有更多关于文档字符串的格式规则。
 
 <a id="s3.8.2-comments-in-modules"></a>
 <a id="382-modules"></a>
@@ -2120,14 +1825,11 @@ are more formatting guidelines for docstrings below.
 
 <a id="module-docs"></a>
 
-#### 3.8.2 Modules
+#### 3.8.2 模块
 
-Every file should contain license boilerplate. Choose the appropriate
-boilerplate for the license used by the project (for example, Apache 2.0, BSD,
-LGPL, GPL).
+每个文件都应包含标准许可声明。根据项目所用的许可证（如 Apache 2.0、BSD、LGPL、GPL）选择适当的模板。
 
-Files should start with a docstring describing the contents and usage of the
-module.
+文件开头应有一段文档字符串，说明模块的内容和用法。
 
 <div class='goodcode'></div>
 
@@ -2150,16 +1852,11 @@ Typical usage example:
 
 <a id="test-docs"></a>
 
-##### 3.8.2.1 Test modules
+##### 3.8.2.1 测试模块
 
-Test modules do not require module level docstrings. Class docstrings are not
-required on subclasses of `unittest.TestCase` and method docstrings are not
-required on `test_` methods in subclasses of `unittest.TestCase`. A docstring
-that only repeats class or method name should be omitted.
+测试模块无须模块级文档字符串。`unittest.TestCase` 的子类无须类文档字符串，`unittest.TestCase` 子类中的 `test_` 方法也无须方法文档字符串。只重复类名或方法名的文档字符串应省略。
 
-Docstrings should be included when they provide additional information, for
-example, providing specifics on how the test should be run or explaining an
-unusual setup pattern or external dependency.
+如果文档字符串能提供额外信息，就应加上，例如说明如何运行测试的具体细节，或解释不常见的初始化模式或外部依赖。
 
 <div class='goodcode'></div>
 
@@ -2172,7 +1869,7 @@ directory.
 """
 ```
 
-Docstrings that do not provide any new information should not be used.
+不要使用不提供任何新信息的文档字符串。
 
 <div class='badcode'></div>
 
@@ -2180,7 +1877,7 @@ Docstrings that do not provide any new information should not be used.
 """Tests for foo.bar."""
 ```
 
-or
+或
 
 <div class='badcode'></div>
 
@@ -2195,79 +1892,33 @@ or
 
 <a id="function-docs"></a>
 
-#### 3.8.3 Functions and Methods
+#### 3.8.3 函数和方法
 
-In this section, "function" means a method, function, generator, or property.
+本节中的“函数”涵盖方法、函数、生成器和 property。
 
-A docstring is mandatory for every function that has one or more of the
-following properties:
+凡是具备以下一个或多个特征的函数，都必须有文档字符串。
 
--   being part of the public API
--   nontrivial size
--   non-obvious logic
+-   属于公开 API。
+-   规模不小。
+-   逻辑不直观。
 
-A docstring should give enough information to write a call to the function
-without reading the function's code. The docstring should describe the
-function's calling syntax and its semantics, but generally not its
-implementation details, unless those details are relevant to how the function is
-to be used. For example, a function that mutates one of its arguments as a side
-effect should note that in its docstring. Otherwise, subtle but important
-details of a function's implementation that are not relevant to the caller are
-better expressed as comments alongside the code than within the function's
-docstring.
+文档字符串应提供足够的信息，让人无须阅读函数实现就能调用它。它应说明函数的调用语法和语义，通常无须涉及实现细节，除非这些细节关系到如何使用函数。例如，如果函数的副作用是修改某个参数，就应在文档字符串中说明。其他与调用者无关、微妙但重要的实现细节，最好写成相应代码旁的注释，避免放进函数文档字符串。
 
-The docstring may be descriptive-style (`"""Fetches rows from a Bigtable."""`)
-or imperative-style (`"""Fetch rows from a Bigtable."""`), but the style should
-be consistent within a file. The docstring for a `@property` data descriptor
-should use the same style as the docstring for an attribute or a
-<a href="#doc-function-args">function argument</a> (`"""The Bigtable path."""`,
-rather than `"""Returns the Bigtable path."""`).
+文档字符串可以采用描述式（`"""Fetches rows from a Bigtable."""`）或祈使式（`"""Fetch rows from a Bigtable."""`），但同一文件内应保持一致。`@property` 数据描述符的文档字符串应与属性或<a href="#doc-function-args">函数参数</a>的文档字符串采用相同风格（用 `"""The Bigtable path."""`，不用 `"""Returns the Bigtable path."""`）。
 
-Certain aspects of a function should be documented in special sections, listed
-below. Each section begins with a heading line, which ends with a colon. All
-sections other than the heading should maintain a hanging indent of two or four
-spaces (be consistent within a file). These sections can be omitted in cases
-where the function's name and signature are informative enough that it can be
-aptly described using a one-line docstring.
+函数的某些方面应在下列专门的小节中说明。每节以标题行开始，标题末尾加冒号。各节除标题外都应保持 2 或 4 个空格的悬挂缩进（同一文件内保持一致）。如果函数名和签名提供的信息足够丰富，一行文档字符串就能恰当描述函数，则可以省略这些小节。
 
 <a id="doc-function-args"></a>
 [*Args:*](#doc-function-args)
-:   List each parameter by name. A description should follow the name, and be
-    separated by a colon followed by either a space or newline. If the
-    description is too long to fit on a single 80-character line, use a hanging
-    indent of 2 or 4 spaces more than the parameter name (be consistent with the
-    rest of the docstrings in the file). The description should include required
-    type(s) if the code does not contain a corresponding type annotation. If a
-    function accepts `*foo` (variable length argument lists) and/or `**bar`
-    (arbitrary keyword arguments), they should be listed as `*foo` and `**bar`.
+:   按名称逐一列出参数。名称后接说明，中间以冒号和一个空格或换行分隔。如果说明太长，无法写在 80 个字符的一行内，应比参数名多缩进 2 或 4 个空格，形成悬挂缩进（与文件中的其他文档字符串保持一致）。代码中没有相应的类型注解时，说明应包含所需类型。如果函数接收 `*foo`（可变长度参数列表）或 `**bar`（任意关键字参数），或两者都接收，应分别列为 `*foo` 和 `**bar`。
 
 <a id="doc-function-returns"></a>
-[*Returns:* (or *Yields:* for generators)](#doc-function-returns)
-:   Describe the semantics of the return value, including any type information
-    that the type annotation does not provide. If the function only returns
-    None, this section is not required. It may also be omitted if the docstring
-    starts with "Return", "Returns", "Yield", or "Yields" (e.g.
-    `"""Returns row from Bigtable as a tuple of strings."""`) *and* the opening
-    sentence is sufficient to describe the return value. Do not imitate older
-    'NumPy style'
-    ([example](https://numpy.org/doc/1.24/reference/generated/numpy.linalg.qr.html)),
-    which frequently documented a tuple return value as if it were multiple
-    return values with individual names (never mentioning the tuple). Instead,
-    describe such a return value as: "Returns: A tuple (mat_a, mat_b), where
-    mat_a is ..., and ...". The auxiliary names in the docstring need not
-    necessarily correspond to any internal names used in the function body (as
-    those are not part of the API). If the function uses `yield` (is a
-    generator), the `Yields:` section should document the object returned by
-    `next()`, instead of the generator object itself that the call evaluates to.
+[*Returns:*（生成器用 *Yields:*）](#doc-function-returns)
+:   描述返回值的语义，包括类型注解未提供的类型信息。如果函数只返回 None，则无须此节。如果文档字符串以“Return”“Returns”“Yield”或“Yields”开头（如 `"""Returns row from Bigtable as a tuple of strings."""`），*且*首句足以描述返回值，也可省略此节。不要模仿旧式“NumPy 风格”（[示例](https://numpy.org/doc/1.24/reference/generated/numpy.linalg.qr.html)），它常把返回的元组写成多个分别命名的返回值，却只字不提元组。应这样描述：“Returns: 一个元组 (mat_a, mat_b)，其中 mat_a 是……，另一个是……”。文档字符串中的辅助名称无须与函数体内部使用的名称一致（这些名称不属于 API）。如果函数使用 `yield`（即生成器），`Yields:` 一节应记录 `next()` 返回的对象，而非调用该函数得到的生成器对象本身。
 
 <a id="doc-function-raises"></a>
 [*Raises:*](#doc-function-raises)
-:   List all exceptions that are relevant to the interface followed by a
-    description. Use a similar exception name + colon + space or newline and
-    hanging indent style as described in *Args:*. You should not document
-    exceptions that get raised if the API specified in the docstring is violated
-    (because this would paradoxically make behavior under violation of the API
-    part of the API).
+:   列出与接口相关的所有异常，随后给出说明。采用与 *Args:* 类似的格式，即异常名、冒号、空格或换行，并使用悬挂缩进。不应记录违反文档字符串所规定的 API 时引发的异常，否则反而会使违反 API 约定时的行为成为 API 的一部分。
 
 <div class='goodcode'></div>
 
@@ -2307,7 +1958,7 @@ def fetch_smalltable_rows(
     """
 ```
 
-Similarly, this variation on `Args:` with a line break is also allowed:
+同样，下面这种带换行的 `Args:` 写法也允许使用。
 
 <div class='goodcode'></div>
 
@@ -2349,9 +2000,7 @@ def fetch_smalltable_rows(
     """
 ```
 
-A decorated function's docstring must specify the function's behavior after the
-decorator has been applied to it, as that is the behavior its callers will
-observe.
+被装饰函数的文档字符串必须说明应用装饰器后函数的行为，因为这才是调用者会观察到的行为。
 
 <div class='goodcode'></div>
 
@@ -2377,15 +2026,9 @@ def read_from_remote_filesystem(url: str) -> Iterator[RemoteFile]:
 
 <a id="overridden-method-docs"></a>
 
-##### 3.8.3.1 Overridden Methods
+##### 3.8.3.1 重写的方法
 
-A method that overrides a method from a base class does not need a docstring if
-it is explicitly decorated with
-[`@override`](https://typing.python.org/en/latest/spec/class-compat.html#override),
-unless the overriding method's behavior materially refines the base method's
-contract, or details need to be provided (e.g., documenting additional side
-effects), in which case a docstring with at least those differences is required
-on the overriding method.
+如果重写基类方法的方法显式使用了 [`@override`](https://typing.python.org/en/latest/spec/class-compat.html#override) 装饰器，就无须文档字符串。例外情况是重写后的行为实质性地细化了基类方法的约定，或需要提供具体细节（如记录额外的副作用）。此时重写的方法必须有文档字符串，至少说明这些差异。
 
 <div class='goodcode'></div>
 
@@ -2425,12 +2068,9 @@ class Child(Parent):
 
 <a id="class-docs"></a>
 
-#### 3.8.4 Classes
+#### 3.8.4 类
 
-Classes should have a docstring below the class definition describing the class.
-Public attributes, excluding [properties](#properties), should be documented
-here in an `Attributes` section and follow the same formatting as a
-[function's `Args`](#doc-function-args) section.
+应在类定义行下方用文档字符串描述该类。公开属性（[property](#properties) 除外）应在其中的 `Attributes` 一节说明，格式与[函数的 `Args`](#doc-function-args) 一节相同。
 
 <div class='goodcode'></div>
 
@@ -2460,11 +2100,7 @@ class SampleClass:
         """The number of butter sticks we have."""
 ```
 
-All class docstrings should start with a one-line summary that describes what
-the class instance represents. This implies that subclasses of `Exception`
-should also describe what the exception represents, and not the context in which
-it might occur. The class docstring should not repeat unnecessary information,
-such as that the class is a class.
+所有类文档字符串都应以单行摘要开头，说明类的实例代表什么。因此，`Exception` 的子类也应描述异常代表什么，无须描述它可能出现的上下文。类文档字符串不应重复无用信息，例如说明这个类是一个类。
 
 <div class='goodcode'></div>
 
@@ -2494,8 +2130,7 @@ class OutOfCheeseError(Exception):
   """Raised when no more cheese is available."""
 ```
 
-If a class is decorated, its docstrings must specify the behavior of the class
-after the decorator has been applied.
+如果类带有装饰器，文档字符串必须说明应用装饰器后类的行为。
 
 <a id="s3.8.5-block-and-inline-comments"></a>
 <a id="comments-in-block-and-inline"></a>
@@ -2504,13 +2139,9 @@ after the decorator has been applied.
 
 <a id="comments"></a>
 
-#### 3.8.5 Block and Inline Comments
+#### 3.8.5 块注释和行内注释
 
-The final place to have comments is in tricky parts of the code. If you're going
-to have to explain it at the next
-[code review](http://en.wikipedia.org/wiki/Code_review), you should comment it
-now. Complicated operations get a few lines of comments before the operations
-commence. Non-obvious ones get comments at the end of the line.
+最后一个需要注释的地方是代码中难懂的部分。如果下次[代码审查](http://en.wikipedia.org/wiki/Code_review)时你得解释它，就现在写上注释。复杂操作之前写几行注释，不直观的操作则在行尾加注释。
 
 <div class='goodcode'></div>
 
@@ -2523,12 +2154,9 @@ commence. Non-obvious ones get comments at the end of the line.
 if i & (i-1) == 0:  # True if i is 0 or a power of 2.
 ```
 
-To improve legibility, these comments should start at least 2 spaces away from
-the code with the comment character `#`, followed by at least one space before
-the text of the comment itself.
+为了便于阅读，行内注释的起始字符 `#` 应与代码至少相隔 2 个空格，之后至少留一个空格再写注释正文。
 
-On the other hand, never describe the code. Assume the person reading the code
-knows Python (though not what you're trying to do) better than you do.
+另一方面，切勿复述代码。假设读者比你更懂 Python（尽管他们并不知道你想做什么）。
 
 <div class='badcode'></div>
 
@@ -2547,33 +2175,22 @@ knows Python (though not what you're trying to do) better than you do.
 
 <a id="punctuation-spelling-grammar"></a>
 
-#### 3.8.6 Punctuation, Spelling, and Grammar
+#### 3.8.6 标点、拼写和语法
 
-Pay attention to punctuation, spelling, and grammar; it is easier to read
-well-written comments than badly written ones.
+注意标点、拼写和语法。文笔流畅的注释比写得糟糕的注释更易读。
 
-Comments should be as readable as narrative text, with proper capitalization and
-punctuation. In many cases, complete sentences are more readable than sentence
-fragments. Shorter comments, such as comments at the end of a line of code, can
-sometimes be less formal, but you should be consistent with your style.
+注释应像叙述性文章一样易读，大小写和标点都要正确。很多时候，完整句子比片段更易读。较短的注释（如代码行尾的注释）有时可以不那么正式，但应保持风格一致。
 
-Although it can be frustrating to have a code reviewer point out that you are
-using a comma when you should be using a semicolon, it is very important that
-source code maintain a high level of clarity and readability. Proper
-punctuation, spelling, and grammar help with that goal.
+代码审查者指出你在该用分号的地方用了逗号，可能令人沮丧。不过，源代码保持高度清晰易读十分重要。正确的标点、拼写和语法有助于实现这一目标。
 
 <a id="s3.10-strings"></a>
 <a id="310-strings"></a>
 
 <a id="strings"></a>
 
-### 3.10 Strings
+### 3.10 字符串
 
-Use an
-[f-string](https://docs.python.org/3/reference/lexical_analysis.html#f-strings),
-the `%` operator, or the `format` method for formatting strings, even when the
-parameters are all strings. Use your best judgment to decide between string
-formatting options. A single join with `+` is okay but do not format with `+`.
+使用 [f 字符串](https://docs.python.org/3/reference/lexical_analysis.html#f-strings)、`%` 运算符或 `format` 方法格式化字符串，即使参数全是字符串也一样。根据实际情况选择合适的格式化方式。可以用 `+` 做一次简单拼接，但不要用 `+` 格式化。
 
 <div class='goodcode'></div>
 
@@ -2594,14 +2211,7 @@ No: x = first + ', ' + second
     x = 'name: ' + name + '; score: ' + str(n)
 ```
 
-Avoid using the `+` and `+=` operators to accumulate a string within a loop. In
-some conditions, accumulating a string with addition can lead to quadratic
-rather than linear running time. Although common accumulations of this sort may
-be optimized on CPython, that is an implementation detail. The conditions under
-which an optimization applies are not easy to predict and may change. Instead,
-add each substring to a list and `''.join` the list after the loop terminates,
-or write each substring to an `io.StringIO` buffer. These techniques
-consistently have amortized-linear run-time complexity.
+避免在循环中用 `+` 和 `+=` 运算符逐步拼接字符串。某些情况下，用加法累积字符串会使运行时间从线性增长变成平方增长。虽然 CPython 可能优化这类常见操作，但这属于实现细节。优化生效的条件难以预测，也可能变化。请将每个子串加入列表，循环结束后对列表执行 `''.join` 操作，或者将每个子串写入 `io.StringIO` 缓冲区。这些做法能稳定地获得摊还线性时间复杂度。
 
 <div class='goodcode'></div>
 
@@ -2622,9 +2232,7 @@ No: employee_table = '<table>'
     employee_table += '</table>'
 ```
 
-Be consistent with your choice of string quote character within a file. Pick `'`
-or `"` and stick with it. It is okay to use the other quote character on a
-string to avoid the need to backslash-escape quote characters within the string.
+同一文件中字符串引号的选择要一致。选定 `'` 或 `"` 后就坚持使用。为了避免用反斜杠转义字符串中的引号，可以换用另一种引号来界定该字符串。
 
 <div class='goodcode'></div>
 
@@ -2644,15 +2252,9 @@ No:
   Gollum("Always the great lint. Watching. Watching.")
 ```
 
-Prefer `"""` for multi-line strings rather than `'''`. Projects may choose to
-use `'''` for all non-docstring multi-line strings if and only if they also use
-`'` for regular strings. Docstrings must use `"""` regardless.
+多行字符串优先使用 `"""`，少用 `'''`。当且仅当项目的普通字符串也使用 `'` 时，才可以选择对文档字符串以外的所有多行字符串使用 `'''`。无论如何，文档字符串都必须使用 `"""`。
 
-Multi-line strings do not flow with the indentation of the rest of the program.
-If you need to avoid embedding extra space in the string, use either
-concatenated single-line strings or a multi-line string with
-[`textwrap.dedent()`](https://docs.python.org/3/library/textwrap.html#textwrap.dedent)
-to remove the initial space on each line:
+多行字符串无法自动跟随程序其余部分的缩进。若要避免在字符串中嵌入额外空格，可以拼接多个单行字符串，也可以使用多行字符串并通过 [`textwrap.dedent()`](https://docs.python.org/3/library/textwrap.html#textwrap.dedent) 去掉各行开头的空格。
 
 <div class='badcode'></div>
 
@@ -2698,10 +2300,7 @@ Don't do this.
       will collapse common leading spaces in each line.""")
 ```
 
-Note that using a backslash here does not violate the prohibition against
-[explicit line continuation](#line-length); in this case, the backslash is
-[escaping a newline](https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals)
-in a string literal.
+注意，这里的反斜杠没有违反禁止[显式续行](#line-length)的规定，因为它在字符串字面量中用于[转义换行符](https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals)。
 
 <a id="s3.10.1-logging"></a>
 <a id="3101-logging"></a>
@@ -2709,14 +2308,9 @@ in a string literal.
 
 <a id="logging"></a>
 
-#### 3.10.1 Logging
+#### 3.10.1 日志
 
-For logging functions that expect a pattern-string (with %-placeholders) as
-their first argument: Always call them with a string literal (not an f-string!)
-as their first argument with pattern-parameters as subsequent arguments. Some
-logging implementations collect the unexpanded pattern-string as a queryable
-field. It also prevents spending time rendering a message that no logger is
-configured to output.
+对于要求首个实参为格式字符串（带 % 占位符）的日志函数，调用时务必将字符串字面量（不能是 f 字符串！）作为第一个实参，格式参数作为后续实参。某些日志实现会将未展开的格式字符串收集为可查询的字段。这样也能避免花时间渲染没有任何日志记录器配置为输出的消息。
 
 <div class='goodcode'></div>
 
@@ -2762,16 +2356,15 @@ configured to output.
 
 <a id="error-messages"></a>
 
-#### 3.10.2 Error Messages
+#### 3.10.2 错误消息
 
-Error messages (such as: message strings on exceptions like `ValueError`, or
-messages shown to the user) should follow three guidelines:
+错误消息（例如 `ValueError` 等异常上的消息字符串，或向用户显示的消息）应遵循三条准则。
 
-1.  The message needs to precisely match the actual error condition.
+1.  消息必须准确反映实际错误情况。
 
-2.  Interpolated pieces need to always be clearly identifiable as such.
+2.  插入的内容应始终能被一眼识别。
 
-3.  They should allow simple automated processing (e.g. grepping).
+3.  应便于进行简单的自动化处理（例如用 grep 搜索）。
 
 <div class='goodcode'></div>
 
@@ -2820,48 +2413,24 @@ messages shown to the user) should follow three guidelines:
 
 <a id="files"></a>
 
-### 3.11 Files, Sockets, and similar Stateful Resources
+### 3.11 文件、套接字及类似的有状态资源
 
-Explicitly close files and sockets when done with them. This rule naturally
-extends to closeable resources that internally use sockets, such as database
-connections, and also other resources that need to be closed down in a similar
-fashion. To name only a few examples, this also includes
-[mmap](https://docs.python.org/3/library/mmap.html) mappings,
-[h5py File objects](https://docs.h5py.org/en/stable/high/file.html), and
-[matplotlib.pyplot figure windows](https://matplotlib.org/2.1.0/api/_as_gen/matplotlib.pyplot.close.html).
+文件和套接字使用完毕后要显式关闭。这条规则自然也适用于数据库连接等内部使用套接字的可关闭资源，以及需要以类似方式关闭的其他资源。仅举几例，还包括 [mmap](https://docs.python.org/3/library/mmap.html) 映射、[h5py File 对象](https://docs.h5py.org/en/stable/high/file.html)和 [matplotlib.pyplot 图形窗口](https://matplotlib.org/2.1.0/api/_as_gen/matplotlib.pyplot.close.html)。
 
-Leaving files, sockets or other such stateful objects open unnecessarily has
-many downsides:
+让文件、套接字等有状态对象在无须使用时仍保持打开，有许多弊端。
 
--   They may consume limited system resources, such as file descriptors. Code
-    that deals with many such objects may exhaust those resources unnecessarily
-    if they're not returned to the system promptly after use.
--   Holding files open may prevent other actions such as moving or deleting
-    them, or unmounting a filesystem.
--   Files and sockets that are shared throughout a program may inadvertently be
-    read from or written to after logically being closed. If they are actually
-    closed, attempts to read or write from them will raise exceptions, making
-    the problem known sooner.
+-   它们可能占用文件描述符等有限的系统资源。如果用完后不及时将资源归还系统，处理大量此类对象的代码可能无谓地耗尽资源。
+-   保持文件打开可能妨碍其他操作，例如移动或删除文件，或者卸载文件系统。
+-   在整个程序中共享的文件和套接字，即使逻辑上已经关闭，仍可能被意外读写。如果真正关闭了它们，读写尝试就会引发异常，使问题更早暴露。
 
-Furthermore, while files and sockets (and some similarly behaving resources) are
-automatically closed when the object is destructed, coupling the lifetime of the
-object to the state of the resource is poor practice:
+此外，虽然文件和套接字（以及一些行为类似的资源）会在对象销毁时自动关闭，但将对象的生命周期与资源状态绑定是不良做法。
 
--   There are no guarantees as to when the runtime will actually invoke the
-    `__del__` method. Different Python implementations use different memory
-    management techniques, such as delayed garbage collection, which may
-    increase the object's lifetime arbitrarily and indefinitely.
--   Unexpected references to the file, e.g. in globals or exception tracebacks,
-    may keep it around longer than intended.
+-   无法保证运行时何时实际调用 `__del__` 方法。不同 Python 实现采用不同的内存管理技术，如延迟垃圾回收，可能任意乃至无限期延长对象的生命周期。
+-   文件可能因意料之外的引用而存活得比预期更久，例如全局变量或异常回溯中的引用。
 
-Relying on finalizers to do automatic cleanup that has observable side effects
-has been rediscovered over and over again to lead to major problems, across many
-decades and multiple languages (see e.g.
-[this article](https://wiki.sei.cmu.edu/confluence/display/java/MET12-J.+Do+not+use+finalizers)
-for Java).
+几十年来，多种语言的实践反复表明，依赖终结器自动执行具有可观察副作用的清理操作，会引发严重问题（例如参见这篇关于 Java 的[文章](https://wiki.sei.cmu.edu/confluence/display/java/MET12-J.+Do+not+use+finalizers)）。
 
-The preferred way to manage files and similar resources is using the
-[`with` statement](http://docs.python.org/reference/compound_stmts.html#the-with-statement):
+管理文件及类似资源时，优先使用 [`with` 语句](http://docs.python.org/reference/compound_stmts.html#the-with-statement)。
 
 <div class='goodcode'></div>
 
@@ -2871,8 +2440,7 @@ with open("hello.txt") as hello_file:
         print(line)
 ```
 
-For file-like objects that do not support the `with` statement, use
-`contextlib.closing()`:
+对于不支持 `with` 语句的类文件对象，使用 `contextlib.closing()`。
 
 <div class='goodcode'></div>
 
@@ -2884,26 +2452,20 @@ with contextlib.closing(urllib.urlopen("http://www.python.org/")) as front_page:
         print(line)
 ```
 
-In rare cases where context-based resource management is infeasible, code
-documentation must explain clearly how resource lifetime is managed.
+在极少数无法使用基于上下文的资源管理方式的情况下，代码文档必须清楚说明如何管理资源的生命周期。
 
 <a id="s3.12-todo-comments"></a>
 <a id="312-todo-comments"></a>
 
 <a id="todo"></a>
 
-### 3.12 TODO Comments
+### 3.12 TODO 注释
 
-Use `TODO` comments for code that is temporary, a short-term solution, or
-good-enough but not perfect.
+临时代码、短期方案或够用但不够完善的代码，使用 `TODO` 注释标记。
 
-A `TODO` comment begins with the word `TODO` in all caps, and a parenthesized
-link to a resource that contains the context, ideally a bug reference. A bug
-reference is preferable because bugs are tracked and have follow-up comments.
-Follow this piece of context with a colon and an explanatory string.
+`TODO` 注释以全大写的 `TODO` 开头，随后在圆括号中给出指向背景资料的链接，最好是缺陷跟踪条目的链接。优先引用缺陷条目，是因为这些条目有人跟踪，且有后续评论。在这段背景信息之后加上冒号和说明文字。
 
-The purpose is to have a consistent `TODO` format that can be searched to find
-out how to get more details.
+目的是统一 `TODO` 的格式，便于搜索并找到获取详情的途径。
 
 <div class='goodcode'></div>
 
@@ -2911,13 +2473,13 @@ out how to get more details.
 # TODO(example.com/12345): Investigate cpufreq optimizations.
 ```
 
-Old style, formerly recommended, but discouraged for use in new code:
+以前推荐的旧式写法，不鼓励在新代码中使用：
 
 ```python
 # TODO: example.com/12345 - Investigate cpufreq optimizations.
 ```
 
-Avoid adding TODOs that refer to an individual or team as the context:
+避免添加仅引用个人或团队作为背景信息的 TODO：
 
 <div class='badcode'></div>
 
@@ -2925,22 +2487,18 @@ Avoid adding TODOs that refer to an individual or team as the context:
 # TODO(username): File an issue and use a '*' for repetition.
 ```
 
-If your `TODO` is of the form "At a future date do something" make sure that you
-either include a very specific date ("Fix by November 2009") or a very specific
-event ("Remove this code when all clients can handle XML responses.") that
-future code maintainers will comprehend. Issues are ideal for tracking this.
+如果 `TODO` 采用“将来某个时间做某事”的形式，请务必指定非常明确的日期（如“在 2009 年 11 月前修复”），或后续维护者能理解的具体事件（如“当所有客户端都能处理 XML 响应时，移除此代码。”）。使用问题跟踪条目最为合适。
 
 <a id="s3.13-imports-formatting"></a>
 <a id="313-imports-formatting"></a>
 
 <a id="imports-formatting"></a>
 
-### 3.13 Imports formatting
+### 3.13 导入格式
 
-Imports should be on separate lines; there are
-[exceptions for `typing` and `collections.abc` imports](#typing-imports).
+导入语句应各自独占一行，[`typing` 和 `collections.abc` 的导入有例外](#typing-imports)。
 
-E.g.:
+例如：
 
 <div class='goodcode'></div>
 
@@ -2957,11 +2515,9 @@ Yes: from collections.abc import Mapping, Sequence
 No:  import os, sys
 ```
 
-Imports are always put at the top of the file, just after any module comments
-and docstrings and before module globals and constants. Imports should be
-grouped from most generic to least generic:
+导入始终放在文件顶部，紧接模块注释和文档字符串之后，位于模块全局变量和常量之前。导入应从最通用到最专用依次分组。
 
-1.  Python future import statements. For example:
+1.  Python future 导入语句。例如：
 
     <div class='goodcode'></div>
 
@@ -2969,9 +2525,9 @@ grouped from most generic to least generic:
     from __future__ import annotations
     ```
 
-    See [above](#from-future-imports) for more information about those.
+    更多信息见[上文](#from-future-imports)。
 
-2.  Python standard library imports. For example:
+2.  Python 标准库导入。例如：
 
     <div class='goodcode'></div>
 
@@ -2979,7 +2535,7 @@ grouped from most generic to least generic:
     import sys
     ```
 
-3.  [third-party](https://pypi.org/) module or package imports. For example:
+3.  [第三方](https://pypi.org/)模块或包的导入。例如：
 
     <div class='goodcode'></div>
 
@@ -2987,7 +2543,7 @@ grouped from most generic to least generic:
     import tensorflow as tf
     ```
 
-4.  Code repository sub-package imports. For example:
+4.  代码仓库子包的导入。例如：
 
     <div class='goodcode'></div>
 
@@ -2995,8 +2551,7 @@ grouped from most generic to least generic:
     from otherproject.ai import mind
     ```
 
-5.  **Deprecated:** application-specific imports that are part of the same
-    top-level sub-package as this file. For example:
+5.  **已弃用：** 与当前文件同属一个顶层子包的应用专属导入。例如：
 
     <div class='goodcode'></div>
 
@@ -3004,15 +2559,9 @@ grouped from most generic to least generic:
     from myproject.backend.hgwells import time_machine
     ```
 
-    You may find older Google Python Style code doing this, but it is no longer
-    required. **New code is encouraged not to bother with this.** Simply treat
-    application-specific sub-package imports the same as other sub-package
-    imports.
+    旧版 Google Python 风格的代码可能还保留这种做法，但已不再要求。**鼓励新代码省去这一步。** 只需将应用专属子包的导入与其他子包的导入同等处理。
 
-Within each grouping, imports should be sorted lexicographically, ignoring case,
-according to each module's full package path (the `path` in
-`from path import ...`). Code may optionally place a blank line between import
-sections.
+每组内的导入应按各模块的完整包路径（即 `from path import ...` 中的 `path`）忽略大小写，以字典顺序排列。各导入组之间可以留一个空行。
 
 <div class='goodcode'></div>
 
@@ -3045,14 +2594,11 @@ from otherproject.ai import soul
 
 <a id="statements"></a>
 
-### 3.14 Statements
+### 3.14 语句
 
-Generally only one statement per line.
+通常每行只写一条语句。
 
-However, you may put the result of a test on the same line as the test only if
-the entire statement fits on one line. In particular, you can never do so with
-`try`/`except` since the `try` and `except` can't both fit on the same line, and
-you can only do so with an `if` if there is no `else`.
+只有整条语句能写在一行内时，才可以将条件满足时执行的语句与条件判断写在同一行。特别是，`try`/`except` 永远不能这样写，因为 `try` 和 `except` 无法同时写在一行内。`if` 也只有在没有 `else` 时才能这样写。
 
 <div class='goodcode'></div>
 
@@ -3086,228 +2632,182 @@ No:
 
 <a id="getters-and-setters"></a>
 
-### 3.15 Getters and Setters
+### 3.15 取值器和设值器
 
-Getter and setter functions (also called accessors and mutators) should be used
-when they provide a meaningful role or behavior for getting or setting a
-variable's value.
+如果取值函数和设值函数（也称访问器和修改器）在读取或设置变量值时能发挥实际作用或提供有意义的行为，就应使用它们。
 
-In particular, they should be used when getting or setting the variable is
-complex or the cost is significant, either currently or in a reasonable future.
+特别是，如果读取或设置变量现在或在可预见的将来会涉及复杂逻辑或显著开销，就应使用这些函数。
 
-If, for example, a pair of getters/setters simply read and write an internal
-attribute, the internal attribute should be made public instead. By comparison,
-if setting a variable means some state is invalidated or rebuilt, it should be a
-setter function. The function invocation hints that a potentially non-trivial
-operation is occurring. Alternatively, [properties](#properties) may be an
-option when simple logic is needed, or refactoring to no longer need getters and
-setters.
+例如，如果一对取值器和设值器只是读写一个内部属性，就应直接公开该属性。相比之下，如果设置变量会导致某些状态失效或重建，就应该使用设值函数。函数调用能提示读者，这里可能执行了并不简单的操作。若只需要简单逻辑，也可以考虑 [property](#properties)，或重构代码，消除对取值器和设值器的需求。
 
-Getters and setters should follow the [Naming](#s3.16-naming) guidelines, such
-as `get_foo()` and `set_foo()`.
+取值器和设值器应遵循[命名](#s3.16-naming)规则，例如 `get_foo()` 和 `set_foo()`。
 
-If the past behavior allowed access through a property, do not bind the new
-getter/setter functions to the property. Any code still attempting to access the
-variable by the old method should break visibly so they are made aware of the
-change in complexity.
+如果过去允许通过 property 访问变量，不要将新的取值函数和设值函数绑定到该 property 上。任何仍尝试用旧方式访问变量的代码都应明显地报错，让使用者意识到操作的复杂度发生了变化。
 
 <a id="s3.16-naming"></a>
 <a id="316-naming"></a>
 
 <a id="naming"></a>
 
-### 3.16 Naming
+### 3.16 命名
 
 `module_name`, `package_name`, `ClassName`, `method_name`, `ExceptionName`,
 `function_name`, `GLOBAL_CONSTANT_NAME`, `global_var_name`, `instance_var_name`,
 `function_parameter_name`, `local_var_name`, `query_proper_noun_for_thing`,
 `send_acronym_via_https`.
 
-Names should be descriptive. This includes functions, classes, variables,
-attributes, files and any other type of named entities.
+名称应具有描述性。这适用于函数、类、变量、属性、文件以及其他任何有名称的实体。
 
-Avoid abbreviation. In particular, do not use abbreviations that are ambiguous
-or unfamiliar to readers outside your project, and do not abbreviate by deleting
-letters within a word.
+避免缩写。尤其不要使用含义模糊或项目外读者不熟悉的缩写，也不要通过删掉单词中间的字母来缩写。
 
-Always use a `.py` filename extension. Never use dashes.
+文件扩展名始终使用 `.py`。切勿使用连字符。
 
 <a id="s3.16.1-names-to-avoid"></a>
 <a id="3161-names-to-avoid"></a>
 
 <a id="names-to-avoid"></a>
 
-#### 3.16.1 Names to Avoid
+#### 3.16.1 应避免的名称
 
--   single character names, except for specifically allowed cases:
+-   单字符名称，以下明确允许的情况除外。
 
-    -   counters or iterators (e.g. `i`, `j`, `k`, `v`, et al.)
-    -   `e` as an exception identifier in `try/except` statements.
-    -   `f` as a file handle in `with` statements
-    -   private [type variables](#typing-type-var) with no constraints (e.g.
-        `_T = TypeVar("_T")`, `_P = ParamSpec("_P")`)
-    -   names that match established notation in a reference paper or algorithm
-        (see [Mathematical Notation](#math-notation))
+    -   计数器或迭代器（如 `i`、`j`、`k`、`v` 等）。
+    -   在 `try/except` 语句中用 `e` 作为异常标识符。
+    -   在 `with` 语句中用 `f` 作为文件句柄。
+    -   没有约束的私有[类型变量](#typing-type-var)（如 `_T = TypeVar("_T")`、`_P = ParamSpec("_P")`）。
+    -   与参考论文或算法中的通行记法一致的名称（见[数学记法](#math-notation)）。
 
-    Please be mindful not to abuse single-character naming. Generally speaking,
-    descriptiveness should be proportional to the name's scope of visibility.
-    For example, `i` might be a fine name for 5-line code block but within
-    multiple nested scopes, it is likely too vague.
+    请注意不要滥用单字符名称。一般来说，名称的描述性应与其可见范围成正比。例如，在 5 行的代码块中，`i` 可能是个不错的名称，但在多层嵌套作用域中就可能过于含糊。
 
--   dashes (`-`) in any package/module name
+-   任何包名或模块名中的连字符（`-`）。
 
--   `__double_leading_and_trailing_underscore__` names (reserved by Python)
+-   `__double_leading_and_trailing_underscore__` 形式的名称（Python 保留）。
 
--   offensive terms
+-   冒犯性用语。
 
--   names that needlessly include the type of the variable (for example:
-    `id_to_name_dict`)
+-   无谓地包含变量类型的名称（如 `id_to_name_dict`）。
 
 <a id="s3.16.2-naming-conventions"></a>
 <a id="3162-naming-convention"></a>
 
 <a id="naming-conventions"></a>
 
-#### 3.16.2 Naming Conventions
+#### 3.16.2 命名约定
 
--   In general, follow [PEP 8 naming conventions][PEP-8-naming-conventions].
+-   通常遵循 [PEP 8 命名约定][PEP-8-naming-conventions]。
 
--   "Internal" means internal to a module, or protected or private within a
-    class.
+-   “内部”指模块内部，或类中的受保护或私有成员。
 
--   Prepending a single underscore (`_`) has some support for protecting module
-    variables and functions (linters will flag protected member access). Note
-    that it is okay for unit tests to access protected constants from the
-    modules under test.
+-   加单个下划线前缀（`_`）可以在一定程度上保护模块变量和函数（代码检查工具会标记对受保护成员的访问）。注意，允许单元测试访问被测模块中的受保护常量。
 
--   Prepending a double underscore (`__` aka "dunder") to an instance variable
-    or method effectively makes the variable or method private to its class
-    (using name mangling); we discourage its use as it impacts readability and
-    testability, and isn't *really* private. Prefer a single underscore.
+-   给实例变量或方法加双下划线前缀（`__`，亦称“dunder”），实际上会通过名称改写将其变成类的私有成员。我们不鼓励这样做，因为它会影响可读性和可测试性，也并非*真正*私有。优先使用单个下划线。
 
--   Place related classes and top-level functions together in a module. Unlike
-    Java, there is no need to limit yourself to one class per module.
+-   把相关的类和顶层函数放在同一个模块中。与 Java 不同，无须限制每个模块只包含一个类。
 
--   Use CapWords for class names, but lower\_with\_under.py for module names.
-    Although there are some old modules named CapWords.py, this is now
-    discouraged because it's confusing when the module happens to be named after
-    a class. ("wait -- did I write `import StringIO` or
-    `from StringIO import StringIO`?")
+-   类名使用 CapWords，模块名使用 lower\_with\_under.py。虽然一些旧模块采用 CapWords.py 命名，但现在不鼓励这样做，因为模块恰好以类命名时容易混淆。（“等等，我写的是 `import StringIO` 还是 `from StringIO import StringIO`？”）
 
-    -   Note that [PEP 8 says][PEP-8-acronyms]: "When using acronyms in
-        CapWords, capitalize all the letters of the acronym. Thus
-        HTTPServerError is better than HttpServerError."
+    -   注意，[PEP 8 指出][PEP-8-acronyms]：“在 CapWords 中使用首字母缩略词时，缩略词的所有字母都要大写。因此 HTTPServerError 优于 HttpServerError。”
 
--   New *unit test* files follow PEP 8 compliant lower\_with\_under method
-    names, for example, `test_<method_under_test>_<state>`. For consistency(\*)
-    with legacy modules that follow CapWords function names, underscores may
-    appear in method names starting with `test` to separate logical components
-    of the name. One possible pattern is `test<MethodUnderTest>_<state>`.
+-   新的*单元测试*文件采用符合 PEP 8 的 lower\_with\_under 方法名，例如 `test_<method_under_test>_<state>`。为与使用 CapWords 函数名的旧模块保持一致（\*），以 `test` 开头的方法名可以使用下划线分隔名称中的逻辑部分。一种可行的模式是 `test<MethodUnderTest>_<state>`。
 
 [PEP-8-naming-conventions]: https://peps.python.org/pep-0008/#naming-conventions
 [PEP-8-acronyms]: https://peps.python.org/pep-0008/#descriptive-naming-styles
 
 <a id="naming-exemptions"></a>
 
-##### 3.16.2.1 Exemptions
+##### 3.16.2.1 例外
 
-The following exemptions apply to the general naming conventions above:
+上述通用命名约定有以下例外。
 
--   When Python code is tightly coupled with an external or non-Python codebase,
-    such as foreign function interfaces (FFIs) to C++, consistency with the
-    other codebase may warrant following a different convention
-    ([Consistency](#consistency)).
+-   当 Python 代码与外部代码库或非 Python 代码库紧密耦合时（如调用 C++ 的外部函数接口 FFI），为了与另一个代码库保持一致，可以采用不同的约定（[一致性](#consistency)）。
 
 <a id="s3.16.3-file-naming"></a>
 <a id="3163-file-naming"></a>
 
 <a id="file-naming"></a>
 
-#### 3.16.3 File Naming
+#### 3.16.3 文件命名
 
-Python filenames must have a `.py` extension and must not contain dashes (`-`).
-This allows them to be imported and unittested. If you want an executable to be
-accessible without the extension, use a symbolic link or a simple bash wrapper
-containing `exec "$0.py" "$@"`.
+Python 文件名必须以 `.py` 为扩展名，不得包含连字符（`-`），以便导入文件并进行单元测试。如果希望不输入扩展名就能运行可执行文件，请使用符号链接，或编写包含 `exec "$0.py" "$@"` 的简单 bash 包装脚本。
 
 <a id="s3.16.4-guidelines-derived-from-guidos-recommendations"></a>
 <a id="3164-guidelines-derived-from-guidos-recommendations"></a>
 
 <a id="guidelines-derived-from-guidos-recommendations"></a>
 
-#### 3.16.4 Guidelines derived from [Guido](https://en.wikipedia.org/wiki/Guido_van_Rossum)'s Recommendations
+#### 3.16.4 根据 [Guido](https://en.wikipedia.org/wiki/Guido_van_Rossum) 的建议整理的规则
 
-<table rules="all" border="1" summary="Guidelines from Guido's Recommendations"
+<table rules="all" border="1" summary="根据 Guido 的建议整理的命名规则"
        cellspacing="2" cellpadding="2">
 
   <tr>
-    <th>Type</th>
-    <th>Public</th>
-    <th>Internal</th>
+    <th>类型</th>
+    <th>公开</th>
+    <th>内部</th>
   </tr>
 
   <tr>
-    <td>Packages</td>
+    <td>包</td>
     <td><code>lower_with_under</code></td>
     <td></td>
   </tr>
 
   <tr>
-    <td>Modules</td>
+    <td>模块</td>
     <td><code>lower_with_under</code></td>
     <td><code>_lower_with_under</code></td>
   </tr>
 
   <tr>
-    <td>Classes</td>
+    <td>类</td>
     <td><code>CapWords</code></td>
     <td><code>_CapWords</code></td>
   </tr>
 
   <tr>
-    <td>Exceptions</td>
+    <td>异常</td>
     <td><code>CapWords</code></td>
     <td></td>
   </tr>
 
   <tr>
-    <td>Functions</td>
+    <td>函数</td>
     <td><code>lower_with_under()</code></td>
     <td><code>_lower_with_under()</code></td>
   </tr>
 
   <tr>
-    <td>Global/Class Constants</td>
+    <td>全局常量或类常量</td>
     <td><code>CAPS_WITH_UNDER</code></td>
     <td><code>_CAPS_WITH_UNDER</code></td>
   </tr>
 
   <tr>
-    <td>Global/Class Variables</td>
+    <td>全局变量或类变量</td>
     <td><code>lower_with_under</code></td>
     <td><code>_lower_with_under</code></td>
   </tr>
 
   <tr>
-    <td>Instance Variables</td>
+    <td>实例变量</td>
     <td><code>lower_with_under</code></td>
-    <td><code>_lower_with_under</code> (protected)</td>
+    <td><code>_lower_with_under</code> （受保护）</td>
   </tr>
 
   <tr>
-    <td>Method Names</td>
+    <td>方法名</td>
     <td><code>lower_with_under()</code></td>
-    <td><code>_lower_with_under()</code> (protected)</td>
+    <td><code>_lower_with_under()</code> （受保护）</td>
   </tr>
 
   <tr>
-    <td>Function/Method Parameters</td>
+    <td>函数或方法参数</td>
     <td><code>lower_with_under</code></td>
     <td></td>
   </tr>
 
   <tr>
-    <td>Local Variables</td>
+    <td>局部变量</td>
     <td><code>lower_with_under</code></td>
     <td></td>
   </tr>
@@ -3319,34 +2819,23 @@ containing `exec "$0.py" "$@"`.
 
 <a id="math-notation"></a>
 
-#### 3.16.5 Mathematical Notation
+#### 3.16.5 数学记法
 
-For mathematically-heavy code, short variable names that would otherwise violate
-the style guide are preferred when they match established notation in a
-reference paper or algorithm.
+对于大量涉及数学运算的代码，如果简短变量名与参考论文或算法中的通行记法一致，就应优先使用，即使这些名称通常会违反风格指南。
 
-When using names based on established notation:
+使用基于通行记法的名称时：
 
-1.  Cite the source of all naming conventions, preferably with a hyperlink to
-    academic resource itself, in a comment or docstring. If the source is not
-    accessible, clearly document the naming conventions.
-2.  Prefer PEP 8-compliant `descriptive_names` for public APIs, which are much
-    more likely to be encountered out of context.
-3.  Use a narrowly-scoped `pylint: disable=invalid-name` directive to silence
-    warnings. For just a few variables, use the directive as an endline comment
-    for each one; for more, apply the directive at the beginning of a block.
+1.  在注释或文档字符串中注明所有命名约定的出处，最好提供指向学术资料本身的超链接。如果无法访问来源，请清楚地记录命名约定。
+2.  公开 API 更可能脱离上下文被使用，因此优先采用符合 PEP 8 的 `descriptive_names`。
+3.  使用作用范围尽可能小的 `pylint: disable=invalid-name` 指令关闭警告。只有少数变量时，为每个变量在行尾加指令注释。变量较多时，在代码块开头加这条指令。
 
 <a id="main"></a>
 
-### 3.17 Main
+### 3.17 主程序
 
-In Python, `pydoc` as well as unit tests require modules to be importable. If a
-file is meant to be used as an executable, its main functionality should be in a
-`main()` function, and your code should always check `if __name__ == '__main__'`
-before executing your main program, so that it is not executed when the module
-is imported.
+在 Python 中，`pydoc` 和单元测试都要求模块可导入。如果文件打算作为可执行文件使用，其主要功能应放在 `main()` 函数中，并且在执行主程序前始终检查 `if __name__ == '__main__'`，以免导入模块时执行主程序。
 
-When using [absl](https://github.com/abseil/abseil-py), use `app.run`:
+使用 [absl](https://github.com/abseil/abseil-py) 时，采用 `app.run`。
 
 <div class='goodcode'></div>
 
@@ -3362,7 +2851,7 @@ if __name__ == '__main__':
     app.run(main)
 ```
 
-Otherwise, use:
+否则使用以下写法。
 
 <div class='goodcode'></div>
 
@@ -3374,40 +2863,29 @@ if __name__ == '__main__':
     main()
 ```
 
-All code at the top level will be executed when the module is imported. Be
-careful not to call functions, create objects, or perform other operations that
-should not be executed when the file is being `pydoc`ed.
+导入模块时会执行所有顶层代码。注意不要在顶层调用函数、创建对象或执行其他不应在文件被 `pydoc` 时进行的操作。
 
 <a id="s3.18-function-length"></a>
 <a id="318-function-length"></a>
 
 <a id="function-length"></a>
 
-### 3.18 Function length
+### 3.18 函数长度
 
-Prefer small and focused functions.
+优先编写短小且职责集中的函数。
 
-We recognize that long functions are sometimes appropriate, so no hard limit is
-placed on function length. If a function exceeds about 40 lines, think about
-whether it can be broken up without harming the structure of the program.
+我们知道有时长函数很合适，因此没有对函数长度作硬性限制。如果函数超过约 40 行，请考虑能否在不破坏程序结构的前提下拆分它。
 
-Even if your long function works perfectly now, someone modifying it in a few
-months may add new behavior. This could result in bugs that are hard to find.
-Keeping your functions short and simple makes it easier for other people to read
-and modify your code.
+即使你的长函数现在运行得很完美，几个月后修改它的人也可能加入新行为，导致难以发现的错误。让函数保持简短明了，让其他人更容易阅读和修改你的代码。
 
-You could find long and complicated functions when working with some code. Do
-not be intimidated by modifying existing code: if working with such a function
-proves to be difficult, you find that errors are hard to debug, or you want to
-use a piece of it in several different contexts, consider breaking up the
-function into smaller and more manageable pieces.
+在处理某些代码时，你可能遇到又长又复杂的函数。不要害怕修改现有代码。如果这样的函数难以维护，错误难以调试，或你想在多种场景中使用其中一部分，请考虑把函数拆成更小、更易管理的部分。
 
 <a id="s3.19-type-annotations"></a>
 <a id="319-type-annotations"></a>
 
 <a id="type-annotations"></a>
 
-### 3.19 Type Annotations
+### 3.19 类型注解
 
 <a id="s3.19.1-general-rules"></a>
 <a id="s3.19.1-general"></a>
@@ -3415,14 +2893,11 @@ function into smaller and more manageable pieces.
 
 <a id="typing-general"></a>
 
-#### 3.19.1 General Rules
+#### 3.19.1 通用规则
 
-*   Familiarize yourself with
-    [type hints](https://docs.python.org/3/library/typing.html).
+*   熟悉[类型提示](https://docs.python.org/3/library/typing.html)。
 
-*   Annotating `self` or `cls` is generally not necessary.
-    [`Self`](https://docs.python.org/3/library/typing.html#typing.Self) can be
-    used if it is necessary for proper type information, e.g.
+*   通常无须标注 `self` 或 `cls`。如果为了提供正确的类型信息确有必要，可以使用 [`Self`](https://docs.python.org/3/library/typing.html#typing.Self)，例如：
 
     <div class='goodcode'></div>
 
@@ -3438,35 +2913,28 @@ function into smaller and more manageable pieces.
         ...
     ```
 
-*   Similarly, don't feel compelled to annotate the return value of `__init__`
-    (where `None` is the only valid option).
+*   同样，无须强求标注 `__init__` 的返回值（唯一有效的选项是 `None`）。
 
-*   If any other variable or a returned type should not be expressed, use `Any`.
+*   如果不宜表达其他变量或返回值的具体类型，请使用 `Any`。
 
-*   You are not required to annotate all the functions in a module.
+*   无须为模块中的所有函数添加注解。
 
-    -   At least annotate your public APIs.
-    -   Use judgment to get to a good balance between safety and clarity on the
-        one hand, and flexibility on the other.
-    -   Annotate code that is prone to type-related errors (previous bugs or
-        complexity).
-    -   Annotate code that is hard to understand.
-    -   Annotate code as it becomes stable from a types perspective. In many
-        cases, you can annotate all the functions in mature code without losing
-        too much flexibility.
+    -   至少为公开 API 添加注解。
+    -   自行判断，在安全性和清晰度与灵活性之间取得恰当的平衡。
+    -   为容易出现类型相关错误（过去有过缺陷或逻辑复杂）的代码添加注解。
+    -   为难以理解的代码添加注解。
+    -   当代码的类型趋于稳定时，为其添加注解。很多时候，可以给成熟代码中的所有函数添加注解，又不损失太多灵活性。
 
 <a id="s3.19.2-line-breaking"></a>
 <a id="3192-line-breaking"></a>
 
 <a id="typing-line-breaking"></a>
 
-#### 3.19.2 Line Breaking
+#### 3.19.2 断行
 
-Try to follow the existing [indentation](#indentation) rules.
+尽量遵循现有的[缩进](#indentation)规则。
 
-After annotating, many function signatures will become "one parameter per line".
-To ensure the return type is also given its own line, a comma can be placed
-after the last parameter.
+添加注解后，许多函数签名会变成“每行一个参数”。为了确保返回值类型也独占一行，可以在最后一个参数后加逗号。
 
 <div class='goodcode'></div>
 
@@ -3480,9 +2948,7 @@ def my_method(
   ...
 ```
 
-Always prefer breaking between variables, and not, for example, between variable
-names and type annotations. However, if everything fits on the same line, go for
-it.
+始终优先在变量之间断行，避免在变量名与类型注解之间等位置断行。不过，如果所有内容都能写在同一行，就写在同一行。
 
 <div class='goodcode'></div>
 
@@ -3491,10 +2957,7 @@ def my_method(self, first_var: int) -> int:
   ...
 ```
 
-If the combination of the function name, the last parameter, and the return type
-is too long, indent by 4 in a new line. When using line breaks, prefer putting
-each parameter and the return type on their own lines and aligning the closing
-parenthesis with the `def`:
+如果函数名、最后一个参数和返回值类型合在一起太长，请另起一行缩进 4 个空格。断行时，优先让每个参数和返回值类型各占一行，并将右圆括号与 `def` 对齐。
 
 <div class='goodcode'></div>
 
@@ -3507,7 +2970,7 @@ def my_method(
   ...
 ```
 
-Optionally, the return type may be put on the same line as the last parameter:
+也可以将返回值类型与最后一个参数写在同一行。
 
 <div class='goodcode'></div>
 
@@ -3520,8 +2983,7 @@ def my_method(
   ...
 ```
 
-`pylint` allows you to move the closing parenthesis to a new line and align with
-the opening one, but this is less readable.
+`pylint` 允许将右圆括号移到新行并与左圆括号对齐，但这样可读性较差。
 
 <div class='badcode'></div>
 
@@ -3533,8 +2995,7 @@ def my_method(self,
   ...
 ```
 
-As in the examples above, prefer not to break types. However, sometimes they are
-too long to be on a single line (try to keep sub-types unbroken).
+如上例所示，尽量不要将类型断开。不过，有时类型太长，无法写在一行内（此时尽量保持子类型完整）。
 
 <div class='goodcode'></div>
 
@@ -3549,9 +3010,7 @@ def my_method(
   ...
 ```
 
-If a single name and type is too long, consider using an
-[alias](#typing-aliases) for the type. The last resort is to break after the
-colon and indent by 4.
+如果单个名称及其类型就已过长，可以考虑为类型设置[别名](#typing-aliases)。最后的办法是在冒号后断行，再缩进 4 个空格。
 
 <div class='goodcode'></div>
 
@@ -3580,12 +3039,9 @@ def my_function(
 
 <a id="forward-declarations"></a>
 
-#### 3.19.3 Forward Declarations
+#### 3.19.3 前向声明
 
-If you need to use a class name (from the same module) that is not yet
-defined -- for example, if you need the class name inside the declaration of
-that class, or if you use a class that is defined later in the code -- either
-use `from __future__ import annotations` or use a string for the class name.
+如果需要使用同一模块中尚未定义的类名，例如在类自身的声明中引用该类名，或使用在后面才定义的类，请使用 `from __future__ import annotations`，或用字符串表示类名。
 
 <div class='goodcode'></div>
 
@@ -3616,11 +3072,9 @@ class OtherClass:
 
 <a id="typing-default-values"></a>
 
-#### 3.19.4 Default Values
+#### 3.19.4 默认值
 
-As per [PEP-008](https://peps.python.org/pep-0008/#other-recommendations), use
-spaces around the `=` *only* for arguments that have both a type annotation and
-a default value.
+根据 [PEP-008](https://peps.python.org/pep-0008/#other-recommendations)，*只有*同时带类型注解和默认值的参数才在 `=` 两侧加空格。
 
 <div class='goodcode'></div>
 
@@ -3646,14 +3100,9 @@ def func(a:int=0) -> int:
 
 #### 3.19.5 NoneType
 
-In the Python type system, `NoneType` is a "first class" type, and for typing
-purposes, `None` is an alias for `NoneType`. If an argument can be `None`, it
-has to be declared! You can use `|` union type expressions (recommended in new
-Python 3.10+ code), or the older `Optional` and `Union` syntaxes.
+在 Python 类型系统中，`NoneType` 是“一等”类型。从类型标注的角度看，`None` 是 `NoneType` 的别名。如果参数可以为 `None`，就必须声明！可以使用 `|` 联合类型表达式（推荐用于新的 Python 3.10+ 代码），也可以使用旧式 `Optional` 和 `Union` 语法。
 
-Use explicit `X | None` instead of implicit. Earlier versions of type checkers
-allowed `a: str = None` to be interpreted as `a: str | None = None`, but that is
-no longer the preferred behavior.
+显式写出 `X | None`，避免隐式表示。早期版本的类型检查器允许将 `a: str = None` 解释为 `a: str | None = None`，但现在不再推荐这种行为。
 
 <div class='goodcode'></div>
 
@@ -3682,21 +3131,15 @@ def implicit_optional(a: str = None) -> str:
 
 <a id="type-aliases"></a>
 
-#### 3.19.6 Type Aliases
+#### 3.19.6 类型别名
 
-You can declare aliases of complex types.
+可以为复杂类型声明别名。
 
-*   The name of an alias should be CapWorded. If the alias is used only in this
-    module, it should be \_Private.
-*   Declare aliases with a
-    [`type` statement](https://docs.python.org/reference/simple_stmts.html#the-type-statement)
-    (`type _Name = ...`) or `typing.TypeAlias` (`_Name: TypeAlias = ...`).
-*   Prefer `type` in new code. It needs no import, evaluates lazily for forward
-    references, and scopes type parameters (`type Matrix[T] = ...`).
-*   When wishing to use a type alias that was defined with a `type` statement in
-    an `isinstance` check, use the alias' `__value__` attribute.
-*   Do not use type aliases as a substitute for the `from module import symbol`
-    idiom, which is [not allowed](#imports).
+*   别名应采用 CapWords 风格。如果别名仅在本模块中使用，应采用 \_Private 风格。
+*   使用 [`type` 语句](https://docs.python.org/reference/simple_stmts.html#the-type-statement)（`type _Name = ...`）或 `typing.TypeAlias`（`_Name: TypeAlias = ...`）声明别名。
+*   新代码优先使用 `type`。它无须导入，通过惰性求值支持前向引用，并为类型参数限定作用域（`type Matrix[T] = ...`）。
+*   对于用 `type` 语句定义的类型别名，请在 `isinstance` 检查中使用其 `__value__` 属性。
+*   本指南[不允许](#imports)使用 `from module import symbol` 这种惯用写法，也不要用类型别名代替它。
 
 <div class='goodcode'></div>
 
@@ -3741,12 +3184,11 @@ type _ShortName = other_module.SignificantlyInconvenientlyLongName
 
 <a id="typing-ignore"></a>
 
-#### 3.19.7 Ignoring Types
+#### 3.19.7 忽略类型
 
-You can disable type checking on a line with the special comment
-`# type: ignore`.
+可以用特殊注释 `# type: ignore` 禁用某一行的类型检查。
 
-`pyrefly` has a disable option for specific errors (similar to lint):
+`pyrefly` 提供了禁用特定错误的选项（类似于 lint）。
 
 <div class='goodcode'></div>
 
@@ -3760,14 +3202,11 @@ You can disable type checking on a line with the special comment
 
 <a id="typing-variables"></a>
 
-#### 3.19.8 Typing Variables
+#### 3.19.8 变量的类型标注
 
 <a id="annotated-assignments"></a>
-[*Annotated Assignments*](#annotated-assignments)
-:   If an internal variable has a type that is hard or impossible to infer,
-    specify its type with an annotated assignment - use a colon and type between
-    the variable name and value (the same as is done with function arguments
-    that have a default value):
+[*带注解的赋值*](#annotated-assignments)
+:   如果内部变量的类型很难或无法推断，请用带注解的赋值指定类型。在变量名和值之间写上冒号和类型（与带默认值的函数参数写法相同）。
 
     <div class='goodcode'></div>
 
@@ -3776,10 +3215,8 @@ You can disable type checking on a line with the special comment
     ```
 
 <a id="type-comments"></a>
-[*Type Comments*](#type-comments)
-:   Though you may see them remaining in the codebase (they were necessary
-    before Python 3.6), do not add any more uses of a `# type: <type name>`
-    comment on the end of the line:
+[*类型注释*](#type-comments)
+:   虽然代码库中可能还留有此类注释（Python 3.6 之前必须使用），但不要再在行尾添加 `# type: <type name>` 注释。
 
     <div class='badcode'></div>
 
@@ -3793,11 +3230,9 @@ You can disable type checking on a line with the special comment
 
 <a id="typing-tuples"></a>
 
-#### 3.19.9 Tuples vs Lists
+#### 3.19.9 元组和列表
 
-Typed lists can only contain objects of a single type. Typed tuples can either
-have a single repeated type or a set number of elements with different types.
-The latter is commonly used as the return type from a function.
+带类型标注的列表只能包含同一类型的对象。带类型标注的元组既可以包含同一类型的多个对象，也可以包含数量固定、类型不同的元素。后者常用作函数的返回值类型。
 
 <div class='goodcode'></div>
 
@@ -3814,13 +3249,11 @@ c: tuple[int, str, float] = (1, "2", 3.5)
 
 <a id="typevars"></a>
 
-#### 3.19.10 Type variables
+#### 3.19.10 类型变量
 
-The Python type system has
-[generics](https://docs.python.org/3/library/typing.html#generics). A type
-variable, such as `TypeVar` and `ParamSpec`, is a common way to use them.
+Python 类型系统支持[泛型](https://docs.python.org/3/library/typing.html#generics)。使用泛型的一种常见方式是使用 `TypeVar` 和 `ParamSpec` 等类型变量。
 
-Example:
+示例：
 
 <div class='goodcode'></div>
 
@@ -3840,7 +3273,7 @@ def print_when_called(f: Callable[_P, _T]) -> Callable[_P, _T]:
   return inner
 ```
 
-A `TypeVar` can be constrained:
+可以给 `TypeVar` 添加约束。
 
 <div class='goodcode'></div>
 
@@ -3850,8 +3283,7 @@ def add(a: AddableType, b: AddableType) -> AddableType:
   return a + b
 ```
 
-A common predefined type variable in the `typing` module is `AnyStr`. Use it for
-multiple annotations that can be `bytes` or `str` and must all be the same type.
+`typing` 模块中一个常用的预定义类型变量是 `AnyStr`。当多个注解都可以是 `bytes` 或 `str`，且必须为同一类型时，请使用它。
 
 <div class='goodcode'></div>
 
@@ -3863,11 +3295,10 @@ def check_length(x: AnyStr) -> AnyStr:
   raise ValueError()
 ```
 
-A type variable must have a descriptive name, unless it meets all of the
-following criteria:
+类型变量必须有描述性名称，除非同时满足以下所有条件。
 
-*   not externally visible
-*   not constrained
+*   对外不可见。
+*   没有约束。
 
 <div class='goodcode'></div>
 
@@ -3895,12 +3326,11 @@ No:
 
 <a id="typing-strings"></a>
 
-#### 3.19.11 String types
+#### 3.19.11 字符串类型
 
-> Do not use `typing.Text` in new code. It's only for Python 2/3 compatibility.
+> 新代码中不要使用 `typing.Text`。它仅用于兼容 Python 2 和 3。
 
-Use `str` for string/text data. For code that deals with binary data, use
-`bytes`.
+字符串和文本数据使用 `str`。处理二进制数据的代码使用 `bytes`。
 
 <div class='goodcode'></div>
 
@@ -3911,9 +3341,7 @@ def deals_with_binary_data(x: bytes) -> bytes:
   ...
 ```
 
-If all the string types of a function are always the same, for example if the
-return type is the same as the argument type in the code above, use
-[AnyStr](#typing-type-var).
+如果函数涉及的所有字符串类型始终相同，例如上述代码中的返回值类型与参数类型相同，请使用 [AnyStr](#typing-type-var)。
 
 <a id="s3.19.12-imports-for-typing"></a>
 <a id="s3.19.12-imports"></a>
@@ -3921,14 +3349,9 @@ return type is the same as the argument type in the code above, use
 
 <a id="typing-imports"></a>
 
-#### 3.19.12 Imports For Typing
+#### 3.19.12 类型标注相关导入
 
-For symbols (including types, functions, and constants) from the `typing` or
-`collections.abc` modules used to support static analysis and type checking,
-always import the symbol itself. This keeps common annotations more concise and
-matches typing practices used around the world. You are explicitly allowed to
-import multiple specific symbols on one line from the `typing` and
-`collections.abc` modules. For example:
+对于 `typing` 或 `collections.abc` 模块中用于支持静态分析和类型检查的符号（包括类型、函数和常量），始终直接导入符号本身。这样常用注解更简洁，也符合各地通行的类型标注实践。明确允许在一行内从 `typing` 和 `collections.abc` 模块导入多个具体符号。例如：
 
 <div class='goodcode'></div>
 
@@ -3937,10 +3360,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any, Generic, cast, TYPE_CHECKING
 ```
 
-Given that this way of importing adds items to the local namespace, names in
-`typing` or `collections.abc` should be treated similarly to keywords, and not
-be defined in your Python code, typed or not. If there is a collision between a
-type and an existing name in a module, import it using `import x as y`.
+由于这种导入方式会向局部命名空间添加条目，`typing` 或 `collections.abc` 中的名称应视同关键字，无论代码是否有类型注解，都不要在 Python 代码中自行定义。如果某个类型与模块中已有的名称冲突，请使用 `import x as y` 导入。
 
 <div class='goodcode'></div>
 
@@ -3948,11 +3368,7 @@ type and an existing name in a module, import it using `import x as y`.
 from typing import Any as AnyType
 ```
 
-When annotating function signatures, prefer abstract container types like
-`collections.abc.Sequence` over concrete types like `list`. If you need to use a
-concrete type (for example, a `tuple` of typed elements), prefer built-in types
-like `tuple` over the parametric type aliases from the `typing` module (e.g.,
-`typing.Tuple`).
+标注函数签名时，优先使用 `collections.abc.Sequence` 等抽象容器类型，少用 `list` 等具体类型。如果需要具体类型（例如由带类型标注的元素组成的 `tuple`），优先使用 `tuple` 等内置类型，少用 `typing` 模块中的参数化类型别名（如 `typing.Tuple`）。
 
 <div class='badcode'></div>
 
@@ -3979,25 +3395,17 @@ def transform_coordinates(original: Sequence[tuple[float, float]]) ->
 
 <a id="typing-conditional-imports"></a>
 
-#### 3.19.13 Conditional Imports
+#### 3.19.13 条件导入
 
-Use conditional imports only in exceptional cases where the additional imports
-needed for type checking must be avoided at runtime. This pattern is
-discouraged; alternatives such as refactoring the code to allow top-level
-imports should be preferred.
+仅在特殊情况下使用条件导入，即运行时必须避免执行类型检查所需的额外导入时。不鼓励这种模式，优先考虑重构代码以允许顶层导入等替代方案。
 
-Imports that are needed only for type annotations can be placed within an
-`if TYPE_CHECKING:` block.
+仅类型注解需要的导入可放在 `if TYPE_CHECKING:` 块中。
 
--   Conditionally imported types need to be referenced as strings, to be forward
-    compatible with Python 3.6 where the annotation expressions are actually
-    evaluated.
--   Only entities that are used solely for typing should be defined here; this
-    includes aliases. Otherwise it will be a runtime error, as the module will
-    not be imported at runtime.
--   The block should be right after all the normal imports.
--   There should be no empty lines in the typing imports list.
--   Sort this list as if it were a regular imports list.
+-   通过条件导入的类型需要用字符串引用，以兼容会实际求值注解表达式的 Python 3.6。
+-   这里只应定义仅用于类型标注的实体，包括别名。否则会发生运行时错误，因为运行时不会导入相应模块。
+-   该块应紧接在所有普通导入之后。
+-   类型标注导入列表内不应有空行。
+-   按普通导入列表的方式排序。
 
 <div class='goodcode'></div>
 
@@ -4014,17 +3422,11 @@ def f(x: "sketch.Sketch"): ...
 
 <a id="typing-circular-deps"></a>
 
-#### 3.19.14 Circular Dependencies
+#### 3.19.14 循环依赖
 
-Circular dependencies that are caused by typing are code smells. Such code is a
-good candidate for refactoring. Although technically it is possible to keep
-circular dependencies, various build systems will not let you do so because each
-module has to depend on the other.
+类型标注导致的循环依赖往往意味着代码设计有问题。这类代码很适合重构。虽然技术上可以保留循环依赖，但由于两个模块必须相互依赖，许多构建系统不允许这样做。
 
-Replace modules that create circular dependency imports with `Any`. Set an
-[alias](#typing-aliases) with a meaningful name, and use the real type name from
-this module (any attribute of `Any` is `Any`). Alias definitions should be
-separated from the last import by one line.
+用 `Any` 替换会造成循环导入依赖的模块。设置有意义的[别名](#typing-aliases)，并使用该模块中的真实类型名（`Any` 的任何属性都是 `Any`）。别名定义与最后一条导入之间应留一个空行。
 
 <div class='goodcode'></div>
 
@@ -4044,12 +3446,9 @@ def my_method(self, var: "some_mod.SomeType") -> None:
 
 <a id="generics"></a>
 
-#### 3.19.15 Generics
+#### 3.19.15 泛型
 
-When annotating, prefer to specify type parameters for
-[generic](https://docs.python.org/3/library/typing.html#generics) types in a
-parameter list; otherwise, the generics' parameters will be assumed to be
-[`Any`](https://docs.python.org/3/library/typing.html#the-any-type).
+添加注解时，优先在参数列表中为[泛型](https://docs.python.org/3/library/typing.html#generics)类型指定类型参数，否则这些参数将被假定为 [`Any`](https://docs.python.org/3/library/typing.html#the-any-type)。
 
 <div class='goodcode'></div>
 
@@ -4068,9 +3467,7 @@ def get_names(employee_ids: Sequence) -> Mapping:
   ...
 ```
 
-If the best type parameter for a generic is `Any`, make it explicit, but
-remember that in many cases [`TypeVar`](#typing-type-var) might be more
-appropriate:
+如果某泛型最适合的类型参数是 `Any`，就显式写出。不过要记住，许多情况下 [`TypeVar`](#typing-type-var) 可能更合适。
 
 <div class='badcode'></div>
 
@@ -4093,24 +3490,12 @@ def get_names(employee_ids: Sequence[_T]) -> Mapping[_T, str]:
 
 <a id="consistency"></a>
 
-## 4 Parting Words
+## 4 结语
 
-*BE CONSISTENT*.
+*保持一致*。
 
-If you're editing code, take a few minutes to look at the code around you and
-determine its style. If they use `_idx` suffixes in index variable names, you
-should too. If their comments have little boxes of hash marks around them, make
-your comments have little boxes of hash marks around them too.
+编辑代码时，花几分钟看看周围的代码，了解其风格。如果索引变量名都带 `_idx` 后缀，你也应照做。如果注释周围用井号围成小方框，你的注释也要用井号围起来。
 
-The point of having style guidelines is to have a common vocabulary of coding so
-people can concentrate on what you're saying rather than on how you're saying
-it. We present global style rules here so people know the vocabulary, but local
-style is also important. If code you add to a file looks drastically different
-from the existing code around it, it throws readers out of their rhythm when
-they go to read it.
+风格指南让大家遵循一套共同的编码约定，使读者能专注于你表达的内容，不必分心琢磨表达方式。这里给出了通用的风格规则，帮助大家熟悉这套约定，但局部风格也很重要。如果你在文件中添加的代码与周围代码风格迥异，就会打乱读者的阅读节奏。
 
-However, there are limits to consistency. It applies more heavily locally and on
-choices unspecified by the global style. Consistency should not generally be
-used as a justification to do things in an old style without considering the
-benefits of the new style, or the tendency of the codebase to converge on newer
-styles over time.
+不过，一致性也有其限度。它对局部代码以及通用风格未规定的选择更为重要。通常不应以保持一致为由沿用旧风格，却不考虑新风格的好处，以及代码库随时间推移逐渐向新风格靠拢的趋势。

@@ -1,6 +1,6 @@
 <div class="numbered"></div>
 
-# Google HTML/CSS Style Guide
+# Google HTML/CSS 风格指南
 
 <!-- mdformat off -->
 * TOC
@@ -11,36 +11,31 @@
 
 <a id="Background"></a>
 
-## Background
+## 背景
 
-This document defines formatting and style rules for HTML and CSS. It aims at
-improving collaboration, code quality, and enabling supporting infrastructure.
-It applies to raw, working files that use HTML and CSS, including Sass and GSS
-files. Tools are free to obfuscate, minify, and compile as long as the general
-code quality is maintained.
+本文规定了 HTML 和 CSS 的格式与风格，旨在改善协作、提高代码质量，并为配套基础设施提供支持。指南适用于日常编辑的 HTML 和 CSS 源文件，包括 Sass 和 GSS 文件。只要能保证代码的整体质量，就可以使用工具对代码进行混淆、压缩和编译。
 
 <div class="numbered"></div>
 
 <a id="General"></a>
 
-## General
+## 通用规则
 
 <div class="numbered"></div>
 
 <a id="General_Style_Rules"></a>
 
-### General Style Rules
+### 通用风格规则
 
 <div class="numbered"></div>
 
 <a id="Protocol"></a>
 
-#### Protocol
+#### 协议
 
-Use HTTPS for embedded resources where possible.
+嵌入资源时尽可能使用 HTTPS。
 
-Always use HTTPS (`https:`) for images and other media files, style sheets, and
-scripts, unless the respective files are not available over HTTPS.
+图片等媒体文件、样式表和脚本一律使用 HTTPS（`https:`），除非相应文件无法通过 HTTPS 获取。
 
 <div class='badcode'></div>
 
@@ -80,17 +75,17 @@ scripts, unless the respective files are not available over HTTPS.
 
 <a id="General_Formatting_Rules"></a>
 
-### General Formatting Rules
+### 通用格式规则
 
 <div class="numbered"></div>
 
 <a id="Indentation"></a>
 
-#### Indentation
+#### 缩进
 
-Indent by 2 spaces at a time.
+每级缩进 2 个空格。
 
-Don’t use tabs or mix tabs and spaces for indentation.
+不要用制表符缩进，也不要混用制表符和空格。
 
 <div class='goodcode'></div>
 
@@ -113,13 +108,11 @@ Don’t use tabs or mix tabs and spaces for indentation.
 
 <a id="Capitalization"></a>
 
-#### Capitalization
+#### 大小写
 
-Use only lowercase.
+只用小写。
 
-All code has to be lowercase: This applies to HTML element names, attributes,
-attribute values (unless `text/CDATA`), CSS selectors, properties, and property
-values (with the exception of strings).
+代码一律小写，包括 HTML 元素名、属性名和属性值（`text/CDATA` 除外），以及 CSS 选择器、属性名和属性值（字符串除外）。
 
 <div class='badcode'></div>
 
@@ -153,11 +146,11 @@ color: #e5e5e5;
 
 <a id="Trailing_Whitespace"></a>
 
-#### Trailing Whitespace
+#### 行尾空白
 
-Remove trailing white spaces.
+删除行尾空格。
 
-Trailing white spaces are unnecessary and can complicate diffs.
+行尾空格没有必要，还可能使差异对比变得复杂。
 
 <div class='badcode'></div>
 
@@ -177,57 +170,45 @@ Trailing white spaces are unnecessary and can complicate diffs.
 
 <a id="General_Meta_Rules"></a>
 
-### General Meta Rules
+### 通用辅助规则
 
 <div class="numbered"></div>
 
 <a id="Encoding"></a>
 
-#### Encoding
+#### 编码
 
-Use UTF-8 (no BOM).
+使用 UTF-8（无 BOM）。
 
-Make sure your editor uses UTF-8 as character encoding, without a byte order
-mark.
+确保编辑器使用 UTF-8 字符编码，且不带字节顺序标记（BOM）。
 
-Specify the encoding in HTML templates and documents via
-`<meta charset="utf-8">`. Do not specify the encoding of style sheets as these
-assume UTF-8.
+在 HTML 模板和文档中用 `<meta charset="utf-8">` 指定编码。样式表默认使用 UTF-8，不要另行指定编码。
 
-(More on encodings and when and how to specify them can be found in
-[Handling character encodings in HTML and CSS](https://www.w3.org/International/tutorials/tutorial-char-enc/).)
+（有关编码以及何时、如何指定编码的更多信息，参见[处理 HTML 和 CSS 中的字符编码](https://www.w3.org/International/tutorials/tutorial-char-enc/)。）
 
 <div class="numbered"></div>
 
 <a id="Comments"></a>
 
-#### Comments
+#### 注释
 
-Explain code as needed, where possible.
+条件允许时，按需解释代码。
 
-Use comments to explain code: What does it cover, what purpose does it serve,
-why is respective solution used or preferred?
+用注释说明代码涵盖哪些内容、有什么用途，以及为什么选择或优先采用这种方案。
 
-(This item is optional as it is not deemed a realistic expectation to always
-demand fully documented code. Mileage may vary heavily for HTML and CSS code and
-depends on the project’s complexity.)
+（此项可选。要求所有代码都配有完整的文档并不现实。HTML 和 CSS 代码对注释的需求可能因项目复杂度而大相径庭。）
 
 <div class="numbered"></div>
 
 <a id="Action_Items"></a>
 
-#### Action Items
+#### 待办事项
 
-Use `TODO` comments for code that is temporary, a short-term solution, or
-good-enough but not perfect.
+临时代码、短期方案或够用但不够完善的代码，使用 `TODO` 注释标记。
 
-A `TODO` comment begins with the word `TODO` in all caps, and a parenthesized
-link to a resource that contains the context, ideally a bug reference. A bug
-reference is preferable because bugs are tracked and have follow-up comments.
-Follow this piece of context with a colon and an explanatory string.
+`TODO` 注释以全大写的 `TODO` 开头，随后在圆括号中给出指向背景资料的链接，最好是缺陷跟踪条目的链接。优先引用缺陷条目，是因为这些条目有人跟踪，且有后续评论。在这段背景信息之后加上冒号和说明文字。
 
-The purpose is to have a consistent `TODO` format that can be searched to find
-out how to get more details.
+统一 `TODO` 的格式后，就可以通过搜索找到相关背景资料。
 
 <div class='goodcode'></div>
 
@@ -246,43 +227,33 @@ out how to get more details.
 
 <a id="HTML_Style_Rules"></a>
 
-### HTML Style Rules
+### HTML 风格规则
 
 <div class="numbered"></div>
 
 <a id="Document_Type"></a>
 
-#### Document Type
+#### 文档类型
 
-Use `<!doctype html>`.
+使用 `<!doctype html>`。
 
-Always put your HTML in
-[no-quirks mode](https://developer.mozilla.org/en-US/docs/Web/HTML/Quirks_Mode_and_Standards_Mode)
-by including `<!doctype html>` at the beginning of the document.
+始终在文档开头添加 `<!doctype html>`，让 HTML 处于[标准模式](https://developer.mozilla.org/en-US/docs/Web/HTML/Quirks_Mode_and_Standards_Mode)。
 
-A document without a doctype is rendered in “quirks mode”, and one with a
-different doctype may be rendered in “limited-quirks mode”. These modes don’t
-follow the widely-understood, widely-documented behavior for various core HTML
-and CSS constructs, and are likely to cause subtle failures and
-incompatibilities especially when reusing code that expects no-quirks mode.
+没有 doctype 的文档会以“怪异模式”渲染，使用其他 doctype 的文档则可能以“有限怪异模式”渲染。在这两种模式下，许多 HTML 和 CSS 核心结构的行为与人们熟知的文档说明不同，容易引发隐蔽的错误和兼容性问题，尤其是在复用依赖标准模式的代码时。
 
 <div class="numbered"></div>
 
 <a id="HTML_Validity"></a>
 
-#### HTML Validity
+#### HTML 有效性
 
-Use valid HTML where possible.
+尽可能使用有效的 HTML。
 
-Use valid HTML code unless that is not possible due to otherwise unattainable
-performance goals regarding file size.
+除非文件大小方面的性能目标确实无法通过其他方式实现，否则应使用有效的 HTML 代码。
 
-Use tools such as the [W3C HTML validator](https://validator.w3.org/nu/) to
-test.
+使用 [W3C HTML 验证器](https://validator.w3.org/nu/)等工具进行测试。
 
-Using valid HTML is a measurable baseline quality attribute that contributes to
-learning about technical requirements and constraints, and that ensures proper
-HTML usage.
+HTML 的有效性是一项可衡量的基本质量指标。使用有效的 HTML 有助于了解技术要求和限制，也能确保正确使用 HTML。
 
 <div class='badcode'></div>
 
@@ -306,16 +277,13 @@ HTML usage.
 
 <a id="Semantics"></a>
 
-#### Semantics
+#### 语义
 
-Use HTML according to its purpose.
+按 HTML 的设计用途使用它。
 
-Use elements (sometimes incorrectly called “tags”) for what they have been
-created for. For example, use heading elements for headings, `p` elements for
-paragraphs, `a` elements for anchors, etc.
+根据元素（有时误称为“标签”）的设计用途来使用它。例如，标题用标题元素，段落用 `p` 元素，锚点用 `a` 元素，依此类推。
 
-Using HTML according to its purpose is important for accessibility, reuse, and
-code efficiency reasons.
+按用途使用 HTML 对无障碍访问、代码复用和效率都很重要。
 
 <div class='badcode'></div>
 
@@ -335,21 +303,15 @@ code efficiency reasons.
 
 <a id="Multimedia_Fallback"></a>
 
-#### Multimedia Fallback
+#### 多媒体替代内容
 
-Provide alternative contents for multimedia.
+为多媒体提供替代内容。
 
-For multimedia, such as images, videos, animated objects via `canvas`, make sure
-to offer alternative access. For images that means use of meaningful alternative
-text (`alt`) and for video and audio transcripts and captions, if available.
+对于图片、视频、通过 `canvas` 实现的动画对象等多媒体，务必提供替代内容。图片应配上有意义的替代文本（`alt`），视频和音频如有文字稿和字幕也应提供。
 
-Providing alternative contents is important for accessibility reasons: A blind
-user has few cues to tell what an image is about without `@alt`, and other users
-may have no way of understanding what video or audio contents are about either.
+替代内容对无障碍访问至关重要。缺少 `@alt` 时，盲人用户几乎无从得知图片的内容，其他用户也可能无法理解视频或音频的内容。
 
-(For images whose `alt` attributes would introduce redundancy, and for images
-whose purpose is purely decorative which you cannot immediately use CSS for, use
-no alternative text, as in `alt=""`.)
+（如果图片的 `alt` 属性会造成信息重复，或图片纯属装饰且暂时无法改用 CSS，就将替代文本留空，如 `alt=""`。）
 
 <div class='badcode'></div>
 
@@ -369,24 +331,17 @@ no alternative text, as in `alt=""`.)
 
 <a id="Separation_of_Concerns"></a>
 
-#### Separation of Concerns
+#### 关注点分离
 
-Separate structure from presentation from behavior.
+将结构、表现和行为分离。
 
-Strictly keep structure (markup), presentation (styling), and behavior
-(scripting) apart, and try to keep the interaction between the three to an
-absolute minimum.
+严格区分结构（标记）、表现（样式）和行为（脚本），并尽可能减少三者之间的交互。
 
-That is, make sure documents and templates contain only HTML and HTML that is
-solely serving structural purposes. Move everything presentational into style
-sheets, and everything behavioral into scripts.
+也就是说，务必让文档和模板只包含用于表达结构的 HTML。将所有表现相关的内容移入样式表，将所有行为相关的内容移入脚本。
 
-In addition, keep the contact area as small as possible by linking as few style
-sheets and scripts as possible from documents and templates.
+此外，尽量减少文档和模板链接的样式表和脚本数量，使彼此的接触面尽可能小。
 
-Separating structure from presentation from behavior is important for
-maintenance reasons. It is always more expensive to change HTML documents and
-templates than it is to update style sheets and scripts.
+分离结构、表现和行为对维护至关重要。修改 HTML 文档和模板的成本总是高于更新样式表和脚本的成本。
 
 <div class='badcode'></div>
 
@@ -422,16 +377,13 @@ templates than it is to update style sheets and scripts.
 
 <a id="Entity_References"></a>
 
-#### Entity References
+#### 实体引用
 
-Do not use entity references.
+不要使用实体引用。
 
-There is no need to use entity references like `&mdash;`, `&rdquo;`, or
-`&#x263a;`, assuming the same encoding (UTF-8) is used for files and editors as
-well as among teams.
+只要文件、编辑器和各团队统一使用 UTF-8 编码，就无须使用 `&mdash;`、`&rdquo;` 或 `&#x263a;` 等实体引用。
 
-The only exceptions apply to characters with special meaning in HTML (like `<`
-and `&`) as well as control or “invisible” characters (like no-break spaces).
+仅有的例外是在 HTML 中有特殊含义的字符（如 `<` 和 `&`），以及控制字符或“不可见”字符（如不换行空格）。
 
 <div class='badcode'></div>
 
@@ -451,19 +403,13 @@ The currency symbol for the Euro is “€”.
 
 <a id="Optional_Tags"></a>
 
-#### Optional Tags
+#### 可选标签
 
-Omit optional tags (optional).
+省略可选标签（可选）。
 
-For file size optimization and scannability purposes, consider omitting optional
-tags. The
-[HTML5 specification](https://html.spec.whatwg.org/multipage/syntax.html#syntax-tag-omission)
-defines what tags can be omitted.
+为了减小文件体积、便于快速浏览，可以考虑省略可选标签。[HTML5 规范](https://html.spec.whatwg.org/multipage/syntax.html#syntax-tag-omission)规定了哪些标签可以省略。
 
-(This approach may require a grace period to be established as a wider guideline
-as it’s significantly different from what web developers are typically taught.
-For consistency and simplicity reasons it’s best served omitting all optional
-tags, not just a selection.)
+（这一做法与 Web 开发者通常学到的做法差异很大，要推广为通行规范可能需要一段过渡期。为了保持一致和简洁，最好省略全部可选标签，避免只省略一部分。）
 
 <div class='badcode'></div>
 
@@ -493,19 +439,13 @@ tags, not just a selection.)
 
 <a id="type_Attributes"></a>
 
-#### `type` Attributes
+#### `type` 属性
 
-Omit `type` attributes for style sheets and scripts.
+省略样式表和脚本的 `type` 属性。
 
-Do not use `type` attributes for style sheets (unless not using CSS) and scripts
-(unless not using JavaScript, or when loading a JavaScript module with
-`type="module"`).
+样式表（未使用 CSS 的除外）和脚本（未使用 JavaScript 或通过 `type="module"` 加载 JavaScript 模块的除外）都不要使用 `type` 属性。
 
-Specifying `type` attributes in these contexts is not necessary as HTML5 implies
-[`text/css`](https://html.spec.whatwg.org/multipage/obsolete.html#attr-style-type)
-and
-[`text/javascript`](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type)
-as defaults. This can be safely done even for older browsers.
+在这些场景下，HTML5 已将 [`text/css`](https://html.spec.whatwg.org/multipage/obsolete.html#attr-style-type) 和 [`text/javascript`](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type) 设为默认值，无须指定 `type` 属性。即便是旧版浏览器也可以放心省略。
 
 <div class='badcode'></div>
 
@@ -537,8 +477,7 @@ as defaults. This can be safely done even for older browsers.
 <script src="https://www.google.com/js/gweb/analytics/autotrack.js"></script>
 ```
 
-[JavaScript modules](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type)
-must use `type="module"` when loading via `<script>`.
+通过 `<script>` 加载 [JavaScript 模块](https://html.spec.whatwg.org/multipage/scripting.html#attr-script-type)时，必须使用 `type="module"`。
 
 <div class='goodcode'></div>
 
@@ -551,21 +490,15 @@ must use `type="module"` when loading via `<script>`.
 
 <a id="id_Attributes"></a>
 
-#### `id` Attributes
+#### `id` 属性
 
-Avoid unnecessary `id` attributes.
+避免不必要的 `id` 属性。
 
-Prefer `class` attributes for styling and `data` attributes for scripting.
+设置样式时优先使用 `class` 属性，编写脚本时优先使用 `data` 属性。
 
-Where `id` attributes are strictly required, always include a hyphen in the
-value to ensure it does not match the JavaScript identifier syntax, e.g. use
-`user-profile` rather than just `profile` or `userProfile`.
+确实需要 `id` 属性时，属性值中务必包含连字符，以确保其不符合 JavaScript 标识符的语法。例如，使用 `user-profile`，避免只写 `profile` 或 `userProfile`。
 
-When an element has an `id` attribute, browsers will make that available as a
-[named property on the global `window` prototype](https://html.spec.whatwg.org/multipage/window-object.html#named-access-on-the-window-object),
-which may cause unexpected behavior. While `id` attribute values containing a
-hyphen are still available as property names, these cannot be referenced as
-global JavaScript variables.
+元素带有 `id` 属性时，浏览器会将其暴露为[全局 `window` 原型上的具名属性](https://html.spec.whatwg.org/multipage/window-object.html#named-access-on-the-window-object)，可能导致意外行为。虽然含连字符的 `id` 属性值仍可用作属性名，但无法作为 JavaScript 全局变量引用。
 
 <div class='badcode'></div>
 
@@ -589,26 +522,21 @@ global JavaScript variables.
 
 <a id="HTML_Formatting_Rules"></a>
 
-### HTML Formatting Rules
+### HTML 格式规则
 
 <div class="numbered"></div>
 
 <a id="General_Formatting"></a>
 
-#### General Formatting
+#### 通用格式
 
-Use a new line for every block, list, or table element, and indent every such
-child element.
+每个块级元素、列表元素或表格元素单独起一行，并缩进每个此类子元素。
 
-Independent of the styling of an element (as CSS allows elements to assume a
-different role per `display` property), put every block, list, or table element
-on a new line.
+无论元素的样式如何（CSS 允许元素通过 `display` 属性扮演不同角色），每个块级元素、列表元素或表格元素都要另起一行。
 
-Also, indent them if they are child elements of a block, list, or table element.
+如果这些元素是块级元素、列表元素或表格元素的子元素，还要缩进。
 
-(If you run into issues around whitespace between list items it’s acceptable to
-put all `li` elements in one line. A linter is encouraged to throw a warning
-instead of an error.)
+（如果列表项之间的空白引发问题，可以把所有 `li` 元素放在同一行。建议代码检查工具对此发出警告，避免报错。）
 
 <div class='goodcode'></div>
 
@@ -647,16 +575,13 @@ instead of an error.)
 
 <a id="HTML_Line-Wrapping"></a>
 
-#### HTML Line-Wrapping
+#### HTML 折行
 
-Break long lines (optional).
+可以将长行折成多行（可选）。
 
-While there is no column limit recommendation for HTML, you may consider
-wrapping long lines if it significantly improves readability.
+虽然本指南没有对 HTML 的列数提出限制，但若能显著提高可读性，可以考虑将长行折行。
 
-When line-wrapping, each continuation line should be indented to distinguish
-wrapped attributes from child elements. Lines should be wrapped consistently
-within a project, ideally enforced by automated code formatting tools.
+折行时，每个续行都应缩进，以便区分换行后的属性与子元素。项目内应保持一致的折行方式，最好通过自动格式化工具强制执行。
 
 <div class='goodcode'></div>
 
@@ -707,12 +632,11 @@ within a project, ideally enforced by automated code formatting tools.
 
 <a id="HTML_Quotation_Marks"></a>
 
-#### HTML Quotation Marks
+#### HTML 引号
 
-When quoting attribute values, use double quotation marks.
+属性值加引号时，使用双引号。
 
-Use double (`""`) rather than single quotation marks (`''`) around attribute
-values.
+用双引号（`""`）括起属性值，不要用单引号（`''`）。
 
 <div class='badcode'></div>
 
@@ -738,45 +662,37 @@ values.
 
 <a id="CSS_Style_Rules"></a>
 
-### CSS Style Rules
+### CSS 风格规则
 
 <div class="numbered"></div>
 
 <a id="CSS_Validity"></a>
 
-#### CSS Validity
+#### CSS 有效性
 
-Use valid CSS where possible.
+尽可能使用有效的 CSS。
 
-Unless dealing with CSS validator bugs or requiring proprietary syntax, use
-valid CSS code.
+除非遇到 CSS 验证器的缺陷，或需要使用专有语法，否则使用有效的 CSS 代码。
 
-Use tools such as the [W3C CSS validator](https://jigsaw.w3.org/css-validator/)
-to test.
+使用 [W3C CSS 验证器](https://jigsaw.w3.org/css-validator/)等工具进行测试。
 
-Using valid CSS is a measurable baseline quality attribute that allows to spot
-CSS code that may not have any effect and can be removed, and that ensures
-proper CSS usage.
+CSS 有效性是可衡量的基本质量指标，有助于发现可能毫无效果、可以删除的 CSS 代码，并确保正确使用 CSS。
 
 <div class="numbered"></div>
 
 <a id="ID_and_Class_Naming"></a>
 
-#### Class Naming
+#### 类命名
 
-Use meaningful or generic class names.
+使用有意义的类名或通用类名。
 
-Instead of presentational or cryptic names, always use class names that reflect
-the purpose of the element in question, or that are otherwise generic.
+类名应始终反映相应元素的用途，也可以使用通用名称。避免描述外观或晦涩难懂的名称。
 
-Names that are specific and reflect the purpose of the element should be
-preferred as these are most understandable and the least likely to change.
+优先使用具体、能反映元素用途的名称。这类名称最容易理解，也最不容易变化。
 
-Generic names are simply a fallback for elements that have no particular or no
-meaning different from their siblings. They are typically needed as “helpers.”
+通用名称只作为后备方案，用于没有特定含义或与同级元素含义相同的元素。这类名称通常用于“辅助类”。
 
-Using functional or generic names reduces the probability of unnecessary
-document or template changes.
+使用体现功能的名称或通用名称，可以减少对文档或模板的不必要修改。
 
 <div class='badcode'></div>
 
@@ -806,14 +722,13 @@ document or template changes.
 
 <a id="ID_and_Class_Name_Style"></a>
 
-#### Class Name Style
+#### 类名风格
 
-Use class names that are as short as possible but as long as necessary.
+类名在满足表达需要的前提下应尽量简短。
 
-Try to convey what a class is about while being as brief as possible.
+尽量用简洁的名称传达类的含义。
 
-Using class names this way contributes to acceptable levels of understandability
-and code efficiency.
+这样命名有助于兼顾可理解性和代码效率。
 
 <div class='badcode'></div>
 
@@ -835,13 +750,11 @@ and code efficiency.
 
 <a id="ID_and_Class_Name_Delimiters"></a>
 
-#### Class Name Delimiters
+#### 类名分隔符
 
-Separate words in class names by a hyphen.
+用连字符分隔类名中的单词。
 
-Do not concatenate words and abbreviations in selectors by any characters
-(including none at all) other than hyphens, in order to improve understanding
-and scannability.
+为便于理解和快速浏览，选择器中的单词和缩写之间只能用连字符连接，不能使用其他字符或直接拼接。
 
 <div class='badcode'></div>
 
@@ -865,16 +778,13 @@ and scannability.
 
 <a id="Prefixes"></a>
 
-#### Prefixes
+#### 前缀
 
-Prefix selectors with an application-specific prefix (optional).
+为选择器加上应用专属的前缀（可选）。
 
-In large projects as well as for code that gets embedded in other projects or on
-external sites use prefixes (as namespaces) for class names. Use short, unique
-identifiers followed by a dash.
+大型项目以及会嵌入其他项目或外部网站的代码，应为类名添加前缀作为命名空间。前缀使用简短且唯一的标识符，后接连字符。
 
-Using namespaces helps preventing naming conflicts and can make maintenance
-easier, for example in search and replace operations.
+命名空间有助于防止命名冲突，也能简化维护工作，例如搜索和替换。
 
 <div class='goodcode'></div>
 
@@ -887,15 +797,13 @@ easier, for example in search and replace operations.
 
 <a id="Type_Selectors"></a>
 
-#### Type Selectors
+#### 类型选择器
 
-Avoid qualifying class names with type selectors.
+避免用类型选择器限定类名。
 
-Unless necessary (for example with helper classes), do not use element names in
-conjunction with classes.
+除非确有必要（例如使用辅助类时），否则不要将元素名与类组合使用。
 
-Avoiding unnecessary ancestor selectors is useful for
-[performance reasons](https://www.stevesouders.com/blog/2009/06/18/simplifying-css-selectors/).
+避免不必要的祖先选择器有助于[提升性能](https://www.stevesouders.com/blog/2009/06/18/simplifying-css-selectors/)。
 
 <div class='badcode'></div>
 
@@ -917,13 +825,11 @@ div.error {}
 
 <a id="ID_Selectors"></a>
 
-#### ID Selectors
+#### ID 选择器
 
-Avoid ID selectors.
+避免使用 ID 选择器。
 
-ID attributes are expected to be unique across an entire page, which is
-difficult to guarantee when a page contains many components worked on by many
-different engineers. Class selectors should be preferred in all situations.
+ID 属性值应在整个页面中唯一。当页面包含许多由不同工程师开发的组件时，这一点很难保证。任何情况下都应优先使用类选择器。
 
 <div class='badcode'></div>
 
@@ -943,16 +849,13 @@ different engineers. Class selectors should be preferred in all situations.
 
 <a id="Shorthand_Properties"></a>
 
-#### Shorthand Properties
+#### 简写属性
 
-Use shorthand properties where possible.
+尽可能使用简写属性。
 
-CSS offers a variety of
-[shorthand](https://www.w3.org/TR/CSS21/about.html#shorthand) properties (like
-`font`) that should be used whenever possible, even in cases where only one
-value is explicitly set.
+CSS 提供了多种[简写](https://www.w3.org/TR/CSS21/about.html#shorthand)属性（如 `font`），即使只显式设置一个值，也应尽可能使用。
 
-Using shorthand properties is useful for code efficiency and understandability.
+简写属性有助于提高代码效率，使代码易于理解。
 
 <div class='badcode'></div>
 
@@ -981,11 +884,11 @@ padding: 0 1em 2em;
 
 <a id="0_and_Units"></a>
 
-#### 0 and Units
+#### 0 与单位
 
-Omit unit specification after “0” values, unless required.
+值为“0”时省略单位，除非必须指定。
 
-Do not use units after `0` values unless they are required.
+值为 `0` 时不要加单位，除非语法要求。
 
 <div class='goodcode'></div>
 
@@ -1000,11 +903,11 @@ padding: 0;
 
 <a id="Leading_0s"></a>
 
-#### Leading 0s
+#### 前导零
 
-Always include leading “0”s in values.
+数值始终保留前导“0”。
 
-Put `0`s in front of values or lengths between -1 and 1.
+介于 -1 和 1 之间的数值或长度值，小数点前要写 `0`。
 
 <div class='goodcode'></div>
 
@@ -1016,12 +919,11 @@ font-size: 0.8em;
 
 <a id="Hexadecimal_Notation"></a>
 
-#### Hexadecimal Notation
+#### 十六进制表示法
 
-Use 3 character hexadecimal notation where possible.
+尽可能使用三位十六进制表示法。
 
-For color values that permit it, 3 character hexadecimal notation is shorter and
-more succinct.
+对于允许这样表示的颜色值，三位十六进制写法更短、更简洁。
 
 <div class='badcode'></div>
 
@@ -1041,15 +943,13 @@ color: #ebc;
 
 <a id="Important_Declarations"></a>
 
-#### Important Declarations
+#### 重要声明
 
-Avoid using `!important` declarations.
+避免使用 `!important` 声明。
 
-These declarations break the natural cascade of CSS and make it difficult to
-reason about and compose styles. Use [selector specificity] to override
-properties instead.
+这类声明会破坏 CSS 原有的层叠顺序，使样式难以推断和组合。请通过[选择器优先级]覆盖属性。
 
-[selector specificity]: https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity
+[选择器优先级]: https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity
 
 <div class='badcode'></div>
 
@@ -1073,42 +973,29 @@ properties instead.
 
 <a id="Hacks"></a>
 
-#### Hacks
+#### 变通技巧
 
-Avoid user agent detection as well as CSS “hacks”—try a different approach
-first.
+避免检测用户代理，也避免使用 CSS “hack”。先尝试其他方法。
 
-It’s tempting to address styling differences over user agent detection or
-special CSS filters, workarounds, and hacks. Both approaches should be
-considered last resort in order to achieve and maintain an efficient and
-manageable code base. Put another way, giving detection and hacks a free pass
-will hurt projects in the long run as projects tend to take the way of least
-resistance. That is, allowing and making it easy to use detection and hacks
-means using detection and hacks more frequently—and more frequently is too
-frequently.
+为解决样式差异，人们很容易想到检测用户代理，或使用特殊 CSS 过滤器、变通方案和 hack。为使代码库长期保持高效且易于管理，这两类做法都应作为最后的手段。从长远看，放任这类检测和 hack 会损害项目。人们往往会选择最省事的做法，一旦允许且方便大家使用，这类技巧很快就会被滥用。
 
 <div class="numbered"></div>
 
 <a id="CSS_Formatting_Rules"></a>
 
-### CSS Formatting Rules
+### CSS 格式规则
 
 <div class="numbered"></div>
 
 <a id="Declaration_Order"></a>
 
-#### Declaration Order
+#### 声明顺序
 
-Alphabetize declarations (optional).
+按字母顺序排列声明（可选）。
 
-Sort declarations consistently within a project. In the absence of tooling to
-automate and enforce a consistent sort order, consider putting declarations in
-alphabetical order in order to achieve consistent code in a way that is easy to
-learn, remember, and manually maintain.
+同一项目内的声明顺序要一致。如果没有工具自动排序并强制统一顺序，可考虑按字母顺序排列声明。这种方式易学、易记，也便于手动维护代码的一致性。
 
-Ignore vendor-specific prefixes for sorting purposes. However, multiple
-vendor-specific prefixes for a certain CSS property should be kept sorted (e.g.
--moz prefix comes before -webkit).
+排序时忽略厂商前缀。不过，同一 CSS 属性的多个厂商前缀之间仍应按顺序排列（例如 -moz 排在 -webkit 前面）。
 
 <div class='goodcode'></div>
 
@@ -1127,13 +1014,11 @@ text-indent: 2em;
 
 <a id="Block_Content_Indentation"></a>
 
-#### Block Content Indentation
+#### 块内容缩进
 
-Indent all block content.
+缩进所有块内容。
 
-Indent all [block content](https://www.w3.org/TR/CSS21/syndata.html#block), that
-is rules within rules as well as declarations, so to reflect hierarchy and
-improve understanding.
+缩进所有[块内容](https://www.w3.org/TR/CSS21/syndata.html#block)，包括嵌套在规则内的规则以及声明，以体现层次，便于理解。
 
 <div class='goodcode'></div>
 
@@ -1152,12 +1037,11 @@ improve understanding.
 
 <a id="Declaration_Stops"></a>
 
-#### Declaration Stops
+#### 声明结束符
 
-Use a semicolon after every declaration.
+每条声明末尾都加分号。
 
-End every declaration with a semicolon for consistency and extensibility
-reasons.
+为保持一致性并方便扩展，每条声明都要以分号结尾。
 
 <div class='badcode'></div>
 
@@ -1183,12 +1067,11 @@ reasons.
 
 <a id="Property_Name_Stops"></a>
 
-#### Property Name Stops
+#### 属性名后的标点
 
-Use a space after a property name’s colon.
+属性名与值之间的冒号后加一个空格。
 
-Always use a single space between property and value (but no space between
-property and colon) for consistency reasons.
+为保持一致，属性与值之间始终加一个空格（属性名与冒号之间不加空格）。
 
 <div class='badcode'></div>
 
@@ -1212,16 +1095,13 @@ h3 {
 
 <a id="Declaration_Block_Separation"></a>
 
-#### Declaration Block Separation
+#### 声明块分隔
 
-Use a space between the last selector and the declaration block.
+在最后一个选择器和声明块之间加一个空格。
 
-Always use a single space between the last selector and the opening brace that
-begins the
-[declaration block](https://www.w3.org/TR/CSS21/syndata.html#rule-sets).
+最后一个选择器和[声明块](https://www.w3.org/TR/CSS21/syndata.html#rule-sets)的左花括号之间始终加一个空格。
 
-The opening brace should be on the same line as the last selector in a given
-rule.
+左花括号应与该规则的最后一个选择器位于同一行。
 
 <div class='badcode'></div>
 
@@ -1251,11 +1131,11 @@ rule.
 
 <a id="Selector_and_Declaration_Separation"></a>
 
-#### Selector and Declaration Separation
+#### 选择器和声明的分隔
 
-Separate selectors and declarations by new lines.
+用换行分隔选择器和声明。
 
-Always start a new line for each selector and declaration.
+每个选择器和每条声明都应另起一行。
 
 <div class='badcode'></div>
 
@@ -1282,11 +1162,11 @@ h3 {
 
 <a id="Rule_Separation"></a>
 
-#### Rule Separation
+#### 规则分隔
 
-Separate rules by new lines.
+用换行分隔规则。
 
-Always put a blank line (two line breaks) between rules.
+规则之间始终留一个空行（换行两次）。
 
 <div class='goodcode'></div>
 
@@ -1305,15 +1185,13 @@ body {
 
 <a id="CSS_Quotation_Marks"></a>
 
-#### CSS Quotation Marks
+#### CSS 引号
 
-Use single (`''`) rather than double (`""`) quotation marks for attribute
-selectors and property values.
+属性选择器和属性值使用单引号（`''`），不要使用双引号（`""`）。
 
-Do not use quotation marks in URI values (`url()`).
+URI 值中不要使用引号（`url()`）。
 
-Exception: If you do need to use the `@charset` rule, use double quotation
-marks—[single quotation marks are not permitted](https://www.w3.org/TR/CSS21/syndata.html#charset).
+唯一的例外是 `@charset` 规则。确实需要使用这条规则时，必须用双引号，[不允许使用单引号](https://www.w3.org/TR/CSS21/syndata.html#charset)。
 
 <div class='badcode'></div>
 
@@ -1341,18 +1219,17 @@ html {
 
 <a id="CSS_Meta_Rules"></a>
 
-### CSS Meta Rules
+### CSS 辅助规则
 
 <div class="numbered"></div>
 
 <a id="Section_Comments"></a>
 
-#### Section Comments
+#### 分节注释
 
-Group sections by a section comment (optional).
+使用分节注释分组（可选）。
 
-If possible, group style sheet sections together by using comments. Separate
-sections with new lines.
+尽可能用注释将样式表分节归类。各节之间用空行分隔。
 
 <div class='goodcode'></div>
 
@@ -1372,18 +1249,10 @@ sections with new lines.
 
 <a id="Parting_Words"></a>
 
-## Parting Words
+## 结语
 
-*Be consistent.*
+*保持一致。*
 
-If you’re editing code, take a few minutes to look at the code around you and
-determine its style. If they use spaces around all their arithmetic operators,
-you should too. If their comments have little boxes of hash marks around them,
-make your comments have little boxes of hash marks around them too.
+编辑代码时，花几分钟看看周围的代码，了解其风格。如果所有算术运算符两侧都留了空格，你也应照做。如果注释周围用井号围成小方框，你的注释也要用井号围起来。
 
-The point of having style guidelines is to have a common vocabulary of coding so
-people can concentrate on what you’re saying rather than on how you’re saying
-it. We present global style rules here so people know the vocabulary, but local
-style is also important. If code you add to a file looks drastically different
-from the existing code around it, it throws readers out of their rhythm when
-they go to read it. Avoid this.
+风格指南让大家遵循一套共同的编码约定，使读者能专注于你表达的内容，不必分心琢磨表达方式。这里给出了通用的风格规则，帮助大家熟悉这套约定，但局部风格也很重要。如果你在文件中添加的代码与周围代码风格迥异，就会打乱读者的阅读节奏。请避免这种情况。

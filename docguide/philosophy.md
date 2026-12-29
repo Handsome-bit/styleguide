@@ -1,71 +1,46 @@
-# Philosophy
+# 编写理念
 
-埏埴以為器，當其無，有器之用.
+埏埴以为器，当其无，有器之用。
 
-*Clay becomes pottery through craft, but it's the emptiness that makes a pot
-useful.*
+*揉捏陶土做成器皿，正因为器皿中间是空的，它才有用。*
 
-\- [Laozi](https://ctext.org/dictionary.pl?if=en&id=11602)
+\- [老子](https://ctext.org/dictionary.pl?if=en&id=11602)
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Radical simplicity
+## 极致简洁
 
-*   **Scalability and interoperability** are more important than a menagerie of
-    unessential features. Scale comes from simplicity, speed, and ease.
-    Interoperability comes from unadorned, digestible content.
+*   **可扩展性和互操作性**比五花八门的非必要功能更重要。简洁、快速、易用的方案便于推广，朴素易懂的内容便于不同系统互通。
 
-*   **Fewer distractions** make for better writing and more productive reading.
+*   **减少干扰**有助于提高写作质量和阅读效率。
 
-*   **New features should never interfere with the simplest use case** and
-    should remain invisible to users who don't need them.
+*   **新功能绝不能妨碍最基本的使用场景**，也不应出现在用不到它们的用户面前。
 
-*   **Markdown is designed for the average engineer** -- the busy,
-    just-want-to-go-back-to-coding engineer. Large and complex documentation is
-    possible but not the primary focus.
+*   **Markdown 面向普通工程师**，也就是那些工作繁忙、只想赶紧回去写代码的人。它也能编写大型复杂文档，但这并非首要目标。
 
-*   **Minimizing context switching makes people happier.** Engineers should be
-    able to interact with documentation using the same tools they use to read
-    and write code.
+*   **尽量减少上下文切换，工作起来更愉快。** 工程师应该能用读写代码的工具读写文档。
 
-## Readable source text
+## 源文本易读
 
-*   **Plain text not only suffices, it is superior**. Markdown itself is not
-    essential to this formula, but it is the best and most widely supported
-    solution right now. HTML is generally not encouraged.
+*   **纯文本绰绰有余，而且更胜一筹**。并非一定要用 Markdown，但它是目前最佳且支持最广泛的方案。通常不鼓励使用 HTML。
 
-*   **Content and presentation should not mingle**. It should always be possible
-    to ditch the renderer and read the essential information at source. Users
-    should never have to touch the presentation layer if they don't want to.
+*   **内容和表现形式应分离**。即使没有渲染器，也应随时能从源文本读到关键信息。用户只要不愿意，就无须接触展示层。
 
-*   **Portability and future-proofing leave room for the unimagined integrations
-    to come**, and are best achieved by keeping the source as human-readable as
-    possible.
+*   **可移植性和长远的兼容性为未来难以预料的集成需求留出空间**。最好的办法就是让源文本尽可能便于人们直接阅读。
 
-*   **Static content is better than dynamic**, because content should not depend
-    on the features of any one server. However, **fresh is better than stale**.
-    We strive to balance these needs.
+*   **静态内容优于动态内容**，因为内容不应依赖某台服务器特有的功能。但**新内容优于过时的内容**。我们力求兼顾两者。
 
-## Minimum viable documentation
+## 最小可用文档
 
-*   **Docs thrive when they're treated like tests**: a necessary chore one
-    learns to savor because it rewards over time. See
-    [Best Practices](best_practices.md).
+*   **像对待测试一样对待文档，文档就能越写越好**。这项必不可少的琐事会逐渐带来回报，让人乐在其中。参见[最佳实践](best_practices.md)。
 
-*   **Brief and utilitarian is better than long and exhaustive**. The vast
-    majority of users need only a small fraction of the author's total
-    knowledge, but they need it quickly and often.
+*   **简短实用胜过冗长详尽**。绝大多数用户只需要作者掌握的知识中的一小部分，但他们经常需要这些信息，而且希望能迅速找到。
 
-## Better is better than best
+## 持续改进胜过追求完美
 
-*   **Incremental improvement is better than prolonged debate**. Patience and
-    tolerance of imperfection allow projects to evolve organically.
+*   **逐步改进胜过旷日持久的争论**。保持耐心，包容不完美，项目才能自然发展。
 
-*   **Don't
-    [lick the cookie](https://community.redhat.com/blog/2018/09/dont-lick-the-cookie/),
-    pass the plate**. Ideas are cheap. We're drowning in potentially impactful
-    projects. Choose only those you can really handle and release those you
-    can't.
+*   **不要[舔一口饼干就占着不吃](https://community.redhat.com/blog/2018/09/dont-lick-the-cookie/)，要把盘子传给大家**。想法并不稀缺，值得做的项目多得做不完。只认领自己确实能做的项目，其余的留给别人。

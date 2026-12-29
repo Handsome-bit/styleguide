@@ -1,55 +1,40 @@
-# READMEs
+# README 文件
 
-A README is a short summary of the contents of a directory. The contents of the
-file are displayed in GitHub and Gitiles when you view the contents of the
-containing directory. README files provide critical information for people
-browsing your code, especially first-time users.
+README 文件简要介绍一个目录的内容。在 GitHub 和 Gitiles 中浏览目录时，页面会显示该目录下 README 文件的内容。它为浏览代码的人提供关键信息，对初次使用的人尤其有帮助。
 
-This document covers how to create README files that are readable with markdown.
+本文介绍如何用 Markdown 编写易读的 README 文件。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Readable README files
+## 让 README 文件正确显示
 
-**README files must be named `README.md`.** The file name *must* end with the
-`.md` extension and is case sensitive.
+**README 文件必须命名为 `README.md`。** 文件名*必须*以 `.md` 为扩展名，且区分大小写。
 
-For example, the file /README.md is rendered when you view the contents of the
-containing directory:
+例如，浏览以下目录时，页面会渲染其中的 /README.md 文件。
 
 https://github.com/google/styleguide/tree/gh-pages
 
-Also `README.md` at `HEAD` ref is rendered by Gitiles when displaying repository
-index:
+同样，Gitiles 在显示仓库首页时，会渲染 `HEAD` 指向的版本中的 `README.md` 文件。
 
 https://gerrit.googlesource.com/gitiles/
 
-## Where to put your README
+## README 文件的存放位置
 
-Unlike all other Markdown files, `README.md` files should not be located inside
-your product or library's documentation directory. `README.md` files should be
-located in the top-level directory for your product or library's actual
-codebase.
+与其他 Markdown 文件不同，`README.md` 不应放在产品或库的文档目录中。请将 `README.md` 放在产品或库的代码根目录下。
 
-All top-level directories for a code package should have an up-to-date
-`README.md` file. This is especially important for package directories that
-provide interfaces for other teams.
+一个代码包的每个顶层目录下都应有一份及时更新的 `README.md` 文件。对于向其他团队提供接口的包目录，这一点尤为重要。
 
-## What to put in your README
+## README 文件的内容
 
-At a minimum, your `README.md` file should contain a link to your user- and/or
-team-facing documentation.
+`README.md` 至少应包含指向用户文档或团队文档的链接，也可以同时提供两者的链接。
 
-Every package-level `README.md` should include or point to the following
-information:
+每份包级 `README.md` 都应提供以下信息或指向这些信息的链接。
 
-1.  What is in this package or library and what's it used for.
-1.  Points of contact.
-1.  Status of whether this package or library is deprecated, or not for general
-    release, etc.
-1.  How to use the package or library. Examples include sample code, copyable
-    `bazel` commands, etc.
-1.  Links to relevant documentation .
+1.  包或库包含哪些内容，有什么用途。
+1.  联系人及联系方式。
+1.  包或库的状态，例如是否已弃用、是否暂不对外发布。
+1.  包或库的用法，例如示例代码、可直接复制的 `bazel` 命令等。
+1.  相关文档的链接。

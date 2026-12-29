@@ -1,136 +1,81 @@
-# Documentation Best Practices
+# 文档编写最佳实践
 
-"Say what you mean, simply and directly." -
-[Brian Kernighan](https://en.wikipedia.org/wiki/The_Elements_of_Programming_Style)
+“把你的意思简单、直接地说出来。”——[Brian Kernighan](https://en.wikipedia.org/wiki/The_Elements_of_Programming_Style)
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Minimum Viable Documentation
+## 最小可用文档
 
-A small set of fresh and accurate docs is better than a large assembly of
-"documentation" in various states of disrepair.
+少量及时更新、准确无误的文档，胜过一大堆不同程度失修的“资料”。
 
-Write short and useful documents. Cut out everything unnecessary, including
-out-of-date, incorrect, or redundant information. Also make a habit of
-continually massaging and improving every doc to suit your changing needs.
-**Docs work best when they are alive but frequently trimmed, like a bonsai
-tree**.
+文档要简短实用。删掉一切不必要的内容，包括过时、错误或重复的信息。养成不断调整和改进每份文档的习惯，以适应需求的变化。**文档就像盆景，既要保持生机，又要勤加修剪，才能发挥最大的作用**。
 
-See also
-[these Agile Documentation best practices](https://www.agilemodeling.com/essays/agileDocumentationBestPractices.htm).
+另请参阅[敏捷文档编写最佳实践](https://www.agilemodeling.com/essays/agileDocumentationBestPractices.htm)。
 
-## Update Docs with Code
+## 随代码更新文档
 
-**Change your documentation in the same CL as the code change**. This keeps your
-docs fresh, and is also a good place to explain to your reviewer what you're
-doing.
+**在同一个变更列表（CL）中一起修改代码和文档**。这既能让文档保持最新，也给了你向审查者解释变更的好机会。
 
-A good reviewer can at least insist that docstrings, header files, README.md
-files, and any other docs get updated alongside the CL.
+一名合格的审查者至少可以要求随 CL 一起更新文档字符串、头文件、README.md 和其他相关文档。
 
-## Delete Dead Documentation
+## 删除失效的文档
 
-Dead docs are bad. They misinform, they slow down, they incite despair in
-engineers and laziness in team leads. They set a precedent for leaving behind
-messes in a code base. If your home is clean, most guests will be clean without
-being asked.
+失效的文档会误导读者，拖慢进度，让工程师灰心、团队负责人懈怠，还会为在代码库里留下烂摊子开先例。如果家里干净整洁，大多数客人不用提醒也会自觉保持。
 
-Just like any big cleaning project, **it's easy to be overwhelmed**. If your
-docs are in bad shape:
+和大扫除一样，**清理文档很容易让人无从下手**。如果文档状况很糟，可以按以下步骤处理。
 
-*   Take it slow, doc health is a gradual accumulation.
-*   First delete what you're certain is wrong, ignore what's unclear.
-*   Get your whole team involved. Devote time to quickly scan every doc and make
-    a simple decision: Keep or delete?
-*   Default to delete or leave behind if migrating. Stragglers can always be
-    recovered.
-*   Iterate.
+*   慢慢来，文档的质量靠日积月累。
+*   先删掉确定有误的内容，拿不准的暂时放一放。
+*   让整个团队都参与进来。安排时间快速浏览每份文档，决定是保留还是删除。
+*   默认删除，迁移时则默认不迁移。遗漏的文档随时可以找回。
+*   反复执行以上步骤。
 
-## Prefer the Good Over the Perfect
+## 先求好，再求完美
 
-Documentation is an art. There is no perfect document, there are only proven
-methods and prudent guidelines. See [Better is better than best](./style.md).
+编写文档是一门艺术。没有完美的文档，只有经过验证的方法和审慎的指导原则。参见[持续改进胜过追求完美](./style.md)。
 
-## Documentation is the Story of Your Code
+## 文档讲述代码的故事
 
-Writing excellent code doesn't end when your code compiles or even if your test
-coverage reaches 100%. It's easy to write something a computer understands, it's
-much harder to write something both a human and a computer understand. Your
-mission as a Code Health-conscious engineer is to **write for humans first,
-computers second.** Documentation is an important part of this skill.
+即使代码能通过编译，甚至测试覆盖率达到 100%，也不代表它已经足够出色。让计算机看懂很容易，让人和计算机都看懂却难得多。作为关注代码健康的工程师，你的任务是**先让人读懂代码，再让计算机读懂**。编写文档是这项能力的重要组成部分。
 
-There's a spectrum of engineering documentation that ranges from terse comments
-to detailed prose:
+工程文档有许多形式，从简短的注释到详尽的文章都有。
 
-1.  **Meaningful names**: Good naming allows the code to convey information that
-    would otherwise be relegated to comments or documentation. This includes
-    nameable entities at all levels, from local variables to classes, files, and
-    directories.
+1.  **有意义的名称**能让代码本身传递原本只能写在注释或文档里的信息。从局部变量到类、文件和目录，各层次可命名的对象都应如此。
 
-2.  **Inline comments**: The primary purpose of inline comments is to provide
-    information that the code itself cannot contain, such as why the code is
-    there.
+2.  **行内注释**主要用于提供代码本身无法表达的信息，例如为什么需要这段代码。
 
-3.  **Method and class comments**:
+3.  **方法和类的注释**
 
-    *   **Method API documentation**: The header / Javadoc / docstring comments
-        that say what methods do and how to use them. This documentation is
-        **the contract of how your code must behave**. The intended audience is
-        future programmers who will use and modify your code.
+    *   **方法 API 文档**通过头文件注释、Javadoc 或文档字符串说明方法的作用和用法。这些文档是**规定代码行为的契约**，供日后使用和修改代码的程序员阅读。
 
-        It is often reasonable to say that any behavior documented here should
-        have a test verifying it. This documentation details what arguments the
-        method takes, what it returns, any "gotchas" or restrictions, and what
-        exceptions it can throw or errors it can return. It does not usually
-        explain why code behaves a particular way unless that's relevant to a
-        developer's understanding of how to use the method. "Why" explanations
-        are for inline comments. Think in practical terms when writing method
-        documentation: "This is a hammer. You use it to pound nails."
+        通常可以要求为此处记录的每种行为编写测试。文档应详细列出参数、返回值、容易踩的坑或限制，以及可能抛出的异常或返回的错误。除非有助于开发者理解方法的用法，否则通常无须解释代码为什么这样运行。原因应写在行内注释中。编写方法文档时要务实，比如“这是一把锤子，用来钉钉子”。
 
-    *   **Class / Module API documentation**: The header / Javadoc / docstring
-        comments for a class or a whole file. This documentation gives a brief
-        overview of what the class / file does and often gives a few short
-        examples of how you might use the class / file.
+    *   **类或模块的 API 文档**通过头文件注释、Javadoc 或文档字符串介绍一个类或整个文件。这类文档简要说明类或文件的作用，通常还会给出几个简短的用法示例。
 
-        Examples are particularly relevant when there are several distinct ways
-        to use the class (some advanced, some simple). Always list the simplest
-        use case first.
+        如果一个类有多种截然不同的用法，既有简单用法，又有高级用法，示例就尤为重要。务必先列出最简单的用法。
 
-4.  **README.md**: A good README.md orients the new user to the directory and
-    points to more detailed explanation and user guides:
+4.  **README.md** 应帮助新用户了解目录，并指引他们查阅更详细的说明和用户指南。它应回答以下问题。
 
-    *   What is this directory intended to hold?
-    *   Which files should the developer look at first? Are some files an API?
-    *   Who maintains this directory and where I can learn more?
+    *   这个目录用来存放什么？
+    *   开发者应先看哪些文件？哪些文件定义了 API？
+    *   谁维护这个目录？在哪里可以了解更多？
 
-    See the [README.md guidelines](READMEs.md).
+    参见 [README.md 编写指南](READMEs.md)。
 
-5.  **docs**: The contents of a good docs directory explain how to:
+5.  **docs** 目录中的文档应说明如何完成以下操作。
 
-    *   Get started using the relevant API, library, or tool.
-    *   Run its tests.
-    *   Debug its output.
-    *   Release the binary.
+    *   开始使用相关的 API、库或工具。
+    *   运行测试。
+    *   调试输出。
+    *   发布二进制文件。
 
-6.  **Design docs, PRDs**: A good design doc or PRD discusses the proposed
-    implementation at length for the purpose of collecting feedback on that
-    design. However, once the code is implemented, design docs should serve as
-    archives of these decisions, not as half-correct docs (they are often
-    misused).
+6.  **设计文档和产品需求文档**（PRD）应详细讨论拟议的实现方案，以便收集设计反馈。代码实现后，这些文档应作为决策记录存档。人们常误把它们当成现行文档，尽管其中只有部分内容仍然准确。
 
-7.  **Other external docs**: Some teams maintain documentation in other
-    locations, separate from the code, such as Google Sites, Drive, or wiki. If
-    you do maintain documentation in other locations, you should clearly point
-    to those locations from your project directory (for example, by adding an
-    obvious link to the location from your project's `README.md`).
+7.  **其他外部文档**。一些团队将文档与代码分开，维护在 Google 协作平台、云端硬盘或维基等其他位置。如果你也这样做，应在项目目录中清楚标明文档的位置，例如在项目的 `README.md` 中添加醒目的链接。
 
-## Duplication is Evil
+## 避免重复
 
-Do not write your own guide to a common Google technology or process. Link to it
-instead. If the guide doesn't exist or it's badly out of date, submit your
-updates to the appropriate directory or create a package-level README.md. **Take
-ownership and don't be shy**: Other teams will usually welcome your
-contributions.
+对于 Google 通用的技术或流程，直接链接已有指南即可，无须另写一份。若没有指南，或指南严重过时，请将更新提交到相应目录，或创建包级 README.md。**主动承担责任，大胆动手**。其他团队通常会欢迎你的贡献。

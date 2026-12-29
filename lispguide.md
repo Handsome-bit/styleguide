@@ -1,146 +1,91 @@
-# Google Common Lisp Style Guide
+# Google Common Lisp 风格指南
 
-## Introduction
+## 引言
 
-This guide is not a Common Lisp tutorial. Rather, it recommends formatting,
-structure, and stylistic choices for Common Lisp code. Maintainers of existing
-code should balance these recommendations with the benefit of maintaining
-consistency within existing code.
+本指南就 Common Lisp 代码的格式、结构和风格提出建议，不涉及 Common Lisp 入门教学。维护已有代码时，应权衡遵循这些建议和保持现有代码风格一致各自的好处。
 
-We welcome constructive feedback on how to improve this guide. If you find
-mistakes in this document, you may file bugs in the
-[GitHub issue tracker](https://github.com/google/styleguide/issues). Please put
-"[Lisp]" in the issue title since the repository contains Style Guides for
-several languages.
+欢迎就如何改进本指南提出建设性意见。如果发现本文有误，可以在 [GitHub 问题跟踪系统](https://github.com/google/styleguide/issues)中提交问题。由于本仓库包含多种语言的风格指南，请在问题标题中加上“[Lisp]”。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-### References
+### 参考资料
 
--   For a guide to effective Lisp programming at Google, see
-    [The Google Lisp Guide to Effective Programming](lispprogrammingguide.md).
+-   有关在 Google 高效编写 Lisp 程序的指导，请参阅 [Google Lisp 高效编程指南](lispprogrammingguide.md)。
 
--   For basic information about the language, please consult
-    [Practical Common Lisp](https://www.gigamonkeys.com/book/).
+-   关于语言的基础知识，请参阅[《实用 Common Lisp 编程》](https://www.gigamonkeys.com/book/)。
 
--   For a language reference, please consult the
-    [Common Lisp HyperSpec](https://www.lispworks.com/documentation/HyperSpec/Front/index.htm).
+-   语言参考资料请查阅 [Common Lisp HyperSpec](https://www.lispworks.com/documentation/HyperSpec/Front/index.htm)。
 
--   For more detailed style guidance, take (with a pinch of salt) a look at
-    [Peter Norvig and Kent Pitman's style guide](https://www.cs.umd.edu/~nau/cmsc421/norvig-lisp-style.pdf).
+-   如需更详细的风格建议，可以带着审慎的态度阅读 [Peter Norvig 和 Kent Pitman 的风格指南](https://www.cs.umd.edu/~nau/cmsc421/norvig-lisp-style.pdf)。
 
-## Existing Code
+## 已有代码
 
--   Fix old code as you go.
--   Don't do mass style fixes without warning.
+-   边写边修正旧代码。
+-   大规模修改代码风格前，应先告知其他人。
 
-A lot of Lisp code was written before these guidelines existed. You should fix
-violations as you encounter them in the course of your normal coding. Only do so
-when such fixes are easy to implement and do not greatly increase the size of
-the change. In these cases, consider splitting the style fix into a separate
-change.
+很多 Lisp 代码写于本指南问世之前。在日常编码中遇到不符合规范的地方，应顺手修正，但仅限于容易修正且不会大幅增加变更规模的情况。此时可以考虑将风格修正拆成单独的变更。
 
-You must not fix violations en masse without warning other developers and
-coordinating with them, so as not to make the merging of large branches more
-difficult than it already is.
+在事先告知其他开发者并与他们协调之前，绝不能批量修正违规之处，以免让本就不易的大型分支合并更加困难。
 
-## Formatting
+## 格式
 
-### Punctuation, Spelling and Grammar
+<a id="punctuation-spelling-and-grammar"></a>
 
--   Use correct spelling in your comments and code.
--   Use proper grammar in your comments and documentation.
+### 标点、拼写和语法
 
-Pay attention to punctuation, spelling and grammar; it is easier to read
-well-written comments than badly written ones.
+-   注释和代码中的拼写要正确。
+-   注释和文档中的语法要正确。
 
-Comments should be as readable as narrative text, with proper capitalization and
-punctuation. In many cases, complete sentences are more readable than sentence
-fragments. Shorter comments, such as comments at the end of a line of code, can
-sometimes be less formal, but you should be consistent with your style.
+注意标点、拼写和语法。认真写好的注释更容易阅读。
 
-### Line length
+注释应和叙述性文字一样易读，正确使用大小写和标点。许多情况下，完整句子比句子片段更易读。较短的注释，如代码行尾的注释，有时可以不那么正式，但应保持风格一致。
 
--   Format source code so that no line is longer than 100 characters.
+### 行长
 
-Some line length restriction is better than none at all. While old text
-terminals used to make 80 columns the standard, these days, allowing 100 columns
-seems better, since good style encourages the use of descriptive variables and
-function names.
+-   设置源代码格式时，确保每行不超过 100 个字符。
 
-### Form length
+有一定的行长限制总比完全没有好。过去的文本终端让 80 列成为标准。如今，良好的风格鼓励使用表意明确的变量名和函数名，因此允许 100 列似乎更合适。
 
--   Prefer small and focused top-level forms.
+### 形式的长度
 
-Long top-level forms (such as functions and macros) are sometimes appropriate,
-so no hard limit is placed on their length. If a function or macro exceeds about
-40 lines, consider whether it can be broken up without harming the structure of
-the program.
+-   顶层形式应尽量短小，职责集中。
 
-Even if your long form works perfectly now, someone modifying it in a few months
-may add new behavior. This could result in bugs that are hard to find. Keeping
-your forms short and simple makes it easier for other people to read and modify
-your code.
+较长的顶层形式（如函数和宏）有时也很合适，因此不对长度设硬性上限。如果函数或宏超过约 40 行，考虑能否在不损害程序结构的前提下拆分。
 
-Do not be intimidated by modifying existing code. If working with an overly long
-function proves to be difficult -- errors are hard to debug, or a piece of it is
-required in several different contexts -- consider breaking up the function into
-smaller and more manageable pieces.
+即使很长的形式现在运行得无懈可击，几个月后有人修改时也可能加进新行为，从而引入难以发现的缺陷。让形式保持简短、简单，便于他人阅读和修改代码。
 
-### Indentation
+不要害怕修改已有代码。如果函数太长，以致难以调试，或者有些代码在多处都能用到，请考虑把函数拆成更小、更容易管理的部分。
 
--   Use spaces, not tabs, to indent code.
--   Binding data of a binding form should be:
-    -   indented four spaces when on a new line or
-    -   aligned with the first binding data form otherwise.
--   Bodies of a binding form should be:
-    -   indented two spaces when on a new line or
-    -   aligned with the first form in the body otherwise.
--   Parameters of a function call should be
-    -   aligned with the call itself when on a new line or
-    -   aligned with the first parameter otherwise.
--   Special parameters in function and macro declarations (`&key`, `&optional`,
-    ...) should be:
-    -   aligned with the special parameter declaration when on a new line or
-    -   aligned with the first special parameter otherwise.
--   Prefer fitting all parameters to a function:
-    -   on a single line when possible, or
-    -   one parameter per line otherwise.
--   Arguments to a loop form (loop keywords), and their arguments in turn should
-    be:
-    -   indented two spaces when the first argument is on a new line or
-    -   aligned with the first argument otherwise.
+### 缩进
 
-Common Lisp indentation in Emacs is provided by the cl-indent library. The
-latest version of cl-indent is packaged with
-[SLIME](https://www.common-lisp.net/project/slime/) (under
-contrib/slime-cl-indent.el). After installing SLIME, set up Emacs to load SLIME
-automatically using
-[these instructions](https://www.common-lisp.net/project/slime/doc/html/Loading-Contribs.html),
-adding slime-indentation to the list of contrib libraries to be loaded in the
-call to slime-setup.
+-   使用空格缩进代码，不要使用制表符。
+-   绑定形式中的绑定数据应遵循以下规则。
+    -   另起一行时缩进四个空格，或
+    -   在其他情况下与第一个绑定数据形式对齐。
+-   绑定形式的主体应遵循以下规则。
+    -   另起一行时缩进两个空格，或
+    -   在其他情况下与主体中的第一个形式对齐。
+-   函数调用中的参数应遵循以下规则。
+    -   另起一行时与调用本身对齐，或
+    -   在其他情况下与第一个参数对齐。
+-   函数和宏声明中的特殊参数（`&key`、`&optional` 等）应遵循以下规则。
+    -   另起一行时与特殊参数声明对齐，或
+    -   在其他情况下与第一个特殊参数对齐。
+-   函数的全部参数最好按以下方式排列。
+    -   尽量全部放在一行，或
+    -   放不下时每行一个参数。
+-   loop 形式的参数（循环关键字）及这些参数各自的参数应遵循以下规则。
+    -   第一个参数另起一行时缩进两个空格，或
+    -   在其他情况下与第一个参数对齐。
 
-Ideally, use the default indentation settings provided by SLIME. If necessary,
-customize indentation parameters to maintain a consistent indentation style
-throughout an existing project. Parameters can be customized using
-the :variables setting in define-common-lisp-style. Indentation of specific
-forms can be customized using the :indentation setting of
-define-common-lisp-style. This is particularly useful when creating forms that
-behave like macros or special operators that are indented differently than
-standard function calls (e.g. defun, labels, or let). Add a
-[hook](https://www.gnu.org/software/emacs/manual/html_node/emacs/Hooks.html) to
-'lisp-mode-hook that calls common-lisp-set-style to set the appropriate style
-automatically.
+Emacs 中 Common Lisp 的缩进功能由 cl-indent 库提供。最新版 cl-indent 随 [SLIME](https://www.common-lisp.net/project/slime/) 一起发布（位于 contrib/slime-cl-indent.el）。安装 SLIME 后，按照[这些说明](https://www.common-lisp.net/project/slime/doc/html/Loading-Contribs.html)设置 Emacs，让它自动加载 SLIME，并在调用 slime-setup 时把 slime-indentation 加入要加载的 contrib 库列表。
 
-Use indentation to make complex function applications easier to read. When an
-application does not fit on one line or the function takes many arguments,
-consider inserting newlines between the arguments so that each one is on a
-separate line. However, do not insert newlines in a way that makes it hard to
-tell how many arguments the function takes or where an argument form starts and
-ends.
+最好使用 SLIME 提供的默认缩进设置。必要时，可以自定义缩进参数，让现有项目整体保持一致的缩进风格。可以用 define-common-lisp-style 的 :variables 自定义参数，用 :indentation 指定某些形式的缩进方式。创建行为类似宏或特殊运算符、缩进方式与常规函数调用不同的形式（如 defun、labels 或 let）时，这一点尤其有用。为 'lisp-mode-hook 添加调用 common-lisp-set-style 的[钩子](https://www.gnu.org/software/emacs/manual/html_node/emacs/Hooks.html)，自动设置适当的风格。
+
+用缩进让复杂的函数调用更容易阅读。如果一次调用无法放在一行内，或函数接受很多参数，可以考虑在参数之间换行，让每个参数独占一行。但换行方式不能让人难以判断函数接受多少个参数，或某个参数形式从哪里开始、在哪里结束。
 
 <div class='badcode'></div>
 
@@ -161,10 +106,7 @@ ends.
               last-argument)
 ```
 
-The convention is that the body of a binding form is indented two spaces after
-the form. Any binding data before the body is usually indented four spaces.
-Arguments to a function call are aligned with the first argument; if the first
-argument is on its own line, it is aligned with the function name.
+按惯例，绑定形式的主体相对于该形式缩进两个空格，主体之前的绑定数据通常缩进四个空格。函数调用的各实参与第一个实参对齐。如果第一个实参独占一行，则与函数名对齐。
 
 <div class='goodcode'></div>
 
@@ -176,29 +118,19 @@ argument is on its own line, it is aligned with the function name.
   (also-using b d))
 ```
 
-You must set your editor to avoid inserting tab characters in the files you
-edit. Tabs cause confusion when editors disagree on how many spaces they
-represent. In Emacs, do `(setq-default indent-tabs-mode nil)`.
+必须设置编辑器，避免在所编辑的文件中插入制表符。当不同编辑器对一个制表符代表多少个空格的理解不同时，制表符就会引起混乱。在 Emacs 中执行 `(setq-default indent-tabs-mode nil)`。
 
-### File Header
+### 文件头
 
--   Begin each source file with a brief description of the contents of that
-    file.
--   Follow that description with an `in-package` declaration.
--   Avoid `(declaim (optimize ...))` declarations at the file level. Where
-    needed, include it after the `in-package` declaration.
+-   每个源文件开头都应简要描述文件内容。
+-   描述之后写 `in-package` 声明。
+-   避免在文件级使用 `(declaim (optimize ...))` 声明。确有需要时，在 `in-package` 声明后写出。
 
-Every source file should begin with a brief description of the contents of that
-file.
+每个源文件开头都应简要描述该文件的内容。
 
-After that description, every file should start the code itself with an
-`(in-package #:package-name)` form.
+描述之后，每个文件的代码主体都应以 `(in-package #:package-name)` 形式开头。
 
-After that `in-package` form, every file should follow with any file-specific
-`(declaim (optimize ...))` declaration that is not covered by an `ASDF`
-`:around-compile` hook. Note that file-level `(declaim (optimize ...))`
-declarations should be avoided in favor of declarations with smaller scope when
-possible.
+紧随 `in-package` 形式之后，应列出 `ASDF` 的 `:around-compile` 钩子没有涵盖的所有文件专用 `(declaim (optimize ...))` 声明。注意，应尽量采用作用域更小的声明，避免在文件级使用 `(declaim (optimize ...))` 声明。
 
 <div class='goodcode'></div>
 
@@ -209,25 +141,16 @@ possible.
 (declaim #.*optimize-default*)
 ```
 
-You should not include authorship information at the top of a file: better
-information is available from version control, and such a mention will only
-cause confusion and grief. Indeed, whoever was the main author at the time such
-a mention was included might not be who eventually made the most significant
-contributions to the file, and even less who is responsible for the file at the
-moment.
+文件开头不应包含作者信息。版本控制系统能提供更准确的信息，而这类署名只会引起混乱和烦恼。实际上，加入署名时的主要作者未必是最终对文件贡献最大的人，更未必是当前负责人。
 
-You should not include copyright information in individual source code files. An
-exception is made for files meant to be disseminated as standalone.
+不应在单个源代码文件中包含版权信息。计划作为独立文件分发的文件除外。
 
-### Vertical white space
+### 垂直空白
 
--   Include one blank line between all top-level forms
-    -   This may be omitted for simple (one-line), closely related forms.
+-   所有顶层形式之间都留一个空行
+    -   简单（单行）且密切相关的形式之间可以省去空行。
 
-You should include one blank line between top-level forms, such as function
-definitions. Exceptionally, blank lines can be omitted between simple, closely
-related defining forms of the same kind, such as a group of related type
-declarations or constant definitions.
+顶层形式（如函数定义）之间应留一个空行。作为例外，同类、简单且密切相关的定义形式之间可以省去空行，例如一组相关的类型声明或常量定义。
 
 <div class='goodcode'></div>
 
@@ -246,26 +169,18 @@ declarations or constant definitions.
   `(setf ,x (logand (+ ,x ,y) #xffffffffffffffff)))
 ```
 
-Blank lines can be used to separate parts of a complicated function. Generally,
-however, you should break a large function into smaller ones instead of trying
-to make it more readable by adding vertical space. If you can't, you should
-document with a `;;` comment what each of the separated parts of the function
-does.
+可以用空行分隔复杂函数中的各个部分。不过，一般应把大函数拆成多个小函数，避免单靠增加垂直空白来改善可读性。如果不能拆分，请用 `;;` 注释说明函数中每个分隔出来的部分的作用。
 
-### Horizontal white space
+### 水平空白
 
--   Don't insert spaces after an opening parenthesis or before a closing
-    parenthesis.
--   Insert a single space between function and macro parameters.
--   Don't use whitespace to horizontally align forms.
--   Don't have dangling parentheses except when closing a top-level `eval-when`
-    form.
+-   不要在左括号之后或右括号之前插入空格。
+-   函数和宏的参数之间插入一个空格。
+-   不要用空白字符在水平方向上对齐形式。
+-   除非要结束顶层 `eval-when` 形式，否则不要把括号单独放在一行。
 
-You must not include horizontal whitespace after an open parenthesis or before a
-close parenthesis.
+左括号之后或右括号之前不得有水平空白字符。
 
-You must not place right parentheses by themselves on a line. A set of
-consecutive trailing parentheses must appear on the same line.
+不要把右括号单独放在一行。末尾连续出现的一组右括号必须写在同一行。
 
 <div class='badcode'></div>
 
@@ -293,11 +208,9 @@ consecutive trailing parentheses must appear on the same line.
     product))
 ```
 
-You should use only one space between forms.
+形式之间只应使用一个空格。
 
-You should not use spaces to vertically align forms in the middle of consecutive
-lines. An exception is made when the code possesses an important yet otherwise
-not visible symmetry that you want to emphasize.
+不要用空格将连续多行中间的形式按列对齐。有一种例外，代码存在重要却不易看出的对称性，而你想强调这种对称性。
 
 <div class='badcode'></div>
 
@@ -320,7 +233,7 @@ not visible symmetry that you want to emphasize.
   ...)
 ```
 
-You must align nested forms if they occur across more than one line.
+嵌套形式跨越多行时必须对齐。
 
 <div class='badcode'></div>
 
@@ -340,45 +253,24 @@ c))
      c))
 ```
 
-An exception to the rule against lonely parentheses is made for an `eval-when`
-form around several definitions; in this case, include a comment `; eval-when`
-after the closing parenthesis.
+当一个 `eval-when` 形式包裹多个定义时，可以打破括号不得独占一行的规则。此时在右括号后写上注释 `; eval-when`。
 
-## Documentation
+## 文档
 
-### Docstrings
+### 文档字符串
 
--   Use docstrings whenever the language permits it.
--   Use docstrings for all top-level functions, types, classes, variables, and
-    macros.
--   Document how to use a function, including its parameters, return values, and
-    side effects, not how the code works.
--   When a specialization of a generic breaks the contract specified in the
-    docstring, document that specialization. This must be avoided.
+-   只要语言允许，就使用文档字符串。
+-   为所有顶层函数、类型、类、变量和宏编写文档字符串。
+-   记录如何使用函数，包括它的参数、返回值和副作用，无须描述代码的工作原理。
+-   当泛型函数的某个特化违反文档字符串中规定的契约时，请记录该特化。务必避免违反契约。
 
-Unless some bit of code is painfully self-explanatory, document it with a
-documentation string (also known as docstring).
+除非某段代码已经明显到不言自明，否则请用文档字符串（docstring）为它编写文档。
 
-Documentation strings are destined to be read by the programmers who use your
-code. They can be extracted from functions, types, classes, variables and
-macros, and displayed by programming tools, such as IDEs, or by REPL queries
-such as `(describe 'foo)`; web-based documentation or other reference works can
-be created based on them. Documentation strings are thus the perfect locus to
-document your API. They should describe how to use the code (including what
-pitfalls to avoid), as opposed to how the code works (and where more work is
-needed), which is what you'll put in comments.
+文档字符串面向使用你代码的程序员。编程工具（如 IDE）或 REPL 查询（如 `(describe 'foo)`）可以从函数、类型、类、变量和宏中提取并显示文档字符串，也可以据此生成网页文档或其他参考资料。因此，文档字符串是记录 API 的理想位置。它们应说明如何使用代码（包括要避开的陷阱）。至于代码如何工作、哪里还需要完善，则放在注释里。
 
-Supply a documentation string when defining top-level functions, types, classes,
-variables and macros. Generally, add a documentation string wherever the
-language allows.
+定义顶层函数、类型、类、变量和宏时，请提供文档字符串。一般来说，凡是语言允许的地方，都应添加文档字符串。
 
-For functions, the docstring should describe the function's contract: what the
-function does, what the arguments mean, what values are returned, what
-conditions the function can signal. It should be expressed at the appropriate
-level of abstraction, explaining the intended meaning rather than, say, just the
-syntax. In documentation strings, use uppercase for the names of Lisp symbols,
-such as function arguments. For example, "The value of LENGTH must be an
-integer."
+对函数而言，文档字符串应描述函数的契约，包括函数做什么、参数表示什么、返回什么值，以及可能发出哪些条件信号。应选择适当的抽象层次，说明预期含义，避免只讲语法。在文档字符串中，函数参数等 Lisp 符号的名称要大写。例如，“The value of LENGTH must be an integer.”（LENGTH 的值必须是整数。）
 
 <div class='goodcode'></div>
 
@@ -392,13 +284,9 @@ integer."
     "Like clrhash, empties TABLE of all associations, and returns TABLE."))
 ```
 
-A long docstring may usefully begin with a short, single-sentence summary,
-followed by the larger body of the docstring.
+较长的文档字符串可以先用简短的一句话概括，再写详细的正文。
 
-When the name of a type is used, the symbol may be quoted by surrounding it with
-a back quote at the beginning and a single quote at the end. Emacs will
-highlight the type, and the highlighting serves as a cue to the reader that M-.
-will lead to the symbol's definition.
+提到类型名称时，可以用开头的反引号和结尾的单引号将符号括起来。Emacs 会高亮该类型，提醒读者可以用 M-. 跳转到符号定义。
 
 <div class='goodcode'></div>
 
@@ -409,102 +297,67 @@ will lead to the symbol's definition.
   ...)
 ```
 
-Every method of a generic function should be independently documented when the
-specialization affects what the method does, beyond what is described in its
-generic function's docstring.
+如果特化使方法的行为超出泛型函数文档字符串所描述的范围，就应为该泛型函数的相应方法单独编写文档。
 
-### Non-Obvious Code
+### 不易看懂的代码
 
--   When making a non-obvious bug fix, add a comment explaining the reason for
-    the change and referencing the bug number.
--   When writing complicated code, add a comment explaining the need for the
-    complication and what the code is doing.
--   When additional work needs to be done with code, include a TODO.
--   Take special care to document any declaration and use of Domain-Specific
-    Languages (DSLs) in your code.
+-   修复缺陷的方式不直观时，请添加注释解释改动原因并注明缺陷编号。
+-   编写复杂代码时，请添加注释说明为何需要这份复杂性，以及代码在做什么。
+-   如果某段代码还有工作要做，请加上 TODO。
+-   尤其注意在文档中说明代码中领域特定语言（DSL）的所有声明和用法。
 
-When you fix a bug, consider whether what the fixed code does is obviously
-correct or not; if not, you must add a comment explaining the reason for the
-code in terms of fixing the bug. Adding the bug number, if any, is also
-recommended.
+修复缺陷时，考虑一下修复后的代码所做的事是否明显正确。如果不明显，就必须添加注释，从修复缺陷的角度解释为什么这样写。如果有缺陷编号，也建议注明。
 
-Comments are explanations to the future maintainers of the code. Even if you're
-the only person who will ever see and touch the code, even if you're either
-immortal and never going to quit, or unconcerned with what happens after you
-leave (and have your code self-destruct in such an eventuality), you may find it
-useful to comment your code. Indeed, by the time you revisit your code, weeks,
-months or years later, you will find yourself a different person from the one
-who wrote it, and you will be grateful to that previous self for making the code
-readable.
+注释是给未来的代码维护者看的。哪怕今后只有你自己会看和改这段代码，哪怕你长生不老、永不离职，或者毫不关心离开后的事（甚至让代码在你离开时自毁），你仍可能发现给代码加注释很有用。因为几周、几个月或几年后再来看这些代码时，你会发现自己已经和写下它们时判若两人，也会感激过去的自己把代码写得这么易读。
 
-You must comment anything complicated so that the next developer can understand
-what's going on. (Again, the "hit by a truck" principle.)
+所有复杂之处都必须加注释，让下一位开发者看得懂其中发生了什么。（又是那个“被卡车撞了怎么办”的原则。）
 
-Also use comments as a way to guide those who read the code, so they know what
-to find where.
+还要用注释指引代码读者，让他们知道在哪里能找到什么。
 
-For code that uses obscure forms to accomplish a task, you must include a
-comment stating the purpose of the form and the task it accomplishes.
+如果代码使用晦涩的形式完成任务，必须加注释说明该形式的目的及其完成的任务。
 
-For comments requiring special attention, such as incomplete code, TODO items,
-questions, breakage, and danger, include a TODO comment indicating the type of
-problem, its nature, and any notes on how it may be addressed.
+对于需要特别注意的事项，如未完成的代码、待办事项、疑问、故障和风险，请添加 TODO 注释，指出问题类型、性质以及如何处理的相关说明。
 
-Ideally a TODO comment should reference a bug number:
+理想情况下，TODO 注释应引用缺陷编号。
 
 ```lisp
 ;; TODO(b/12345): use circular lists for fizzbuzz
 ```
 
-However, it may also be a username or email address:
+不过，也可以写用户名或电子邮件地址。
 
 ```lisp
 ;; TODO(user@example.com): Refactor to provide a better API.
 ```
 
-The main purpose is to provide a way to find out more information by looking up
-the bug or the person. (Usually you should put your own username.)
+主要目的是让人能通过查询缺陷或相关人员找到更多信息。（通常应填写你自己的用户名。）
 
-Be specific when indicating times or software releases in a TODO comment and use
-[YYYY-MM-DD](https://www.w3.org/TR/NOTE-datetime) format for dates to make
-automated processing of such dates easier:
+TODO 注释中涉及时间或软件发布版本时应写得具体，日期采用 [YYYY-MM-DD](https://www.w3.org/TR/NOTE-datetime) 格式，便于自动处理。
 
 ```lisp
 ;;--- TODO(username): Remove this code after release 1.7 or before 2012-11-30.
 ```
 
-You should design your DSL to be easy to read and understand by people familiar
-with the domain.
+设计 DSL 时，应让熟悉该领域的人容易阅读和理解。
 
-You must properly document all your DSL.
+必须为所有 DSL 妥善编写文档。
 
-Sometimes, your DSL is designed for terseness. In that case, it is important to
-document what each program does, if it's not painfully obvious from the context.
+有时 DSL 以简短为设计目标。此时，如果无法从上下文一眼看出每段程序的作用，就务必在文档中说明。
 
-Notably, when you use regular expressions (e.g. with the `CL-PPCRE` package),
-you MUST ALWAYS put in a comment (usually a two-semicolon comment on the
-previous line) explaining, at least basically, what the regular expression does,
-or what the purpose of using it is. The comment need not spell out every bit of
-the syntax, but it should be possible for someone to follow the logic of the
-code without actually parsing the regular expression.
+尤其是使用正则表达式时（如使用 `CL-PPCRE` 包），必须始终加上注释（通常在上一行使用双分号注释），至少大致解释该正则表达式的作用或使用目的。注释无须逐一说明每个语法细节，但应让人无须实际解析正则表达式就能跟上代码逻辑。
 
-### Comment semicolons
+### 注释中的分号
 
--   Use three semicolons for top-level form comments.
--   Use two semicolons for comments inside top-level forms.
--   Use one semicolon for comments at the end of a line of code.
--   Include a space between the semicolons and text of the comment.
+-   顶层形式的注释用三个分号。
+-   顶层形式内部的注释用两个分号。
+-   代码行末的注释用一个分号。
+-   分号和注释文字之间留一个空格。
 
-You should use three semicolons to begin comments that apply to the file or the
-top-level forms.
+适用于整个文件或顶层形式的注释应以三个分号开头。
 
-Inside a top-level form, you should use two semicolons to begin a comment if it
-appears between lines.
+在顶层形式内部，写在代码行之间的注释应以两个分号开头。
 
-You should use one semicolon if it is a parenthetical remark and occurs at the
-end of a line. You should use spaces to separate the comment from the code it
-refers to so the comment stands out. You should try to vertically align
-consecutive related end-of-line comments.
+如果是行尾的补充说明，应使用一个分号。用空格将注释与所说明的代码分隔开，让注释醒目。连续几行中相互关联的行尾注释应尽量按列对齐。
 
 <div class='goodcode'></div>
 
@@ -538,40 +391,26 @@ consecutive related end-of-line comments.
                never (divisorp i n)))))
 ```
 
-You should include a space between the semicolon and the text of the comment.
+分号和注释文字之间应留一个空格。
 
-## Naming
+## 命名
 
-### Symbol guidelines
+### 符号命名准则
 
--   Use all lowercase.
--   Use hyphens to separate words.
--   Follow the rules for
-    [punctuation, spelling, and grammar](#punctuation-spelling-and-grammar).
--   Name symbols based on their intent, not their content. Exceptions for common
-    suffixes, such as `-P` and `-V` may be made, but prefer other ways of
-    conveying type information (including declarations and type-specific
-    accessor functions) in most situations.
--   Function names, variable names, and filenames should be descriptive; eschew
-    abbreviation.
--   Variables with limited scope may be abbreviated freely.
+-   全部使用小写字母。
+-   用连字符分隔单词。
+-   遵循[标点、拼写和语法](#punctuation-spelling-and-grammar)规则。
+-   根据符号的用途命名，避免按内容命名。`-P` 和 `-V` 等常见后缀可以例外，但多数情况下应优先采用其他方式传达类型信息（包括声明和类型专用的访问函数）。
+-   函数名、变量名和文件名应具有描述性，避免使用缩写。
+-   作用域有限的变量可以自由缩写。
 
-Use lower case for all symbols. Consistently using lower case makes searching
-for symbol names easier and is more readable.
+所有符号都使用小写。统一使用小写更容易搜索符号名，也更易读。
 
-Note that Common Lisp is case-converting, and that the `symbol-name` of your
-symbols will be upper case. Because of this case-converting, attempts to
-distinguish symbols by case are defeated, and only result in confusion. While it
-is possible to escape characters in symbols to force lower case, you should not
-use this capability unless this is somehow necessary to inter-operate with
-third-party software.
+注意，Common Lisp 会转换大小写，符号的 `symbol-name` 将是大写。由于这种转换，试图靠大小写区分符号不会成功，只会令人困惑。虽然可以转义符号中的字符来强制保留小写，但除非与第三方软件互操作时确有需要，否则不要使用这项功能。
 
-Place hyphens between all the words in a symbol. If you can't easily say an
-identifier out loud, it is probably badly named.
+符号内的所有单词之间都要加连字符。如果一个标识符念起来拗口，很可能是名字没取好。
 
-You must not use `"/"` or `"."` instead of `"-"` unless you have a
-well-documented overarching reason to, and permission from other hackers who
-review your proposal.
+除非有充分记录且适用于全局的理由，并已获得审查提案的其他开发者的许可，否则不得用 `"/"` 或 `"."` 代替 `"-"`。
 
 <div class='badcode'></div>
 
@@ -589,19 +428,11 @@ review your proposal.
 (defvar *maximum-widget-count* 200)    ; Uses full words
 ```
 
-There are [conventions](https://www.cliki.net/Naming+conventions) in Common Lisp
-for the use of punctuation in symbols. You should not use punctuation in symbols
-outside these conventions.
+Common Lisp 对符号中标点的使用有一套[约定](https://www.cliki.net/Naming+conventions)。不应在约定之外使用标点。
 
-Give as descriptive a name as possible, within reason. Do not worry about saving
-horizontal space as it is far more important to make your code immediately
-understandable by a new reader.
+在合理范围内尽可能选用有描述性的名称。不要担心占用横向空间，让新读者立即理解代码重要得多。
 
-Do not use abbreviations that are ambiguous for symbols with a wide scope; such
-as `defvar`s or `defun`s. For abbreviations that are unfamiliar to readers
-outside your project, domain-specific abbreviations, centrally document these
-abbreviations. For symbols of limited scope, such as those bound within a
-function, abbreviate freely.
+对作用域很大的符号（如通过 `defvar` 或 `defun` 定义的符号），不要使用含义模糊的缩写。项目外的读者不熟悉的缩写以及领域专用的缩写，应集中写入文档。对作用域有限的符号（如在函数内绑定的符号），可以自由缩写。
 
 <div class='badcode'></div>
 
@@ -622,53 +453,28 @@ function, abbreviate freely.
 (defvar *num-dns-connections*) ; Most people know what "DNS" stands for.
 ```
 
-You should name a variable according to the high-level concept that it
-represents, not according to the low-level implementation details of how the
-concept is represented.
+变量应根据它所代表的高层概念命名，避免按该概念的底层实现细节命名。
 
-Thus, you should avoid embedding data structure or aggregate type names, such as
-`list`, `array`, or `hash-table` inside variable names, unless you're writing a
-generic algorithm that applies to arbitrary lists, arrays, hash-tables, etc. In
-that case it's perfectly OK to name a variable `list` or `array`.
+因此，避免在变量名中嵌入 `list`、`array`、`hash-table` 等数据结构或聚合类型的名称，除非你在编写适用于任意列表、数组、哈希表等的通用算法。此时将变量命名为 `list` 或 `array` 完全没问题。
 
-Indeed, you should be introducing new abstract data types with `defclass` or
-`deftype`, whenever a new kind of intent appears for objects in your protocols.
-Functions that manipulate such objects generically may then use variables the
-name of which reflect that abstract type.
+实际上，每当协议中的对象有了新的用途，就应该用 `defclass` 或 `deftype` 引入新的抽象数据类型。随后，以通用方式操作这类对象的函数就可以使用名称能反映抽象类型的变量。
 
-For example, if a variable's value is always a row (or is either a row or
-`nil`), it's good to call it `row` or `first-row` or something like that. It is
-alright if `row` has been `deftype`'d to `string` — precisely because you have
-abstracted the detail away, and the remaining salient point is that it is a row.
-You should not name the variable `string` in this context, except possibly in
-low-level functions that specifically manipulate the innards of rows to provide
-the suitable abstraction.
+例如，如果变量的值始终是一行数据（或一行数据与 `nil` 二者之一），取名 `row`、`first-row` 等就很合适。即便已经用 `deftype` 把 `row` 定义为 `string` 也没关系，因为你已经把这个细节抽象掉了，剩下的要点就是这是一行数据。此时不应把变量命名为 `string`，专门处理行内部细节以提供适当抽象的底层函数或许可以例外。
 
-Be consistent. If a variable is named `row` in one function, and its value is
-being passed to a second function, then call it `row` rather than, say, `value`
-(this was a real case).
+保持一致。如果变量在一个函数中名为 `row`，它的值又传给了另一个函数，那么在后一个函数中也应叫 `row`，不要改叫 `value` 之类的名称（这是真实案例）。
 
-### Global variables and constants
+### 全局变量和常量
 
--   Global constants should start and end with a plus character.
--   Global variables should start and end with an asterisk character.
+-   全局常量名应以加号开头和结尾。
+-   全局变量名应以星号开头和结尾。
 
-The names of global constants should start and end with plus characters.
+全局常量的名称应以加号开头和结尾。
 
-Global variable names should start and end with asterisks (also known in this
-context as earmuffs).
+全局变量的名称应以星号开头和结尾（这种用法下的一对星号也称为“耳罩”）。
 
-In some projects, parameters that are not meant to be usually modified or bound
-under normal circumstances (but may be during experimentation or exceptional
-situations) should start (but do not end) with a dollar sign. If such a
-convention exists within your project, you should follow it consistently.
-Otherwise, you should avoid naming variables like this.
+有些项目规定，正常情况下不打算修改或绑定的参数（但在实验或特殊情况下可能需要）应以美元符号开头，结尾不加美元符号。如果你的项目有这种约定，请始终遵循。否则，应避免用这种方式命名变量。
 
-Common Lisp does not have global lexical variables, so a naming convention is
-used to ensure that globals, which are dynamically bound, never have names that
-overlap with local variables. It is possible to fake global lexical variables
-with a differently named global variable and a `define-symbol-macro`. You should
-not use this trick, unless you first publish a library that abstracts it away.
+Common Lisp 没有全局词法变量，因此用命名约定确保动态绑定的全局变量绝不会与局部变量重名。可以用另一个名称的全局变量配合 `define-symbol-macro` 模拟全局词法变量。除非先发布一个库封装这项技巧，否则不要使用。
 
 <div class='goodcode'></div>
 
@@ -677,40 +483,24 @@ not use this trick, unless you first publish a library that abstracts it away.
 (defvar *maximum-search-depth* 100)
 ```
 
-### Predicate names
+### 谓词名
 
--   For single-word predicate names, use a trailing `"p"`.
--   For multi-word predicate names, use a trailing `"-p"`.
+-   单个单词的谓词名以 `"p"` 结尾。
+-   多个单词的谓词名以 `"-p"` 结尾。
 
-You should name functions returning a generalized-Boolean value with a trailing
-`"p"` or `"-p"`, to indicate that they are Boolean predicates. The value of
-`nil` means "false", while any other value means "true". The returned value
-should not have any other meaning beyond expressing the truth of the predicate.
-Generally, you should use `"p"` when the rest of the function name is one word
-and `"-p"` when it is more than one word.
+返回广义布尔值的函数应以 `"p"` 或 `"-p"` 结尾，表明它们是布尔谓词。`nil` 表示“假”，其他值都表示“真”。返回值除了表达谓词的真假外，不应有其他含义。一般来说，如果函数名的其余部分只有一个单词，使用 `"p"`，有多个单词则使用 `"-p"`。
 
-A rationale for this convention is given in
-[the CLtL2 chapter on predicates](https://www.cs.cmu.edu/Groups/AI/html/cltl/clm/node69.html).
+这一约定的理由见 [CLtL2 中关于谓词的章节](https://www.cs.cmu.edu/Groups/AI/html/cltl/clm/node69.html)。
 
-Functions that return meaningful values beyond the truth value, for example
-`cl:member`, should not be named with a `-p` or `p` suffix even if their return
-value can be used as a
-[generalized boolean](https://www.lispworks.com/documentation/HyperSpec/Body/26_glo_g.htm#generalized_boolean).
+如果函数返回的值除了真假还有其他含义，例如 `cl:member`，即便返回值可当作[广义布尔值](https://www.lispworks.com/documentation/HyperSpec/Body/26_glo_g.htm#generalized_boolean)使用，函数名也不应加 `-p` 或 `p` 后缀。
 
-The suggested convention for naming Boolean variables is to suffix their names
-equally with "-p" or "p" if there is no other convenient name that would express
-their Boolean type.
+对于布尔变量，如果没有其他方便表达其布尔类型的名称，也建议在名称后加上“-p”或“p”。
 
-### Omit library prefixes
+### 省略库名前缀
 
--   Don't include a library or package name as a prefix within the name of
-    symbols.
+-   符号名称中不要以库名或包名为前缀。
 
-When naming a symbol (external or internal) in a package, you should not include
-the package name as a prefix within the name of the symbol. Naming a symbol this
-way makes it awkward to use from a client package accessing the symbol by
-qualifying it with a package prefix, where the package name then appears twice
-(once as a package prefix, another time as a prefix within the symbol name).
+为包内的符号（无论外部还是内部符号）命名时，都不要把包名作为符号名的前缀。客户端包通过包名前缀限定符号来访问它时，这种命名会显得很别扭，因为包名会出现两次（一次作为包名前缀，另一次作为符号名内部的前缀）。
 
 <div class='badcode'></div>
 
@@ -732,15 +522,9 @@ qualifying it with a package prefix, where the package name then appears twice
 (defconst +padding+ (varint:length64 +end-token+))  ; reads nicely with package
 ```
 
-An exception to the above rule is to include a prefix for the names of variables
-that would otherwise be expected to clash with variables in packages that use
-the current one. For instance, `ASDF` exports a variable `*asdf-verbose*` that
-controls the verbosity of `ASDF` only, rather than of the entire Lisp program.
+上述规则有一种例外。如果某个变量很可能与使用当前包的其他包中的变量重名，可以为其名称添加前缀。例如，`ASDF` 导出变量 `*asdf-verbose*`，它只控制 `ASDF` 的输出详细程度，不影响整个 Lisp 程序。
 
-Symbols that correspond to standard, idiomatic Lisp expressions and would
-contain the package name or a part of it in a non-prefix position are still to
-be written with that package name or part. This includes the following idiomatic
-Lisp expressions as example:
+对于符合标准 Lisp 惯用表达式的符号，如果包名或其一部分本来就应出现在非前缀位置，仍应保留。例如以下 Lisp 惯用表达式。
 
 <div class='goodcode'></div>
 
@@ -758,26 +542,14 @@ Lisp expressions as example:
 
 <a id="package-names"></a>
 
-### Package names
+### 包名
 
--   Design package names to be usable directly as prefixes for symbols.
--   Do not use dotted hierarchical package names (such as `org.library.unit`).
+-   设计包名时，要让它能直接用作符号前缀。
+-   不要使用点分层级包名（如 `org.library.unit`）。
 
-Choose a concise, descriptive, lowercase name using hyphens (`-`) to separate
-words when needed (for example, `threadpool` or `concurrent-queue`), even for
-well-known abbreviations like "http". Common Lisp has a flat package namespace
-with no hierarchical name resolution, and dots (`.`) have no special meaning to
-the language or its tools. Multi-segment dotted names are too unwieldy to write
-directly as symbol prefixes, forcing consumers to add `:local-nicknames` (often
-using generic leaf words like `pool` or `string` that lose context or collide
-with `common-lisp` symbols) while leaving long dotted prefixes in printed
-symbols and backtraces.
+选择简洁、表意明确的小写名称，必要时用连字符（`-`）分隔单词（如 `threadpool` 或 `concurrent-queue`）。“http”等广为人知的缩写也应小写。Common Lisp 的包命名空间是扁平的，没有分层名称解析，点（`.`）对语言或工具都没有特殊含义。用多段点分名称直接作符号前缀太过笨重，迫使使用者添加 `:local-nicknames`（常用 `pool` 或 `string` 等笼统的末段单词，会丢失上下文或与 `common-lisp` 符号冲突），而打印符号和回溯信息时依旧会出现冗长的点分前缀。
 
-Package prefixes should fit the names of the symbols those packages export. For
-example, if you have an abstraction called `fifo`, and it is in a package of the
-first type you'd have functions named things like `fifo-add-to` and
-`fifo-clear-all`. If you design a package name to be used as a prefix, you'd
-have names like `add-to` and `clear-all`, because the callers would be saying:
+包前缀应与包导出的符号名称相配。例如，有一个叫 `fifo` 的抽象，若放在第一类包中，函数名可能是 `fifo-add-to`、`fifo-clear-all` 等。如果将包名设计为可用的前缀，就会有 `add-to` 和 `clear-all` 这样的名称，因为调用者会这样写。
 
 <div class='goodcode'></div>
 
@@ -786,7 +558,7 @@ have names like `add-to` and `clear-all`, because the callers would be saying:
 (fifo:clear-all ...)
 ```
 
-The below shows a redundant and arguably "ugly" symbol naming schema.
+下面的符号命名方案既重复，也可以说有些“难看”。
 
 <div class='badcode'></div>
 
@@ -794,7 +566,7 @@ The below shows a redundant and arguably "ugly" symbol naming schema.
 (fifo:fifo-clear-all ...)
 ```
 
-Prefer singular names for packages rather than plural:
+包名优先使用单数形式，少用复数。
 
 <div class='goodcode'></div>
 
@@ -802,7 +574,7 @@ Prefer singular names for packages rather than plural:
 (threadpool:schedule-task ...)
 ```
 
-The above reads better than:
+上面的写法比下面的更好读。
 
 <div class='badcode'></div>
 
@@ -810,73 +582,48 @@ The above reads better than:
 (threadpools:schedule-task ...)
 ```
 
-### File names
+### 文件名
 
--   Use hyphens for names of Lisp and related sources.
--   Use the ".lisp" file name extension. Use "-ci.cc" for C stubs.
+-   Lisp 和相关源文件的名称使用连字符。
+-   文件名扩展名使用“.lisp”。C 桩代码文件使用“-ci.cc”。
 
-The names of files should use hyphens (-) instead of underscores (\_).
+文件名应使用连字符（-），不要使用下划线（\_）。
 
-File names should match package names as much as possible. When using a one
-package per file strategy, the file name (without `.lisp`) should match the
-package name—for example, `threadpool.lisp` defines the `threadpool` package.
+文件名应尽量与包名匹配。采用每个文件一个包的策略时，文件名（去掉 `.lisp`）应与包名相同。例如，`threadpool.lisp` 定义 `threadpool` 包。
 
-Lisp file names should end with ".lisp".
+Lisp 文件名应以“.lisp”结尾。
 
-Source code files that contain C stubs for foreign function interface should end
-with the "-ci.cc" suffix.
+包含外部函数接口 C 桩代码的源文件名应以“-ci.cc”结尾。
 
-## Code structure and organization
+## 代码结构与组织
 
-### Packages
+### 包
 
--   Use packages, preferring one-package-per-file design.
+-   使用包，优先采用每个文件一个包的设计。
 
-Lisp packages are used to demarcate namespaces. Usually, each system has its own
-namespace. A package has a set of external symbols, which provide the interface
-for the package's facilities to be used elsewhere.
+Lisp 包用于划分命名空间。通常，每个系统都有自己的命名空间。包拥有一组外部符号，为其他地方使用包的功能提供接口。
 
-The internal symbols of a package should never be referred to from other
-packages. That is, you should never have to use the double-colon `::` construct
-(e.g. `quake::hidden-function`). If you need to use double-colons to write real
-production code, something is wrong and needs to be fixed.
+绝不应从其他包引用某个包的内部符号。也就是说，你应该永远都不需要双冒号 `::` 结构（如 `quake::hidden-function`）。如果编写真正的生产代码需要双冒号，就说明有问题需要修正。
 
-As an exception, unit tests may use the internals of the package being tested.
+作为例外，单元测试可以使用被测包的内部实现。
 
-The `::` construct is also useful for very temporary hacks, and at the REPL. But
-if the symbol really is part of the externally-visible definition of the
-package, export it.
+`::` 结构也适合非常临时的变通办法和 REPL 操作。不过，如果某个符号确实属于包的外部可见定义，就导出它。
 
-At times it's necessary to expose some internals in order to allow for multiple
-implementations of an API. Rather than exporting those internal symbols, create
-a second package to export those symbols. The first package is for your normal
-users to use, and the second is for the implementation and its extenders to use.
+为了让一个 API 可以有多种实现，有时需要公开部分内部细节。这时应另建一个包来导出这些符号，避免直接从原包导出。第一个包供普通用户使用，第二个包供实现及其扩展者使用。
 
--   Design packages to be used via a package qualifier, not via `:use`.
+-   设计包时，应让使用者通过包限定符而非 `:use` 来使用它。
 
-If you add a new library package, e.g. `time`, it should be designed to be used
-via a package prefix, `time:`, rather than by adding `:use time` to the using
-package definitions. Correspondingly, try to avoid exporting symbols that repeat
-the package name when possible. (`time:now` vs `time:current-time`.) Of course
-avoiding all repetition isn't possible. For example, you might export a
-`time:time` type and that's fine.
+添加新库包（如 `time`）时，应让使用者通过包名前缀 `time:` 访问它，无须在使用方的包定义中添加 `:use time`。相应地，应尽量避免导出名称重复包名的符号。（例如，`time:now` 优于 `time:current-time`。）当然，不可能避免所有重复。例如，导出 `time:time` 类型完全没问题。
 
-An exception can be made for internal implementation packages and for "core"
-packages that are well-known and widely used. The choice of the type of package
-will determine the names of most of the external symbols in that package.
+内部实现包以及广为人知、普遍使用的“核心”包可以例外。选择哪种包会决定其中大多数外部符号的名称。
 
--   Prefer `:import-from` over `:use`.
+-   优先使用 `:import-from`，少用 `:use`。
 
-When defining a package and accessing symbols from another package that was
-designed to be used without a package prefix, prefer the `:import-from`
-directive over the `:use` directive. `:import-from` makes the dependencies more
-explicit. However, if *many* symbols are being imported then `:use` may be
-preferable.
+定义包时，如果要访问另一个设计为无须包名前缀即可使用的包中的符号，优先使用 `:import-from` 指令，少用 `:use` 指令。`:import-from` 能更明确地表达依赖关系。不过，如果需要导入*大量*符号，`:use` 可能更合适。
 
--   Do not use package nicknames.
+-   不要使用包昵称。
 
-Package nicknames MUST NOT be used. Package nicknames tend to be a shorter
-version of the long package name, usually abbreviated as an acronym.
+绝不能使用包昵称。包昵称往往是长包名的简写，通常缩写成首字母组合。
 
 <div class='badcode'></div>
 
@@ -885,124 +632,64 @@ version of the long package name, usually abbreviated as an acronym.
   (:nicknames :rtest #-foo :rt))
 ```
 
-This practice pollutes the universal space of Lisp package names and most likely
-will be the source of name conflicts. Also, different users may choose to use
-different nicknames throughout their code, thus reducing readability and the
-ability to process the code with automatic tools that are agnostic to Lisp
-package naming schemes.
+这种做法会污染 Lisp 包名的全局命名空间，而且很可能造成名称冲突。此外，不同用户在各自的代码中可能选择不同的昵称，从而降低代码可读性，也给不了解 Lisp 包命名方案的自动化工具处理代码增加难度。
 
--   Favor the one package per file design principle, instead of sharing a
-    package across multiple files in a library.
+-   优先采用每个文件一个包的设计原则，避免库中多个文件共用一个包。
 
-    -   It reduces the number of concepts that need to be reasoned about when
-        organizing the code. A file, package, namespace, unit ... all have a one
-        to one correspondence.
-    -   It directly documents the structure of the file/unit/package with
-        explicit dependencies in the package definition. This is beneficial for
-        the human readers and for automatic tools that can easily derive system
-        and build information from the dependencies.
-    -   It enforces a hierarchical, non-cyclic dependency between units of code.
-        It is difficult to load and compile two such files with defined packages
-        if they depend on each other in a circular fashion. This improves the
-        software architecture and design.
+    -   这样可以减少组织代码时需要考虑的概念数量。文件、包、命名空间、单元等都一一对应。
+    -   包定义中的显式依赖关系直接说明了文件、单元和包的结构。这既方便读者，也方便自动化工具根据依赖关系轻松推导出系统和构建信息。
+    -   这种做法要求代码单元之间的依赖具有层次且无环。如果两个分别定义了包的文件循环依赖，加载和编译它们就会很困难。这种约束有助于改善软件架构和设计。
 
--   Do not shadow `common-lisp` symbols.
+-   不要遮蔽 `common-lisp` 符号。
 
-Your package must not shadow (and thus effectively redefine) symbols that are
-part of the Common Lisp language. That is, symbols in the `common-lisp`
-(nickname `cl`) package. There are certain exceptions, but they should be very
-well-justified and extremely rare:
+你的包不得遮蔽（因而实际上重新定义）属于 Common Lisp 语言的符号，即 `common-lisp` 包（昵称 `cl`）中的符号。以下情况可以例外，但应极其罕见，并且必须有非常充分的理由。
 
--   If you are explicitly replacing a Common Lisp symbol by a safer or more
-    fully featured version.
--   If you are defining a package not meant to be "used", and have a good reason
-    to export a symbol that clashes with Common Lisp, such as `log:error` and
-    `log:warn` and so on.
+-   明确要用更安全或功能更全面的版本替换某个 Common Lisp 符号时。
+-   定义的包无意供其他包通过“use”使用，且有充分理由导出与 Common Lisp 冲突的符号时，例如 `log:error`、`log:warn` 等。
 
 ### CLOS
 
--   New uses of CLOS are disallowed; new print-object methods are allowed
+-   不允许新增 CLOS 用法，但允许添加新的 print-object 方法
 
-## Language usage guidelines
+## 语言使用准则
 
-### Mostly Functional Style
+### 以函数式为主的风格
 
--   Use side-effects only when they result in better/clearer code:
+-   只有在能让代码更好或更清晰时，才使用副作用。
 
-Lisp is best used as a "mostly functional" language.
+最好将 Lisp 作为一门“以函数式为主”的语言使用。
 
-Avoid modifying local variables, try rebinding instead.
+避免修改局部变量，尝试重新绑定。
 
-Avoid creating objects and then SETFing their slots. Prefer to set the slots
-during initialization.
+避免先创建对象再对其槽执行 SETF。优先在初始化时设置槽。
 
-Make classes as immutable as possible, that is, avoid giving slots setter
-functions if at all possible. (The slots can still be set via `with-slots`.)
+尽量让类不可变，也就是说，尽可能不给槽提供赋值函数。（仍然可以通过 `with-slots` 设置槽。）
 
-Using a mostly functional style makes it much easier to write concurrent code
-that is thread-safe. It also makes it easier to test the code. It often makes it
-easier to reason about the code, because keeping track of program state in your
-head is hard.
+以函数式为主的风格能大大简化线程安全的并发代码的编写，也能让代码更易于测试。由于在脑中追踪程序状态很困难，这种风格往往也更便于推理代码的行为。
 
-### Special variables
+### 特殊变量
 
--   Use
-    [special variables](https://www.lispworks.com/documentation/HyperSpec/Body/d_specia.htm#special)
-    (such as those defined by
-    [`defvar`](https://www.lispworks.com/documentation/HyperSpec/Body/m_defpar.htm#defvar))
-    sparingly.
+-   慎用[特殊变量](https://www.lispworks.com/documentation/HyperSpec/Body/d_specia.htm#special)（如用 [`defvar`](https://www.lispworks.com/documentation/HyperSpec/Body/m_defpar.htm#defvar) 定义的变量）。
 
-Use special (dynamically bound) variables sparingly, and only in cases where it
-won't surprise the person reading the code, and where it offers significant
-benefits.
+慎用特殊（动态绑定）变量，只有在不会让代码读者感到意外且好处显著时才使用。
 
-Indeed, each special variable constitutes state. Developers have to mentally
-track the state of all relevant variables when trying to understand what the
-code does and how it does it; tests have to be written and run with all relevant
-combinations; to isolate some activity, care has to be taken to locally bind all
-relevant variables, including those of indirectly used modules. They can hide
-precious information from being printed in a backtrace. Not only is there
-overhead associated with each new variable, but interactions between variables
-can make the code exponentially more complex as the number of such variables
-increases. The benefits have to match the costs.
+每个特殊变量都构成状态。为了理解代码做了什么、如何做到，开发者必须在脑中追踪所有相关变量的状态。需要针对所有相关组合编写并运行测试。要隔离某项操作，必须小心地局部绑定所有相关变量，包括间接使用的模块中的变量。特殊变量还可能使宝贵的信息无法显示在回溯中。每增加一个变量都会产生开销，而且变量之间的交互可能让代码复杂度随着变量数量增加而呈指数增长。收益必须与代价相称。
 
-Note though that a special variable is not a global variable in the sense of a
-global variable in, say, BASIC or C. As special variables can be dynamically
-bound to a local value, they are much more powerful than global value cells
-where all users necessarily interfere with each other.
+不过要注意，特殊变量与 BASIC 或 C 等语言中的全局变量含义不同。特殊变量可以动态绑定到局部值，因而比所有使用者都必然相互干扰的全局值单元强大得多。
 
-Good candidates for such special variables are items for which "the current" can
-be naturally used as prefix, such as "the current database connection" or "the
-current business data source". They are singletons as far as the rest of the
-code is concerned, and often passing them as an explicit argument does not add
-anything to the readability or maintainability of the source code in question.
+可以自然地在名称前加上“当前”的事物很适合用特殊变量表示，例如“当前数据库连接”或“当前业务数据源”。对其余代码来说，它们都是单例。将它们作为显式参数传递，往往对相关源代码的可读性或可维护性毫无帮助。
 
-They can make it easier to write code that can be refactored. If you have a
-request processing chain, with a number of layers that all operate upon a
-"current" request, passing the request object explicitly to every function
-requires that every function in the chain have a request argument. Factoring out
-code into new functions often requires that these functions also have this
-argument, which clutters the code with boilerplate.
+特殊变量能让编写易于重构的代码更简单。如果请求处理链有多层，每层都在处理“当前”请求，那么显式地把请求对象传给每个函数，就要求链上每个函数都有一个请求参数。将代码提取到新函数时，往往也需要给这些函数加上该参数，让代码充斥着样板内容。
 
-Treat special variables as though they are per-thread variables. Do not provide
-a default top-level binding unless there is a default value that is valid for
-all threads. Each thread of control that needs the variable should bind it
-explicitly. With this, any incorrect use of the variable will result in an
-"unbound variable" error, and each thread will see its own value for the
-variable. Variables with a default global value should usually be locally
-re-bound at thread creation time.
+把特殊变量当作每个线程各自拥有的变量。除非有适用于所有线程的默认值，否则不要提供默认的顶层绑定。每个需要该变量的执行线程都应显式绑定它。这样，任何错误使用都会导致“变量未绑定”错误，而且每个线程都会看到该变量属于自己的值。具有全局默认值的变量通常应在线程创建时重新进行局部绑定。
 
-### Assignment
+### 赋值
 
--   Within a package, be consistent with package-level assignment forms.
+-   在同一个包中，赋值形式应与包内惯例保持一致。
 
-There are several styles for dealing with assignment and side-effects; whichever
-a given package is using, keep using the same consistently when hacking said
-package. Pick a style that makes sense when starting a new package.
+处理赋值和副作用有多种风格。修改现有包时，无论它使用哪种风格，都应继续保持一致。新建包时，选用一种合理的风格。
 
-Regarding multiple assignment in a single form, there are two schools: the first
-style groups as many assignments as possible into a single `setf` or `psetf`
-form thus minimizing the number of forms with side-effects:
+对于在一个形式中进行多次赋值，有两种流派。第一种把尽可能多的赋值组合到单个 `setf` 或 `psetf` 形式中，尽量减少带副作用的形式数量。
 
 <div class='goodcode'></div>
 
@@ -1011,107 +698,64 @@ form thus minimizing the number of forms with side-effects:
       baz quux)
 ```
 
-the second style splits assignments into as many individual `setf` (or `setq`,
-see below) forms as possible, to maximize the chances of locating forms that
-modify a kind of place by grepping for `(setf (foo ...`:
+第二种把赋值尽量拆成独立的 `setf`（或 `setq`，见下文）形式，让人尽可能容易通过搜索 `(setf (foo ...` 定位修改某类位置的形式。
 
 ```lisp
 (setf foo bar)
 (setf baz quux)
 ```
 
-A grep pattern must actually contain as many place-modifying forms as you may
-use in your programs, which may make this rationale either convincing or moot
-depending on the rest of the style of your code. Follow the convention used in
-the package you are hacking. We recommend the first convention for new packages.
+实际上，grep 模式必须涵盖程序中可能用到的所有修改位置的形式。这个理由是否站得住脚，取决于代码其余部分的风格。遵循正在修改的包所用的约定。对于新包，推荐第一种约定。
 
-Regarding `setf` and `setq`, there are two schools: the first regards `setq` as
-an archaic implementation detail, and avoids it entirely in favor of `setf`; the
-second regards `setf` as an additional layer of complexity, and avoids it in
-favor of `setq` whenever possible (i.e. whenever the assigned place is a
-variable or symbol-macro). Follow the convention used in the package you are
-hacking. We recommend the first convention for new packages.
+关于 `setf` 和 `setq` 也有两种流派。第一派认为 `setq` 是过时的实现细节，完全不用它，统一采用 `setf`。第二派认为 `setf` 多加了一层复杂性，尽可能改用 `setq`（即赋值位置为变量或符号宏时）。遵循正在修改的包所用的约定。对于新包，推荐第一种约定。
 
-In the spirit of a mostly pure functional style, which makes testing and
-maintenance easier, we invite you to consider how to do things with the fewest
-assignments.
+以纯函数式为主的风格便于测试和维护。秉承这种精神，请考虑如何用最少的赋值完成任务。
 
-### Assertions and Conditions
+### 断言与条件
 
-Use `assert`, `check-type`, and `etypecase` to detect internal bugs only, and
-use them liberally.
+`assert`、`check-type` 和 `etypecase` 只用于检测内部缺陷，在这种场合可以充分使用。
 
--   Prefer `etypecase` over `typecase`
--   Use `error` to check input from a file.
--   If a function signals an error, document it in its contract.
--   Prefer `log`ging a warning to using `warn`.
--   Never call `signal` directly, use `error` instead.
--   Prefer using `handler-bind` to `restart`.
--   Prefer using `restart` to `throw` and `catch`.
--   Avoid generically handling conditions:
-    -   Errors not related to the current code should propagate through.
-    -   Avoid generically handling `serious-condition`.
--   Never signal conditions within the clean-up of an `unwind-protect`.
--   Never clean up by resignaling.
--   Never return a condition or error value, signal it with ERROR instead.
+-   优先使用 `etypecase`，少用 `typecase`
+-   用 `error` 检查来自文件的输入。
+-   如果函数会发出错误信号，请在其契约中写明。
+-   优先使用 `log` 记录警告，少用 `warn`。
+-   不要直接调用 `signal`，改用 `error`。
+-   优先使用 `handler-bind`，其次是 `restart`。
+-   优先使用 `restart`，其次是 `throw` 和 `catch`。
+-   避免笼统地处理条件。
+    -   与当前代码无关的错误应继续向上传播。
+    -   避免笼统地处理 `serious-condition`。
+-   绝不在 `unwind-protect` 的清理阶段发出条件信号。
+-   绝不通过重新发出信号来清理。
+-   绝不返回条件或错误值，应使用 ERROR 发出信号。
 
-Use `assert` to detect internal bugs ONLY. Code should `assert` invariants whose
-failure indicates that the software is itself broken. Incorrect input should be
-handled properly at runtime, and must not cause an assertion violation. The
-audience for an `assert` failure is a developer. Do not use the data-form and
-argument-form in `assert` to specify a condition to signal. It's fine to use
-them to print out a message for debugging purposes (and since it's only for
-debugging, there's no issue of internationalization).
+`assert` 只能用于检测内部缺陷。代码应通过 `assert` 检查那些一旦不成立就意味着软件本身有问题的不变量。对于不正确的输入，应在运行时妥善处理，绝不能让它触发断言失败。`assert` 失败信息的读者是开发者。不要用 `assert` 中的 data-form 和 argument-form 指定要发出信号的条件。可以用它们输出调试消息（由于仅供调试，也就没有国际化问题）。
 
-`check-type`, `etypecase` are also forms of assertion. When one of these fails,
-that's a detected bug. Prefer `check-type` over `(declare (type ...))` for the
-inputs of functions.
+`check-type` 和 `etypecase` 也属于断言。它们一旦失败，就意味着发现了缺陷。对于函数输入，优先使用 `check-type`，少用 `(declare (type ...))`。
 
-Invalid input, such as files that are read but do not conform to the expected
-format, should not be treated as assertion violations. Always check to make sure
-that input is valid, and take appropriate action if it is not, such as signaling
-an application specific error.
+无效输入（如读取的文件不符合预期格式）不应视为违反断言。始终检查输入是否有效，无效时采取适当的措施，例如发出应用专用错误信号。
 
-Use `error` to signal problems with user data, requests, permissions, etc., or
-to report "unusual outcomes" to the caller.
+使用 `error` 发出信号，表明用户数据、请求、权限等存在问题，或向调用者报告“异常结果”。
 
-Always call `error` with an explicit condition type; it should never simply be
-called with a string in production code. This enables internationalization.
+调用 `error` 时始终明确指定条件类型。生产代码中绝不能只传一个字符串。这样才能支持国际化。
 
-Functions that report unusual outcomes by signaling a condition should say so
-explicitly in their contracts (their textual descriptions, in documentation and
-docstrings etc.). When a function signals a condition that is not specified by
-its contract, that's a bug. The contract should specify the condition class(es)
-clearly. The function may then signal any condition that is a type-of any of
-those conditions. That is, signaling instances of subclasses of the documented
-condition classes is fine.
+通过发出条件信号来报告异常结果的函数，应在契约（即文档、文档字符串等中的文字描述）里明确说明。如果函数发出的条件信号不在契约规定的范围内，就是缺陷。契约应明确列出条件类。随后函数可以发出属于这些条件类型中任意一种的条件信号。也就是说，发出文档列明的条件类的子类实例是可以的。
 
-Code must not call `signal`. Use `error` instead.
+代码不得调用 `signal`。应改用 `error`。
 
-Do not use `throw` and `catch` when the `restart` facility could be used
-instead.
+能用 `restart` 机制时，不要使用 `throw` 和 `catch`。
 
-Do not use `restart` when `handler-bind` could be used instead.
+能用 `handler-bind` 时，不要使用 `restart`。
 
-Do not generically handle all conditions, e.g. type `t`, or use `ignore-errors`.
-Instead, let unknown conditions propagate to the standard ultimate handler for
-processing.
+不要笼统地处理所有条件（如使用 `t` 类型），也不要使用 `ignore-errors`。让未知条件继续传播，由标准的最终处理程序处理。
 
-There are a few places where handling all conditions is appropriate, but they
-are rare. The problem is that handling all conditions can mask program bugs. If
-you need to handle "all conditions", you MUST handle only `error`, *not* `t` and
-not `serious-condition`.
+有些场合适合处理所有条件，但这种情况很少。问题在于，处理所有条件可能掩盖程序缺陷。如果需要处理“所有条件”，必须只处理 `error`，*不能*处理 `t`，也不能处理 `serious-condition`。
 
-`(error (make-condition 'foo-error ...))` is equivalent to
-`(error 'foo-error ...)` — code must use the shorter form.
+`(error (make-condition 'foo-error ...))` 与 `(error 'foo-error ...)` 等价，代码必须使用较短的形式。
 
-Do not signal conditions from inside the cleanup form of `unwind-protect` or
-otherwise exit non-locally from cleanup handlers outside of the handler e.g.
-`invoke-restart`.
+不要从 `unwind-protect` 的清理形式内部发出条件信号，也不要以其他方式（如 `invoke-restart`）从清理处理程序非局部退出到处理程序之外。
 
-Do not clean up by resignaling. If you do that, and the condition is not
-handled, the stack trace will halt at the point of the resignal, hiding the
-rest. And the rest is the part we really care about!
+不要通过重新发出信号来清理。如果这样做，而条件又未得到处理，堆栈跟踪就会停在重新发出信号的位置，隐藏剩余部分。偏偏剩下的才是我们真正关心的！
 
 <div class='badcode'></div>
 
@@ -1133,123 +777,66 @@ rest. And the rest is the part we really care about!
   (reset-parser-values))  ; The error passes through but cleanup still happens
 ```
 
-Do not return a condition object as one of a set of multiple values. Instead,
-signal the condition to denote an unusual outcome.
+不要把条件对象作为多个返回值之一。应发出条件信号来表示异常结果。
 
-Signal a condition to denote an unusual outcome, rather than relying on a
-special return type.
+通过发出条件信号来表示异常结果，避免依赖特殊的返回类型。
 
-### Type Checking and Declarations
+### 类型检查与声明
 
--   Use `(declare (type ...))`:
-    -   For the contracts of non-API functions only, and
-    -   To perform optimization on low-level internal functions.
--   Use `check-type`:
-    -   On special variables used as implicit arguments,
-    -   On the contracts of API functions, and
-    -   Where it may be useful in detecting input bugs.
+-   在以下情况下使用 `(declare (type ...))`。
+    -   声明函数契约时，仅用于非 API 函数，以及
+    -   对内部底层函数做优化时。
+-   在以下情况下使用 `check-type`。
+    -   检查用作隐式参数的特殊变量时，
+    -   声明 API 函数的契约时，以及
+    -   有助于检测输入缺陷时。
 
-If your function is using a special variable as an implicit argument, it's good
-to put in a `check-type` for the special variable, for two reasons: to clue in
-the person reading the code that this variable is being used implicitly as an
-argument, and also to help detect bugs.
+如果函数使用特殊变量作为隐式参数，最好为这个特殊变量加上 `check-type`。这样既能提醒读者该变量正被隐式地当作参数使用，又有助于发现缺陷。
 
-Using `(declare (type ...))` is the least-desirable mechanism to use because, as
-Scott McKay puts it:
+`(declare (type ...))` 是最不理想的机制。原因正如 Scott McKay 所说。
 
-> The fact is, `(declare (type ...))` does different things depending on the
-> compiler settings of speed, safety, etc. In some compilers, when speed is
-> greater than safety, `(declare (type ...))` will tell the compiler "please
-> assume that these variables have these types" *without* generating any
-> type-checks. That is, if some variable has the value `1432` in it, and you
-> declare it to be of type `string`, the compiler might just go ahead and use it
-> as though it's a string.
+> 事实上，`(declare (type ...))` 的作用取决于编译器的速度、安全性等设置。在某些编译器中，当速度优先级高于安全性时，`(declare (type ...))` 会告诉编译器“请假定这些变量具有这些类型”，却*不会*生成任何类型检查。也就是说，如果某个变量的值为 `1432`，你把它声明成 `string` 类型，编译器可能真的就把它当作字符串使用。
 >
-> Moral: don't use `(declare (type ...))` to declare the contract of any API
-> functions, it's not the right thing. Sure, use it for "helper" functions, but
-> not API functions.
+> 由此可见，不要用 `(declare (type ...))` 声明任何 API 函数的契约，这种做法不合适。可以用它声明“辅助”函数的契约，但不能用于 API 函数。
 
-Use appropriate declarations in internal low-level functions where these
-declarations are used for optimization. When you do, however, see our
-recommendations for
-[Unsafe Operations](lispprogrammingguide.md#unsafe-operations).
+在内部底层函数中，可使用适当的声明进行优化。不过，这样做时请参阅我们关于[不安全操作](lispprogrammingguide.md#unsafe-operations)的建议。
 
-## Meta-language guidelines
+## 元语言准则
 
-### Macros
+### 宏
 
--   Use macros to clearly express a repeated pattern.
--   Don't write a macro when a (possibly inlined) function would do.
--   Avoid writing overly complicated macros:
-    -   Macro forms should only process syntax.
-    -   Minimize macroexpanded code, delegating logic to an implementation
-        function where appropriate (*call-with style*)
--   Macros should generally be hygienic, binding only symbols provided by the
-    caller or generated by `gensym`.
--   Clearly document unhygienic aspects and side-effects of macros.
--   Only evaluate parameters to a macro once.
--   For macros with a `body` form, even if they have no parameters, include an
-    empty `()` to allow for future enhancement without breaking callers.
--   Don't use regular macros to improve performance, use inlining.
--   Use compiler macros to improve performance as needed.
--   Avoid macros that define other macros. If you must use them, document
-    carefully.
--   Obtain developer consensus before writing a reader macro.
--   Never let a reader macro leak out of the system using it.
+-   用宏清晰地表达重复出现的模式。
+-   函数（可以是内联函数）足以解决问题时，不要写宏。
+-   避免编写过于复杂的宏。
+    -   宏形式只应处理语法。
+    -   尽量减少宏展开后的代码，适当时将逻辑委托给实现函数（*call-with 风格*）
+-   宏通常应保持卫生性，只绑定调用者提供的符号或 `gensym` 生成的符号。
+-   清楚地记录宏中不符合卫生性的部分和副作用。
+-   宏的参数只求值一次。
+-   包含 `body` 形式的宏即使没有参数，也要写上空的 `()`，以便将来扩展而不影响调用者。
+-   不要用普通宏提升性能，应使用内联。
+-   按需使用编译器宏提升性能。
+-   避免用宏定义其他宏。如果必须使用，认真编写文档。
+-   编写读取器宏之前，先取得开发者共识。
+-   绝不让读取器宏泄漏到使用它的系统之外。
 
-Macros make your code clearer by providing syntactic abstraction. However, this
-comes at a price in syntactic complexity, and macroexpanded forms are not as
-easy to unit-test and debug as functions.
+宏通过提供语法抽象让代码更清晰。代价是语法复杂度增加，而且宏展开后的形式不像函数那样容易做单元测试和调试。
 
-Never use a macro where a function will do. That is, if the semantics of what
-you are writing conforms to the semantics of a function, write it as a function
-rather than a macro. This advice also applies to local macros defined with
-`macrolet`; use `flet` or `labels` instead where possible.
+能用函数解决的问题，绝不要用宏。也就是说，如果要写的内容在语义上符合函数的语义，就把它写成函数，不要写成宏。这也适用于用 `macrolet` 定义的局部宏。可以的话，改用 `flet` 或 `labels`。
 
-Reuse existing macros where possible. Only write complex macros when the gain in
-expressiveness justifies the effort.
+尽量复用现有宏。只有表达力的提升值得付出相应的精力时，才编写复杂的宏。
 
-Complex macros should use
-[*call-with style*](http://random-state.net/log/3390120648.html), where as much
-logic as possible is delegated to a (possibly declared inline) auxiliary
-function. Macro `&body` arguments are typically spliced into the body of a
-lambda expression passed to the auxiliary function. Implementation function
-names should follow the convention of prefixing the outer name with `%`. e.g. a
-macro `foo` could pass a body lambda and other parameters to the function
-`%foo`.
+复杂的宏应采用[*call-with 风格*](http://random-state.net/log/3390120648.html)，将尽可能多的逻辑委托给辅助函数（可声明为内联）。宏的 `&body` 参数通常会拼接进 lambda 表达式的主体，再将该表达式传给辅助函数。实现函数的名称应遵循在外层名称前加 `%` 的约定。例如，宏 `foo` 可以把包含主体的 lambda 和其他参数传给函数 `%foo`。
 
-Symbols bound by a macro should generally either be provided by the caller or
-generated with `gensym`. Since `gensym` generates fresh symbols, those symbols
-can't appear in other forms passed by the caller. This prevents symbols from
-being unexpectedly shadowed when the macroexpanded code is executed
-([*variable capture*](https://www.bookshelf.jp/texi/onlisp/onlisp_10.html)); a
-macro that upholds this property is referred to as *hygienic*. Pass a string as
-the optional parameter for `gensym` to provide the generated symbol a
-human-readable name. The `alexandria:with-gensyms` macro provides a convenient
-way to generate such symbols.
+宏所绑定的符号通常应由调用者提供，或用 `gensym` 生成。由于 `gensym` 生成的是全新符号，它们不可能出现在调用者传入的其他形式中。这可以防止执行宏展开后的代码时意外遮蔽符号（即[*变量捕获*](https://www.bookshelf.jp/texi/onlisp/onlisp_10.html)）。满足这一性质的宏称为*卫生宏*。向 `gensym` 的可选参数传入字符串，可以让生成的符号具有便于阅读的名称。`alexandria:with-gensyms` 宏提供了生成这类符号的便捷方式。
 
-If a macro must bind other symbols (e.g. global variables) during the execution
-of caller-provided forms, that aspect of its interface must be clearly
-documented. Side effects of forms in a macroexpansion that are not passed by the
-caller should also be clearly documented.
+如果宏在执行调用者提供的形式期间必须绑定其他符号（如全局变量），就必须在文档中清楚说明接口的这一特点。宏展开中并非由调用者传入的形式如有副作用，也应清楚地写入文档。
 
-If a macro call contains a form to be used in the macroexpanded code, that form
-should be expanded only once, and evaluated only the number of times that would
-be expected by the caller. Expanding code more than once (especially `&body`
-forms) results in less readable macroexpansions and larger binary sizes.
-`alexandria:once-only` provides a convenient way to evaluate a user-provided
-form and bind it to a freshly-generated symbol. Using `call-with` style makes it
-easier to uphold this property, since forms can be evaluated once in the call to
-the auxiliary function.
+如果宏调用包含将在宏展开后的代码中使用的形式，该形式只应展开一次，求值次数也只应达到调用者预期的次数。重复展开代码（尤其是 `&body` 形式）会降低宏展开结果的可读性，并增大二进制文件。使用 `alexandria:once-only` 可以方便地对用户提供的形式求值，并将结果绑定到新生成的符号。采用 `call-with` 风格更容易维持这一性质，因为可以在调用辅助函数时只对形式求值一次。
 
-If a form needs to be evaluated in multiple branches of the macroexpanded code,
-it can be spliced into a local function definition instead, with each branch
-calling that function. In that case, the local function should be given a unique
-gensym name with `flet` and declared dynamic-extent (if applicable).
+如果某个形式需要在宏展开后代码的多个分支中求值，可以改为把它拼接到局部函数定义中，让各分支调用该函数。此时应使用 `flet` 为局部函数指定一个由 gensym 生成的唯一名称，并在适用时声明为 dynamic-extent。
 
-When you write a macro with a body, such as a `with-xxx` macro, even if there
-aren't any parameters, you should leave space for them anyway. For example, if
-you define `with-lights-on`, do not structure it like this:
+编写带主体的宏（如 `with-xxx` 宏）时，即使没有任何参数，也应为参数预留位置。例如，定义 `with-lights-on` 时，不要采用以下结构。
 
 <div class='badcode'></div>
 
@@ -1262,7 +849,7 @@ you define `with-lights-on`, do not structure it like this:
   ...)
 ```
 
-Instead, add an empty arguments list before the body argument:
+应在主体参数之前加入一个空参数列表。
 
 <div class='goodcode'></div>
 
@@ -1276,8 +863,7 @@ Instead, add an empty arguments list before the body argument:
   ...)
 ```
 
-That way, you can later add optional or keyword parameters without having to
-change all the uses of the macro:
+这样以后就可以添加可选参数或关键字参数，无须修改所有使用该宏的地方。
 
 <div class='goodcode'></div>
 
@@ -1294,110 +880,59 @@ change all the uses of the macro:
   ...)
 ```
 
-You must not transform a function into a macro for performance reasons. If
-profiling shows that you have a performance problem with code being part of a
-function body instead of expanded inline, document the need and profiling
-results appropriately, and `(declaim (inline <function-name>))`.
+绝不能出于性能考虑把函数改成宏。如果性能分析显示，代码留在函数体内而不内联展开会造成性能问题，请在文档中妥善记录需求和分析结果，并使用 `(declaim (inline <function-name>))`。
 
-You can also use a compiler-macro as a way to speed up function execution by
-specifying a source-to-source transformation. Beware that it interferes with
-tracing the optimized function.
+也可以用编译器宏指定从源码到源码的转换，以加快函数执行。要注意，这会干扰对优化后函数的跟踪。
 
-When you write a macro-defining macro (a macro that generates macros), document
-and comment it particularly clearly, since these are harder to understand.
+编写用于定义宏的宏（即生成宏的宏）时，文档和注释要写得格外清楚，因为这类宏更难理解。
 
-You must not install new reader macros without a consensus among the developers
-of your system. Reader macros must not leak out of the system that uses them to
-clients of that system or other systems used in the same project. You must use
-software such as `cl-syntax` or `named-readtables` to control how reader macros
-are used. Clients should be able to choose whether or not to use the same reader
-macros as you do: your system must be usable even to clients who do not use
-these reader macros.
+未取得系统开发者的共识，绝不能安装新的读取器宏。读取器宏不得从使用它的系统泄漏到该系统的客户端，或同一项目中使用的其他系统。必须用 `cl-syntax` 或 `named-readtables` 等软件控制读取器宏的使用方式。客户端应能选择是否使用与你相同的读取器宏，即便不使用这些宏，也必须能使用你的系统。
 
-### Read-time evaluation
+### 读取时求值
 
--   Avoid using the `#.` reader macro:
-    -   Prefer using `eval-when` and `defconstant`.
--   Avoid read-time side-effects.
+-   避免使用 `#.` 读取器宏。
+    -   优先使用 `eval-when` 和 `defconstant`。
+-   避免读取时的副作用。
 
-The `#.` standard read-macro will read one object, evaluate the object, and have
-the reader return the resulting value.
+标准读取器宏 `#.` 会读取一个对象，对其求值，并让读取器返回所得的值。
 
-You must not use it where other idioms will do, such as using `eval-when` to
-evaluate side-effects at compile-time, using a regular macro to return an
-expression computed at compile-time, using `load-time-value` to compute it at
-load-time.
+凡是其他惯用写法能做到的，就不得使用它。例如，用 `eval-when` 在编译时执行副作用，用普通宏返回编译时计算出的表达式，或者用 `load-time-value` 在加载时计算。
 
-Read-time evaluation is often used as a quick way to get something evaluated at
-compile time (actually "read time" but it amounts to the same thing). If you use
-this, the evaluation MUST NOT have any side effects and MUST NOT depend on any
-variable global state. The `#.` should be treated as a way to force
-"constant-folding" that a sufficiently-clever compiler could have figure out all
-by itself, when the compiler isn't sufficiently-clever and the difference
-matters.
+读取时求值常用来简便地实现编译时求值（其实是“读取时”，但在这里效果相同）。如果采用这种做法，求值绝不能有任何副作用，也绝不能依赖任何可变的全局状态。足够聪明的编译器本来就能自行完成“常量折叠”。当编译器不够聪明且这一区别确实重要时，应把 `#.` 视为强制进行常量折叠的一种手段。
 
-Another use of `#.` is to expand the equivalent of macros in places that are
-neither expressions nor (quasi)quotations, such as lambda-lists. However, if you
-find yourself using it a lot, it might be time to instead define macros to
-replace your consumers of lambda-lists with something that recognizes an
-extension.
+`#.` 的另一个用途是在既非表达式也非（准）引用的位置（如 lambda 列表中）执行类似宏的展开。不过，如果发现自己经常这么做，可能就该定义一些宏，替换现有的 lambda 列表使用方，使其能识别相应扩展。
 
-Whenever you are going to use `#.`, you should consider using `defconstant` and
-its variants, possibly in an `eval-when`, to give the value a name explaining
-what it means.
+每次准备使用 `#.` 时，都应考虑用 `defconstant` 及其变体给该值起个能解释其含义的名字，必要时可将它放在 `eval-when` 中。
 
 ### EVAL
 
--   Never use `eval` at runtime in production code.
+-   生产代码中绝不能在运行时使用 `eval`。
 
-Places where it is actually appropriate to use `eval` are so few and far between
-that you must consult with your reviewers; it's easily misused.
+真正适合使用 `eval` 的地方少之又少，而且它很容易被误用，因此必须咨询代码审查者。
 
-If your code manipulates symbols at runtime and needs to get the value of a
-symbol, use `symbol-value`, not `eval`.
+如果代码在运行时操作符号并需要获取某个符号的值，应使用 `symbol-value`，不要使用 `eval`。
 
-Often, what you really need is to write a macro, not to use `eval`.
+很多时候，真正需要做的是编写宏，无须使用 `eval`。
 
-You may be tempted to use `eval` as a shortcut to evaluating expressions in a
-safe subset of the language. But it often requires more scrutiny to properly
-check and sanitize all possible inputs to such use of `eval` than to build a
-special-purpose evaluator. You must not use `eval` in this way at runtime.
+你可能想用 `eval` 作为捷径，给语言的安全子集中的表达式求值。但要对这种 `eval` 用法的所有可能输入进行妥善检查和净化，往往比构建专用求值器需要更仔细的审查。绝不能在运行时这样使用 `eval`。
 
-Places where it is OK to use `eval` are:
+以下场合可以使用 `eval`。
 
--   The implementation of an interactive development tool.
--   The build infrastructure.
--   Backdoors that are part of testing frameworks. (You MUST NOT have such
-    backdoors in production code.)
--   Macros that fold constants at compile-time.
--   Macros that register definitions to meta-data structures; the registration
-    form is sometimes evaluated at compile-time as well as included in the
-    macro-expansion, so it is immediately available to other macros.
+-   交互式开发工具的实现。
+-   构建基础设施。
+-   测试框架内部的后门。（生产代码中绝不能有这类后门。）
+-   在编译时折叠常量的宏。
+-   向元数据结构注册定义的宏。有时会在将注册形式包含在宏展开结果中的同时，也在编译时对其求值，以便其他宏能立即使用这些定义。
 
-Note that in the latter case, if the macro isn't going to be used at the
-top-level, it might not be possible to make these definitions available as part
-of the expansion. The same phenomenon may happen in a `deftype` expansion, or in
-helper functions used by macros. In these cases, you may actually have to use
-`asdf-finalizers:eval-at-toplevel` in your macro. It will not only `EVAL` your
-definitions at macro-expansion time for immediate availability, it will also
-save the form aside, for inclusion in a `(asdf-finalizers:final-forms)` that you
-need to include at the end of the file being compiled (or before the form is
-needed). This way, the side-effects are present when loading the fasl without
-having compiled it as well as while compiling it; in either case, the form is
-made available at load-time. `asdf-finalizers` ensures that the form is present,
-by throwing an error if you omit it.
+注意，最后一种情况下，如果宏不在顶层使用，可能就无法在展开时提供这些定义。在 `deftype` 展开或宏使用的辅助函数中也可能遇到相同的现象。此时，可能确实需要在宏中使用 `asdf-finalizers:eval-at-toplevel`。它会在宏展开时对定义执行 `EVAL`，使其立即可用，还会把形式另存起来，放入 `(asdf-finalizers:final-forms)` 中。后者需要你写在正在编译的文件末尾（或需要这些形式的位置之前）。这样，即使加载 fasl 的进程没有编译过它，加载时也会和编译时一样产生副作用。两种情况下，该形式在加载时都可用。`asdf-finalizers` 会在你漏写该形式时抛出错误，确保它不被遗漏。
 
-### INTERN and UNINTERN
+### INTERN 和 UNINTERN
 
--   Never use `intern` or `unintern` at runtime.
+-   绝不在运行时使用 `intern` 或 `unintern`。
 
-You must not use `intern` at runtime. Not only does it cons, it either creates a
-permanent symbol that won't be collected or gives access to internal symbols.
-This creates opportunities for memory leaks, denial of service attacks,
-unauthorized access to internals, clashes with other symbols.
+绝不能在运行时使用 `intern`。它不仅会分配内存，还会创建不会被回收的永久符号，或允许访问内部符号。这会带来内存泄漏、拒绝服务攻击、未经授权访问内部实现、与其他符号冲突等风险。
 
-You must not `intern` a string just to compare it to a keyword; use `string=` or
-`string-equal`.
+不要仅仅为了将字符串与关键字比较就对其执行 `intern`。请使用 `string=` 或 `string-equal`。
 
 <div class='badcode'></div>
 
@@ -1412,125 +947,69 @@ You must not `intern` a string just to compare it to a keyword; use `string=` or
 ;; Compares without interning
 ```
 
-Note: string-equal uses the `symbol-name` for comparison when given a symbol.
+注意，传入符号时，string-equal 会用其 `symbol-name` 进行比较。
 
-You must not use `unintern` at runtime. It can break code that relies on dynamic
-binding. It makes things harder to debug. You must not dynamically intern any
-new symbol, and therefore you need not dynamically unintern anything.
+绝不能在运行时使用 `unintern`。它可能破坏依赖动态绑定的代码，也会加大调试难度。既然不能动态地 intern 任何新符号，自然也无须动态地 unintern 任何符号。
 
-You may of course use `intern` at compile-time, in the implementation of some
-macros. Even so, it is usually more appropriate to use abstractions on top of
-it, such as `alexandria:symbolicate` or `alexandria:format-symbol` to create the
-symbols you need.
+当然，可以在某些宏的实现中于编译时使用 `intern`。即使如此，通常也更适合使用建立在它之上的抽象，如 `alexandria:symbolicate` 或 `alexandria:format-symbol`，创建所需的符号。
 
-## Data Representation
+## 数据表示
 
-### Using NIL
+### 使用 NIL
 
--   Use `nil` to represent false or an unspecified value that cannot be `nil`.
--   Use a symbol to represent the absence of a value or an unspecified value
-    that can be `nil`.
+-   用 `nil` 表示假，或表示一个本来不可能取 `nil` 的值尚未指定。
+-   用符号表示某个值不存在，或表示一个本来可以取 `nil` 的值尚未指定。
 
-`nil` can have several different interpretations:
+`nil` 可以有几种不同的解释。
 
--   "False." In this case, use `nil`. You should test for false `nil` using the
-    operator `not` or using the predicate function `null`.
--   "Empty-list." In this case, use `nil`. You should use `endp` to test for the
-    empty list when the argument is known to be a proper list, or with `null`
-    otherwise.
--   A statement about some value being unspecified. In this case, you may use
-    `nil` if there is no risk of ambiguity anywhere in your code; otherwise you
-    should use an explicit, descriptive symbol.
--   A statement about some value being known not to exist. In this case, you
-    should use an explicit, descriptive symbol instead of `nil`.
+-   “假”。此时使用 `nil`。应使用运算符 `not` 或谓词函数 `null` 检查表示假的 `nil`。
+-   “空列表”。此时使用 `nil`。已知参数是正规列表时，应使用 `endp` 检查空列表，否则使用 `null`。
+-   表示某个值尚未指定。此时，如果代码中任何地方都没有歧义风险，可以使用 `nil`，否则应使用明确且有描述性的符号。
+-   表示已知某个值不存在。此时应使用明确且有描述性的符号，避免使用 `nil`。
 
-You must not introduce ambiguity in your data representations that will cause
-headaches for whoever has to debug code. If there is any risk of ambiguity, you
-should use an explicit, descriptive symbol or keyword for each case, instead of
-using `nil` for either. If you do use `nil`, you must make sure that the
-distinction is well documented.
+绝不能在数据表示中引入令调试者头疼的歧义。只要有歧义风险，就应为每种情况选用明确且有描述性的符号或关键字，不要让其中任何一种情况用 `nil` 表示。如果确实使用 `nil`，必须确保文档清楚说明了区别。
 
-In many contexts, instead of representing "I don't know" as a particular value,
-you should instead use multiple values, one for the value that is known if any,
-and one to denote whether the value was known or found.
+在许多场合，与其用一个特定的值表示“我不知道”，不如返回多个值，一个是已知的值（如有），另一个表明是否已知或找到了该值。
 
-When working with database classes, keep in mind that `nil` need not always map
-to `null` (and vice-versa)! The needs of the database may differ from the needs
-of the Lisp.
+使用数据库类时，记住 `nil` 未必总要映射到 `null`，反过来也一样！数据库和 Lisp 的需求可能不同。
 
-### Lists
+### 列表
 
--   Use lists only for containers of elements of a like type.
--   Use lists only for sequential access.
--   Use lists for literal constants that will be transformed into data
-    structures at compile- or load-time.
--   Prefer proper lists to improper lists
--   Use `first`, `second`, ... and `rest` to access a proper list.
--   Use `car` and `cdr` to access a improper list.
--   Avoid using lists as sets, except for very small sets.
+-   只用列表存放同类元素。
+-   只将列表用于顺序访问。
+-   使用列表表示将在编译或加载时转换为数据结构的字面常量。
+-   优先使用正规列表，少用非正规列表
+-   用 `first`、`second` 等和 `rest` 访问正规列表。
+-   用 `car` 和 `cdr` 访问非正规列表。
+-   除非集合非常小，否则避免用列表表示集合。
 
-Even though back in 1958, LISP was short for "LISt Processing", its successor
-Common Lisp has been a modern programming language with modern data structures
-since the 1980s. You must use the proper data structures in your programs.
+虽然早在 1958 年 LISP 是“LISt Processing”（列表处理）的缩写，但它的后继者 Common Lisp 自 20 世纪 80 年代以来就已是具备现代数据结构的现代编程语言。程序中必须使用适当的数据结构。
 
-You must not abuse the built-in (single-linked) `list` data structure where it
-is not appropriate, even though Common Lisp makes it especially easy to use it.
+虽然 Common Lisp 让内置的（单向链表）`list` 数据结构特别容易使用，但绝不能在不合适的地方滥用它。
 
-You should avoid using a list as anything besides a container of elements of
-like type.
+尽量只把列表用作存放同类元素的容器。
 
-You must only use lists when their performance characteristics is appropriate
-for the algorithm at hand: sequential iteration over the entire contents of the
-list.
+只有当列表的性能特征适合当前算法时，才可使用列表，即按顺序遍历列表的全部内容。
 
-An exception where it is appropriate to use lists is when it is known in advance
-that the size of the list will remain very short (say, fewer than 16 elements).
+有一种适合使用列表的例外情况，即事先知道列表会一直很短（如少于 16 个元素）。
 
-List data structures are often (but not always) appropriate for macros and
-functions used by macros at compile-time: indeed, not only is source code passed
-as lists in Common Lisp, but the macro-expansion and compilation processes will
-typically walk over the entire source code, sequentially, once. (Note that
-advanced macro systems don't directly use lists, but instead use abstract syntax
-objects that track source code location and scope; however there is no such
-advanced macro system in Common Lisp at this time.)
+对于宏以及宏在编译时使用的函数，列表往往（但不总是）合适。事实上，Common Lisp 不仅以列表形式传递源代码，宏展开和编译过程通常也会按顺序将全部源代码遍历一遍。（注意，高级宏系统使用能跟踪源码位置和作用域的抽象语法对象，没有直接使用列表。不过 Common Lisp 目前还没有这类高级宏系统。）
 
-Another exception where it is appropriate to use lists is for introducing
-literal constants that will be transformed into more appropriate data structures
-at compile-time or load-time. It is a good to have a function with a relatively
-short name to build your program's data structures from such literals.
+另一种适合使用列表的例外情况是引入字面常量，随后在编译时或加载时将其转换为更合适的数据结构。最好提供一个名称较短的函数，用这类字面量构建程序的数据结构。
 
-In the many cases when lists are not the appropriate data structure, various
-libraries such as [cl-containers](https://cliki.net/cl-containers) or
-[lisp-interface-library](https://cliki.net/lisp-interface-library) provide
-plenty of different data structures that should fulfill all the basic needs of
-your programs. If the existing libraries are not satisfactory, see the notes
-about [Using Libraries](lispprogrammingguide.md#using-libraries).
+在列表不适用的许多场合，[cl-containers](https://cliki.net/cl-containers) 或 [lisp-interface-library](https://cliki.net/lisp-interface-library) 等库提供了丰富的数据结构，应能满足程序的各种基本需求。如果现有库无法满足要求，参阅[使用库](lispprogrammingguide.md#using-libraries)一节的说明。
 
-For cases where a list is the correct data structure, prefer proper lists to
-improper lists. Use improper lists only for lists with limited scope where
-performance is critical.
+当列表是合适的数据结构时，优先使用正规列表。只有在作用范围有限且性能至关重要时才使用非正规列表。
 
-For proper lists: Use `first` to access the first element of a list, `second` to
-access the second element, etc. Use `rest` to access the tail of a list. Use
-`endp` to test for the end of the list.
+对于正规列表，用 `first` 访问第一个元素，`second` 访问第二个元素，依此类推。用 `rest` 访问列表尾部，用 `endp` 检查是否到达列表末尾。
 
-For improper lists: Use `car` to access the first element of a list. Use `cdr`
-to access the tail of a list. Use `consp` to test for the end of the list.
+对于非正规列表，用 `car` 访问第一个元素，用 `cdr` 访问列表尾部，用 `consp` 检查是否到达列表末尾。
 
-Exceptionally, you may use `cdadr` and other variants on lists when manually
-destructuring them, instead of using a combination of several list accessor
-functions. In this context, using `car` and `cdr` instead of `first` and `rest`
-also makes sense. However, keep in mind that it might be more appropriate in
-such cases to use higher-level constructs such as `destructuring-bind` or
-`optima:match`.
+有一种例外，手动解构列表时可以使用 `cdadr` 等变体，代替多个列表访问函数的组合。在这种情况下，使用 `car` 和 `cdr` 代替 `first` 和 `rest` 也有道理。不过请记住，此时可能更适合采用 `destructuring-bind` 或 `optima:match` 等高级构造。
 
-This should be rare outside of alists, since you should be using structures and
-classes where they apply, and data structure libraries when you want trees.
+除关联列表外，这种情况应很少见，因为在适用的地方应当使用结构体和类，需要树时应使用数据结构库。
 
-Using lists as representations of sets is a bad idea unless you know the lists
-will be small, because accessors are *O(n)* instead of *O(log n)*. For
-arbitrarily big sets, use balanced binary trees, for instance using
-`lisp-interface-library`.
+除非知道列表会很小，否则用列表表示集合并不明智，因为访问操作的复杂度是 *O(n)*，达不到 *O(log n)*。对于可能任意增大的集合，应使用平衡二叉树，例如采用 `lisp-interface-library` 的实现。
 
 <div class='badcode'></div>
 
@@ -1544,168 +1023,98 @@ arbitrarily big sets, use balanced binary trees, for instance using
 (or (member foo list-1) (member foo list-2))  ; O(n) average-case
 ```
 
-Indeed, `union` not only conses unnecessarily, but it can be *O(n\^2)* on some
-implementations, and is rather slow even when it's *O(n)*.
+实际上，`union` 不仅会做不必要的内存分配，在某些实现中还可能达到 *O(n\^2)*，即使是 *O(n)* 时也相当慢。
 
-### Arrays
+### 数组
 
--   Use arrays for homogeneous sets accessed non-sequentially.
--   Use arrays where random access matters.
+-   非顺序访问同类型元素的集合时使用数组。
+-   随机访问很重要时使用数组。
 
-`elt` has *O(n)* behavior when used on lists. If you are to use random element
-access on an object, use arrays and `aref` instead.
+在列表上使用 `elt` 的复杂度为 *O(n)*。如果需要随机访问某个对象的元素，请改用数组和 `aref`。
 
-The exception is for code outside the critical path where the list is known to
-be small anyway.
+如果代码位于关键路径之外，且已知列表很小，则可以例外。
 
-### Structures and Classes
+### 结构体和类
 
--   Use structures or classes for groups of heterogeneous types.
--   Use structures or classes for returning multiple values that will not be
-    deconstructed immediately.
+-   用结构体或类组合不同类型的值。
+-   返回多个不会立即解构的值时，使用结构体或类。
 
-You must not use a list as a method of passing multiple separate values of
-different types in and out of function calls. Sometimes it is convenient to use
-a list as a little ad hoc structure, i.e. "the first element of the list is a
-FOO, and the second is a BAR", but this should be used minimally since it is
-difficult to remember the little convention. You must only use a list that way
-when destructuring the list of arguments from a function, or creating a list of
-arguments to which to `apply` a function.
+不得用列表在函数调用中传入或传出多个类型不同的独立值。有时用列表充当小型临时结构体很方便，例如“列表的第一个元素是 FOO，第二个是 BAR”。但这类小约定难以记住，因此应尽量少用。只有在解构函数的参数列表，或创建参数列表以便对其 `apply` 某个函数时，才可以这样使用列表。
 
-The proper way to pass around an object comprising several values of
-heterogeneous types is to use a structure as defined by `defstruct` or
-`defclass`.
+传递由多个异构值组成的对象，正确做法是使用 `defstruct` 或 `defclass` 定义的结构。
 
-You should use multiple values only when your function returns a small number of
-values that are meant to be used immediately by the caller, rather than passed
-together as arguments to further functions.
+只有在函数返回少量值，且这些值应由调用者立即使用、无须一起作为参数传给后续函数时，才应使用多值返回。
 
-### Pairs
+### 序对
 
--   Use pairs rarely, and only when representing exactly two values of
-    homogeneous types that are closely related.
--   Use `car` and `cdr` for pairs.
--   Use `null` and `nil` with pairs.
+-   尽量少用序对，仅在表示恰好两个类型相同、关系密切的值时使用。
+-   用 `car` 和 `cdr` 访问序对。
+-   序对配合使用 `null` 和 `nil`。
 
-When a cons cell is being used to store a pair of related objects, use `car` and
-`cdr`. Use `null` to test for `nil` in this context.
+当一个 cons 单元用于存放一对相关对象时，使用 `car` 和 `cdr`。此时用 `null` 检查是否为 `nil`。
 
-## Proper Forms
+## 各种形式的正确用法
 
-You must follow the proper usage regarding well-known functions, macros and
-special forms.
+必须遵循常用函数、宏和特殊形式的正确用法。
 
-### Defining Functions
+### 定义函数
 
--   Avoid using `&aux` and `&allow-other-keys`.
--   Avoid using `&optional` and `&key` arguments together.
--   Avoid excessive nesting of binding forms in a function
-    -   Break the function apart instead.
-    -   Consider using a `nest` macro.
+-   避免使用 `&aux` 和 `&allow-other-keys`。
+-   避免同时使用 `&optional` 和 `&key` 参数。
+-   避免在函数内过度嵌套绑定形式
+    -   可以改为拆分函数。
+    -   考虑使用 `nest` 宏。
 
-You should avoid using `&allow-other-keys`, since it blurs the contract of a
-function. Almost any real function (generic or not) allows a certain fixed set
-of keywords, as far as its caller is concerned, and those are part of its
-contract. If you are implementing a method of a generic function, and it does
-not need to know the values of some of the keyword arguments, you should
-explicitly `(declare (ignore ...))` all the arguments that you are not using.
-You must not use `&allow-other-keys` unless you explicitly want to disable
-checking of allowed keys for all methods when invoking the generic function on
-arguments that match this particular method. Note that the contract of a generic
-function belongs in the `defgeneric`, not in the `defmethod` which is basically
-an "implementation detail" of the generic function as far as the caller of the
-generic is concerned.
+应避免使用 `&allow-other-keys`，因为它会模糊函数的契约。从调用者的角度来看，几乎所有实际函数（无论是否泛型）都允许一组固定的关键字，这些关键字属于契约的一部分。实现泛型函数的某个方法时，如果不需要知道部分关键字参数的值，就应对所有未使用的参数显式地 `(declare (ignore ...))`。除非明确希望在用匹配该特定方法的参数调用泛型函数时，禁用对所有方法所允许关键字的检查，否则绝不能使用 `&allow-other-keys`。注意，泛型函数的契约应写在 `defgeneric` 中，不能写在 `defmethod` 中，因为在泛型函数的调用者看来，后者基本上属于“实现细节”。
 
-A case where `&allow-other-keys` is appropriate is when you write a wrapper
-function to other some other functions that may vary (within the computation or
-during development), and pass around a plist as a `&REST` argument.
+有一种情况适合使用 `&allow-other-keys`。你为其他一些可能变化（在计算过程或开发期间）的函数编写包装函数，并将属性列表作为 `&REST` 参数传递。
 
-You should avoid using `&aux` arguments.
+应避免使用 `&aux` 参数。
 
-You should avoid having both `&optional` and `&key` arguments because the
-keyword arguments can't be used when only some of the optional arguments are
-specified. You must not have non-`nil` defaults to your `&optional` arguments
-when your function has both `&optional` and `&key` arguments.
+应避免同时使用 `&optional` 和 `&key` 参数，因为只指定部分可选参数时就无法使用关键字参数。如果函数同时有 `&optional` 和 `&key` 参数，那么 `&optional` 参数的默认值绝不能是 `nil` 以外的值。
 
-For maximum portability of a library, it is good form that `defmethod`
-definitions should `(declare (ignorable ...))` all the required arguments that
-they are not using. Indeed, some implementations will issue a warning if you
-`(declare (ignore ...))` those arguments, whereas other implementations will
-issue a warning if you fail to `(declare (ignore ...))` them.
-`(declare (ignorable ...))` works on all implementations.
+为使库的可移植性最大化，最好在 `defmethod` 定义中对所有未使用的必需参数使用 `(declare (ignorable ...))`。有些实现会在你对这些参数使用 `(declare (ignore ...))` 时发出警告，另一些实现却会在你未对其使用 `(declare (ignore ...))` 时发出警告。`(declare (ignorable ...))` 在所有实现上都可用。
 
-You should avoid excessive nesting of binding forms inside a function. If your
-function ends up with massive nesting, you should probably break it up into
-several functions or macros. If it is really a single conceptual unit, consider
-using a macro such as `fare-utils:nest` to at least reduce the amount of
-indentation required. It is bad form to use `nest` in typical short functions
-with 4 or fewer levels of nesting, but also bad form not to use it in the
-exceptional long functions with 10 or more levels of nesting. Use your judgment
-and consult your reviewers.
+应避免在函数内过度嵌套绑定形式。如果函数最终嵌套很深，或许应将其拆成几个函数或宏。如果它在概念上确实是一个整体，可以考虑使用 `fare-utils:nest` 等宏，至少减少所需的缩进。在通常只有 4 层或更少嵌套的短函数中使用 `nest` 并不妥当，但在极少数有 10 层以上嵌套的长函数中不用它也不妥当。请自行判断并咨询审查者。
 
-### \#'FUN vs. 'FUN
+### \#'FUN 与 'FUN
 
--   Refer to a function as `#'FUN` rather than `'FUN`, unless:
-    -   Accessing global function bindings or
-    -   Dynamic linking is desired.
+-   引用函数应使用 `#'FUN`，避免用 `'FUN`，除非符合以下情况。
+    -   要访问全局函数绑定，或
+    -   需要动态链接。
 
-The former, which reads as `(function fun)`, refers to the function object, and
-is lexically scoped. The latter, which reads as `(quote fun)`, refers to the
-symbol, which when called uses the global `fdefinition` of the symbol.
+前者读作 `(function fun)`，引用函数对象，采用词法作用域。后者读作 `(quote fun)`，引用符号，调用时使用该符号的全局 `fdefinition`。
 
-When using functions that take a functional argument (e.g., `mapcar`, `apply`,
-`:test` and `:key` arguments), you should use the `#'` to refer to the function,
-not just single quote.
+使用接受函数参数的函数时（如 `mapcar`、`apply`，以及接受 `:test` 和 `:key` 参数的函数），引用函数应使用 `#'`，不要只用单引号。
 
-An exception is when you explicitly want dynamic linking, because you anticipate
-that the global function binding will be updated.
+有一种例外，如果预计全局函数绑定会更新，因此明确需要动态链接，就可以用单引号。
 
-Another exception is when you explicitly want to access a global function
-binding, and avoid a possible shadowing lexical binding. This shouldn't happen
-often, as it is usually a bad idea to shadow a function when you will want to
-use the shadowed function; just use a different name for the lexical function.
+另一种例外是，明确希望访问全局函数绑定，并避开可能遮蔽它的词法绑定。这种情况不应经常出现，因为既然还想用被遮蔽的函数，遮蔽它通常就不是个好主意。给词法函数换个名字即可。
 
-You must use `(lambda ...)` without the function-quote `#'` notation. Unlike the
-case of `#'symbol` vs `'symbol`, there is no change in meaning. The shorter
-macro form expands into the function-quote form, thus, making the longer
-notation unnecessary.
+必须直接使用 `(lambda ...)`，不要加函数引用记号 `#'`。这与 `#'symbol` 和 `'symbol` 之间的区别不同，这里语义没有变化。较短的宏形式会展开成函数引用形式，因此无须使用较长的写法。
 
-### Conditional Expressions
+### 条件表达式
 
--   Use `when` and `unless` when there is one alternative.
--   Use `if` when there are two alternatives.
--   Don't use `if` when one of the clauses would be a `progn`, prefer one of the
-    forms below.
--   Prefer `cond`, `case`, or its variants to nested `if` statements.
--   Prefer `and` and `or` when:
-    -   They lead to more concise code.
-    -   There are no side effects outside of an optional `error` as the last
-        clause of an `or`.
--   Prefer `ecase` and `etypecase` to `case` and `typecase`.
--   Don't use `ccase` or `ctypecase`.
--   See also the [Pitfalls](lispprogrammingguide.md#case-and-ecase) section for
-    common pitfalls when using `case` and `ecase`.
+-   只有一个分支时使用 `when` 和 `unless`。
+-   有两个分支时使用 `if`。
+-   如果其中一个分支需要 `progn`，不要用 `if`，优先采用下文介绍的其他形式。
+-   优先使用 `cond`、`case` 或其变体，避免嵌套的 `if` 语句。
+-   满足以下条件时，优先使用 `and` 和 `or`。
+    -   这样能让代码更简洁。
+    -   除了 `or` 的最后一个子句中可选的 `error` 外，没有其他副作用。
+-   优先使用 `ecase` 和 `etypecase`，少用 `case` 和 `typecase`。
+-   不要使用 `ccase` 或 `ctypecase`。
+-   有关使用 `case` 和 `ecase` 时的常见陷阱，另见[常见陷阱](lispprogrammingguide.md#case-and-ecase)一节。
 
-Use `when` and `unless` when there is only one alternative. Use `if` when there
-are two alternatives and `cond` when there are several.
+只有一个分支时用 `when` 和 `unless`，两个分支时用 `if`，多个分支时用 `cond`。
 
-However, don't use `progn` for an `if` clause — use `cond`, `when`, or `unless`.
+不过，不要在 `if` 分支中使用 `progn`，可以改用 `cond`、`when` 或 `unless`。
 
-Note that in Common Lisp, `when` and `unless` return `nil` when the condition is
-not met. You may take advantage of it. Nevertheless, you may use an `if` to
-explicitly return `nil` if you have a specific reason to insist on the return
-value. You may similarly include a fall-through clause `(t nil)` as the last in
-your COND, or `(otherwise nil)` as the last in your CASE, to insist on the fact
-that the value returned by the conditional matters and that such a case is going
-to be used. You should omit the fall-through clause when the conditional is used
-for side-effects.
+注意，在 Common Lisp 中，`when` 和 `unless` 在相应条件未满足时都返回 `nil`。可以利用这一点。不过，如果有特别的理由需要强调返回值，也可以用 `if` 显式返回 `nil`。同样，可以在 COND 末尾加上兜底子句 `(t nil)`，或在 CASE 末尾加上 `(otherwise nil)`，强调条件表达式的返回值很重要且这种情况确实会用到。如果只是为了副作用而使用条件表达式，就应省略兜底子句。
 
-You should prefer `and` and `or` when it leads to more concise code than using
-`if`, `cond`, `when` or `unless`, and there are no side-effects involved. You
-may also use an `error` as a side-effect in the final clause of an `or`.
+如果代码没有副作用，而且使用 `and` 和 `or` 比使用 `if`、`cond`、`when` 或 `unless` 更简洁，就应优先使用前两者。也可以在 `or` 的最后一个子句中用 `error` 产生副作用。
 
-You should use `ecase` and `etypecase` in preference to `case` and `typecase`.
-It is better to catch erroneous values early.
+应优先使用 `ecase` 和 `etypecase`，少用 `case` 和 `typecase`。尽早发现错误值更好。
 
 <div class='badcode'></div>
 
@@ -1723,103 +1132,63 @@ It is better to catch erroneous values early.
   ((baz) :baz))
 ```
 
-You should not use `ccase` or `ctypecase` at all. At least, you should not use
-them in server processes, unless you have quite robust error handling
-infrastructure and make sure not to leak sensitive data this way. These are
-meant for interactive use, and can cause interesting damage if they cause data
-or control to leak to attackers.
+应完全避免使用 `ccase` 和 `ctypecase`。至少，在服务器进程中不要使用它们，除非你有相当健全的错误处理基础设施，并确保这样做不会泄漏敏感数据。这些形式旨在用于交互式环境，如果导致数据或控制权落入攻击者手中，后果可能相当“有趣”。
 
-### Comparison Operators
+<a id="comparison-operators"></a>
 
--   Use `eq` and `eql` appropriately, prefer `eql` for non-performance-critical
-    code, all other things being equal.
--   Use `:START` and `:END` arguments to `string=` or `string-equal` instead of
-    using `subseq`.
--   Use `zerop`, `plusp`, or `minusp` instead of comparing to `0` or `0.0`.
--   See also
-    [Comparison Operators](lispprogrammingguide.md#comparison-operators) in the
-    programming guide for proper usage.
+### 比较运算符
 
-When choosing between `eq` and `eql`, you should use `eql` unless you are
-writing performance-critical low-level code. `eql` reduces the opportunity for a
-class of embarrassing errors (i.e. if numbers or characters are ever compared).
-There may be a tiny performance cost relative to `eq`, although under SBCL, it
-often compiles away entirely. `eq` is equivalent to `eql` and type declarations,
-and use of it for optimization should be treated just like any such
-[unsafe operations](lispprogrammingguide.md#unsafe-operations).
+-   恰当使用 `eq` 和 `eql`。其他条件相同时，非性能关键代码优先使用 `eql`。
+-   使用 `string=` 或 `string-equal` 的 `:START` 和 `:END` 参数，避免使用 `subseq`。
+-   使用 `zerop`、`plusp` 或 `minusp`，避免直接与 `0` 或 `0.0` 比较。
+-   有关正确用法，另见编程指南中的[比较运算符](lispprogrammingguide.md#comparison-operators)。
 
-Also, you should use `:start` and `:end` arguments to `string=` or
-`string-equal` instead of using `subseq`; e.g.
-`(string-equal (subseq s1 2 6) s2)` should instead be
-`(string-equal s1 s2 :start1 2 :end1 6)` This is preferable because it is
-clearer and does not cons.
+在 `eq` 和 `eql` 之间选择时，除非正在编写性能至关重要的底层代码，否则应使用 `eql`。使用 `eql` 能减少一类令人尴尬的错误（即比较数字或字符时可能发生的错误）。相较于 `eq`，它可能会有微小的性能开销，不过在 SBCL 下，这些开销经常会在编译时完全消除。`eq` 等价于结合类型声明使用 `eql`，为了优化而使用它时，应当和其他[不安全操作](lispprogrammingguide.md#unsafe-operations)一样对待。
 
-You should use `zerop`, `plusp`, or `minusp`, instead of comparing a value to
-`0` or `0.0`.
+此外，应使用 `string=` 或 `string-equal` 的 `:start` 和 `:end` 参数来代替 `subseq`。例如，`(string-equal (subseq s1 2 6) s2)` 应改为 `(string-equal s1 s2 :start1 2 :end1 6)`。这样更清楚，也不会额外分配内存。
 
-### Iteration
+应使用 `zerop`、`plusp` 或 `minusp`，避免将值直接与 `0` 或 `0.0` 比较。
 
--   Prefer the `dolist` or `dotimes` forms to `loop` in simple cases.
--   Prefer `with` within a `loop` to a `let` binding:
-    -   Unless the `let` makes the code clearer.
-    -   `let` may also be used to avoid a `finally (return ...)` form.
--   Do not set iteration variables in the body of an iteration macro.
--   Generally, prefer unadorned symbols for `loop` keywords unless for
-    consistency or in macro-expansions.
+### 迭代
 
-You should simpler forms such as `dolist` or `dotimes` instead of `loop` in
-simple cases when you're not going to use any of the `loop` facilities such as
-bindings, collection or block return.
+-   在简单情况下优先使用 `dolist` 或 `dotimes` 形式，少用 `loop`。
+-   优先使用 `loop` 内的 `with`，少用 `let` 绑定。
+    -   除非使用 `let` 能让代码更清楚。
+    -   也可以使用 `let` 来避免 `finally (return ...)` 形式。
+-   不要在迭代宏的主体中给迭代变量赋值。
+-   一般情况下，`loop` 关键字优先使用不带修饰的符号，保持一致性或宏展开的情况除外。
 
-Use the `with` clause of `loop` when it will avoid a level of nesting with
-`let`. You may use `let` if it makes it clearer to return one of bound variables
-after the `loop`, rather than use a clumsy `finally (return ...)` form.
+简单情况下，如果不打算用到 `loop` 的绑定、收集或从块中返回等功能，就应使用 `dolist` 或 `dotimes` 等更简单的形式来代替 `loop`。
 
-In the body of a `dotimes`, do not set the iteration variable.
+如果能少嵌套一层 `let`，请使用 `loop` 的 `with` 子句。如果使用 `let` 能让代码在 `loop` 之后返回某个绑定变量时更清晰，也可以用它来避免笨拙的 `finally (return ...)` 形式。
 
-Most systems use unadorned symbols in the current package as `loop` keywords
-instead of `:keywords` from the `keyword` package. Prefer this approach, except
-when:
+在 `dotimes` 的主体中，不要给迭代变量赋值。
 
-*   That does not match the convention used in surrounding code.
-*   The `loop` form is generated by a macro, and using unadorned keywords would
-    result in a less-readable macro-expansion.
+大多数系统都使用当前包中不带修饰的符号作为 `loop` 关键字，避免使用 `keyword` 包中的 `:keywords`。优先采用这一做法，以下情况除外。
+
+*   这样做不符合周围代码的约定。
+*   `loop` 形式由宏生成，使用不带修饰的关键字会降低宏展开结果的可读性。
 
 ### I/O
 
--   Use logging tools, don't write directly to `*standard-output*` or
-    `*error-output*`.
--   Don't use `print-object` for production interfaces.
--   Don't use multiple `write-` forms where a single `format` could be used.
--   Prefer `write-char` for single characters.
--   Prefer `princ-to-string` to `(format nil "~A" value)`.
--   Use `~<NEWLINE>` or `~@<NEWLINE>` in format strings to meet editor line
-    length limits.
--   Use `"~:@(~A~)"` or `"~(~A~)"` to change the case of a format control
-    parameter.
+-   使用日志工具，不要直接写入 `*standard-output*` 或 `*error-output*`。
+-   生产接口不要使用 `print-object`。
+-   能用一个 `format` 解决时，不要使用多个 `write-` 形式。
+-   输出单个字符时优先使用 `write-char`。
+-   优先使用 `princ-to-string`，少用 `(format nil "~A" value)`。
+-   在格式字符串中使用 `~<NEWLINE>` 或 `~@<NEWLINE>`，以满足编辑器的行长限制。
+-   使用 `"~:@(~A~)"` 或 `"~(~A~)"` 改变格式控制参数的大小写。
 
-When writing a server, code must not send output to the standard streams such as
-`*standard-output*` or `*error-output*`. Instead, code must use the proper
-logging framework to output messages for debugging. We are running as a server,
-so there is no console!
+编写服务器时，代码不得向 `*standard-output*` 或 `*error-output*` 等标准流输出。必须使用合适的日志框架输出调试消息。我们运行的是服务器，没有控制台！
 
-Code must not use `print-object` to communicate with a user — `print-object` is
-for debugging purposes only. Modifying any `print-object` method must not break
-any public interfaces.
+代码不得使用 `print-object` 与用户交流。`print-object` 只用于调试。修改任何 `print-object` 方法都不得破坏任何公共接口。
 
-You should not use a sequence of `write-xxx` where a single `format` string
-could be used. Using format allows you to parameterize the format control string
-in the future if the need arises.
+用一个 `format` 字符串就能解决时，不应连续使用多个 `write-xxx`。使用 format 便于将来有需要时将格式控制字符串参数化。
 
-You should use `write-char` to emit a character rather than `write-string` to
-emit a single-character string.
+输出一个字符应使用 `write-char`，不要用 `write-string` 输出只含一个字符的字符串。
 
-You should not use `(format nil "~A" value)`; you should use `princ-to-string`
-instead.
+不应使用 `(format nil "~A" value)`，应改用 `princ-to-string`。
 
-You should use `~<Newline>` or `~@<Newline>` in format strings to keep them from
-wrapping in 100-column editor windows, or to indent sections or clauses to make
-them more readable.
+在格式字符串中应使用 `~<Newline>` 或 `~@<Newline>`，避免字符串在 100 列宽的编辑器窗口中自动折行，也可以用它们缩进某些部分或子句，提高可读性。
 
-You should not use `string-upcase` or `string-downcase` on format control
-parameters; instead, it should use `"~:@(~A~)"` or `"~(~A~)"`.
+不应对格式控制参数使用 `string-upcase` 或 `string-downcase`，应改用 `"~:@(~A~)"` 或 `"~(~A~)"`。

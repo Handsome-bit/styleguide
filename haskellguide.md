@@ -1,6 +1,6 @@
-# Google's Haskell Style Guide
+# Google Haskell 风格指南
 
-Revision 1.01
+修订版 1.01
 
 <!-- mdformat off -->
 * TOC
@@ -9,38 +9,29 @@ Revision 1.01
 
 <a id="Background"></a>
 
-## Background
+## 背景
 
-Haskell is a mature, general purpose, purely functional language. It is noted
-for its strong static type system (with type inference), lazy (technically,
-'non-strict') execution semantics, higher-order functions, parametric
-polymorphism, type classes, and monadic effects.
+Haskell 是一门成熟的通用纯函数式语言。它以强静态类型系统（支持类型推断）、惰性求值（严格来说是“非严格”求值）语义、高阶函数、参数多态、类型类及单子效应著称。
 
-Haskell's syntax is fairly concise, and most of the choices you might make about
-style are generally closely tied to the semantics of the code you wish to
-convey. As such, this guide tends to be somewhat less prescriptive than most, as
-there are just fewer arbitrary choices to make when coding Haskell.
+Haskell 的语法相当简洁，大部分风格选择都与代码想表达的语义密切相关。编写 Haskell 时需要任意取舍的地方本来就少，因此本指南的硬性规定也相对较少。
 
-Open-source projects developed by Google should conform to the requirements in
-this guide.
+Google 开发的开源项目应遵循本指南的要求。
 
 <a id="Structure"></a>
 
-## Structure
+## 结构
 
 <a id="Haddock"></a>
 
 ### Haddock
 
-The module and all exported top-level elements should have Haddock.
+模块及其导出的所有顶层元素都应有 Haddock 文档。
 
-Haddock should directly precede the element it documents. It need not repeat
-argument names or types, as they are readily apparent from the declaration.
+Haddock 应紧挨在所说明的元素之前。声明中清楚可见的参数名和类型无须重复。
 
-Write proper sentences; start with a capital letter and use proper punctuation.
+写完整的句子，首字母大写，正确使用标点。
 
-**Exception:** Extremely simple type synonyms or other very obvious declarations
-need not have any Haddock.
+**例外**。极其简单的类型同义词或其他一目了然的声明可以省略 Haddock。
 
 <div class='goodcode'></div>
 
@@ -52,56 +43,44 @@ type Forest p a = [Tree p a]    -- simple enough to not need Haddock
 forestLookup :: (Prefix p) => p -> Forest p a -> [a]
 ```
 
-Use in-line links economically in Haddock. Links are encouraged, but it is not
-necessary to add links for all API names. Add a link if:
+在 Haddock 中适度使用行内链接。鼓励添加链接，但无须为每个 API 名称都加链接。满足以下条件时再添加。
 
-*   The user might actually want to click on it for more information (in your
-    judgment), and
-*   Only for the first occurrence of each API name in the comment (don't bother
-    repeating a link).
+*   你认为用户确实有可能点击链接以了解详情，并且
+*   该 API 名称在这条注释中首次出现（无须重复添加链接）。
 
 <a id="Exports"></a>
 
-### Exports
+### 导出
 
-*   All modules should have an explicit export list.
-*   Format like all lists, starting on new line after `module`.
-*   Can have multiple exports on a single line if logically related.
-*   Order should tell a story - it is the order shown in Haddock.
+*   每个模块都应显式列出导出项。
+*   格式与其他列表一致，在 `module` 后另起一行。
+*   逻辑相关的多个导出项可以写在同一行。
+*   排列顺序应有条理，Haddock 会按这个顺序展示。
 
-In addition to the rules above, don't re-export modules as a "convenience".
-However, it is acceptable to re-export modules in these two circumstances:
+此外，不要只为“方便”就重新导出模块。不过，以下两种情况允许重新导出。
 
-*   It is okay to re-export things from `Internal` modules that otherwise
-    wouldn't be exported.
-*   It is okay to have a "package" module that does nothing but export the
-    common modules from the same package.
+*   可以重新导出 `Internal` 模块中原本不会导出的内容。
+*   可以专设一个“包”模块，仅用于导出同一包内的常用模块。
 
-**Exception:** It is acceptable to not have an explicit exports list when the
-bulk of the exported definitions are generated with Template Haskell, since
-explicitly naming them in the export list would be counter-productive.
+**例外**。如果大部分导出定义由 Template Haskell 生成，可以省略显式导出列表，逐个列出名称反而会适得其反。
 
 <a id="Imports"></a>
 
-### Imports
+### 导入
 
-*   Imports may be split up into groups separated by a single newline.
-*   Recommended: Split imports into two groups: external and internal modules.
-*   Within each group, imports must be alphabetized by full module name.
-*   Imports can either be qualified or for specific elements. It is okay to have
-    both.
-*   Imports from the same package can be imported wholesale, but this is
-    discouraged.
+*   可以将导入项分组，组间留一个空行。
+*   建议分为外部模块和内部模块两组。
+*   组内必须按完整模块名的字母顺序排序。
+*   可以限定导入，也可以只导入特定元素，两种方式可以并用。
+*   同一包中的模块可以整体导入，但不鼓励这样做。
 
-In general, use the last component of the module name as the qualified name.
+一般用模块名的最后一部分作为限定名。
 
-It is acceptable to use the same prefix for related modules.
+相关模块可以使用相同前缀。
 
-**Exception:** Some modules are designed to be reasonably imported without an
-import list, such as `Data.Bits`, and this is acceptable.
+**例外**。有些模块本就适合省略导入列表，如 `Data.Bits`，此时可以省略。
 
-Very short names for qualified imports are acceptable for the following modules,
-as they are in very wide use in Haskell source:
+以下模块的简短限定名在 Haskell 源码中广泛使用，因此可以沿用。
 
 ```haskell
 import qualified Data.ByteString as BS
@@ -114,7 +93,7 @@ import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 ```
 
-Putting these all together:
+综合示例如下。
 
 <div class='goodcode'></div>
 
@@ -133,33 +112,22 @@ import AnInternalProject.Data.WhoopTree      -- okay to import all, but discoura
 
 <a id="Pragmas"></a>
 
-### Pragmas
+### 编译指示
 
-GHC options and `LANGUAGE` pragmas go at the very top of the file.
+GHC 选项和 `LANGUAGE` 编译指示放在文件最前面。
 
-*   One `{-# OPTIONS_GHC ... #-}` directive at the top, if needed
-*   One `{-# LANGUAGE ... #-}` directive for each language extension after that,
-    in sorted order, if needed
+*   如有需要，开头放一条 `{-# OPTIONS_GHC ... #-}` 指令。
+*   如有需要，接着按顺序为每个语言扩展各写一条 `{-# LANGUAGE ... #-}` 指令。
 
-The `OPTIONS_GHC` directive should only be used for specific options that relate
-to the source file, such as `-fno-warn-orphans` for test code. General
-compilation options, like `-O2`, belong in the `.cabal` file.
+`OPTIONS_GHC` 指令只用于特定源文件的选项，例如测试代码的 `-fno-warn-orphans`。通用编译选项（如 `-O2`）应放在 `.cabal` 文件中。
 
-Features enabled by the `LANGUAGE` pragma should always be listed in each source
-file that needs them, and never turned on globally via flags in the `.cabal`
-file. This is so future developers know what language extensions are in effect
-when reading the code.
+凡是需要用 `LANGUAGE` 编译指示启用的特性，都必须在相应源文件中逐一列明，切勿在 `.cabal` 文件中通过标志全局开启。这样以后的开发者阅读代码时就能知道哪些语言扩展已生效。
 
-`INLINE`, `INLINEABLE`, and similar pragmas should only be used when you've
-tested that they actually improve speed in cases that you care about. When used,
-they should follow directly the declaration they apply to.
+只有经测试证实能在关心的场景中提速，才应使用 `INLINE`、`INLINEABLE` 等编译指示。使用时，紧跟在对应声明之后。
 
-The following GHC language extensions are non-controversial and can be used as
-needed. That said, consider if use of the extension improves the code in
-proportion to the extra burden it gives to future readers:
+以下 GHC 语言扩展没有争议，可以按需使用。不过仍应权衡它们对代码的改进是否值得读者付出额外的理解成本。
 
-*   `DeriveDataTypeable`, `DeriveGeneric`, `DeriveFunctor`, `DeriveFoldable`,
-    and `DeriveTraversable`
+*   `DeriveDataTypeable`、`DeriveGeneric`、`DeriveFunctor`、`DeriveFoldable` 和 `DeriveTraversable`
 *   `BangPatterns`
 *   `CPP`
 *   `FlexibleContexts`
@@ -172,86 +140,68 @@ proportion to the extra burden it gives to future readers:
 *   `OverloadedStrings`
 *   `PatternGuards`
 *   `Rank2Types`, `RankNTypes`
-*   `RecordWildCards` and `DisambiguateRecordFields`
+*   `RecordWildCards` 和 `DisambiguateRecordFields`
 *   `ScopedTypeVariables`
 *   `TemplateHaskell`
 *   `TupleSections`
 *   `TypeFamilies`
 *   `ViewPatterns`
 
-Other GHC extensions should be avoided, as they may or may not be stable,
-increase the burden on readers to know them, and may force clients to use them.
+应避免使用其他 GHC 扩展。它们未必稳定，会增加读者的学习负担，还可能迫使调用方也使用这些扩展。
 
 <a id="Warnings"></a>
 
-### Warnings
+### 警告
 
-Code should compile cleanly with no warnings from GHC.
+代码应通过 GHC 编译且不产生警告。
 
-GHC emits very useful warnings when given the `-Wall` argument. Code should
-compile with both `-Wall` and `-Werror`, ensuring warnings are not ignored.
+给 GHC 传入 `-Wall` 参数能得到很有用的警告。编译时应同时使用 `-Wall` 和 `-Werror`，确保警告不会被忽略。
 
-(You get the same effect in GHCi by adding `:set -Wall ...` to your
-`~/.ghc/ghci.conf` file.)
+（把 `:set -Wall ...` 添加到 `~/.ghc/ghci.conf` 文件中，就能在 GHCi 中获得同样的效果。）
 
-In the rare cases when it's necessary to declare an instance in a module which
-contains neither the corresponding class declaration nor the corresponding type
-declaration, warnings about orphans can be suppressed by adding
-`{-# OPTIONS_GHC -fno-warn-orphans #-}` line at the top of the relevant file.
+极少数情况下，必须在一个既未声明相应类型类也未声明相应类型的模块中声明实例。这时可在相关文件顶部添加 `{-# OPTIONS_GHC -fno-warn-orphans #-}` 来抑制孤儿实例警告。
 
 <a id="Style"></a>
 
-## Style
+## 风格
 
 <a id="Layout"></a>
 
-### Layout
+### 布局
 
-Use layout, rather than braces and semicolons.
+用布局规则代替花括号和分号。
 
-Except for one-liners, use layout rather than braces and semicolons. It makes
-for clearer code.
+除单行代码外，使用布局规则代替花括号和分号，让代码更清晰。
 
 <a id="Type_Declarations"></a>
 
-### Type Declarations
+### 类型声明
 
-All top level functions should have type declarations.
+所有顶层函数都应有类型声明。
 
-Even though Haskell supports type inference, all top-level functions should
-include type declarations. If nothing else, type declarations provide good
-documentation.
+虽然 Haskell 支持类型推断，但所有顶层函数仍应包含类型声明。至少类型声明本身就是很好的文档。
 
-Where reasonable, use the most polymorphic possible type.
+在合理范围内，尽量采用多态性最强的类型。
 
 <a id="Comments"></a>
 
-### Comments
+### 注释
 
-Use `--` for all comments except pragmas, or where the comment must be in the
-middle of a line.
+除编译指示和必须写在行中间的注释外，所有注释都用 `--`。
 
-If there is text on the line before the dashes, there should be at least two
-spaces immediately before the dashes. If there is text after the dashes, there
-should be a space immediately after the dashes.
+如果同一行的双连字符前还有文字，前面应至少留两个空格。若后面有注释文字，则紧接着留一个空格。
 
-As per the section on Haddock, all top level elements should have a preceding
-comment for the purpose of Haddock. The aim is to explain the purpose of the
-function, not the implementation.
+如 Haddock 一节所述，所有顶层元素之前都应加上供 Haddock 使用的注释。重点说明函数的用途，无须介绍实现细节。
 
-The implementation should be clear from the code, but comments in the code
-should be used to explain any non-obvious reasoning for why something was done a
-particular way, or is particularly tricky.
+实现应能从代码中看明白。如果某处写法的理由不明显，或有特别棘手的细节，请在代码中加注释说明。
 
 <a id="if_then_else"></a>
 
 ### if…then…else
 
-Consider using guards and pattern matches over `if`…`then`…`else`.
+可考虑用守卫和模式匹配代替 `if`…`then`…`else`。
 
-Generally, pattern matches and guards are clearer at the outer level of a
-function than nested `if` and `case` constructs. However, elsewhere `if` might
-be more clear. Use your judgement.
+在函数最外层，模式匹配和守卫通常比嵌套的 `if` 和 `case` 结构更清晰。在其他位置，`if` 可能更清楚。请自行判断。
 
 <div class='badcode'></div>
 
@@ -276,24 +226,19 @@ nth i (_:xs)        = nth (i-1) xs
 
 <a id="Idioms"></a>
 
-## Idioms
+## 惯用法
 
-Functional programming has given rise to a large number of new programming
-idioms. The following idioms are encouraged:
+函数式编程催生了许多新的编程惯用法。鼓励采用以下写法。
 
 <a id="Partial_Functions"></a>
 
-### Partial Functions
+### 偏函数
 
-[Partial functions](https://www.haskell.org/haskellwiki/Partial_functions) are
-those that are not defined for all possible arguments.
+[偏函数](https://www.haskell.org/haskellwiki/Partial_functions)只对部分可能的参数有定义。
 
-Strenuously avoid partial functions from the `Prelude` and base libraries.
-Commonly used examples are: `head`, `(!!)`, `minimum`, `fromJust`, and `read`.
+尽量避免使用 `Prelude` 和基础库中的偏函数。常见例子有 `head`、`(!!)`、`minimum`、`fromJust` 和 `read`。
 
-**Exception:** In cases where pattern matching, guards, or other logic
-immediately nearby makes it certain that these functions are applied safely, it
-is acceptable to call them.
+**例外**。如果紧邻的模式匹配、守卫或其他逻辑能确保安全使用这些函数，就可以调用。
 
 <div class='goodcode'></div>
 
@@ -308,12 +253,9 @@ digitsReversed i = (* signum i) . read . reverse . show $ abs i
   -- okay because show of a non-negative value only produces digits
 ```
 
-Do not write partial functions.
+不要编写偏函数。
 
-**Exception:** If a function internal to a module should never reach some case
-due to invariants maintained by the module, then it is acceptable to call
-`error` for those cases, and preferred to returning inaccurate results, or
-heuristically restoring the invariant:
+**例外**。如果模块维护的不变量能保证模块内部函数绝不会遇到某些情况，可以在这些分支调用 `error`。这样比返回不准确的结果或试探性地恢复不变量更好。
 
 ```haskell
 data PTrie = PT { ptSubs :: [(String, PTrie)] }
@@ -329,14 +271,11 @@ insert s pt = case filter (not . null . greatestCommonPrefix s) $ ptSubs pt of
 
 <a id="Point_Free"></a>
 
-### Point-Free
+### 无点风格
 
-[Point-free style](http://www.haskell.org/haskellwiki/Haskell/Pointfree) is fine
-and often leads to concise code that focuses on what the code does, rather than
-on what it does it to.
+[无点风格](http://www.haskell.org/haskellwiki/Haskell/Pointfree)完全可以使用，往往能让代码更简洁，让人专注于代码的操作本身，少去关注操作对象。
 
-However, avoid over-using it. For example, do not use contorted point free just
-to handle multiple arguments:
+不过应避免滥用。例如，不要为了处理多个参数而写出拗口的无点表达式。
 
 <div class='badcode'></div>
 
@@ -353,53 +292,40 @@ f x y = g $ h x y   -- depending on the functions, this may or may not be better
 
 <a id="Combinators"></a>
 
-### Combinators
+### 组合子
 
-Libraries designed to be combinators produce very powerful tools for other
-developers. Examples to learn from are Parsec and PrettyPrint.
+采用组合子设计的库可以为其他开发者提供非常强大的工具。Parsec 和 PrettyPrint 就是值得借鉴的例子。
 
 <a id="QuickCheck"></a>
 
 ### QuickCheck
 
-Tests should be written with QuickCheck whenever possible. This form of testing
-is surprisingly effective. Use HUnit for special cases that need explicit
-testing. Tie them all together with Test Framework.
+尽可能用 QuickCheck 编写测试，效果往往出人意料地好。需要显式测试的特殊情况可用 HUnit。用 Test Framework 把所有测试组织起来。
 
-It will often be required to write instances of `Arbitrary`. These should go in
-the corresponding `_Test` module. (With the corresponding option to turn off the
-warning about orphan instances.) Such instances should be sure to weight cases
-equally, or if they don't, explain why.
+通常需要编写 `Arbitrary` 的实例。应将它们放在相应的 `_Test` 模块中（用相应选项关闭孤儿实例警告）。应确保各情况权重相同，否则应说明理由。
 
 <a id="Naming"></a>
 
-## Naming
+## 命名
 
 <a id="General_Rules"></a>
 
-### General Rules
+### 一般规则
 
-Use mixed-case identifiers, without underscores.
+标识符混用大小写，不加下划线。
 
-Haskell's naming rules are fairly strict, and are not reproduced here, as the
-language enforces adherence.
+Haskell 对命名有相当严格的规定，由语言本身强制执行，这里不再赘述。
 
-Underscores are to be avoided, as mixed-case is the predominant style in the
-Haskell community. The following uses of underscores are acceptable:
+Haskell 社区以混合大小写为主，因此应避免使用下划线。以下情况可以使用。
 
-*   An un-used argument or pattern element: `_`
-*   An un-used argument or pattern match element that needs a more descriptive
-    name: `_sizeHint`.
-*   To identify a QuickCheck property, a test, a test group, or test module:
-    `prop_UnionIsAssociative`, `test_SetOperations`, or `Data.MultiWaySet_Test`
-*   When naming something where the logical name is also a reserved word in
-    Haskell, append an underscore: `type_`.
+*   未使用的参数或模式元素，如 `_`
+*   未使用但需要更具描述性的名称的参数或模式匹配元素，如 `_sizeHint`。
+*   标识 QuickCheck 性质、测试、测试组或测试模块，如 `prop_UnionIsAssociative`、`test_SetOperations` 或 `Data.MultiWaySet_Test`
+*   如果最自然的名称恰好是 Haskell 保留字，在末尾加一个下划线，如 `type_`。
 
-Use the common idiom of appending tick marks (`'`) to names to represent altered
-values like: `fib` and `fib'`.
+按照惯例，在名称末尾加撇号（`'`）表示变化后的值，如 `fib` 和 `fib'`。
 
-Use the common idiom of plural for the lists: For example, a pattern match
-against a list might be `(a:as)`. (See also Short Variables, below.)
+列表名按惯例用复数。例如，对列表做模式匹配可以写作 `(a:as)`。（另见下文的短变量名。）
 
 <div class='badcode'></div>
 
@@ -429,13 +355,11 @@ map f (a:as) = f a : map f as
 
 <a id="Short_Variables"></a>
 
-### Short Variables
+### 短变量名
 
-Short and single letter variable names are fine.
+可以使用短变量名和单字母变量名。
 
-Where the scope of a variable name is over just a few lines, short or single
-letter variable names are acceptable and even encouraged. Generally, they help
-expose the structure of the code.
+如果变量的作用域只有几行，可以甚至鼓励使用短变量名或单字母变量名。这样通常能突出代码结构。
 
 <div class='badcode'></div>
 
@@ -459,18 +383,17 @@ nextAfter _ _ = Nothing
 
 <a id="Module_Names"></a>
 
-### Modules
+### 模块
 
-Use singular when naming modules.
+模块名用单数。
 
-Use `Data.Map` and `Data.ByteString.Internal` instead of `Data.Maps` and
-`Data.ByteString.Internals`.
+使用 `Data.Map` 和 `Data.ByteString.Internal`，避免使用 `Data.Maps` 和 `Data.ByteString.Internals`。
 
 <a id="Abbreviations"></a>
 
-### Abbreviations
+### 缩写
 
-Abbreviations in names should be mixed-case.
+名称中的缩写应混用大小写。
 
 <div class='badcode'></div>
 
@@ -486,10 +409,7 @@ HttpResponse
 IpBlock
 ```
 
-**Exception:** There are a few cases where there is considerable precedent for a
-particular case usage of a term. In this case, it is acceptable to retain a
-specific choice. Note that this does not apply to things like `HTTP` which are
-all caps in common usage simply because they are an abbreviation.
+**例外**。少数术语长久以来都有特定的大小写写法，可以沿用。但这不适用于 `HTTP` 之类仅因是缩写而通常全大写的名称。
 
 <div class='goodcode'></div>
 
@@ -499,20 +419,15 @@ GREoIPsec  -- acceptable because specific precedent for this form exists
 
 <a id="Formatting"></a>
 
-## Formatting
+## 格式
 
 <a id="Vertical_Spacing"></a>
 
-### Vertical Spacing
+### 垂直间距
 
-Vertical white space is to be used sparingly, ensuring that more context can be
-seen in a screenful.
+节制使用空行，让一屏能看到更多上下文。
 
-In general, one blank line is enough to separate declarations. Two blank lines
-should be used between the module imports and the first top level declaration,
-and between major sections of the file, if needed. No blank lines are required
-between declarations in a where clause, but are sometimes used if there are many
-or longer declarations.
+通常声明之间空一行即可。模块导入与首个顶层声明之间应空两行，必要时文件的各主要部分之间也空两行。where 子句中的声明之间无须空行，但声明较多或较长时可以酌情使用。
 
 <div class='goodcode'></div>
 
@@ -551,14 +466,12 @@ rleDecode = concatMap (uncurry replicate)
 
 <a id="Horizontal_Spacing"></a>
 
-### Horizontal Spacing
+### 水平间距
 
-*   80 columns wide
-*   No trailing spaces
+*   每行 80 列
+*   行尾不留空格
 
-The aim is to have horizontal spacing help show the structure of the
-expressions. It is acceptable, and even encouraged, to use horizontal spacing to
-make the structural relationship between clauses clear.
+水平间距应有助于展示表达式结构。可以也鼓励用空格来突出各子句之间的结构关系。
 
 <div class='goodcode'></div>
 
@@ -573,7 +486,7 @@ rleEncode (a:as) = go 1 a as
                   | otherwise = (n,a) : go 1     b bs
 ```
 
-Data declarations should also follow these rules:
+数据声明也应遵循这些规则。
 
 <div class='goodcode'></div>
 
@@ -588,18 +501,14 @@ data HttpException
 
 <a id="Indentation"></a>
 
-### Indentation
+### 缩进
 
-*   Indents on 4 space intervals
-*   No tabs
+*   以 4 个空格为一级缩进
+*   不用制表符
 
-As indents serve an important semantic function in Haskell, the indents are on 4
-space intervals.
+缩进在 Haskell 中具有重要的语义作用，因此每级缩进用 4 个空格。
 
-Parts of an expression that are continued on another line, are indented one
-indent from the indent of the preceding line, not from the construct that they
-are continuing. (Though see the preceding section about using alignment to make
-structure clear, and use your judgement.)
+表达式的续行相对于上一行的缩进再缩进一级，不以所延续结构的起始位置为准。（不过也请参考上一节用对齐突出结构的建议，自行判断。）
 
 <div class='goodcode'></div>
 
@@ -618,13 +527,12 @@ arbitrary = arbitrary >>= \b -> if b
 
 <a id="Comment_Formatting"></a>
 
-### Comments
+### 注释
 
-*   Use `--` comments
-*   Use 2 or more spaces between code and comments
+*   使用 `--` 注释
+*   代码与注释之间至少留两个空格
 
-Separate end-of-line comments from the code using 2 spaces. Align comments for
-data type definitions:
+行尾注释与代码之间留两个空格。数据类型定义中的注释应对齐。
 
 <div class='goodcode'></div>
 
@@ -642,9 +550,7 @@ data CommandSummary = CommandSummary
 
 ### where
 
-To separate the local declarations from the main expression, use a *hanging
-indent* for `where`. For all other uses (module, class, and instance
-declarations), use trailing `where`.
+为了将局部声明与主表达式分开，`where` 采用*悬挂缩进*。在其他场合（模块、类型类和实例声明中）将 `where` 写在行尾。
 
 ```haskell
 module Main.TestRouters
@@ -673,7 +579,7 @@ updateFlowTable u tbl = case u of
 
 ### deriving
 
-The `deriving` clause can trail the declaration, or go on a line of its own.
+`deriving` 子句可以紧跟声明，也可以单独占一行。
 
 ```haskell
 data Light = Stop | Slow | Go
@@ -699,9 +605,9 @@ data Employee = Employee
 
 ### case…of
 
-The `of` token appears on the same line as the `case` token. Indent the cases.
+`of` 与 `case` 写在同一行。各分支要缩进。
 
-Align the `->` arrows when it helps readability.
+如果有助于阅读，可以对齐 `->` 箭头。
 
 <div class='goodcode'></div>
 
@@ -715,8 +621,7 @@ foobar = case something of
 
 ### let…in
 
-The `in` token appears on the line after the line with the `let` token, lined up
-with it.
+`in` 放在 `let` 所在行的下一行，并与之对齐。
 
 <div class='goodcode'></div>
 
@@ -726,7 +631,7 @@ access add = let (s,a) = add `divMod` segmentSize
              in getPageByte b . getSegmentPage p <$> getSegment s
 ```
 
-If short, the whole `let` expression can be all on one line:
+较短的 `let` 表达式可以整句写在一行。
 
 <div class='goodcode'></div>
 
@@ -738,10 +643,9 @@ formatItem x = let (a,b) = x `divMod` 1000 in show a ++ '/' : show b
 
 ### if…then…else
 
-Indent the `then` and `else`.
+将 `then` 和 `else` 缩进。
 
-The `then` and `else` are indented from the indent level of the line containing
-the `if`, not from the `if` itself.
+`then` 和 `else` 相对于 `if` 所在行的缩进再缩进一级，不以 `if` 本身的位置为准。
 
 <div class='goodcode'></div>
 
@@ -761,7 +665,7 @@ foo = bar $ \qux -> if predicate qux
     else someOtherCode
 ```
 
-The same rule applies to do blocks nested within:
+嵌套的 do 块同样适用这条规则。
 
 <div class='goodcode'></div>
 
@@ -778,8 +682,7 @@ foo = do
             addCycles 1
 ```
 
-**Exception:** If the expressions are short, it is acceptable to have the whole
-expression on one line:
+**例外**。如果表达式很短，可以全部写在一行。
 
 <div class='goodcode'></div>
 
@@ -789,18 +692,13 @@ adjective n = if odd n then "odd" else "even"
 
 <a id="List_Formatting"></a>
 
-### List Formatting
+### 列表格式
 
-Use "leading comma" list format for multiple line spanning lists.
+跨行的列表采用“逗号前置”格式。
 
-Lists and other constructs that are surrounded by parenthesis or braces, and are
-extended over several lines, should be formatted such that a comma starts the
-subsequent lines, and the closing punctuation is on a line by itself. This
-applies to export lists, import lists, list values, record field declarations,
-and record values.
+对于跨行的列表及其他由括号或花括号包围的结构，后续各行以逗号开头，结束括号独占一行。这适用于导出列表、导入列表、列表值、记录字段声明和记录值。
 
-It is acceptable to have several values on a single line, "comma space"
-separated if they are grouped logically together.
+逻辑相关的多个值可以放在同一行，以逗号加空格分隔。
 
 <div class='goodcode'></div>
 
@@ -848,10 +746,9 @@ module CPU
 
 <a id="Operators_Punctuation"></a>
 
-### Operators & Punctuation
+### 运算符与标点
 
-Use one space around all operators. Use one space after commas and semicolons.
-Use no space after a backslash token.
+所有运算符两侧各留一个空格。逗号和分号后留一个空格。反斜杠后不留空格。
 
 <div class='goodcode'></div>
 
@@ -867,7 +764,7 @@ quarterlyIncome `mod` 10  -- treat identifiers used as an operator the same
 foldr (*) 1 list          -- treat operator in parenthesis as an identifier
 ```
 
-For operator sections, don't add a space on the "unapplied" side:
+对于运算符截段，未提供实参的一侧不要加空格。
 
 <div class='goodcode'></div>
 
@@ -875,9 +772,7 @@ For operator sections, don't add a space on the "unapplied" side:
 map (++ " likes noodles") people
 ```
 
-**Exception:** For tuples and common operations consisting of single character
-values, it is acceptable to elide the space after the comma or operator when it
-improves readability:
+**例外**。对于由单字符值组成的元组和常用运算，如果有助于阅读，可以省略逗号或运算符后的空格。
 
 <div class='goodcode'></div>
 
@@ -891,19 +786,12 @@ go n m (a:as) | m == a = go (n+1) m as
 
 <a id="Parting_Words"></a>
 
-## Parting Words
+## 结语
 
-Use common sense and *BE CONSISTENT*.
+运用常识，*保持一致*。
 
-If you are editing code, take a few minutes to look at the code around you and
-determine its style, and mirror it.
+编辑已有代码时，花几分钟看看周围代码的风格，并沿用它。
 
-The point of having style guidelines is to have a common vocabulary of coding so
-people can concentrate on what you are saying, rather than on how you are saying
-it. We present global style rules here so people know the vocabulary. But local
-style is also important. If code you add to a file looks drastically different
-from the existing code around it, the discontinuity throws readers out of their
-rhythm when they go to read it. Try to avoid this.
+制定风格指南是为了给编程提供一套共同的表达方式，让大家能专注于你要表达的内容。这里给出通用规则，方便大家了解这套表达方式。局部风格也很重要。如果向文件中添加的代码和周围已有代码风格迥异，就会打断读者的阅读节奏。请尽量避免这种情况。
 
-OK, enough writing about writing code; the code itself is much more interesting.
-Have fun!
+好了，关于如何写代码就说到这里。代码本身有趣得多，祝你写得开心！

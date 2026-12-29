@@ -4,131 +4,101 @@ Prefer only GitHub-flavored Markdown in external text.
 See README.md for details.
 -->
 
-# Shell Style Guide
+# Shell 风格指南
 
-Authored, revised and maintained by many Googlers.
+由多位 Google 员工共同撰写、修订和维护。
 
-## Table of Contents
+## 目录
 
 <!-- mdformat off -->
 
-Section                                                                              | Contents
------------------------------------------------------------------------------------- | --------
-[Background](#s1-background)                                                         | [Which Shell to Use](#s1.1-which-shell-to-use) - [When to use Shell](#s1.2-when-to-use-shell)
-[Shell Files and Interpreter Invocation](#s2-shell-files-and-interpreter-invocation) | [File Extensions](#s2.1-file-extensions) - [SUID/SGID](#s2.2-suid-sgid)
-[Environment](#s3-environment)                                                       | [STDOUT vs STDERR](#s3.1-stdout-vs-stderr)
-[Comments](#s4-comments)                                                             | [File Header](#s4.1-file-header) - [Function Comments](#s4.2-function-comments) - [Implementation Comments](#s4.3-implementation-comments) - [TODO Comments](#s4.4-todo-comments)
-[Formatting](#s5-formatting)                                                         | [Indentation](#s5.1-indentation) - [Line Length and Long Strings](#s5.2-line-length-and-long-strings) - [Pipelines](#s5.3-pipelines) - [Control Flow](#s5.4-control-flow) - [Case statement](#s5.5-case-statement) - [Variable expansion](#s5.6-variable-expansion) - [Quoting](#s5.7-quoting)
-[Features and Bugs](#s6-features-and-bugs)                                           | [ShellCheck](#s6.1-shellcheck) - [Command Substitution](#s6.2-command-substitution) - [Test, `[… ]`, and `[[… ]]`](#s6.3-tests) - [Testing Strings](#s6.4-testing-strings) - [Wildcard Expansion of Filenames](#s6.5-wildcard-expansion-of-filenames) - [Eval](#s6.6-eval) - [Arrays](#s6.7-arrays) - [Pipes to While](#s6.8-pipes-to-while) - [Arithmetic](#s6.9-arithmetic) - [Aliases](#s6.10-aliases)
-[Naming Conventions](#s7-naming-conventions)                                         | [Function Names](#s7.1-function-names) - [Variable Names](#s7.2-variable-names) - [Constants and Environment Variable Names](#s7.3-constants-and-environment-variable-names) - [Source Filenames](#s7.4-source-filenames) - [Use Local Variables](#s7.5-use-local-variables) - [Function Location](#s7.6-function-location) - [main](#s7.7-main)
-[Calling Commands](#s8-calling-commands)                                             | [Checking Return Values](#s8.1-checking-return-values) - [Builtin Commands vs. External Commands](#s8.2-builtin-commands-vs-external-commands)
-[When in Doubt: Be Consistent](#s9-conclusion)                                       |
+章节 | 内容
+---- | --------
+[背景](#s1-background) | [使用哪种 Shell](#s1.1-which-shell-to-use) - [何时使用 Shell](#s1.2-when-to-use-shell)
+[Shell 文件和解释器调用](#s2-shell-files-and-interpreter-invocation) | [文件扩展名](#s2.1-file-extensions) - [SUID/SGID](#s2.2-suid-sgid)
+[环境](#s3-environment) | [标准输出与标准错误](#s3.1-stdout-vs-stderr)
+[注释](#s4-comments) | [文件头](#s4.1-file-header) - [函数注释](#s4.2-function-comments) - [实现注释](#s4.3-implementation-comments) - [TODO 注释](#s4.4-todo-comments)
+[格式](#s5-formatting) | [缩进](#s5.1-indentation) - [行长与长字符串](#s5.2-line-length-and-long-strings) - [管道](#s5.3-pipelines) - [控制流](#s5.4-control-flow) - [case 语句](#s5.5-case-statement) - [变量展开](#s5.6-variable-expansion) - [引号](#s5.7-quoting)
+[特性与常见错误](#s6-features-and-bugs) | [ShellCheck](#s6.1-shellcheck) - [命令替换](#s6.2-command-substitution) - [测试、`[… ]` 和 `[[… ]]`](#s6.3-tests) - [字符串测试](#s6.4-testing-strings) - [文件名通配符展开](#s6.5-wildcard-expansion-of-filenames) - [eval](#s6.6-eval) - [数组](#s6.7-arrays) - [通过管道向 while 传递数据](#s6.8-pipes-to-while) - [算术运算](#s6.9-arithmetic) - [别名](#s6.10-aliases)
+[命名约定](#s7-naming-conventions) | [函数名](#s7.1-function-names) - [变量名](#s7.2-variable-names) - [常量和环境变量名](#s7.3-constants-and-environment-variable-names) - [源文件名](#s7.4-source-filenames) - [使用局部变量](#s7.5-use-local-variables) - [函数位置](#s7.6-function-location) - [main](#s7.7-main)
+[调用命令](#s8-calling-commands) | [检查返回值](#s8.1-checking-return-values) - [内置命令与外部命令](#s8.2-builtin-commands-vs-external-commands)
+[拿不准时，保持一致](#s9-conclusion) |
 
 <!-- mdformat on -->
 
 <a id="s1-background"></a>
 
-## Background
+## 背景
 
 <a id="s1.1-which-shell-to-use"></a>
 
-### Which Shell to Use
+### 使用哪种 Shell
 
-Bash is the only shell scripting language permitted for executables.
+编写可执行的 Shell 脚本只允许使用 Bash。
 
-Executables must start with `#!/bin/bash` and minimal flags. Use `set` to set
-shell options so that calling your script as `bash script_name` does not break
-its functionality.
+可执行文件必须以 `#!/bin/bash` 开头，尽量少加标志。用 `set` 设置 Shell 选项，确保以 `bash script_name` 方式调用脚本时功能仍然正常。
 
-Restricting all executable shell scripts to *bash* gives us a consistent shell
-language that's installed on all our machines. In particular, this means there
-is generally no need to strive for POSIX-compatibility or otherwise avoid
-"bashisms".
+把所有可执行的 Shell 脚本限定为 *bash*，就能统一使用一门在所有机器上都已安装的脚本语言。通常也就无须刻意兼容 POSIX 或回避 Bash 特有的写法。
 
-The only exception to the above is where you're forced to by whatever you're
-coding for. For example some legacy operating systems or constrained execution
-environments may require plain Bourne shell for certain scripts.
+唯一的例外是目标环境另有硬性要求。例如某些旧操作系统或受限的执行环境可能要求特定脚本只用最基本的 Bourne shell。
 
 <a id="s1.2-when-to-use-shell"></a>
+<a id="when-to-use-shell"></a>
 
-### When to use Shell
+### 何时使用 Shell
 
-Shell should only be used for small utilities or simple wrapper scripts.
+Shell 只应用于小型实用工具或简单的封装脚本。
 
-While shell scripting isn't a development language, it is used for writing
-various utility scripts throughout Google. This style guide is more a
-recognition of its use rather than a suggestion that it be used for widespread
-deployment.
+虽然我们不用 Shell 作主要开发语言，但 Google 内部用它编写了各种实用脚本。本指南承认这一现实，并无建议大规模部署 Shell 脚本之意。
 
-Some guidelines:
+参考以下准则。
 
-*   If you're mostly calling other utilities and are doing relatively little
-    data manipulation, shell is an acceptable choice for the task.
-*   If performance matters, use something other than shell.
-*   If you are writing a script that is more than 100 lines long, or that uses
-    non-straightforward control flow logic, you should rewrite it in a more
-    structured language *now*. Bear in mind that scripts grow. Rewrite your
-    script early to avoid a more time-consuming rewrite at a later date.
-*   When assessing the complexity of your code (e.g. to decide whether to switch
-    languages) consider whether the code is easily maintainable by people other
-    than its author.
+*   如果主要是调用其他工具，只做少量数据处理，用 Shell 就可以。
+*   如果重视性能，换用其他语言。
+*   如果脚本超过 100 行，或控制流不够直观，*现在*就应该用结构化程度更高的语言重写。记住，脚本会不断增长。及早重写能节省日后的时间。
+*   评估代码复杂度时（例如决定是否换语言），请考虑作者以外的人能否轻松维护它。
 
-If you want to migrate an existing program from shell to a proper language but
-you're unsure how, checkout the
-[Deshell Playbook](https://github.com/google/deshell/blob/main/playbook.md). It
-will guide you through a robust approach for smoothly replacing production code.
+如果想把现有 Shell 程序迁移到更合适的语言，但不确定怎么做，请参阅 [Shell 迁移手册](https://github.com/google/deshell/blob/main/playbook.md)。它介绍了一套平稳替换生产代码的可靠方法。
 
 <a id="s2-shell-files-and-interpreter-invocation"></a>
 
-## Shell Files and Interpreter Invocation
+## Shell 文件和解释器调用
 
 <a id="s2.1-file-extensions"></a>
 
-### File Extensions
+### 文件扩展名
 
-Executables should have a `.sh` extension or no extension.
+可执行文件应使用 `.sh` 扩展名或不加扩展名。
 
--   If the executable will have a build rule that renames the source file then
-    prefer to use a `.sh` extension. This enables you to use the recommended
-    naming convention, with a source file like `foo.sh` and a build rule named
-    `foo`.
--   If the executable will be added directly to the user's `PATH`, then prefer
-    to use no extension. It is not necessary to know what language a program is
-    written in when executing it and shell doesn't require an extension so we
-    prefer not to use one for executables that will be directly invoked by
-    users. At the same time, consider whether it is preferable to deploy the
-    output of a build rule rather than deploying the source file directly.
--   If neither of the above apply, then either choice is acceptable.
+-   如果构建规则会重命名源文件，优先使用 `.sh` 扩展名。这样就能采用推荐的命名约定，例如源文件名为 `foo.sh`，构建规则名为 `foo`。
+-   如果可执行文件要直接加入用户的 `PATH`，最好不带扩展名。运行程序时无须知道它用什么语言编写，Shell 也不要求扩展名，所以直接供用户调用的可执行文件最好省略扩展名。同时，可以考虑部署构建规则的输出是否比直接部署源文件更合适。
+-   如果两种情况都不适用，两种选择均可。
 
-Libraries must have a `.sh` extension and should not be executable.
+库文件必须带 `.sh` 扩展名，且不应具有执行权限。
 
 <a id="s2.2-suid-sgid"></a>
 
 ### SUID/SGID
 
-SUID and SGID are *forbidden* on shell scripts.
+Shell 脚本*禁止*使用 SUID 和 SGID。
 
-There are too many security issues with shell that make it nearly impossible to
-secure sufficiently to allow SUID/SGID. While bash does make it difficult to run
-SUID, it's still possible on some platforms which is why we're being explicit
-about banning it.
+Shell 存在太多安全问题，几乎无法在允许 SUID/SGID 的同时提供充分的安全保障。虽然 Bash 让以 SUID 方式运行脚本变得困难，但某些平台上仍然可行，因此这里明确禁止。
 
-Use `sudo` to provide elevated access if you need it.
+如需更高的访问权限，请使用 `sudo`。
 
 <a id="s3-environment"></a>
 
-## Environment
+## 环境
 
 <a id="s3.1-stdout-vs-stderr"></a>
 
-### STDOUT vs STDERR
+### 标准输出与标准错误
 
-All error messages should go to `STDERR`.
+所有错误消息都应写入 `STDERR`。
 
-This makes it easier to separate normal status from actual issues.
+这样更容易区分正常状态和实际问题。
 
-A function to print out error messages along with other status information is
-recommended.
+建议编写一个函数来输出错误消息及其他状态信息。
 
 <div class='goodcode'></div>
 
@@ -145,18 +115,17 @@ fi
 
 <a id="s4-comments"></a>
 
-## Comments
+## 注释
 
 <a id="s4.1-file-header"></a>
 
-### File Header
+### 文件头
 
-Start each file with a description of its contents.
+在文件开头说明文件内容。
 
-Every file must have a top-level comment including a brief overview of its
-contents. A copyright notice and author information are optional.
+每个文件都必须有顶层注释，简要概述内容。版权声明和作者信息可选。
 
-Example:
+示例
 
 <div class='goodcode'></div>
 
@@ -168,26 +137,21 @@ Example:
 
 <a id="s4.2-function-comments"></a>
 
-### Function Comments
+### 函数注释
 
-Any function that is not both obvious and short must have a function header
-comment. Any function in a library must have a function header comment
-regardless of length or complexity.
+除非函数既简短又一目了然，否则必须有函数头注释。库中的函数无论长短、复杂与否，都必须有函数头注释。
 
-It should be possible for someone else to learn how to use your program or to
-use a function in your library by reading the comments (and self-help, if
-provided) without reading the code.
+其他人应能通过阅读注释和帮助信息（如有）学会使用程序或库中的函数，无须阅读代码。
 
-All function header comments should describe the intended API behaviour using:
+所有函数头注释都应通过以下各项描述预期的 API 行为。
 
-*   Description of the function.
-*   Globals: List of global variables used and modified.
-*   Arguments: Arguments taken.
-*   Outputs: Output to STDOUT or STDERR.
-*   Returns: Returned values other than the default exit status of the last
-    command run.
+*   函数功能说明。
+*   Globals 列出使用和修改的全局变量。
+*   Arguments 列出接受的参数。
+*   Outputs 说明写入 STDOUT 或 STDERR 的内容。
+*   Returns 说明返回值，默认返回最后执行命令的退出状态时可省略。
 
-Example:
+示例
 
 <div class='goodcode'></div>
 
@@ -231,32 +195,23 @@ function del_thing() {
 
 <a id="s4.3-implementation-comments"></a>
 
-### Implementation Comments
+### 实现注释
 
-Comment tricky, non-obvious, interesting or important parts of your code.
+对代码中棘手、不明显、值得关注或重要的部分加以注释。
 
-This follows general Google coding comment practice. Don't comment everything.
-If there's a complex algorithm or you're doing something out of the ordinary,
-put a short comment in.
+这符合 Google 通用的代码注释惯例。无须事事都写注释。遇到复杂算法或非常规做法时，写一段简短的注释。
 
 <a id="s4.4-todo-comments"></a>
 
-### TODO Comments
+### TODO 注释
 
-Use TODO comments for code that is temporary, a short-term solution, or
-good-enough but not perfect.
+对于临时代码、短期解决方案或够用但不够完善的代码，使用 TODO 注释。
 
-This matches the convention in the
-[C++ Guide](https://google.github.io/styleguide/cppguide.html#TODO_Comments).
+这与 [C++ 指南](https://google.github.io/styleguide/cppguide.html#TODO_Comments)的约定一致。
 
-`TODO`s should include the string `TODO` in all caps, followed by the name,
-e-mail address, or other identifier of the person with the best context about
-the problem referenced by the `TODO`. The main purpose is to have a consistent
-`TODO` that can be searched to find out how to get more details upon request. A
-`TODO` is not a commitment that the person referenced will fix the problem. Thus
-when you create a `TODO`, it is almost always your name that is given.
+`TODO` 应包含全大写的字符串 `TODO`，后面写上最了解该 `TODO` 所述问题的人的姓名、电子邮箱地址或其他标识。主要目的是统一 `TODO` 的格式，方便搜索，以便在需要时了解更多细节。`TODO` 并不表示所列人员承诺解决问题。因此，创建 `TODO` 时几乎总是填你自己的名字。
 
-Examples:
+示例
 
 <div class='goodcode'></div>
 
@@ -266,40 +221,29 @@ Examples:
 
 <a id="s5-formatting"></a>
 
-## Formatting
+## 格式
 
-While you should follow the style that's already there for files that you're
-modifying, the following are required for any new code.
+修改现有文件时应沿用已有风格。所有新代码则必须满足以下要求。
 
 <a id="s5.1-indentation"></a>
 
-### Indentation
+### 缩进
 
-Indent 2 spaces. No tabs.
+缩进 2 个空格。不用制表符。
 
-Use blank lines between blocks to improve readability. Indentation is two
-spaces. Whatever you do, don't use tabs. For existing files, stay faithful to
-the existing indentation.
+代码块之间留空行以提高可读性。每级缩进两个空格。无论如何都不要用制表符。对于已有文件，遵循原有缩进方式。
 
-**Exception:** The only exception for using tabs is for the body of `<<-`
-tab-indented
-[here-document](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents).
+**例外**。只有用 `<<-` 引入、以制表符缩进的 [here 文档](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents)正文可以使用制表符。
 
 <a id="s5.2-line-length-and-long-strings"></a>
 
-### Line Length and Long Strings
+### 行长与长字符串
 
-Maximum line length is 80 characters.
+每行最多 80 个字符。
 
-If you have to write literal strings that are longer than 80 characters, this
-should be done with a
-[here document](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents)
-or an embedded newline if possible.
+如果必须写超过 80 个字符的字符串字面量，尽量使用 [here 文档](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Documents)或在其中嵌入换行符。
 
-Words that are longer than 80 chars and can't sensibly be split are ok, but
-where possible these items should be on a line of their own, or factored into a
-variable. Examples include file paths and URLs, particularly where
-string-matching them (such as `grep`) is valuable for maintenance.
+超过 80 个字符且无法合理拆分的单词可以保留，但尽量让它独占一行，或将其提取为变量。典型例子有文件路径和网址，尤其是按字符串匹配（如 `grep`）有助于维护的内容。
 
 <div class='goodcode'></div>
 
@@ -336,16 +280,13 @@ bad_long_string_with_long_file="i am including an exceptionally /very/long/file 
 
 <a id="s5.3-pipelines"></a>
 
-### Pipelines
+### 管道
 
-Pipelines should be split one per line if they don't all fit on one line.
+一行放不下整个管道时，每个管道段各占一行。
 
-If a pipeline all fits on one line, it should be on one line.
+如果整个管道能放在一行，就写在一行。
 
-If not, it should be split at one pipe segment per line with the pipe on the
-newline and a 2 space indent for the next section of the pipe. `\ ` should be
-consistently used to indicate line continuation. This applies to a chain of
-commands combined using `|` as well as to logical compounds using `||` and `&&`.
+否则每行只放一段，管道符写在新行，后续各段缩进 2 个空格。统一使用 `\ ` 表示续行。这既适用于 `|` 连接的命令链，也适用于 `||` 和 `&&` 连接的逻辑组合。
 
 <div class='goodcode'></div>
 
@@ -360,12 +301,9 @@ command1 \
   | command4
 ```
 
-This helps readability when distinguishing a pipeline from a regular long
-command continuation, particularly if the line is using both.
+这种写法有助于区分管道和普通长命令的续行，尤其是两者同时出现时。
 
-Comments will need to precede the whole pipeline. If the comment and pipeline
-are large and complex, then it is worth considering moving low level details of
-them aside by using a helper function.
+注释要放在整个管道之前。如果注释和管道都很长、很复杂，可以考虑用辅助函数封装底层细节。
 
 <a id="s5.4-control-flow"></a>
 
@@ -374,17 +312,13 @@ them aside by using a helper function.
 <a id="s5.4-loops"></a>
 <a id="loops"></a>
 
-### Control Flow
+### 控制流
 
-Put `; then` and `; do` on the same line as the `if`, `for`, or `while`.
+将 `; then` 和 `; do` 与相应的 `if`、`for` 或 `while` 写在同一行。
 
-Control flow statements in shell are a bit different, but we follow the same
-principles as with braces when declaring functions. That is: `; then` and `; do`
-should be on the same line as the `if`/`for`/`while`/`until`/`select`. `else`
-should be on its own line and closing statements (`fi` and `done`) should be on
-their own line vertically aligned with the opening statement.
+Shell 的控制流语句略有不同，但原则与声明函数时的花括号一致。`; then` 和 `; do` 应与 `if`、`for`、`while`、`until` 或 `select` 写在同一行。`else` 应独占一行，结束语句（`fi` 和 `done`）也应各占一行，与起始语句纵向对齐。
 
-Example:
+示例
 
 <div class='goodcode'></div>
 
@@ -402,9 +336,7 @@ for dir in "${dirs_to_cleanup[@]}"; do
 done
 ```
 
-Although it is possible to
-[omit `in "$@"`](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html#index-for)
-in for loops we recommend consistently including it for clarity.
+虽然 for 循环中可以[省略 `in "$@"`](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html#index-for)，但为清晰起见，建议始终写上。
 
 <div class='goodcode'></div>
 
@@ -416,18 +348,13 @@ done
 
 <a id="s5.5-case-statement"></a>
 
-### Case statement
+### case 语句
 
-*   Indent alternatives by 2 spaces.
-*   A one-line alternative needs a space after the close parenthesis of the
-    pattern and before the `;;`.
-*   Long or multi-command alternatives should be split over multiple lines with
-    the pattern, actions, and `;;` on separate lines.
+*   各分支缩进 2 个空格。
+*   单行分支在模式的右圆括号之后和 `;;` 之前各留一个空格。
+*   较长或有多条命令的分支应拆成多行，模式、操作和 `;;` 分行写。
 
-The matching expressions are indented one level from the `case` and `esac`.
-Multiline actions are indented another level. In general, there is no need to
-quote match expressions. Pattern expressions should not be preceded by an open
-parenthesis. Avoid the `;&` and `;;&` notations.
+匹配表达式比 `case` 和 `esac` 多缩进一级。多行操作再多缩进一级。通常无须给匹配表达式加引号。模式表达式前不加左圆括号。避免使用 `;&` 和 `;;&` 这两种写法。
 
 <div class='goodcode'></div>
 
@@ -447,12 +374,7 @@ case "${expression}" in
 esac
 ```
 
-Simple commands may be put on the same line as the pattern <i>and</i> `;;` as
-long as the expression remains readable. This is often appropriate for
-single-letter option processing. When the actions don't fit on a single line,
-put the pattern on a line on its own, then the actions, then `;;` also on a line
-of its own. When on the same line as the actions, use a space after the close
-parenthesis of the pattern and another before the `;;`.
+只要表达式仍然易读，简单命令可以与模式<i>以及</i> `;;` 写在同一行。处理单字母选项时往往适合这样写。如果一行放不下所有操作，模式独占一行，接着写操作，最后把 `;;` 单独写在一行。若写在同一行，在模式右圆括号后和 `;;` 前各留一个空格。
 
 <div class='goodcode'></div>
 
@@ -474,23 +396,19 @@ done
 
 <a id="s5.6-variable-expansion"></a>
 
-### Variable expansion
+### 变量展开
 
-In order of precedence: Stay consistent with what you find; quote your
-variables; prefer `"${var}"` over `"$var"`.
+优先级从高到低依次为保持现有风格、给变量加引号、优先用 `"${var}"` 而少用 `"$var"`。
 
-These are strongly recommended guidelines but not mandatory regulation.
-Nonetheless, the fact that it's a recommendation and not mandatory doesn't mean
-it should be taken lightly or downplayed.
+这些是强烈推荐的准则，并非硬性规定。即便如此，也不应轻视或淡化它们的重要性。
 
-They are listed in order of precedence.
+以下按优先级排列。
 
-*   Stay consistent with what you find for existing code.
-*   Quote variables, see [Quoting section below](#quoting).
-*   Don't brace-delimit single character shell specials / positional parameters,
-    unless strictly necessary or avoiding deep confusion.
+*   与现有代码保持一致。
+*   给变量加引号，参见下文的[引号](#quoting)一节。
+*   除非确有必要或能避免严重歧义，否则不要用花括号包围单字符的 Shell 特殊参数或位置参数。
 
-Prefer brace-delimiting all other variables.
+其他变量尽量都用花括号包围。
 
 <div class='goodcode'></div>
 
@@ -531,28 +449,19 @@ set -- a b c
 echo "$10$20$30"
 ```
 
-NOTE: Using braces in `${var}` is *not* a form of quoting. "Double quotes" must
-be used *as well*.
+注意，`${var}` 中的花括号*不*起引号的作用。*还必须*使用双引号。
 
 <a id="s5.7-quoting"></a>
+<a id="quoting"></a>
 
-### Quoting
+### 引号
 
-*   Always quote strings containing variables, command substitutions, spaces or
-    shell meta characters, unless careful unquoted expansion is required or it's
-    a shell-internal integer (see next point).
-*   Use arrays for safe quoting of lists of elements, especially command-line
-    flags. See [Arrays](#arrays) below.
-*   Optionally quote shell-internal, readonly
-    [special variables](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html)
-    that are defined to be integers: `$?`, `$#`, `$$`, `$!`. Prefer quoting of
-    "named" internal integer variables, e.g. PPID etc for consistency.
-*   Prefer quoting strings that are "words" (as opposed to command options or
-    path names).
-*   Be aware of the quoting rules for pattern matches in `[[ … ]]`. See the
-    [Test, `[ … ]`, and `[[ … ]]`](#tests) section below.
-*   Use `"$@"` unless you have a specific reason to use `$*`, such as simply
-    appending the arguments to a string in a message or log.
+*   字符串含变量、命令替换、空格或 Shell 元字符时，始终加引号。例外是经过仔细考虑后确实需要不加引号的展开，或使用 Shell 内部整数（见下一条）。
+*   用数组安全地引用一组元素，尤其是命令行标志。参见下文的[数组](#arrays)。
+*   定义为整数的 Shell 内部只读[特殊变量](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html)可以不加引号，如 `$?`、`$#`、`$$`、`$!`。为保持一致，建议给有名称的内部整数变量（如 PPID）加引号。
+*   对于表示普通单词的字符串，优先加引号。命令选项和路径名另当别论。
+*   注意 `[[ … ]]` 中模式匹配的引号规则。参见下文的[测试、`[ … ]` 和 `[[ … ]]`](#tests)一节。
+*   使用 `"$@"`，除非有明确理由使用 `$*`，例如只需将参数追加到消息或日志的字符串中。
 
 <div class='goodcode'></div>
 
@@ -629,26 +538,23 @@ grep -cP '([Ss]pecial|\|?characters*)$' ${1:+"$1"}
 
 <a id="s6-features-and-bugs"></a>
 
-## Features and Bugs
+## 特性与常见错误
 
 <a id="s6.1-shellcheck"></a>
 
 ### ShellCheck
 
-The [ShellCheck project](https://www.shellcheck.net/) identifies common bugs and
-warnings for your shell scripts. It is recommended for all scripts, large or
-small.
+[ShellCheck 项目](https://www.shellcheck.net/)能找出 Shell 脚本中的常见错误并发出警告。无论脚本大小，都建议使用。
 
 <a id="s6.2-command-substitution"></a>
 
-### Command Substitution
+### 命令替换
 
-Use `$(command)` instead of backticks.
+使用 `$(command)` 代替反引号。
 
-Nested backticks require escaping the inner ones with `\ `. The `$(command)`
-format doesn't change when nested and is easier to read.
+反引号嵌套时，内部的反引号需要用 `\ ` 转义。`$(command)` 嵌套时格式不变，更容易阅读。
 
-Example:
+示例
 
 <div class='goodcode'></div>
 
@@ -668,13 +574,11 @@ var="`command \`command1\``"
 
 <a id="tests"></a>
 
-### Test, `[ … ]`, and `[[ … ]]`
+### 测试、`[ … ]` 和 `[[ … ]]`
 
-`[[ … ]]` is preferred over `[ … ]`, `test` and `/usr/bin/[`.
+优先使用 `[[ … ]]`，少用 `[ … ]`、`test` 和 `/usr/bin/[`。
 
-`[[ … ]]` reduces errors as no pathname expansion or word splitting takes place
-between `[[` and `]]`. In addition, `[[ … ]]` allows for pattern and regular
-expression matching, while `[ … ]` does not.
+`[[ … ]]` 可以减少错误，因为 `[[` 和 `]]` 之间不会展开路径名或分词。此外，`[[ … ]]` 支持模式匹配和正则表达式匹配，而 `[ … ]` 不支持。
 
 <div class='goodcode'></div>
 
@@ -703,18 +607,16 @@ if [ "filename" == f* ]; then
 fi
 ```
 
-For the gory details, see E14 in the
-[Bash FAQ](https://tiswww.case.edu/php/chet/bash/FAQ).
+详细说明见 [Bash 常见问题](https://tiswww.case.edu/php/chet/bash/FAQ)中的 E14。
 
 <a id="s6.4-testing-strings"></a>
+<a id="testing-strings"></a>
 
-### Testing Strings
+### 字符串测试
 
-Use quotes rather than filler characters where possible.
+尽可能使用引号代替填充字符。
 
-Bash is smart enough to deal with an empty string in a test. So, given that the
-code is much easier to read, use tests for empty/non-empty strings or empty
-strings rather than filler characters.
+Bash 能在测试中正确处理空字符串。因此，请直接测试字符串是否为空或与空字符串比较，避免添加填充字符，这样代码也更易读。
 
 <div class='goodcode'></div>
 
@@ -745,7 +647,7 @@ if [[ "${my_var}X" == "some_stringX" ]]; then
 fi
 ```
 
-To avoid confusion about what you're testing for, explicitly use `-z` or `-n`.
+为避免测试意图不清，显式使用 `-z` 或 `-n`。
 
 <div class='goodcode'></div>
 
@@ -765,11 +667,7 @@ if [[ "${my_var}" ]]; then
 fi
 ```
 
-For clarity, use `==` for equality rather than `=` even though both work. The
-former encourages the use of `[[` and the latter can be confused with an
-assignment. However, be careful when using `<` and `>` in `[[ … ]]` which
-performs a lexicographical comparison. Use `(( … ))` or `-lt` and `-gt` for
-numerical comparison.
+判断相等时，虽然两者都有效，但为清晰起见应使用 `==` 而少用 `=`。前者有助于养成使用 `[[` 的习惯，后者容易与赋值混淆。注意，`<` 和 `>` 在 `[[ … ]]` 中按字典序比较。数值比较请使用 `(( … ))` 或 `-lt` 和 `-gt`。
 
 <div class='goodcode'></div>
 
@@ -805,12 +703,11 @@ fi
 
 <a id="s6.5-wildcard-expansion-of-filenames"></a>
 
-### Wildcard Expansion of Filenames
+### 文件名通配符展开
 
-Use an explicit path when doing wildcard expansion of filenames.
+用通配符展开文件名时，请显式指定路径。
 
-As filenames can begin with a `-`, it's a lot safer to expand wildcards with
-`./*` instead of `*`.
+文件名可能以 `-` 开头，因此用 `./*` 展开通配符比用 `*` 安全得多。
 
 <div class='badcode'></div>
 
@@ -837,12 +734,11 @@ removed `./somefile'
 
 <a id="s6.6-eval"></a>
 
-### Eval
+### eval
 
-`eval` should be avoided.
+应避免使用 `eval`。
 
-Eval munges the input when used for assignment to variables and can set
-variables without making it possible to check what those variables were.
+用 eval 给变量赋值时，输入会被改写，还可能设置一些事先无法检查的变量。
 
 <div class='badcode'></div>
 
@@ -856,21 +752,15 @@ variable="$(eval some_function)"
 ```
 
 <a id="s6.7-arrays"></a>
+<a id="arrays"></a>
 
-### Arrays
+### 数组
 
-Bash arrays should be used to store lists of elements, to avoid quoting
-complications. This particularly applies to argument lists. Arrays should not be
-used to facilitate more complex data structures (see
-[When to use Shell](#when-to-use-shell) above).
+应使用 Bash 数组保存元素列表，避免复杂的引号问题。参数列表尤其如此。不要用数组构建更复杂的数据结构（参见上文的[何时使用 Shell](#when-to-use-shell)）。
 
-Arrays store an ordered collection of strings, and can be safely expanded into
-individual elements for a command or loop.
+数组存储一组有序字符串，可以安全地展开为各个元素，供命令或循环使用。
 
-Using a single string for multiple command arguments should be avoided, as it
-inevitably leads to authors using `eval` or trying to nest quotes inside the
-string, which does not give reliable or readable results and leads to needless
-complexity.
+避免用一个字符串表示多个命令参数，否则难免要用 `eval` 或尝试在字符串中嵌套引号。这样既不可靠也不易读，还会造成不必要的复杂性。
 
 <div class='goodcode'></div>
 
@@ -913,40 +803,30 @@ mybinary $(get_arguments)
 
 <a id="s6.7.1-arrays-pros"></a>
 
-#### Arrays Pros
+#### 数组的优点
 
-*   Using Arrays allows lists of things without confusing quoting semantics.
-    Conversely, not using arrays leads to misguided attempts to nest quoting
-    inside a string.
-*   Arrays make it possible to safely store sequences/lists of arbitrary
-    strings, including strings containing whitespace.
+*   用数组表示列表可以避免令人困惑的引号语义。否则就容易误入在字符串中嵌套引号的歧途。
+*   数组可以安全地存储任意字符串序列，包括含空白字符的字符串。
 
 <a id="s6.7.2-arrays-cons"></a>
 
-#### Arrays Cons
+#### 数组的缺点
 
-Using arrays can risk a script’s complexity growing.
+使用数组可能增加脚本的复杂度。
 
 <a id="s6.7.3-arrays-decision"></a>
 
-#### Arrays Decision
+#### 数组使用结论
 
-Arrays should be used to safely create and pass around lists. In particular,
-when building a set of command arguments, use arrays to avoid confusing quoting
-issues. Use quoted expansion – `"${array[@]}"` – to access arrays. However, if
-more advanced data manipulation is required, shell scripting should be avoided
-altogether; see [above](#when-to-use-shell).
+应使用数组安全地创建和传递列表。尤其是在构建一组命令参数时，用数组可避免混乱的引号问题。访问数组时，使用带引号的展开方式 `"${array[@]}"`。如果需要更高级的数据处理，请完全避免使用 Shell 脚本，参见[上文](#when-to-use-shell)。
 
 <a id="s6.8-pipes-to-while"></a>
 
-### Pipes to While
+### 通过管道向 while 传递数据
 
-Use process substitution or the `readarray` builtin (bash4+) in preference to
-piping to `while`. Pipes create a subshell, so any variables modified within a
-pipeline do not propagate to the parent shell.
+优先使用进程替换或内置命令 `readarray`（Bash 4 及以上），避免用管道将数据传给 `while`。管道会创建子 Shell，所以管道中对变量的修改不会传回父 Shell。
 
-The implicit subshell in a pipe to `while` can introduce subtle bugs that are
-hard to track down.
+通过管道向 `while` 传递数据时，隐式创建的子 Shell 可能引入难以排查的隐蔽错误。
 
 <div class='badcode'></div>
 
@@ -962,9 +842,7 @@ done
 echo "${last_line}"
 ```
 
-Using process substitution also creates a subshell. However, it allows
-redirecting from a subshell to a `while` without putting the `while` (or any
-other command) in a subshell.
+进程替换也会创建子 Shell，但可以将子 Shell 的输出重定向给 `while`，同时让 `while` 或其他命令留在当前 Shell 中。
 
 <div class='goodcode'></div>
 
@@ -980,11 +858,7 @@ done < <(your_command)
 echo "${last_line}"
 ```
 
-Alternatively, use the `readarray` builtin to read the file into an array, then
-loop over the array's contents. Notice that (for the same reason as above) you
-need to use a process substitution with `readarray` rather than a pipe, but with
-the advantage that the input generation for the loop is located before it,
-rather than after.
+另一种做法是用内置命令 `readarray` 将文件读入数组，再遍历数组。注意，出于相同的原因，`readarray` 也要配合进程替换使用，不能用管道。这样做的好处是生成循环输入的代码位于循环之前。
 
 <div class='goodcode'></div>
 
@@ -999,31 +873,21 @@ done
 echo "${last_line}"
 ```
 
-> Note: Be cautious using a for-loop to iterate over output, as in
-> `for var in $(...)`, as the output is split by whitespace, not by line.
-> Sometimes you will know this is safe because the output can't contain any
-> unexpected whitespace, but where this isn't obvious or doesn't improve
-> readability (such as a long command inside `$(...)`), a `while read` loop or
-> `readarray` is often safer and clearer.
+> 注意，使用 `for var in $(...)` 这类 for 循环遍历输出时务必小心，因为输出按空白字符切分，并非逐行切分。有时可以确定输出不会含意料之外的空白字符，这时是安全的。如果无法确定，或这样写无助于提高可读性（例如 `$(...)` 中有很长的命令），用 `while read` 循环或 `readarray` 往往更安全、更清楚。
 
 <a id="s6.9-arithmetic"></a>
 
-### Arithmetic
+### 算术运算
 
-Always use `(( … ))` or `$(( … ))` rather than `let` or `$[ … ]` or `expr`.
+始终使用 `(( … ))` 或 `$(( … ))`，不要用 `let`、`$[ … ]` 或 `expr`。
 
-Never use the `$[ … ]` syntax, the `expr` command, or the `let` built-in.
+绝不使用 `$[ … ]` 语法、`expr` 命令或 `let` 内置命令。
 
-`<` and `>` don't perform numerical comparison inside `[[ … ]]` expressions
-(they perform lexicographical comparisons instead; see
-[Testing Strings](#testing-strings)). For preference, don't use `[[ … ]]` *at
-all* for numeric comparisons, use `(( … ))` instead.
+`<` 和 `>` 在 `[[ … ]]` 表达式内按字典序比较，不做数值比较（参见[字符串测试](#testing-strings)）。数值比较最好*完全不用* `[[ … ]]`，改用 `(( … ))`。
 
-It is recommended to avoid using `(( … ))` as a standalone statement, and
-otherwise be wary of its expression evaluating to zero
+建议避免将 `(( … ))` 作为独立语句使用，在其他情况下也要留意表达式求值为零的情况。
 
--   particularly with `set -e` enabled. For example, `set -e; i=0; (( i++ ))`
-    will cause the shell to exit.
+-   启用 `set -e` 时尤其要注意。例如，`set -e; i=0; (( i++ ))` 会导致 Shell 退出。
 
 <div class='goodcode'></div>
 
@@ -1059,13 +923,9 @@ i=$( expr 4 + 4 )
 i=$( expr 4 '*' 4 )
 ```
 
-Stylistic considerations aside, the shell's built-in arithmetic is many times
-faster than `expr`.
+即使不考虑风格，Shell 内置的算术运算也比 `expr` 快很多倍。
 
-When using variables, the `${var}` (and `$var`) forms are not required within
-`$(( … ))`. The shell knows to look up `var` for you, and omitting the `${…}`
-leads to cleaner code. This is slightly contrary to the previous rule about
-always using braces, so this is a recommendation only.
+使用变量时，`${var}` 和 `$var` 这两种形式在 `$(( … ))` 中都可以省略。Shell 会自动查找 `var`，省略 `${…}` 可让代码更简洁。这与前面始终使用花括号的规则略有冲突，所以仅作为建议。
 
 <div class='goodcode'></div>
 
@@ -1094,17 +954,13 @@ echo "$(( hr * 3600 + min * 60 + sec ))" # prints 7530 as expected
 
 <a id="s6.10-aliases"></a>
 
-## Aliases
+## 别名
 
-Although commonly seen in `.bashrc` files, aliases should be avoided in scripts.
-As the
-[Bash manual](https://www.gnu.org/software/bash/manual/html_node/Aliases.html)
-notes:
+虽然别名常见于 `.bashrc` 文件中，但脚本中应避免使用。正如 [Bash 手册](https://www.gnu.org/software/bash/manual/html_node/Aliases.html)所说，
 
-> For almost every purpose, shell functions are preferred over aliases.
+> 几乎所有情况下，都应优先使用 Shell 函数而非别名。
 
-Aliases are cumbersome to work with because they require carefully quoting and
-escaping their contents, and mistakes can be hard to notice.
+别名用起来很麻烦，其内容需要仔细加引号和转义，而且出错了也不容易察觉。
 
 <div class='badcode'></div>
 
@@ -1114,8 +970,7 @@ escaping their contents, and mistakes can be hard to notice.
 alias random_name="echo some_prefix_${RANDOM}"
 ```
 
-Functions provide a superset of alias' functionality and should always be
-preferred. .
+函数涵盖别名的全部功能，还能做得更多，应始终优先使用。
 
 <div class='goodcode'></div>
 
@@ -1132,25 +987,19 @@ fancy_ls() {
 
 <a id="s7-naming-conventions"></a>
 
-## Naming Conventions
+## 命名约定
 
 <a id="s7.1-function-names"></a>
 
-### Function Names
+### 函数名
 
-Lower-case, with underscores to separate words. Standalone functions do not need
-to be namespaced, but libraries can create namespaces by prefixing all functions
-with the library or package name, using `::` as the package delimiter.
+使用小写字母，单词间用下划线分隔。独立函数无须命名空间。库可以给所有函数加上库名或包名前缀，用 `::` 分隔包名，从而创建命名空间。
 
-Note that certain circumstances, such as auto-completions in an interactive
-shell, do not work well with colon-delimited names, so avoid namespacing in
-those contexts.
+某些场景（如交互式 Shell 的自动补全）对冒号分隔的名称支持不佳，此时请避免使用命名空间。
 
-Parentheses are required after the function name. The keyword `function` is
-optional, but must be used consistently throughout a project.
+函数名后必须加圆括号。关键字 `function` 可选，但整个项目内用法必须一致。
 
-Braces must be on the same line as the function name (as with other languages at
-Google) and no space between the function name and the parenthesis.
+与 Google 的其他语言一样，左花括号必须与函数名在同一行，函数名和圆括号之间不留空格。
 
 <div class='goodcode'></div>
 
@@ -1166,17 +1015,15 @@ mypackage::my_func() {
 }
 ```
 
-The `function` keyword is extraneous when "()" is present after the function
-name, but enhances quick identification of functions.
+函数名后有“()”时，`function` 关键字是多余的，但有助于快速识别函数。
 
 <a id="s7.2-variable-names"></a>
 
-### Variable Names
+### 变量名
 
-Same as for function names.
+规则与函数名相同。
 
-Variables names for loops should be similarly named for any variable you're
-looping through.
+循环变量的名称应与被遍历的变量名相呼应。
 
 <div class='goodcode'></div>
 
@@ -1189,10 +1036,9 @@ done
 <a id="s7.3-constants-and-environment-variable-names"></a>
 <a id="s7.5-read-only-variables"></a>
 
-### Constants, Environment Variables, and readonly Variables
+### 常量、环境变量和只读变量
 
-Constants and anything exported to the environment should be capitalized,
-separated with underscores, and declared at the top of the file.
+常量及所有导出到环境的变量都应全大写，用下划线分隔，并在文件开头声明。
 
 <div class='goodcode'></div>
 
@@ -1204,8 +1050,7 @@ readonly PATH_TO_FILES='/some/path'
 declare -xr ORACLE_SID='PROD'
 ```
 
-For the sake of clarity `readonly` or `export` is recommended vs. the equivalent
-`declare` commands. You can do one after the other, like:
+为清晰起见，建议使用 `readonly` 或 `export` 代替等效的 `declare` 命令。可以依次执行两者，如下所示。
 
 <div class='goodcode'></div>
 
@@ -1215,8 +1060,7 @@ readonly PATH_TO_FILES='/some/path'
 export PATH_TO_FILES
 ```
 
-It's OK to set a constant at runtime or in a conditional, but it should be made
-readonly immediately afterwards.
+可以在运行时或条件语句中设置常量，但随后应立即将其设为只读。
 
 <div class='goodcode'></div>
 
@@ -1233,28 +1077,22 @@ readonly ZIP_VERSION
 
 <a id="s7.4-source-filenames"></a>
 
-### Source Filenames
+### 源文件名
 
-Lowercase, with underscores to separate words if desired.
+使用小写，必要时用下划线分隔单词。
 
-This is for consistency with other code styles in Google: `maketemplate` or
-`make_template` but not `make-template`.
+这样做是为了与 Google 的其他代码风格一致。使用 `maketemplate` 或 `make_template`，不用 `make-template`。
 
 <a id="s7.5-use-local-variables"></a>
 <a id="s7.6-use-local-variables"></a>
 
-### Use Local Variables
+### 使用局部变量
 
-Declare function-specific variables with `local`.
+用 `local` 声明函数专用的变量。
 
-Ensure that local variables are only seen inside a function and its children by
-using `local` when declaring them. This avoids polluting the global namespace
-and inadvertently setting variables that may have significance outside the
-function.
+声明时使用 `local`，确保局部变量只在函数及其调用的子函数中可见。这样可以避免污染全局命名空间，也能防止意外改写函数外可能另有用途的变量。
 
-Declaration and assignment must be separate statements when the assignment value
-is provided by a command substitution; as the `local` builtin does not propagate
-the exit code from the command substitution.
+如果赋值来自命令替换，声明和赋值必须分成两条语句，因为内置命令 `local` 不会传递命令替换的退出码。
 
 <div class='goodcode'></div>
 
@@ -1287,29 +1125,20 @@ my_func2() {
 <a id="s7.6-function-location"></a>
 <a id="s7.7-function-location"></a>
 
-### Function Location
+### 函数位置
 
-Put all functions together in the file just below constants. Don't hide
-executable code between functions. Doing so makes the code difficult to follow
-and results in nasty surprises when debugging.
+将所有函数集中放在常量之后。不要在函数间夹杂可执行代码，否则会使代码难以理解，调试时还可能出现意外。
 
-If you've got functions, put them all together near the top of the file. Only
-includes, `set` statements and setting constants may be done before declaring
-functions.
+如果有函数，就把它们集中放在文件开头附近。声明函数之前，只允许引入文件、写 `set` 语句和设置常量。
 
 <a id="s7.7-main"></a>
 <a id="s7.8-main"></a>
 
 ### main
 
-A function called `main` is required for scripts long enough to contain at least
-one other function.
+如果脚本足够长，已经包含至少一个其他函数，就必须定义名为 `main` 的函数。
 
-In order to easily find the start of the program, put the main program in a
-function called `main` as the bottom-most function. This provides consistency
-with the rest of the code base as well as allowing you to define more variables
-as `local` (which can't be done if the main code is not a function). The last
-non-comment line in the file should be a call to `main`:
+为方便定位程序入口，将主程序放入名为 `main` 的函数，并将其作为文件中最后一个函数。这样既与其余代码保持一致，又能将更多变量声明为 `local`（主程序不在函数中就做不到这一点）。文件最后一个非注释行应调用 `main`。
 
 <div class='goodcode'></div>
 
@@ -1317,23 +1146,21 @@ non-comment line in the file should be a call to `main`:
 main "$@"
 ```
 
-Obviously, for short scripts where it's just a linear flow, `main` is overkill
-and so is not required.
+显然，只有线性流程的短脚本用 `main` 过于繁琐，因此不强制要求。
 
 <a id="s8-calling-commands"></a>
 
-## Calling Commands
+## 调用命令
 
 <a id="s8.1-checking-return-values"></a>
 
-### Checking Return Values
+### 检查返回值
 
-Always check return values and give informative return values.
+始终检查返回值，并提供有意义的返回值。
 
-For unpiped commands, use `$?` or check directly via an `if` statement to keep
-it simple.
+对于未使用管道的命令，用 `$?` 或直接用 `if` 语句检查即可。
 
-Example:
+示例
 
 <div class='goodcode'></div>
 
@@ -1351,9 +1178,7 @@ if (( $? != 0 )); then
 fi
 ```
 
-Bash also has the `PIPESTATUS` variable that allows checking of the return code
-from all parts of a pipe. If it's only necessary to check success or failure of
-the whole pipe, then the following is acceptable:
+Bash 还提供 `PIPESTATUS` 变量，可以检查管道各段的返回码。如果只需判断整个管道是否成功，可以采用以下写法。
 
 <div class='goodcode'></div>
 
@@ -1364,11 +1189,7 @@ if (( PIPESTATUS[0] != 0 || PIPESTATUS[1] != 0 )); then
 fi
 ```
 
-However, as `PIPESTATUS` will be overwritten as soon as you do any other
-command, if you need to act differently on errors based on where it happened in
-the pipe, you'll need to assign `PIPESTATUS` to another variable immediately
-after running the command (don't forget that `[` is a command and will wipe out
-`PIPESTATUS`).
+不过，执行任何其他命令都会覆盖 `PIPESTATUS`。如果要根据管道出错的位置采取不同措施，必须在命令运行后立即将 `PIPESTATUS` 赋给其他变量（别忘了 `[` 也是命令，会覆盖 `PIPESTATUS`）。
 
 <div class='goodcode'></div>
 
@@ -1385,18 +1206,13 @@ fi
 
 <a id="s8.2-builtin-commands-vs-external-commands"></a>
 
-### Builtin Commands vs. External Commands
+### 内置命令与外部命令
 
-Given the choice between invoking a shell builtin and invoking a separate
-process, choose the builtin.
+如果既能调用 Shell 内置命令，也能启动独立进程，请选择内置命令。
 
-We prefer the use of builtins such as the
-[*Parameter Expansion*](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)
-functionality provided by `bash` as it's more efficient, robust, and portable
-(especially when compared to things like `sed`). See also the
-[`=~` operator](https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html#index-_005b_005b).
+我们倾向于使用[*参数展开*](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html)等由 `bash` 提供的内置功能，因为它们效率更高、更健壮、可移植性更好（尤其是与 `sed` 等工具相比）。另请参阅 [`=~` 运算符](https://www.gnu.org/software/bash/manual/html_node/Conditional-Constructs.html#index-_005b_005b)。
 
-Examples:
+示例
 
 <div class='goodcode'></div>
 
@@ -1420,16 +1236,8 @@ extraction="$(echo "${string}" | sed -e 's/foo:\([0-9]\)/\1/')"
 
 <a id="s9-conclusion"></a>
 
-## When in Doubt: Be Consistent
+## 拿不准时，保持一致
 
-Using one style consistently through our codebase lets us focus on other (more
-important) issues. Consistency also allows for automation. In many cases, rules
-that are attributed to “Be Consistent” boil down to “Just pick one and stop
-worrying about it”; the potential value of allowing flexibility on these points
-is outweighed by the cost of having people argue over them.
+整个代码库采用统一风格，能让我们专注于其他更重要的问题，也便于自动化。许多以“保持一致”为由制定的规则，归根结底都是“选一种就好，别再纠结”。在这些问题上允许自由选择的潜在价值，抵不过大家为此争论的成本。
 
-However, there are limits to consistency. It is a good tie breaker when there is
-no clear technical argument, nor a long-term direction. Consistency should not
-generally be used as a justification to do things in an old style without
-considering the benefits of the new style, or the tendency of the codebase to
-converge on newer styles over time.
+不过，一致性也有限度。在缺乏明确技术依据和长期方向时，它能帮助我们作出选择。通常不能以一致性为由固守旧风格，忽视新风格的好处，以及代码库随时间推移逐渐趋向新风格的趋势。

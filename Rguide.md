@@ -1,31 +1,21 @@
-# Google's R Style Guide
+# Google R 风格指南
 
-R is a high-level programming language used primarily for statistical computing
-and graphics. The goal of the R Programming Style Guide is to make our R code
-easier to read, share, and verify.
+R 是一种高级编程语言，主要用于统计计算和绘图。R 编程风格指南旨在让我们的 R 代码更易于阅读、共享和验证。
 
-The Google R Style Guide is a fork of the
-[Tidyverse Style Guide](https://style.tidyverse.org/) by Hadley Wickham
-[license](https://creativecommons.org/licenses/by-sa/2.0/). Google modifications
-were developed in collaboration with the internal R user community. The rest of
-this document explains Google's primary differences with the Tidyverse guide,
-and why these differences exist.
+Google R 风格指南源自 Hadley Wickham 编写的 [Tidyverse 风格指南](https://style.tidyverse.org/)（见[许可协议](https://creativecommons.org/licenses/by-sa/2.0/)）。Google 与公司内部的 R 用户社区共同修订了这份指南。下文介绍它与 Tidyverse 指南的主要区别及其原因。
 
-Google uses the [styler](https://github.com/r-lib/styler) package on every
-checked in file to ensure code consistency and help reviewers focus on more
-important issues.
+Google 使用 [styler](https://github.com/r-lib/styler) 包处理每个签入的文件，确保代码风格一致，让审查者能专注于更重要的问题。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Syntax
+## 语法
 
-### Naming conventions
+### 命名约定
 
-Google prefers identifying functions with `BigCamelCase` to clearly distinguish
-them from other objects.
+Google 倾向于用 `BigCamelCase` 命名函数，以便与其他对象明确区分。
 
 <div class='goodcode'></div>
 
@@ -35,8 +25,7 @@ DoNothing <- function() {
 }
 ```
 
-The names of private functions should begin with a dot. This helps communicate
-both the origin of the function and its intended use.
+私有函数名应以点号开头。这样有助于说明函数的来源和预期用途。
 
 <div class='goodcode'></div>
 
@@ -46,18 +35,17 @@ both the origin of the function and its intended use.
 }
 ```
 
-We previously recommended naming objects with `dot.case`. We're moving away from
-that, as it creates confusion with S3 methods.
+我们以前建议用 `dot.case` 命名对象。由于这种命名方式容易与 S3 方法混淆，我们正在逐步弃用它。
 
-### Don't use attach()
+### 不要使用 attach()
 
-The possibilities for creating errors when using `attach()` are numerous.
+使用 `attach()` 有许多出错的可能。
 
-## Pipes
+## 管道
 
-### Right-hand assignment
+### 向右赋值
 
-We do not support using right-hand assignment.
+我们不支持向右赋值。
 
 <div class='badcode'></div>
 
@@ -66,15 +54,11 @@ iris %>%
   dplyr::summarize(max_petal = max(Petal.Width)) -> results
 ```
 
-This convention differs substantially from practices in other languages and
-makes it harder to see in code where an object is defined. E.g. searching for
-`foo <-` is easier than searching for `foo <-` and `-> foo` (possibly split over
-lines).
+这种约定与其他语言的做法差异很大，也让人难以在代码中找到对象的定义位置。例如，只搜索 `foo <-` 比同时搜索 `foo <-` 和 `-> foo` 容易，后者还可能跨行。
 
-### Use explicit returns
+### 显式返回
 
-Do not rely on R's implicit return feature. It is better to be clear about your
-intent to `return()` an object.
+不要依赖 R 的隐式返回功能。要返回对象时，最好用 `return()` 明确表达意图。
 
 <div class='goodcode'></div>
 
@@ -92,9 +76,9 @@ AddValues <- function(x, y) {
 }
 ```
 
-### Qualifying namespaces
+### 限定命名空间
 
-Users should explicitly qualify namespaces for all external functions.
+使用外部函数时，都应显式指定其命名空间。
 
 <div class='goodcode'></div>
 
@@ -102,31 +86,24 @@ Users should explicitly qualify namespaces for all external functions.
 purrr::map()
 ```
 
-We discourage using the `@import` Roxygen tag to bring in all functions into a
-NAMESPACE. Google has a very big R codebase, and importing all functions creates
-too much risk for name collisions.
+不建议用 Roxygen 的 `@import` 标签将所有函数导入 NAMESPACE。Google 的 R 代码库十分庞大，导入所有函数会大大增加命名冲突的风险。
 
-While there is a small performance penalty for using `::`, it makes it easier to
-understand dependencies in your code. There are some exceptions to this rule.
+使用 `::` 会有少许性能开销，但能让人更容易看懂代码的依赖关系。以下情况例外。
 
-*   Infix functions (`%name%`) always need to be imported.
-*   Certain `rlang` pronouns, notably `.data`, need to be imported.
-*   Functions from default R packages, including `datasets`, `utils`,
-    `grDevices`, `graphics`, `stats` and `methods`. If needed, you can `@import`
-    the full package.
+*   中缀函数（`%name%`）始终需要导入。
+*   必须导入某些 `rlang` 代词，尤其是 `.data`。
+*   R 默认包中的函数，包括 `datasets`、`utils`、`grDevices`、`graphics`、`stats` 和 `methods`。必要时可以用 `@import` 导入整个包。
 
-When importing functions, place the `@importFrom` tag in the Roxygen header
-above the function where the external dependency is used.
+导入函数时，将 `@importFrom` 标签放在使用该外部依赖的函数上方的 Roxygen 头部注释中。
 
-## Documentation
+## 文档
 
-### Package-level documentation
+### 包级文档
 
-All packages should have a package documentation file, in a
-`packagename-package.R` file.
+每个包都应提供包文档，保存在 `packagename-package.R` 文件中。
 
-## Errors
+## 错误
 
-### Use of bullets
+### 项目符号
 
-We prefer ASCII style bullets (`*`) to unicode when producing error messages.
+生成错误消息时，优先使用 ASCII 项目符号（`*`），避免使用其他 Unicode 项目符号。

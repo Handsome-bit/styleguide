@@ -1,4 +1,4 @@
-# Google Vimscript Style Guide
+# Google Vimscript 风格指南
 
 *   Nate Soares
 *   Artemis Sparks
@@ -6,217 +6,175 @@
 
 <!-- mdformat on -->
 
-## Background
+## 背景
 
-This is a casual version of the vimscript style guide, because vimscript is a
-casual language. When submitting vim plugin code, you must adhere to these
-rules. For clarifications, justifications, and explanations about the finer
-points of vimscript, please refer to the [heavy guide](./vimscriptfull.md).
+Vimscript 是一门随性的语言，这里也用轻松的方式介绍它的风格指南。提交 Vim 插件代码时，必须遵守这些规则。有关规则的解释、依据和 Vimscript 的细节，请参阅[完整版指南](./vimscriptfull.md)。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Portability
+## 可移植性
 
-It's hard to get vimscript right. Many commands depend upon the user's settings.
-By following these guidelines, you can hope to make your scripts portable.
+写好 Vimscript 并不容易。许多命令依赖用户设置。遵循这些准则有助于让脚本适用于不同环境。
 
-### Strings
+### 字符串
 
-Prefer single quoted strings
+优先使用单引号字符串
 
-Double quoted strings are semantically different in vimscript, and you probably
-don't want them (they break regexes).
+Vimscript 中双引号字符串的语义不同，通常不符合你的需要（会破坏正则表达式）。
 
-Use double quoted strings when you need an escape sequence (such as `"\n"`) or
-if you know it doesn't matter and you need to embed single quotes.
+需要转义序列（如 `"\n"`），或确定两者差异无关紧要且需要嵌入单引号时，才使用双引号字符串。
 
-### Matching Strings
+### 字符串匹配
 
-Use the `=~#` or `=~?` operator families over the `=~` family.
+优先使用 `=~#` 或 `=~?` 系列运算符，避免使用 `=~` 系列。
 
-The matching behavior depends upon the user's ignorecase and smartcase settings
-and on whether you compare them with the `=~`, `=~#`, or `=~?` family of
-operators. Use the `=~#` and `=~?` operator families explicitly when comparing
-strings unless you explicitly need to honor the user's case sensitivity
-settings.
+匹配行为取决于用户的 ignorecase 和 smartcase 设置，以及比较时用的是 `=~`、`=~#` 还是 `=~?` 系列运算符。除非明确需要遵从用户的大小写设置，否则比较字符串时要显式使用 `=~#` 和 `=~?` 系列运算符。
 
-### Regular Expressions
+### 正则表达式
 
-Prefix all regexes with `\m\C`.
+为所有正则表达式加上 `\m\C` 前缀。
 
-In addition to the case sensitivity settings, regex behavior depends upon the
-user's nomagic setting. To make regexes act like nomagic and noignorecase are
-set, prepend all regexes with `\m\C`.
+除大小写设置外，正则表达式还受用户的 nomagic 设置影响。要让所有正则表达式按启用了 nomagic 和 noignorecase 的方式工作，请加上 `\m\C` 前缀。
 
-You are welcome to use other magic levels (`\v`) and case sensitivities (`\c`)
-so long as they are intentional and explicit.
+也可以使用其他 magic 级别（`\v`）和大小写设置（`\c`），只要有意为之且明确指定。
 
-### Dangerous commands
+### 有风险的命令
 
-Avoid commands with unintended side effects.
+避免使用有意外副作用的命令。
 
-Avoid using `:s[ubstitute]` as it moves the cursor and prints error messages.
-Prefer functions (such as `search()`) better suited to scripts.
+避免使用 `:s[ubstitute]`，因为它会移动光标并输出错误消息。优先使用更适合脚本的函数（如 `search()`）。
 
-For many vim commands, functions exist that do the same thing with fewer side
-effects. See `:help function-list` for a list of built-in functions.
+许多 Vim 命令都有同等功能而副作用更少的函数。内置函数列表见 `:help function-list`。
 
-### Fragile commands
+### 行为易变的命令
 
-Avoid commands that rely on user settings.
+避免使用依赖用户设置的命令。
 
-Always use `normal!` instead of `normal`. The latter depends upon the user's key
-mappings and could do anything.
+始终用 `normal!` 代替 `normal`。后者依赖用户的按键映射，行为难以预测。
 
-Avoid `:s[ubstitute]`, as its behavior depends upon a number of local settings.
+避免使用 `:s[ubstitute]`，其行为取决于多项局部设置。
 
-The same applies to other commands not listed here.
+其他未列出的命令也适用这一原则。
 
-### Catching Exceptions
+### 捕获异常
 
-Match error codes, not error text.
+按错误码匹配，避免按错误文本匹配。
 
-Error text may be locale dependent.
+错误文本可能随语言区域设置而变化。
 
-## General Guidelines
+## 通用准则
 
-### Messaging
+### 消息提示
 
-Message the user infrequently.
+尽量少向用户发消息。
 
-Loud scripts are annoying. Message the user only when:
+频繁提示很烦人。只在以下情况下提示用户。
 
-*   A long-running process has kicked off.
-*   An error has occurred.
+*   耗时较长的进程已启动。
+*   发生错误。
 
-### Type checking
+### 类型检查
 
-Use strict and explicit checks where possible.
+尽量进行严格且显式的检查。
 
-Vimscript has unsafe, unintuitive behavior when dealing with some types. For
-instance, `0 == 'foo'` evaluates to true.
+Vimscript 对某些类型的处理既不安全也不符合直觉。例如，`0 == 'foo'` 的求值结果为真。
 
-Use strict comparison operators where possible. When comparing against a string
-literal, use the `is#` operator. Otherwise, prefer `maktaba#value#IsEqual` or
-check `type()` explicitly.
+尽可能使用严格比较运算符。与字符串字面量比较时使用 `is#` 运算符。其他情况下优先使用 `maktaba#value#IsEqual` 或显式检查 `type()`。
 
-Check variable types explicitly before using them. Use functions from
-`maktaba#ensure`, or check `maktaba#value` or `type()` and throw your own
-errors.
+使用变量前显式检查其类型。可以使用 `maktaba#ensure` 中的函数，或自行检查 `maktaba#value` 或 `type()` 并抛出错误。
 
-Use `:unlet` for variables that may change types, particularly those assigned
-inside loops.
+对类型可能变化的变量使用 `:unlet`，尤其是在循环内赋值的变量。
 
 ### Python
 
-Use sparingly.
+谨慎使用。
 
-Use python only when it provides critical functionality, for example when
-writing threaded code.
+只有在 Python 能提供关键功能时才使用它，例如编写多线程代码时。
 
-### Other Languages
+### 其他语言
 
-Use vimscript instead.
+请用 Vimscript。
 
-Avoid using other scripting languages such as ruby and lua. We can not guarantee
-that the end user's vim has been compiled with support for non-vimscript
-languages.
+避免使用 Ruby、Lua 等其他脚本语言。我们无法保证最终用户的 Vim 编译时启用了其他语言支持。
 
-### Boilerplate
+### 样板代码
 
-Use [maktaba](https://github.com/google/maktaba).
+使用 [maktaba](https://github.com/google/maktaba)。
 
-maktaba removes boilerplate, including:
+maktaba 可以省去以下样板代码。
 
-*   Plugin creation
-*   Error handling
-*   Dependency checking
+*   创建插件
+*   处理错误
+*   检查依赖
 
-### Plugin layout
+### 插件布局
 
-Organize functionality into modular plugins
+按功能组织模块化插件
 
-Group your functionality as a plugin, unified in one directory (or code
-repository) which shares your plugin's name (with a "vim-" prefix or ".vim"
-suffix if desired). It should be split into plugin/, autoload/, etc.
-subdirectories as necessary, and it should declare metadata in the
-addon-info.json format (see the [VAM documentation](https://goo.gl/CUXJZC) for
-details).
+把功能组织为一个插件，集中放在与插件同名的目录或代码仓库中，名称可加“vim-”前缀或“.vim”后缀。按需拆分成 plugin/、autoload/ 等子目录，并以 addon-info.json 格式声明元数据（详见 [VAM 文档](https://goo.gl/CUXJZC)）。
 
-### Functions
+### 函数
 
-In the autoload/ directory, defined with `[!]` and `[abort]`.
+放在 autoload/ 目录中，使用 `[!]` 和 `[abort]` 定义。
 
-Autoloading allows functions to be loaded on demand, which makes startuptime
-faster and enforces function namespacing.
+自动加载让函数按需加载，加快启动速度，并强制使用函数命名空间。
 
-Script-local functions are welcome, but should also live in autoload/ and be
-called by autoloaded functions.
+鼓励使用脚本局部函数，但同样应放在 autoload/ 中，由自动加载的函数调用。
 
-Non-library plugins should expose commands instead of functions. Command logic
-should be extracted into functions and autoloaded.
+非库类插件应对外提供命令。将命令逻辑提取为函数并自动加载。
 
-`[!]` allows developers to reload their functions without complaint.
+`[!]` 让开发者重新加载函数时不会收到报错。
 
-`[abort]` forces the function to halt when it encounters an error.
+`[abort]` 强制函数遇错即停。
 
-### Commands
+### 命令
 
-In the plugin/commands.vim or under the ftplugin/ directory, defined without
-`[!]`.
+在 plugin/commands.vim 或 ftplugin/ 目录下定义，不加 `[!]`。
 
-General commands go in `plugin/commands.vim`. Filetype-specific commands go in
-`ftplugin/`.
+通用命令放在 `plugin/commands.vim`，特定文件类型的命令放在 `ftplugin/`。
 
-Excluding `[!]` prevents your plugin from silently clobbering existing commands.
-Command conflicts should be resolved by the user.
+省略 `[!]` 可避免插件悄悄覆盖已有命令。命令冲突应由用户解决。
 
-### Autocommands
+### 自动命令
 
-Place them in `plugin/autocmds.vim`, within augroups.
+放在 `plugin/autocmds.vim` 中，并用 augroup 分组。
 
-Place all autocommands in augroups.
+所有自动命令都应放入自动命令组。
 
-The augroup name should be unique. It should either be the plugin name or be
-prefixed with the plugin name.
+组名应唯一，使用插件名或以插件名为前缀。
 
-Clear the augroup with `autocmd!` before defining new autocommands in the
-augroup. This makes your plugin re-entrable.
+在组内定义新的自动命令前，先用 `autocmd!` 清空该组，使插件可重入。
 
-### Mappings
+### 映射
 
-Place them in `plugin/mappings.vim`, using `maktaba#plugin#MapPrefix` to get a
-prefix.
+放在 `plugin/mappings.vim` 中，用 `maktaba#plugin#MapPrefix` 获取前缀。
 
-All key mappings should be defined in `plugin/mappings.vim`.
+所有按键映射都应在 `plugin/mappings.vim` 中定义。
 
-Partial mappings (see `:help using-<Plug>`.) should be defined in
-`plugin/plugs.vim`.
+部分映射（参见 `:help using-<Plug>`）应在 `plugin/plugs.vim` 中定义。
 
-### Settings
+### 设置
 
-Change settings locally
+在局部更改设置
 
-Use `:setlocal` and `&l:` instead of `:set` and `&` unless you have explicit
-reason to do otherwise.
+除非有明确理由，否则用 `:setlocal` 和 `&l:` 代替 `:set` 和 `&`。
 
-## Style
+## 风格
 
-Follow google style conventions. When in doubt, treat vimscript style like
-python style.
+遵循 Google 的风格约定。拿不准时，可参照 Python 风格。
 
-### Whitespace
+### 空白
 
-Similar to python.
+与 Python 相似。
 
-*   Use two spaces for indents
-*   Do not use tabs
-*   Use spaces around operators
+*   缩进两个空格
+*   不要使用制表符
+*   运算符两侧加空格
 
-    This does not apply to arguments to commands.
+    这条规则不适用于命令参数。
 
     <div class='goodcode'></div>
 
@@ -225,16 +183,15 @@ Similar to python.
     command -range=% MyCommand
     ```
 
-*   Do not introduce trailing whitespace
+*   不要引入行尾空白
 
-    You need not go out of your way to remove it.
+    无须刻意清理已有的行尾空白。
 
-    Trailing whitespace is allowed in mappings which prep commands for user
-    input, such as `noremap <leader>gf :grep -f `.
+    用于预填命令、等待用户输入的映射允许保留行尾空白，例如 `noremap <leader>gf :grep -f `。
 
-*   Restrict lines to 80 columns wide
+*   每行最多 80 列
 
-*   Indent continued lines by four spaces
+*   续行缩进四个空格
 
     <div class='goodcode'></div>
 
@@ -243,7 +200,7 @@ Similar to python.
         \ 'arg1', 0, ['XXXXX'], {'somekey': 9999999999})
     ```
 
-*   Do not align arguments of commands
+*   不要对齐命令的参数
 
     <div class='badcode'></div>
 
@@ -259,46 +216,41 @@ Similar to python.
     command MyCommand2 call myplugin#bar()
     ```
 
-### Naming
+### 命名
 
-In general, use `plugin-names-like-this`, `FunctionNamesLikeThis`,
-`CommandNamesLikeThis`, `augroup_names_like_this`, `variable_names_like_this`.
-Always prefix variables with their scope.
+通常采用 `plugin-names-like-this`、`FunctionNamesLikeThis`、`CommandNamesLikeThis`、`augroup_names_like_this` 和 `variable_names_like_this`。始终给变量加上作用域前缀。
 
 #### plugin-names-like-this
 
-Keep them short and sweet.
+名称要简短明了。
 
 #### FunctionNamesLikeThis
 
-Prefix script-local functions with `s:`
+脚本局部函数加 `s:` 前缀
 
-Autoloaded functions may not have a scope prefix.
+自动加载的函数不能带作用域前缀。
 
-Do not create global functions. Use autoloaded functions instead.
+不要创建全局函数，请使用自动加载的函数。
 
 #### CommandNamesLikeThis
 
-Prefer succinct command names over common command prefixes.
+命令名应简洁，无须统一加前缀。
 
 #### variable_names_like_this
 
-Augroup names count as variables for naming purposes.
+自动命令组按变量的规则命名。
 
-#### Prefix all variables with their scope.
+#### 为所有变量加上作用域前缀
 
-*   Global variables with `g:`
-*   Script-local variables with `s:`
-*   Function arguments with `a:`
-*   Function-local variables with `l:`
-*   Vim-predefined variables with `v:`
-*   Buffer-local or window-local variables with `b:` or `w:`
+*   全局变量用 `g:`
+*   脚本局部变量用 `s:`
+*   函数参数用 `a:`
+*   函数局部变量用 `l:`
+*   Vim 预定义变量用 `v:`
+*   缓冲区或窗口局部变量分别用 `b:` 或 `w:`
 
-`g:`, `s:`, and `a:` must always be used.
+`g:`、`s:` 和 `a:` 必须始终使用。
 
-`b:` and `w:` change the variable semantics; use them when you want buffer- or
-window-local semantics.
+`b:` 和 `w:` 会改变变量的语义，在需要缓冲区或窗口局部语义时使用。
 
-`l:` and `v:` should be used for consistency, future proofing, and to avoid
-subtle bugs. They are not strictly required. Add them in new code but don't go
-out of your way to add them elsewhere.
+为保持一致、方便未来维护并避免隐蔽的错误，建议使用 `l:` 和 `v:`。这并非硬性要求。新代码中请加上，其他地方无须特意补加。

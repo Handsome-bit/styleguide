@@ -1,6 +1,6 @@
-# Google JSON Style Guide
+# Google JSON 风格指南
 
-Revision 0.9
+修订版 0.9
 
 <!-- mdformat off -->
 * TOC
@@ -9,24 +9,19 @@ Revision 0.9
 
 <a id="Introduction"></a>
 
-## Introduction
+## 引言
 
-This style guide documents guidelines and recommendations for building JSON APIs
-at Google. In general, JSON APIs should follow the spec found at
-[JSON.org](https://www.json.org). This style guide clarifies and standardizes
-specific cases so that JSON APIs from Google have a standard look and feel.
-These guidelines are applicable to JSON requests and responses in both RPC-based
-and REST-based APIs.
+本指南记录 Google 设计 JSON API 时采用的准则和建议。一般来说，JSON API 应遵循 [JSON.org](https://www.json.org) 上的规范。本指南对具体情况作进一步说明和统一规定，使 Google 的 JSON API 具有一致的外观和使用体验。这些规则适用于基于 RPC 和基于 REST 的 API 中的 JSON 请求和响应。
 
 <a id="Definitions"></a>
 
-## Definitions
+## 定义
 
-For the purposes of this style guide, we define the following terms:
+本指南使用以下术语。
 
-*   **property** - a name/value pair inside a JSON object.
-*   **property name** - the name (or key) portion of the property.
-*   **property value** - the value portion of the property.
+*   **属性**是 JSON 对象中的名称与值的组合。
+*   **属性名**是属性的名称（或键）部分。
+*   **属性值**是属性的值部分。
 
 <!-- end list -->
 
@@ -37,22 +32,19 @@ For the purposes of this style guide, we define the following terms:
 }
 ```
 
-JavaScript's `number` type encompasses all floating-point numbers, which is a
-broad designation. In this guide, `number` will refer to JavaScript's `number`
-type, while `integer` will refer to integers.
+JavaScript 的 `number` 类型涵盖所有浮点数，范围很广。本指南用 `number` 表示 JavaScript 的 `number` 类型，用 `integer` 表示整数。
 
 <a id="General_Guidelines"></a>
 
-## General Guidelines
+## 通用准则
 
 <a id="Comments"></a>
 
-### Comments
+### 注释
 
-No comments in JSON objects.
+JSON 对象中不要写注释。
 
-Comments should not be included in JSON objects. Some of the examples in this
-style guide include comments. However this is only to clarify the examples.
+JSON 对象中不应包含注释。本指南的一些示例含有注释，仅用于解释示例。
 
 <div class='badcode'></div>
 
@@ -66,31 +58,23 @@ style guide include comments. However this is only to clarify the examples.
 
 <a id="Double_Quotes"></a>
 
-### Double Quotes
+### 双引号
 
-Use double quotes.
+使用双引号。
 
-If a property requires quotes, double quotes must be used. All property names
-must be surrounded by double quotes. Property values of type string must be
-surrounded by double quotes. Other value types (like boolean or number) should
-not be surrounded by double quotes.
+属性需要引号时必须使用双引号。所有属性名都必须用双引号括起来。字符串类型的属性值也必须用双引号括起来。其他类型的值（如布尔值或数值）不应加双引号。
 
 <a id="Flattened_data_vs_Structured_Hierarchy"></a>
 
-### Flattened data vs Structured Hierarchy
+### 扁平数据与层次结构
 
-Data should not be arbitrarily grouped for convenience.
+不应为了方便而随意给数据分组。
 
-Data elements should be "flattened" in the JSON representation. Data should not
-be arbitrarily grouped for convenience.
+在 JSON 表示中，数据元素应尽量扁平化。不要为了方便而随意分组。
 
-In some cases, such as a collection of properties that represents a single
-structure, it may make sense to keep the structured hierarchy. These cases
-should be carefully considered, and only used if it makes semantic sense. For
-example, an address could be represented two ways, but the structured way
-probably makes more sense for developers:
+在某些情况下，例如一组属性共同表示一个结构时，保留层次结构可能更合理。应仔细考虑，只在语义合适时采用。例如，地址可以有以下两种表示方式，对开发者来说，结构化的方式可能更自然。
 
-Flattened Address:
+扁平化的地址
 
 ```json
 {
@@ -104,7 +88,7 @@ Flattened Address:
 }
 ```
 
-Structured Address:
+结构化的地址
 
 ```json
 {
@@ -122,31 +106,23 @@ Structured Address:
 
 <a id="Property_Name_Guidelines"></a>
 
-## Property Name Guidelines
+## 属性名准则
 
 <a id="Property_Name_Format"></a>
 
-### Property Name Format
+### 属性名格式
 
-Choose meaningful property names.
+选择有意义的属性名。
 
-Property names must conform to the following guidelines:
+属性名必须遵循以下准则。
 
-*   Property names should be meaningful names with defined semantics.
-*   Property names must be
-    [lower camel-cased](https://en.wikipedia.org/wiki/Camel_case), ASCII
-    strings.
-*   The first character must be a letter, an underscore (`_`) or a dollar sign
-    (`$`).
-*   Subsequent characters can be a letter, a digit, an underscore, or a dollar
-    sign.
-*   Reserved JavaScript keywords should be avoided (A list of reserved
-    JavaScript keywords can be found below).
+*   属性名应有意义，语义明确。
+*   属性名必须是采用[小驼峰命名法](https://en.wikipedia.org/wiki/Camel_case)的 ASCII 字符串。
+*   首字符必须是字母、下划线（`_`）或美元符号（`$`）。
+*   后续字符可以是字母、数字、下划线或美元符号。
+*   应避开 JavaScript 保留关键字（列表见下文）。
 
-These guidelines mirror the guidelines for naming JavaScript identifiers. This
-allows JavaScript clients to access properties using dot notation (for example,
-`result.thisIsAnInstanceVariable`). Here's an example of an object with one
-property:
+这些规则与 JavaScript 标识符的命名准则一致，方便 JavaScript 客户端使用点号访问属性（如 `result.thisIsAnInstanceVariable`）。以下是一个只含一个属性的对象。
 
 ```json
 {
@@ -156,21 +132,13 @@ property:
 
 <a id="Key_Names_in_JSON_Maps"></a>
 
-### Key Names in JSON Maps
+### JSON 映射中的键名
 
-JSON maps can use any Unicode character in key names.
+JSON 映射的键名可以使用任意 Unicode 字符。
 
-The property name naming rules do not apply when a JSON object is used as a map.
-A map (also referred to as an associative array) is a data type with arbitrary
-key/value pairs that use the keys to access the corresponding values. JSON
-objects and JSON maps look the same at runtime; this distinction is relevant to
-the design of the API. The API documentation should indicate when JSON objects
-are used as maps.
+当 JSON 对象用作映射时，属性命名规则不适用。映射也称关联数组，是由任意键值对组成、通过键访问相应值的数据类型。JSON 对象与 JSON 映射在运行时看起来相同，区别在于 API 设计。API 文档应注明哪些 JSON 对象用作映射。
 
-The keys of a map do not have to obey the naming guidelines for property names.
-Map keys may contain any Unicode characters. Clients can access these properties
-using the square bracket notation familiar for maps (for example,
-`result.thumbnails["72"]`).
+映射的键无须遵守属性命名准则，可以包含任意 Unicode 字符。客户端可以用映射常见的方括号语法（如 `result.thumbnails["72"]`）访问这些属性。
 
 ```json
 {
@@ -193,32 +161,21 @@ using the square bracket notation familiar for maps (for example,
 
 <a id="Reserved_Property_Names"></a>
 
-### Reserved Property Names
+### 保留属性名
 
-Certain property names are reserved for consistent use across services.
+某些属性名专门保留，供不同服务统一使用。
 
-Details about reserved property names, along with the full list, can be found
-later on in this guide. Services should avoid using these property names for
-anything other than their defined semantics.
+本指南后文给出了完整的保留属性名列表和详细说明。服务应避免将这些名称用于规定语义以外的用途。
 
 <a id="Singular_vs_Plural_Property_Names"></a>
 
-### Singular vs Plural Property Names
+### 属性名的单复数
 
-Array types should have plural property names. All other property names should
-be singular.
+数组类型的属性名应使用复数，其他属性名一律使用单数。
 
-Arrays usually contain multiple items, and a plural property name reflects this.
-An example of this can be seen in the reserved names below. The `items` property
-name is plural because it represents an array of item objects. Most of the other
-fields are singular.
+数组通常包含多个条目，复数属性名能体现这一点。以下文的保留名称为例，`items` 表示由条目对象组成的数组，因此采用复数。其他大多数字段都用单数。
 
-There may be exceptions to this, especially when referring to numeric property
-values. For example, in the reserved names, `totalItems` makes more sense than
-`totalItem`. However, technically, this is not violating the style guide, since
-`totalItems` can be viewed as `totalOfItems`, where `total` is singular (as per
-the style guide), and `OfItems` serves to qualify the total. The field name
-could also be changed to `itemCount` to look singular.
+这条规则也可能有例外，尤其是属性值为数值时。例如保留名称中的 `totalItems` 比 `totalItem` 更合理。不过严格来说，这并不违反指南，因为可以把 `totalItems` 理解为 `totalOfItems`，其中 `total` 是符合指南的单数，而 `OfItems` 用来限定总数的含义。也可以把字段改名为 `itemCount`，使其看起来是单数。
 
 ```json
 {
@@ -235,14 +192,11 @@ could also be changed to `itemCount` to look singular.
 
 <a id="Naming_Conflicts"></a>
 
-### Naming Conflicts
+### 命名冲突
 
-Avoid naming conflicts by choosing a new property name or versioning the API.
+通过更换属性名或为 API 划分版本来避免命名冲突。
 
-New properties may be added to the reserved list in the future. There is no
-concept of JSON namespacing. If there is a naming conflict, these can usually be
-resolved by choosing a new property name or by versioning. For example, suppose
-we start with the following JSON object:
+将来可能会新增保留属性。JSON 没有命名空间的概念。发生冲突时，通常可以更换属性名或划分版本。例如，假设最初有以下 JSON 对象。
 
 ```json
 {
@@ -254,10 +208,9 @@ we start with the following JSON object:
 }
 ```
 
-If in the future we wish to make `ingredients` a reserved word, we can do one of
-two things:
+如果以后想将 `ingredients` 设为保留字，有两种做法。
 
-1\) Choose a different name:
+1\) 另选一个名称。
 
 ```json
 {
@@ -270,7 +223,7 @@ two things:
 }
 ```
 
-2\) Rename the property on a major version boundary:
+2\) 在发布新的主版本时更改属性名。
 
 ```json
 {
@@ -285,22 +238,17 @@ two things:
 
 <a id="Property_Value_Guidelines"></a>
 
-## Property Value Guidelines
+## 属性值准则
 
 <a id="Property_Value_Format"></a>
 
-### Property Value Format
+### 属性值格式
 
-Property values must be booleans, numbers, Unicode strings, objects, arrays, or
-`null`.
+属性值必须是布尔值、数值、Unicode 字符串、对象、数组或 `null`。
 
-The spec at [JSON.org](https://www.json.org) specifies exactly what type of data
-is allowed in a property value. This includes booleans, numbers, Unicode
-strings, objects, arrays, and `null`. JavaScript expressions are not allowed.
-APIs should support that spec for all values, and should choose the data type
-most appropriate for a particular property (numbers to represent numbers, etc.).
+[JSON.org](https://www.json.org) 上的规范明确规定了属性值允许的数据类型，包括布尔值、数值、Unicode 字符串、对象、数组和 `null`。不允许使用 JavaScript 表达式。API 应对所有值遵循该规范，并为每个属性选择最合适的数据类型（例如用数值类型表示数字）。
 
-Good:
+推荐写法
 
 <div class='goodcode'></div>
 
@@ -315,7 +263,7 @@ Good:
 }
 ```
 
-Bad:
+错误写法
 
 <div class='badcode'></div>
 
@@ -328,13 +276,11 @@ Bad:
 
 <a id="Empty_Null_Property_Values"></a>
 
-### Empty/Null Property Values
+### 空属性值与 null
 
-Consider removing empty or `null` values.
+考虑移除空值或 `null` 值。
 
-If a property is optional or has an empty or `null` value, consider dropping the
-property from the JSON, unless there's a strong semantic reason for its
-existence.
+如果某个属性是可选的，或者其值为空或 `null`，请考虑从 JSON 中省略该属性，除非它的存在有充分的语义依据。
 
 ```json
 {
@@ -352,15 +298,13 @@ existence.
 
 <a id="Enum_Values"></a>
 
-### Enum Values
+### 枚举值
 
-Enum values should be represented as strings.
+枚举值应使用字符串表示。
 
-As APIs grow, enum values may be added, removed or changed. Using strings as
-enum values ensures that downstream clients can gracefully handle changes to
-enum values.
+随着 API 发展，枚举值可能增加、删除或发生变化。用字符串表示枚举值能确保下游客户端妥善处理这些变动。
 
-Java code:
+Java 代码
 
 ```java
 public enum Color {
@@ -372,7 +316,7 @@ public enum Color {
 }
 ```
 
-JSON object:
+JSON 对象
 
 ```json
 {
@@ -382,22 +326,17 @@ JSON object:
 
 <a id="Property_Value_Data_Types"></a>
 
-## Property Value Data Types
+## 属性值的数据类型
 
-As mentioned above, property value types must be booleans, numbers, strings,
-objects, arrays, or `null`. However, it is useful to define a set of standard
-data types when dealing with certain values. These data types will always be
-strings, but they will be formatted in a specific manner so that they can be
-easily parsed.
+如前所述，属性值的类型必须是布尔值、数值、字符串、对象、数组或 `null`。不过，在处理某些值时，定义一组标准数据类型很有用。这些类型一律用字符串表示，但采用特定格式以便解析。
 
 <a id="Date_Property_Values"></a>
 
-### Date Property Values
+### 日期属性值
 
-Dates should be formatted as recommended by RFC 3339.
+日期格式应遵循 RFC 3339 的建议。
 
-Dates should be strings formatted as recommended by
-[RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+日期应表示为符合 [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) 建议格式的字符串。
 
 ```json
 {
@@ -407,12 +346,11 @@ Dates should be strings formatted as recommended by
 
 <a id="Time_Duration_Property_Values"></a>
 
-### Time Duration Property Values
+### 时长属性值
 
-Time durations should be formatted as recommended by ISO 8601.
+时长格式应遵循 ISO 8601 的建议。
 
-Time duration values should be strings formatted as recommended by
-[ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations).
+时长应表示为符合 [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) 建议格式的字符串。
 
 ```json
 {
@@ -424,13 +362,11 @@ Time duration values should be strings formatted as recommended by
 
 <a id="Latitude_Longitude_Property_Values"></a>
 
-### Latitude/Longitude Property Values
+### 经纬度属性值
 
-Latitudes/Longitudes should be formatted as recommended by ISO 6709.
+经纬度格式应遵循 ISO 6709 的建议。
 
-Latitude/Longitude should be strings formatted as recommended by
-[ISO 6709](https://en.wikipedia.org/wiki/ISO_6709). Furthermore, they should
-favor the ±DD.DDDD±DDD.DDDD degrees format.
+纬度和经度应表示为符合 [ISO 6709](https://en.wikipedia.org/wiki/ISO_6709) 建议格式的字符串，优先采用以度为单位的 ±DD.DDDD±DDD.DDDD 格式。
 
 ```json
 {
@@ -441,18 +377,9 @@ favor the ±DD.DDDD±DDD.DDDD degrees format.
 
 <a id="JSON_Structure_and_Reserved_Property_Names"></a>
 
-## JSON Structure & Reserved Property Names
+## JSON 结构与保留属性名
 
-In order to maintain a consistent interface across APIs, JSON objects should
-follow the structure outlined below. This structure applies to both requests and
-responses made with JSON. Within this structure, there are certain property
-names that are reserved for specific uses. These properties are NOT required; in
-other words, each reserved property may appear zero or one times. But if a
-service needs these properties, this naming convention is recommended. Here is a
-schema of the JSON structure, represented in [Orderly](http://orderly-json.org/)
-format (which in turn can be compiled into a
-[JSONSchema](https://json-schema.org/)). You can view a few examples of the JSON
-structure at the end of this guide.
+为使各 API 接口保持一致，JSON 对象应采用以下结构。这一结构同时适用于 JSON 请求和响应。某些属性名保留给特定用途。这些属性并非必填，每个保留属性都可以出现零次或一次。但服务需要这些属性时，建议沿用这一命名约定。以下用 [Orderly](http://orderly-json.org/) 格式描述 JSON 结构的模式，它可以进一步编译为 [JSONSchema](https://json-schema.org/)。本指南末尾给出了一些 JSON 结构示例。
 
 ```
 object {
@@ -508,29 +435,24 @@ object {
 }*;
 ```
 
-The JSON object has a few top-level properties, followed by either a `data`
-object or an `error` object, but not both. An explanation of each of these
-properties can be found below.
+JSON 对象先列出若干顶层属性，随后是 `data` 对象或 `error` 对象，两者不能同时出现。各属性的说明见下文。
 
 <a id="Top-Level_Reserved_Property_Names"></a>
 
-## Top-Level Reserved Property Names
+## 顶层保留属性名
 
-The top-level of the JSON object may contain the following properties.
+JSON 对象的顶层可以包含以下属性。
 
 <a id="apiVersion"></a>
 
 ### apiVersion
 
-Property Value Type: `string` \
-Parent: -
+属性值类型为 `string` \
+父级为 -
 
-Represents the desired version of the service API in a request, and the version
-of the service API that's served in the response. `apiVersion` should always be
-present. This is not related to the version of the data. Versioning of data
-should be handled through some other mechanism such as etags.
+在请求中表示期望使用的服务 API 版本，在响应中表示实际提供的服务 API 版本。应始终包含 `apiVersion`。它与数据版本无关，数据版本应通过其他机制（如 ETag）管理。
 
-Example:
+示例
 
 ```json
 { "apiVersion": "2.1" }
@@ -540,31 +462,26 @@ Example:
 
 ### context
 
-Property Value Type: `string` \
-Parent: -
+属性值类型为 `string` \
+父级为 -
 
-Client sets this value and server echoes data in the response. This is useful in
-JSON-P and batch situations, where the user can use the `context` to correlate
-responses with requests. This property is a top-level property because the
-`context` should be present regardless of whether the response was successful or
-an error. `context` differs from `id` in that `context` is specified by the user
-while `id` is assigned by the service.
+由客户端设置，服务器在响应中原样返回。这在 JSON-P 和批量操作中很有用，用户可以通过 `context` 将响应与请求对应起来。之所以将它设为顶层属性，是因为无论成功还是出错，响应中都应包含 `context`。`context` 与 `id` 的区别在于，`context` 由用户指定，`id` 由服务分配。
 
-Example:
+示例
 
-Request #1:
+请求 1
 
 ```
 https://www.google.com/myapi?context=bart
 ```
 
-Request #2:
+请求 2
 
 ```
 https://www.google.com/myapi?context=lisa
 ```
 
-Response #1:
+响应 1
 
 ```json
 {
@@ -575,7 +492,7 @@ Response #1:
 }
 ```
 
-Response #2:
+响应 2
 
 ```json
 {
@@ -586,7 +503,7 @@ Response #2:
 }
 ```
 
-Common JavaScript handler code to process both responses:
+同时处理两个响应的通用 JavaScript 代码
 
 ```js
 function handleResponse(response) {
@@ -602,14 +519,12 @@ function handleResponse(response) {
 
 ### id
 
-Property Value Type: `string` \
-Parent: -
+属性值类型为 `string` \
+父级为 -
 
-A server supplied identifier for the response (regardless of whether the
-response is a success or an error). This is useful for correlating server logs
-with individual responses received at a client.
+服务器为响应提供的标识符，无论响应成功还是出错都有用。它便于将服务器日志与客户端收到的各个响应对应起来。
 
-Example:
+示例
 
 ```json
 { "id": "1" }
@@ -619,16 +534,12 @@ Example:
 
 ### method
 
-Property Value Type: `string` \
-Parent: -
+属性值类型为 `string` \
+父级为 -
 
-Represents the operation to perform, or that was performed, on the data. In the
-case of a JSON request, the `method` property can be used to indicate which
-operation to perform on the data. In the case of a JSON response, the `method`
-property can indicate the operation performed on the data.
+表示将要或已经对数据执行的操作。在 JSON 请求中，`method` 属性可指定要对数据执行的操作。在 JSON 响应中，`method` 属性可指出已经执行的操作。
 
-One example of this is in JSON-RPC requests, where `method` indicates the
-operation to perform on the `params` property:
+例如，在 JSON-RPC 请求中，`method` 指明对 `params` 属性执行的操作。
 
 ```json
 {
@@ -644,15 +555,12 @@ operation to perform on the `params` property:
 
 ### params
 
-Property Value Type: `object` \
-Parent: -
+属性值类型为 `object` \
+父级为 -
 
-This object serves as a map of input parameters to send to an RPC request. It
-can be used in conjunction with the `method` property to execute an RPC
-function. If an RPC function does not need parameters, this property can be
-omitted.
+该对象用作 RPC 请求输入参数的映射。它可与 `method` 属性配合调用 RPC 函数。如果函数无须参数，可以省略此属性。
 
-Example:
+示例
 
 ```json
 {
@@ -668,29 +576,21 @@ Example:
 
 ### data
 
-Property Value Type: `object` \
-Parent: -
+属性值类型为 `object` \
+父级为 -
 
-Container for all the data from a response. This property itself has many
-reserved property names, which are described below. Services are free to add
-their own data to this object. A JSON response should contain either a `data`
-object or an `error` object, but not both. If both `data` and `error` are
-present, the `error` object takes precedence.
+容纳响应中的全部数据。此属性本身有许多保留属性名，详见下文。服务可以自由地向该对象添加自己的数据。JSON 响应应包含 `data` 对象或 `error` 对象，两者不可兼有。如果 `data` 和 `error` 同时存在，以 `error` 对象为准。
 
 <a id="error"></a>
 
 ### error
 
-Property Value Type: `object` \
-Parent: -
+属性值类型为 `object` \
+父级为 -
 
-Indicates that an error has occurred, with details about the error. The error
-format supports either one or more errors returned from the service. A JSON
-response should contain either a `data` object or an `error` object, but not
-both. If both `data` and `error` are present, the `error` object takes
-precedence.
+表示发生了错误，并提供错误详情。该格式允许服务返回一个或多个错误。JSON 响应应包含 `data` 对象或 `error` 对象，两者不可兼有。如果 `data` 和 `error` 同时存在，以 `error` 对象为准。
 
-Example:
+示例
 
 ```json
 {
@@ -709,25 +609,20 @@ Example:
 
 <a id="Reserved_Property_Names_in_the_data_object"></a>
 
-## Reserved Property Names in the data object
+## data 对象中的保留属性名
 
-The `data` property of the JSON object may contain the following properties.
+JSON 对象的 `data` 属性可以包含以下属性。
 
 <a id="data.kind"></a>
 
 ### data.kind
 
-Property Value Type: `string` \
-Parent: `data`
+属性值类型为 `string` \
+父级为 `data`
 
-The `kind` property serves as a guide to what type of information this
-particular object stores. It can be present at the `data` level, or at the
-`items` level, or in any object where it's helpful to distinguish between
-various types of objects. If the `kind` object is present, it should be the
-first property in the object (See the [Property Ordering](#Property_Ordering)
-section below for more details).
+`kind` 属性说明该对象存储哪类信息。它可以出现在 `data` 层级、`items` 层级，或任何需要区分对象类型的对象中。如果有 `kind` 对象，它应是所在对象的第一个属性（详见下文[属性顺序](#Property_Ordering)一节）。
 
-Example:
+示例
 
 ```json
 // "Kind" indicates an "album" in the Picasa API.
@@ -738,14 +633,12 @@ Example:
 
 ### data.fields
 
-Property Value Type: `string` \
-Parent: `data`
+属性值类型为 `string` \
+父级为 `data`
 
-Represents the fields present in the response when doing a partial GET, or the
-fields present in a request when doing a partial PATCH. This property should
-only exist during a partial GET/PATCH, and should not be empty.
+表示部分 GET 操作的响应中包含的字段，或部分 PATCH 操作的请求中包含的字段。此属性只应在部分 GET/PATCH 操作中出现，且不应为空。
 
-Example:
+示例
 
 ```json
 {
@@ -762,14 +655,13 @@ Example:
 
 ### data.etag
 
-Property Value Type: `string` \
-Parent: `data`
+属性值类型为 `string` \
+父级为 `data`
 
-Represents the etag for the response. Details about ETags in the GData APIs can
-be found here:
+表示响应的 ETag。有关 GData API 中 ETag 的说明，参见以下链接。
 <https://code.google.com/apis/gdata/docs/2.0/reference.html#ResourceVersioning>
 
-Example:
+示例
 
 ```json
 {"data": {"etag": "W/\"C0QBRXcycSp7ImA9WxRVFUk.\""}}
@@ -779,13 +671,12 @@ Example:
 
 ### data.id
 
-Property Value Type: `string` \
-Parent: `data`
+属性值类型为 `string` \
+父级为 `data`
 
-A globally unique string used to reference the object. The specific details of
-the `id` property are left up to the service.
+用于引用对象的全局唯一字符串。`id` 属性的具体细节由服务决定。
 
-Example:
+示例
 
 ```json
 {"data": {"id": "12345"}}
@@ -795,17 +686,12 @@ Example:
 
 ### data.lang
 
-Property Value Type: `string` (formatted as specified in BCP 47) \
-Parent: `data` (or any child element)
+属性值类型为 `string` （按 BCP 47 格式） \
+父级为 `data` （或任意子元素）
 
-Indicates the language of the rest of the properties in this object. This
-property mimics HTML's `lang` property and XML's `xml:lang` properties. The
-value should be a language value as defined in
-[BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). If a single JSON object
-contains data in multiple languages, the service is responsible for developing
-and documenting an appropriate location for the `lang` property.
+表示此对象中其余属性使用的语言，仿照 HTML 的 `lang` 属性和 XML 的 `xml:lang` 属性。其值应为 [BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt) 定义的语言值。如果同一 JSON 对象包含多种语言的数据，服务应为 `lang` 属性选择合适的位置，并在文档中说明。
 
-Example:
+示例
 
 ```json
 {"data": {
@@ -822,13 +708,12 @@ Example:
 
 ### data.updated
 
-Property Value Type: `string` (formatted as specified in RFC 3339) \
-Parent: `data`
+属性值类型为 `string` （按 RFC 3339 格式） \
+父级为 `data`
 
-Indicates the last date/time ([RFC 3339](https://www.ietf.org/rfc/rfc3339.txt))
-the item was updated, as defined by the service.
+表示由服务定义的条目最后更新日期和时间（[RFC 3339](https://www.ietf.org/rfc/rfc3339.txt)）。
 
-Example:
+示例
 
 ```json
 {"data": {"updated": "2007-11-06T16:34:41.000Z"}}
@@ -838,14 +723,12 @@ Example:
 
 ### data.deleted
 
-Property Value Type: `boolean` \
-Parent: `data` (or any child element)
+属性值类型为 `boolean` \
+父级为 `data` （或任意子元素）
 
-A marker element, that, when present, indicates the containing entry is deleted.
-If `deleted` is present, its value must be `true`; a value of `false` can cause
-confusion and should be avoided.
+标记元素，出现时表示所在条目已删除。如果存在 `deleted`，其值必须为 `true`。使用 `false` 会造成混淆，应避免。
 
-Example:
+示例
 
 ```json
 {"data": {
@@ -861,18 +744,12 @@ Example:
 
 ### data.items
 
-Property Value Type: `array` \
-Parent: `data`
+属性值类型为 `array` \
+父级为 `data`
 
-The property name `items` is reserved to represent an array of items (for
-example, photos in Picasa, videos in YouTube). This construct is intended to
-provide a standard location for collections related to the current result. For
-example, the JSON output could be plugged into a generic pagination system that
-knows to page on the `items` array. If `items` exists, it should be the last
-property in the `data` object (See the [Property Ordering](#Property_Ordering)
-section below for more details).
+保留属性名 `items` 表示条目数组（例如 Picasa 中的照片、YouTube 中的视频）。这种结构为当前结果相关的集合提供了统一的位置。例如，可以将 JSON 输出接入通用分页系统，让它对 `items` 数组分页。如果存在 `items`，它应是 `data` 对象的最后一个属性（详见下文[属性顺序](#Property_Ordering)一节）。
 
-Example:
+示例
 
 ```json
 {
@@ -888,50 +765,28 @@ Example:
 
 <a id="Reserved_Property_Names_for_Paging"></a>
 
-## Reserved Property Names for Paging
+## 分页保留属性名
 
-The following properties are located in the `data` object, and help page through
-a list of items. Some of the language and concepts are borrowed from the
-[OpenSearch specification](https://www.opensearch.org/).
+以下属性位于 `data` 对象中，用于对条目列表分页。部分术语和概念借鉴了 [OpenSearch 规范](https://www.opensearch.org/)。
 
-The paging properties below allow for various styles of paging, including:
+下列属性支持多种分页方式。
 
-*   Previous/Next paging - Allows users to move forward and backward through a
-    list, one page at a time. The `nextLink` and `previousLink` properties
-    (described in the
-    [Reserved Property Names for Links](#Reserved_Property_Names_for_Links)
-    section below) are used for this style of paging.
-*   Index-based paging - Allows users to jump directly to a specific item
-    position within a list of items. For example, to load 10 items starting at
-    item 200, the developer may point the user to a URL with the query string
-    `?startIndex=200`.
-*   Page-based paging - Allows users to jump directly to a specific page within
-    the items. This is similar to index-based paging, but saves the developer
-    the extra step of having to calculate the item index for a new page of
-    items. For example, rather than jump to item number 200, the developer could
-    jump to page 20. The URLs during page-based paging could use the query
-    string `?page=1` or `?page=20`. The `pageIndex` and `totalPages` properties
-    are used for this style of paging.
+*   上一页和下一页。用户可以在列表中逐页前后翻阅。这种方式使用 `nextLink` 和 `previousLink` 属性（见下文[链接保留属性名](#Reserved_Property_Names_for_Links)一节）。
+*   按索引分页。用户可以直接跳到列表中的特定条目。例如，要从第 200 条起加载 10 条，开发者可以让用户访问查询字符串为 `?startIndex=200` 的网址。
+*   按页码分页。用户可以直接跳到特定页。这类似于按索引分页，但省去了开发者计算新页面首条索引的步骤。例如，可以直接跳到第 20 页，无须定位到第 200 条。网址中的查询字符串可以是 `?page=1` 或 `?page=20`。这种分页方式使用 `pageIndex` 和 `totalPages` 属性。
 
-An example of how to use these properties to implement paging can be found at
-the end of this guide.
+本指南末尾有用这些属性实现分页的示例。
 
 <a id="data.currentItemCount"></a>
 
 ### data.currentItemCount
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The number of items in this result set. Should be equivalent to `items.length`,
-and is provided as a convenience property. For example, suppose a developer
-requests a set of search items, and asks for 10 items per page. The total set of
-that search has 14 total items. The first page of items will have 10 items in
-it, so both `itemsPerPage` and `currentItemCount` will equal `10`. The next page
-of items will have the remaining 4 items; `itemsPerPage` will still be `10`, but
-`currentItemCount` will be `4`.
+当前结果集中的条目数。这是一个方便取用的属性，其值应等于 `items.length`。例如，开发者请求搜索结果，每页 10 条，总共 14 条。第一页有 10 条，因此 `itemsPerPage` 和 `currentItemCount` 都等于 `10`。下一页包含剩下的 4 条，`itemsPerPage` 仍为 `10`，但 `currentItemCount` 为 `4`。
 
-Example:
+示例
 
 ```json
 {
@@ -947,15 +802,12 @@ Example:
 
 ### data.itemsPerPage
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The number of items in the result. This is not necessarily the size of the
-`data.items` array; if we are viewing the last page of items, the size of
-`data.items` may be less than `itemsPerPage`. However the size of `data.items`
-should not exceed `itemsPerPage`.
+每页的条目数。不一定等于 `data.items` 数组的长度。最后一页的 `data.items` 长度可能小于 `itemsPerPage`，但 `data.items` 长度不应超过 `itemsPerPage`。
 
-Example:
+示例
 
 ```json
 {
@@ -969,15 +821,12 @@ Example:
 
 ### data.startIndex
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The index of the first item in `data.items`. For consistency, `startIndex`
-should be 1-based. For example, the first item in the first set of items should
-have a `startIndex` of 1. If the user requests the next set of data, the
-`startIndex` may be 10.
+`data.items` 中第一个条目的索引。为保持一致，`startIndex` 应从 1 开始。例如，第一组条目中第一个条目的 `startIndex` 应为 1。如果用户请求下一组数据，`startIndex` 可能为 10。
 
-Example:
+示例
 
 ```json
 {
@@ -991,14 +840,12 @@ Example:
 
 ### data.totalItems
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The total number of items available in this set. For example, if a user has 100
-blog posts, the response may only contain 10 items, but the `totalItems` would
-be 100.
+此集合中所有可用条目的总数。例如，用户有 100 篇博文，响应可能只包含 10 篇，但 `totalItems` 为 100。
 
-Example:
+示例
 
 ```json
 {
@@ -1012,14 +859,12 @@ Example:
 
 ### data.pagingLinkTemplate
 
-Property Value Type: `string` \
-Parent: `data`
+属性值类型为 `string` \
+父级为 `data`
 
-A URI template indicating how users can calculate subsequent paging links. The
-URI template also has some reserved variable names: `{index}` representing the
-item number to load, and `{pageIndex}`, representing the page number to load.
+指明如何推算后续分页链接的 URI 模板。模板还保留了一些变量名，`{index}` 表示要加载的条目序号，`{pageIndex}` 表示要加载的页码。
 
-Example:
+示例
 
 ```json
 {
@@ -1033,15 +878,12 @@ Example:
 
 ### data.pageIndex
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The index of the current page of items. For consistency, `pageIndex` should be
-1-based. For example, the first page of items has a `pageIndex` of 1.
-`pageIndex` can also be calculated from the item-based paging properties:
-`pageIndex = floor(startIndex / itemsPerPage) + 1`.
+当前页的索引。为保持一致，`pageIndex` 应从 1 开始。例如，第一页的 `pageIndex` 为 1。也可以用基于条目的分页属性来计算 `pageIndex`，公式为 `pageIndex = floor(startIndex / itemsPerPage) + 1`。
 
-Example:
+示例
 
 ```json
 {
@@ -1055,14 +897,12 @@ Example:
 
 ### data.totalPages
 
-Property Value Type: `integer` \
-Parent: `data`
+属性值类型为 `integer` \
+父级为 `data`
 
-The total number of pages in the result set. `totalPages` can also be calculated
-from the item-based paging properties above:
-`totalPages = ceiling(totalItems / itemsPerPage)`.
+结果集的总页数。也可以用上文基于条目的分页属性计算 `totalPages`，公式为 `totalPages = ceiling(totalItems / itemsPerPage)`。
 
-Example:
+示例
 
 ```json
 {
@@ -1074,28 +914,23 @@ Example:
 
 <a id="Reserved_Property_Names_for_Links"></a>
 
-## Reserved Property Names for Links
+## 链接保留属性名
 
-The following properties are located in the `data` object, and represent
-references to other resources. There are two forms of link properties:
+以下属性位于 `data` 对象中，表示对其他资源的引用。链接属性有两种形式。
 
-1.  objects, which can contain any sort of reference (such as a JSON-RPC
-    object), and
-2.  URI strings, which represent URIs to resources (and will always be suffixed
-    with `Link`).
+1.  对象，可以包含任意类型的引用，例如 JSON-RPC 对象。
+2.  URI 字符串，表示资源的 URI（属性名始终以 `Link` 结尾）。
 
 <a id="data.self"></a>
 
 ### data.self / data.selfLink
 
-Property Value Type: `object` / `string` \
-Parent: `data`
+属性值类型为 `object` / `string` \
+父级为 `data`
 
-The self link can be used to retrieve the item's data. For example, in a list of
-a user's Picasa album, each album object in the `items` array could contain a
-`selfLink` that can be used to retrieve data related to that particular album.
+自身链接用于获取条目数据。例如，用户的 Picasa 相册列表中，`items` 数组内的每个相册对象都可以包含一个 `selfLink`，用于获取该相册的相关数据。
 
-Example:
+示例
 
 ```json
 {
@@ -1110,14 +945,12 @@ Example:
 
 ### data.edit / data.editLink
 
-Property Value Type: `object` / `string` \
-Parent: `data`
+属性值类型为 `object` / `string` \
+父级为 `data`
 
-The edit link indicates where a user can send update or delete requests. This is
-useful for REST-based APIs. This link need only be present if the user can
-update/delete this item.
+编辑链接指明用户向哪里发送更新或删除请求。这对基于 REST 的 API 很有用。只有用户能更新或删除条目时才需要提供此链接。
 
-Example:
+示例
 
 ```json
 {
@@ -1132,15 +965,12 @@ Example:
 
 ### data.next / data.nextLink
 
-Property Value Type: `object` / `string` \
-Parent: `data`
+属性值类型为 `object` / `string` \
+父级为 `data`
 
-The next link indicates how more data can be retrieved. It points to the
-location to load the next set of data. It can be used in conjunction with the
-`itemsPerPage`, `startIndex` and `totalItems` properties in order to page
-through data.
+下一页链接指明如何获取更多数据，指向下一组数据的加载地址。它可配合 `itemsPerPage`、`startIndex` 和 `totalItems` 属性进行分页。
 
-Example:
+示例
 
 ```json
 {
@@ -1155,15 +985,12 @@ Example:
 
 ### data.previous / data.previousLink
 
-Property Value Type: `object` / `string` \
-Parent: `data`
+属性值类型为 `object` / `string` \
+父级为 `data`
 
-The previous link indicates how more data can be retrieved. It points to the
-location to load the previous set of data. It can be used in conjunction with
-the `itemsPerPage`, `startIndex` and `totalItems` properties in order to page
-through data.
+上一页链接指明如何获取更多数据，指向上一组数据的加载地址。它可配合 `itemsPerPage`、`startIndex` 和 `totalItems` 属性进行分页。
 
-Example:
+示例
 
 ```json
 {
@@ -1176,22 +1003,20 @@ Example:
 
 <a id="Reserved_Property_Names_in_the_error_object"></a>
 
-## Reserved Property Names in the error object
+## error 对象中的保留属性名
 
-The `error` property of the JSON object may contain the following properties.
+JSON 对象的 `error` 属性可以包含以下属性。
 
 <a id="error.code"></a>
 
 ### error.code
 
-Property Value Type: `integer` \
-Parent: `error`
+属性值类型为 `integer` \
+父级为 `error`
 
-Represents the code for this error. This property value will usually represent
-the HTTP response code. If there are multiple errors, `code` will be the error
-code for the first error.
+表示错误代码，通常是 HTTP 响应码。存在多个错误时，`code` 是第一个错误的代码。
 
-Example:
+示例
 
 ```json
 {
@@ -1205,13 +1030,12 @@ Example:
 
 ### error.message
 
-Property Value Type: `string` \
-Parent: `error`
+属性值类型为 `string` \
+父级为 `error`
 
-A human readable message providing more details about the error. If there are
-multiple errors, `message` will be the message for the first error.
+供人阅读的消息，提供更详细的错误信息。存在多个错误时，`message` 是第一个错误的消息。
 
-Example:
+示例
 
 ```json
 {
@@ -1225,14 +1049,12 @@ Example:
 
 ### error.errors
 
-Property Value Type: `array` \
-Parent: `error`
+属性值类型为 `array` \
+父级为 `error`
 
-Container for any additional information regarding the error. If the service
-returns multiple errors, each element in the `errors` array represents a
-different error.
+用于存放错误的补充信息。如果服务返回多个错误，`errors` 数组中的每个元素代表一个不同的错误。
 
-Example:
+示例
 
 ```json
 { "error": { "errors": [] } }
@@ -1242,14 +1064,12 @@ Example:
 
 ### error.errors\[\].domain
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-Unique identifier for the service raising this error. This helps distinguish
-service-specific errors (i.e. error inserting an event in a calendar) from
-general protocol errors (i.e. file not found).
+产生错误的服务的唯一标识符。它有助于区分服务特有的错误（如向日历添加活动失败）与通用协议错误（如文件未找到）。
 
-Example:
+示例
 
 ```json
 {
@@ -1263,13 +1083,12 @@ Example:
 
 ### error.errors\[\].reason
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-Unique identifier for this error. Different from the `error.code` property in
-that this is not an HTTP response code.
+此错误的唯一标识符。它与 `error.code` 属性的区别在于它并非 HTTP 响应码。
 
-Example:
+示例
 
 ```json
 {
@@ -1283,13 +1102,12 @@ Example:
 
 ### error.errors\[\].message
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-A human readable message providing more details about the error. If there is
-only one error, this field will match `error.message`.
+供人阅读的消息，提供更详细的错误信息。如果只有一个错误，此字段与 `error.message` 一致。
 
-Example:
+示例
 
 ```json
 {
@@ -1305,13 +1123,12 @@ Example:
 
 ### error.errors\[\].location
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-The location of the error (the interpretation of its value depends on
-`locationType`).
+出错的位置（其值的解释取决于 `locationType`）。
 
-Example:
+示例
 
 ```json
 {
@@ -1325,12 +1142,12 @@ Example:
 
 ### error.errors\[\].locationType
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-Indicates how the `location` property should be interpreted.
+指明如何解读 `location` 属性。
 
-Example:
+示例
 
 ```json
 {
@@ -1344,12 +1161,12 @@ Example:
 
 ### error.errors\[\].extendedHelp
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-A URI for a help text that might shed some more light on the error.
+指向帮助文本的 URI，有助于进一步了解错误。
 
-Example:
+示例
 
 ```json
 {
@@ -1363,13 +1180,12 @@ Example:
 
 ### error.errors\[\].sendReport
 
-Property Value Type: `string` \
-Parent: `error.errors`
+属性值类型为 `string` \
+父级为 `error.errors`
 
-A URI for a report form used by the service to collect data about the error
-condition. This URI should be preloaded with parameters describing the request.
+指向报告表单的 URI，服务用此表单收集出错情况的数据。URI 中应预先填入描述请求的参数。
 
-Example:
+示例
 
 ```json
 {
@@ -1381,39 +1197,29 @@ Example:
 
 <a id="Property_Ordering"></a>
 
-## Property Ordering
+## 属性顺序
 
-Properties can be in any order within the JSON object. However, in some cases
-the ordering of properties can help parsers quickly interpret data and lead to
-better performance. One example is a pull parser in a mobile environment, where
-performance and memory are critical, and unnecessary parsing should be avoided.
+JSON 对象内的属性可按任意顺序排列。不过，有时恰当的顺序能帮助解析器快速解读数据，提升性能。例如，移动环境中的拉取式解析器对性能和内存要求很高，应避免不必要的解析。
 
 <a id="Kind_Property"></a>
 
-### Kind Property
+### kind 属性
 
-`kind` should be the first property.
+`kind` 应是第一个属性。
 
-Suppose a parser is responsible for parsing a raw JSON stream into a specific
-object. The `kind` property guides the parser to instantiate the appropriate
-object. Therefore it should be the first property in the JSON object. This only
-applies when objects have a `kind` property (usually found in the `data` and
-`items` properties).
+假设解析器负责将原始 JSON 流解析成特定对象，`kind` 属性能指导它实例化适当的对象。因此，该属性应放在 JSON 对象的最前面。这只适用于具有 `kind` 属性的对象（通常出现在 `data` 和 `items` 属性中）。
 
 <a id="Items_Property"></a>
 
-### Items Property
+### items 属性
 
-`items` should be the last property in the `data` object.
+`items` 应是 `data` 对象的最后一个属性。
 
-This allows all of the collection's properties to be read before reading each
-individual item. In cases where there are a lot of items, this avoids
-unnecessarily parsing those items when the developer only needs fields from the
-data.
+这样可以在逐条读取条目前先读完集合的所有属性。当条目很多而开发者只需要数据中的某些字段时，就能避免不必要地解析这些条目。
 
 <a id="Property_Ordering_Example"></a>
 
-### Property Ordering Example
+### 属性顺序示例
 
 ```json
 // The "kind" property distinguishes between an "album" and a "photo".
@@ -1436,15 +1242,13 @@ data.
 
 <a id="Examples"></a>
 
-## Examples
+## 示例
 
 <a id="YouTube_JSON_API"></a>
 
 ### YouTube JSON API
 
-Here's an example of the YouTube JSON API's response object. You can learn more
-about YouTube's JSON API here:
-<https://code.google.com/apis/youtube/2.0/developers_guide_jsonc.html>.
+以下是 YouTube JSON API 的响应对象示例。有关该 API 的更多信息，请参阅 <https://code.google.com/apis/youtube/2.0/developers_guide_jsonc.html>。
 
 ```json
 {
@@ -1497,21 +1301,19 @@ about YouTube's JSON API here:
 
 <a id="Paging_Example"></a>
 
-### Paging Example
+### 分页示例
 
-This example demonstrates how the Google search items could be represented as a
-JSON object, with special attention to the paging variables.
+本例展示如何用 JSON 对象表示 Google 搜索结果，重点介绍分页变量。
 
-This sample is for illustrative purposes only. The API below does not actually
-exist.
+本例仅作说明，下文的 API 实际上并不存在。
 
-Here's a sample Google search results page:
+以下是 Google 搜索结果页面的示例。
 
-![Sample Google search results page top](jsoncguide_example_01.png)
+![Google 搜索结果示例页面顶部](jsoncguide_example_01.png)
 
-![Sample Google search results page bottom](jsoncguide_example_02.png)
+![Google 搜索结果示例页面底部](jsoncguide_example_02.png)
 
-Here's a sample JSON representation of this page:
+这个页面可以用下面的 JSON 表示。
 
 ```json
 {
@@ -1538,46 +1340,34 @@ Here's a sample JSON representation of this page:
 }
 ```
 
-Here's how each of the colored boxes from the screenshot would be represented
-(the background colors correspond to the colors in the images above):
+以下是截图中各个彩色框对应的表示方式，背景色与上图一致。
 
-*   Results <span style="background-color:rgb(180, 167, 214)">11</span> - 20 of
-    about 2,700,000 = `startIndex`
-*   Results 11 - <span style="background-color:rgb(255, 217, 102)">20</span> of
-    about 2,700,000 = `startIndex + currentItemCount - 1`
-*   Results 11 - 20 of about
+*   第 <span style="background-color:rgb(180, 167, 214)">11</span> 至 20 条结果，共约 2,700,000 条 = `startIndex`
+*   第 11 至 <span style="background-color:rgb(255, 217, 102)">20</span> 条结果，共约 2,700,000 条 = `startIndex + currentItemCount - 1`
+*   第 11 至 20 条结果，共约
     <span style="background-color:rgb(246, 178, 107)">2,700,000</span> =
     `totalItems`
-*   <span style="background-color:rgb(234, 153, 153)">Search results</span> =
-    `items` (formatted appropriately)
-*   <span style="background-color:rgb(182, 215, 168)">Previous/Next</span> =
-    `previousLink` / `nextLink`
-*   <span style="background-color:rgb(159, 197, 232)">Numbered links in
-    "Gooooooooooogle"</span> = Derived from `pageLinkTemplate`. The developer is
-    responsible for calculating the values for `{index}` and substituting those
-    values into the `pageLinkTemplate`. The `pageLinkTemplate`'s `{index}`
-    variable is calculated as follows:
-    *   Index #1 = `0 * itemsPerPage = 0`
-    *   Index #2 = `2 * itemsPerPage = 10`
-    *   Index #3 = `3 * itemsPerPage = 20`
-    *   Index #N = `N * itemsPerPage`
+*   <span style="background-color:rgb(234, 153, 153)">搜索结果</span> = `items`（按适当格式展示）
+*   <span style="background-color:rgb(182, 215, 168)">上一页/下一页</span> = `previousLink` / `nextLink`
+*   <span style="background-color:rgb(159, 197, 232)">“Gooooooooooogle”中的数字链接</span>由 `pageLinkTemplate` 生成。开发者负责计算 `{index}` 的值并将其代入 `pageLinkTemplate`。`pageLinkTemplate` 中的 `{index}` 变量计算方式如下。
+    *   索引 1 = `0 * itemsPerPage = 0`
+    *   索引 2 = `2 * itemsPerPage = 10`
+    *   索引 3 = `3 * itemsPerPage = 20`
+    *   索引 N = `N * itemsPerPage`
 
 <a id="Appendix"></a>
 
-## Appendix
+## 附录
 
 <a id="Appendix_A"></a>
 
-### Appendix A: Reserved JavaScript Words
+### 附录 A　JavaScript 保留字
 
-A list of reserved JavaScript words that should be avoided in property names.
+以下是属性命名时应避免使用的 JavaScript 保留字。
 
-The words below are reserved by the JavaScript language and cannot be referred
-to using dot notation. The list represents best knowledge of keywords at this
-time; the list may change or vary based on your specific execution environment.
+下列词语由 JavaScript 语言保留，不能用点号语法引用。此列表依据撰写时掌握的信息整理，可能随时间或具体执行环境而有所不同。
 
-From the
-[ECMAScript Language Specification 5th Edition](https://www.ecma-international.org/publications-and-standards/standards/ecma-262/):
+摘自 [ECMAScript 语言规范第 5 版](https://www.ecma-international.org/publications-and-standards/standards/ecma-262/)。
 
 <div class='badcode'></div>
 

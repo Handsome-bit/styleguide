@@ -1,11 +1,11 @@
 <!--* toc_depth: 3 *-->
 
-# Go Style Decisions
+# Go 风格决策
 
 https://google.github.io/styleguide/go/decisions
 
-[Overview](index) | [Guide](guide) | [Decisions](decisions) |
-[Best practices](best-practices)
+[概览](index) | [指南](guide) | [风格决策](decisions) |
+[最佳实践](best-practices)
 
 <!--
 
@@ -13,146 +13,105 @@ https://google.github.io/styleguide/go/decisions
 
 {% raw %}
 
-**Note:** This is part of a series of documents that outline [Go Style](index)
-at Google. This document is **[normative](index#normative) but not
-[canonical](index#canonical)**, and is subordinate to the
-[core style guide](guide). See [the overview](index#about) for more information.
+**注意** 本文是介绍 Google [Go 代码风格](index)的系列文档之一，**具有[规范性](index#normative)，但不具备[权威性](index#canonical)**，应以[核心风格指南](guide)为准。详情请参阅[概览](index#about)。
 
 <a id="about"></a>
 
-## About
+## 关于本文
 
-This document contains style decisions intended to unify and provide standard
-guidance, explanations, and examples for the advice given by the Go readability
-mentors.
+本文汇集了一系列风格决策，旨在为 Go 可读性导师提出的建议提供统一、标准的指导、解释和示例。
 
-This document is **not exhaustive** and will grow over time. In cases where
-[the core style guide](guide) contradicts the advice given here, **the style
-guide takes precedence**, and this document should be updated accordingly.
+本文**并未涵盖所有情况**，后续还会不断扩充。如果[核心风格指南](guide)与本文建议有冲突，**以风格指南为准**，并应相应地更新本文。
 
-See [the Overview](https://google.github.io/styleguide/go#about) for the full
-set of Go Style documents.
+全套 Go 风格文档请参阅[概览](https://google.github.io/styleguide/go#about)。
 
-The following sections have moved from style decisions to another part of the
-guide:
+以下几节已从《风格决策》移至指南的其他部分。
 
-*   **MixedCaps**: see [guide#mixed-caps](guide#mixed-caps)
+*   **混合大小写** 见[指南中的混合大小写](guide#mixed-caps)
     <a id="mixed-caps"></a>
 
-*   **Formatting**: see [guide#formatting](guide#formatting)
+*   **格式** 见[指南中的格式](guide#formatting)
     <a id="formatting"></a>
 
-*   **Line Length**: see [guide#line-length](guide#line-length)
+*   **行长** 见[指南中的行长](guide#line-length)
     <a id="line-length"></a>
 
 <a id="naming"></a>
 
-## Naming
+## 命名
 
-See the naming section within [the core style guide](guide#naming) for
-overarching guidance on naming. The following sections provide further
-clarification on specific areas within naming.
+命名的总体原则见[核心风格指南](guide#naming)中的命名一节。以下各节进一步说明具体的命名问题。
 
 <a id="underscores"></a>
 
-### Underscores
+### 下划线
 
-Names in Go should in general not contain underscores. There are three
-exceptions to this principle:
+Go 中的名称一般不应含有下划线。此原则有三个例外。
 
-1.  Package names that are only imported by generated code may contain
-    underscores. See [package names](#package-names) for more detail around how
-    to choose multi-word package names.
-1.  Test, Benchmark and Example function names within `*_test.go` files may
-    include underscores.
-1.  Low-level libraries that interoperate with the operating system or cgo may
-    reuse identifiers, as is done in [`syscall`]. This is expected to be very
-    rare in most codebases.
+1.  仅由生成代码导入的包，其名称可以含有下划线。多单词包名的选择详见[包名](#package-names)。
+1.  `*_test.go` 文件中的 Test、Benchmark 和 Example 函数名可以包含下划线。
+1.  与操作系统或 cgo 互操作的底层库可以沿用原有标识符，参见 [`syscall`]。在大多数代码库中，这类情况应当极少见。
 
-**Note:** Filenames of source code are not Go identifiers and do not have to
-follow these conventions. They may contain underscores.
+**注意** 源代码文件名不属于 Go 标识符，无须遵循这些约定，可以含有下划线。
 
 [`syscall`]: https://pkg.go.dev/syscall#pkg-constants
 
 <a id="package-names"></a>
 
-### Package names
+### 包名
 
 <a id="TOC-PackageNames"></a>
 
-In Go, package names must be concise and use only lowercase letters and numbers
-(e.g., [`k8s`], [`oauth2`]). Multi-word package names should remain unbroken and
-in all lowercase (e.g., [`tabwriter`] instead of `tabWriter`, `TabWriter`, or
-`tab_writer`).
+Go 包名必须简短，只能使用小写字母和数字（例如 [`k8s`]、[`oauth2`]）。多单词包名应连写，全部使用小写字母（例如用 [`tabwriter`]，不用 `tabWriter`、`TabWriter` 或 `tab_writer`）。
 
-Avoid selecting package names that are likely to be [shadowed] by commonly used
-local variable names. For example, `usercount` is a better package name than
-`count`, since `count` is a commonly used variable name.
+避免选择容易被常用局部变量名[遮蔽][shadowed]的包名。例如，`count` 是常用变量名，所以 `usercount` 比 `count` 更适合作为包名。
 
-Go package names should not have underscores. If you need to import a package
-that does have one in its name (usually from generated or third party code), it
-must be renamed at import time to a name that is suitable for use in Go code.
+Go 包名不应包含下划线。若需导入名称含有下划线的包（通常来自生成代码或第三方代码），必须在导入时将其重命名为适合在 Go 代码中使用的名称。
 
-An exception to this is that package names that are only imported by generated
-code may contain underscores. Specific examples include:
+有一种例外。仅由生成代码导入的包，其名称可以含有下划线。具体示例如下。
 
-*   Using the `_test` suffix for unit tests that only exercise the exported API
-    of a package (package `testing` calls these
-    ["black box tests"](https://pkg.go.dev/testing)). For example, a package
-    `linkedlist` must define its black box unit tests in a package named
-    `linkedlist_test` (not `linked_list_test`)
+*   对于只测试包的导出 API 的单元测试，使用 `_test` 后缀（`testing` 包称之为[“黑盒测试”](https://pkg.go.dev/testing)）。例如，`linkedlist` 包的黑盒单元测试必须定义在名为 `linkedlist_test` 的包中（不能叫 `linked_list_test`）。
 
-*   Using underscores and the `_test` suffix for packages that specify
-    functional or integration tests. For example, a linked list service
-    integration test could be named `linked_list_service_test`
+*   对定义功能测试或集成测试的包使用下划线和 `_test` 后缀。例如，链表服务的集成测试可以命名为 `linked_list_service_test`。
 
-*   Using the `_test` suffix for
-    [package-level documentation examples](https://go.dev/blog/examples)
+*   对[包级文档示例](https://go.dev/blog/examples)使用 `_test` 后缀。
 
 [`tabwriter`]: https://pkg.go.dev/text/tabwriter
 [`k8s`]: https://pkg.go.dev/k8s.io/client-go/kubernetes
 [`oauth2`]: https://pkg.go.dev/golang.org/x/oauth2
 [shadowed]: best-practices#shadowing
 
-Avoid uninformative package names like `util`, `utility`, `common`, `helper`,
-`model`, `testhelper`, and so on that would tempt users of the package to
-[rename it when importing](#import-renaming). See:
+避免使用 `util`、`utility`、`common`、`helper`、`model`、`testhelper` 等信息量很少的包名，以免使用者想在[导入时重命名](#import-renaming)。可参阅以下资料。
 
-*   [Guidance on so-called "utility packages"](best-practices#util-packages)
-*   [Go Tip #97: What's in a Name](https://google.github.io/styleguide/go/index.html#gotip)
-*   [Go Tip #108: The Power of a Good Package Name](https://google.github.io/styleguide/go/index.html#gotip)
+*   [关于所谓“工具包”的建议](best-practices#util-packages)
+*   [Go 技巧第 97 期《名字里有什么》](https://google.github.io/styleguide/go/index.html#gotip)
+*   [Go 技巧第 108 期《好包名的力量》](https://google.github.io/styleguide/go/index.html#gotip)
 
-When an imported package is renamed (e.g.
-`import foopb "path/to/foo_go_proto"`), the local name for the package must
-comply with the rules above, as the local name dictates how the symbols in the
-package are referenced in the file. If a given import is renamed in multiple
-files, particularly in the same or nearby packages, the same local name should
-be used wherever possible for consistency.
+导入包时若重命名（如 `import foopb "path/to/foo_go_proto"`），包的本地名称必须符合上述规则，因为它决定了在文件中如何引用包内的符号。如果多个文件都对同一个导入包重命名，尤其是这些文件属于相同或相邻的包时，应尽可能使用相同的本地名称以保持一致。
 
-> **Note:** The following are exempt from this rule:
+> **注意** 以下情况不受此规则限制。
 >
-> *   Generated Protocol Buffer API
-> *   Standard library interface to the operating system, e.g.
->     https://pkg.go.dev/syscall#pkg-constants
+> *   自动生成的 Protocol Buffer API
+> *   标准库提供的操作系统接口，例如 https://pkg.go.dev/syscall#pkg-constants
 >
-> **Human-written code is held to a higher standard.**
+> **手写代码须遵守更高的标准。**
 
-See also: [Go blog post about package names](https://go.dev/blog/package-names).
+另见 [Go 博客关于包名的文章](https://go.dev/blog/package-names)。
 
 <a id="receiver-names"></a>
 
-### Receiver names
+### 接收者名称
 
 <a id="TOC-ReceiverNames"></a>
 
-[Receiver] variable names must be:
+[接收者][Receiver]变量的名称必须满足以下要求。
 
-*   Short (usually one or two letters in length)
-*   Abbreviations for the type itself
-*   Applied consistently to every receiver for that type
-*   Not an underscore; omit the name if it is unused
+*   简短（通常为一两个字母）
+*   是类型本身的缩写
+*   同一类型的所有接收者统一使用相同名称
+*   不使用下划线，未用到时省略名称
 
-Long Name                   | Better Name
+冗长的名称                  | 更好的名称
 --------------------------- | -------------------------
 `func (tray Tray)`          | `func (t Tray)`
 `func (info *ResearchInfo)` | `func (ri *ResearchInfo)`
@@ -163,13 +122,9 @@ Long Name                   | Better Name
 
 <a id="constant-names"></a>
 
-### Constant names
+### 常量名
 
-Constant names must use [MixedCaps] like all other names in Go. ([Exported]
-constants start with uppercase, while unexported constants start with
-lowercase.) This applies even when it breaks conventions in other languages.
-Constant names should not be a derivative of their values and should instead
-explain what the value denotes.
+常量名与 Go 中的其他名称一样，必须使用[混合大小写][MixedCaps]。（[导出的][Exported]常量以大写字母开头，未导出的常量以小写字母开头。）即使与其他语言的惯例冲突，也适用这条规则。常量名应说明取值所代表的含义，不能直接从值派生。
 
 <div class='goodcode'></div>
 
@@ -186,7 +141,7 @@ const (
 [MixedCaps]: guide#mixed-caps
 [Exported]: https://tour.golang.org/basics/3
 
-Do not use non-MixedCaps constant names or constants with a `K` prefix.
+请勿使用不符合混合大小写规范的常量名，也不要以 `K` 开头。
 
 <div class='badcode'></div>
 
@@ -196,9 +151,7 @@ const kMaxBufferSize = 1024
 const KMaxUsersPergroup = 500
 ```
 
-Name constants based on their role, not their values. If a constant does not
-have a role apart from its value, then it is unnecessary to define it as a
-constant.
+根据常量的作用命名，避免直接按值命名。如果常量除了表示其值以外没有其他作用，就无须定义成常量。
 
 <div class='badcode'></div>
 
@@ -211,178 +164,126 @@ const (
 )
 ```
 
-> **Note:** The following are exempt from this rule:
+> **注意** 以下情况不受此规则限制。
 >
-> *   Generated Protocol Buffer API
-> *   Standard library interface to the operating system, e.g.
->     https://pkg.go.dev/syscall#pkg-constants
+> *   自动生成的 Protocol Buffer API
+> *   标准库提供的操作系统接口，例如 https://pkg.go.dev/syscall#pkg-constants
 >
-> **Human-written code is held to a higher standard.**
+> **手写代码须遵守更高的标准。**
 
 <a id="initialisms"></a>
 
-### Initialisms
+### 首字母缩写
 
 <a id="TOC-Initialisms"></a>
 
-Words in names that are initialisms or acronyms (e.g., `URL` and `NATO`) should
-have the same case. `URL` should appear as `URL` or `url` (as in `urlPony`, or
-`URLPony`), never as `Url`. As a general rule, identifiers (e.g., `ID` and `DB`)
-should also be capitalized similar to their usage in English prose.
+名称中的首字母缩写或缩略词（如 `URL` 和 `NATO`），各字母的大小写应一致。`URL` 应写作 `URL` 或 `url`（如 `urlPony` 或 `URLPony`），绝不能写成 `Url`。一般来说，标识符（如 `ID` 和 `DB`）的大小写也应与英文行文中的习惯一致。
 
-*   In names with multiple initialisms (e.g. `XMLAPI` because it contains `XML`
-    and `API`), each letter within a given initialism should have the same case,
-    but each initialism in the name does not need to have the same case.
-*   In names with an initialism containing a lowercase letter (e.g. `DDoS`,
-    `iOS`, `gRPC`), the initialism should appear as it would in standard prose,
-    unless you need to change the first letter for the sake of [exportedness].
-    In these cases, the entire initialism should be the same case (e.g. `ddos`,
-    `IOS`, `GRPC`).
+*   当名称包含多个首字母缩写（如 `XMLAPI` 中有 `XML` 和 `API`）时，每个缩写内部各字母的大小写应一致，但不同缩写之间无须一致。
+*   如果名称中的首字母缩写含有小写字母（如 `DDoS`、`iOS`、`gRPC`），应沿用常规行文中的写法，除非因[是否导出][exportedness]而必须改变首字母的大小写。此时整个缩写都应统一大小写（如 `ddos`、`IOS`、`GRPC`）。
 
 [exportedness]: https://golang.org/ref/spec#Exported_identifiers
 
 <!-- Keep this table narrow. If it must grow wider, replace with a list. -->
 
-English Usage | Scope      | Correct  | Incorrect
+英文写法      | 作用域     | 正确     | 错误
 ------------- | ---------- | -------- | --------------------------------------
-XML API       | Exported   | `XMLAPI` | `XmlApi`, `XMLApi`, `XmlAPI`, `XMLapi`
-XML API       | Unexported | `xmlAPI` | `xmlapi`, `xmlApi`
-iOS           | Exported   | `IOS`    | `Ios`, `IoS`
-iOS           | Unexported | `iOS`    | `ios`
-gRPC          | Exported   | `GRPC`   | `Grpc`
-gRPC          | Unexported | `gRPC`   | `grpc`
-DDoS          | Exported   | `DDoS`   | `DDOS`, `Ddos`
-DDoS          | Unexported | `ddos`   | `dDoS`, `dDOS`
-ID            | Exported   | `ID`     | `Id`
-ID            | Unexported | `id`     | `iD`
-DB            | Exported   | `DB`     | `Db`
-DB            | Unexported | `db`     | `dB`
-Txn           | Exported   | `Txn`    | `TXN`
+XML API       | 导出       | `XMLAPI` | `XmlApi`, `XMLApi`, `XmlAPI`, `XMLapi`
+XML API       | 未导出     | `xmlAPI` | `xmlapi`, `xmlApi`
+iOS           | 导出       | `IOS`    | `Ios`, `IoS`
+iOS           | 未导出     | `iOS`    | `ios`
+gRPC          | 导出       | `GRPC`   | `Grpc`
+gRPC          | 未导出     | `gRPC`   | `grpc`
+DDoS          | 导出       | `DDoS`   | `DDOS`, `Ddos`
+DDoS          | 未导出     | `ddos`   | `dDoS`, `dDOS`
+ID            | 导出       | `ID`     | `Id`
+ID            | 未导出     | `id`     | `iD`
+DB            | 导出       | `DB`     | `Db`
+DB            | 未导出     | `db`     | `dB`
+Txn           | 导出       | `Txn`    | `TXN`
 
-> **Note:** The following are exempt from this rule:
+> **注意** 以下情况不受此规则限制。
 >
-> *   Generated Protocol Buffer API
-> *   Standard library interface to the operating system, e.g.
->     https://pkg.go.dev/syscall#pkg-constants
+> *   自动生成的 Protocol Buffer API
+> *   标准库提供的操作系统接口，例如 https://pkg.go.dev/syscall#pkg-constants
 >
-> **Human-written code is held to a higher standard.**
+> **手写代码须遵守更高的标准。**
 
 <a id="getters"></a>
 
-### Getters
+### 取值函数
 
 <a id="TOC-Getters"></a>
 
-Function and method names should not use a `Get` or `get` prefix, unless the
-underlying concept uses the word "get" (e.g. an HTTP GET). Prefer starting the
-name with the noun directly, for example use `Counts` over `GetCounts`.
+函数和方法名不应加 `Get` 或 `get` 前缀，除非所表达的概念本身就用到“get”一词（如 HTTP GET）。优先直接以名词开头，例如用 `Counts` 代替 `GetCounts`。
 
-If the function involves performing a complex computation or executing a remote
-call, a different word like `Compute` or `Fetch` can be used in place of `Get`,
-to make it clear to a reader that the function call may take time and could
-block or fail.
+如果函数涉及复杂计算或远程调用，可以用 `Compute` 或 `Fetch` 等词代替 `Get`，让读者清楚调用可能耗时，也可能阻塞或失败。
 
-> **Note:** The following are exempt from this rule:
+> **注意** 以下情况不受此规则限制。
 >
-> *   Generated Protocol Buffer API
-> *   Standard library interface to the operating system, e.g.
->     https://pkg.go.dev/syscall#pkg-constants
+> *   自动生成的 Protocol Buffer API
+> *   标准库提供的操作系统接口，例如 https://pkg.go.dev/syscall#pkg-constants
 >
-> **Human-written code is held to a higher standard.**
+> **手写代码须遵守更高的标准。**
 
 <a id="variable-names"></a>
 
-### Variable names
+### 变量名
 
 <a id="TOC-VariableNames"></a>
 
-The general rule of thumb is that the length of a name should be proportional to
-the size of its scope and inversely proportional to the number of times that it
-is used within that scope. A variable created at file scope may require multiple
-words, whereas a variable scoped to a single inner block may be a single word or
-even just a character or two, to keep the code clear and avoid extraneous
-information.
+一般经验是，名称长度应与其作用域大小成正比，与作用域内的使用次数成反比。文件作用域内创建的变量可能需要多个单词命名，而作用域仅限于一个内层代码块的变量可能只需一个单词，甚至一两个字符，就能让代码保持清晰，避免冗余信息。
 
-Here is a rough baseline. These numeric guidelines are not strict rules. Apply
-judgement based on context, [clarity], and [concision].
+下列数字仅供粗略参考，并非硬性规定。应结合上下文、[清晰性][clarity]和[简洁性][concision]自行判断。
 
-*   A small scope is one in which one or two small operations are performed, say
-    1-7 lines.
-*   A medium scope is a few small or one large operation, say 8-15 lines.
-*   A large scope is one or a few large operations, say 15-25 lines.
-*   A very large scope is anything that spans more than a page (say, more than
-    25 lines).
+*   小作用域包含一两项小操作，约 1 至 7 行。
+*   中等作用域包含几项小操作或一项大操作，约 8 至 15 行。
+*   大作用域包含一项或几项大操作，约 15 至 25 行。
+*   超大作用域指超过一页的范围（例如超过 25 行）。
 
 [clarity]: guide#clarity
 [concision]: guide#concision
 
-A name that might be perfectly clear (e.g., `c` for a counter) within a small
-scope could be insufficient in a larger scope and would require clarification to
-remind the reader of its purpose further along in the code. A scope in which
-there are many variables, or variables that represent similar values or
-concepts, may necessitate longer variable names than the scope suggests.
+在小作用域中含义很清楚的名称（如用 `c` 表示计数器），放在更大的作用域中可能就不够明确，需要补充说明，让读者读到后面时还能想起用途。如果作用域内变量众多，或有多个变量表示相似的值或概念，变量名可能要比仅按作用域大小估计的更长。
 
-The specificity of the concept can also help to keep a variable's name concise.
-For example, assuming there is only a single database in use, a short variable
-name like `db` that might normally be reserved for very small scopes may remain
-perfectly clear even if the scope is very large. In this case, a single word
-`database` is likely acceptable based on the size of the scope, but is not
-required as `db` is a very common shortening for the word with few alternate
-interpretations.
+概念足够明确也有助于缩短变量名。例如，假设只用一个数据库，像 `db` 这样通常仅用于很小作用域的短名，即便放在很大的作用域中也可能十分清楚。考虑到作用域的大小，用单个完整单词 `database` 也许合适，但并非必需，因为 `db` 是它非常常见的缩写，很少有其他解释。
 
-The name of a local variable should reflect what it contains and how it is being
-used in the current context, rather than where the value originated. For
-example, it is often the case that the best local variable name is not the same
-as the struct or protocol buffer field name.
+局部变量名应反映变量的内容及其在当前上下文中的用法，不必体现值的来源。例如，最恰当的局部变量名往往与结构体或 Protocol Buffer 字段名不同。
 
-In general:
+一般可遵循以下原则。
 
-*   Single-word names like `count` or `options` are a good starting point.
-*   Additional words can be added to disambiguate similar names, for example
-    `userCount` and `projectCount`.
-*   Do not simply drop letters to save typing. For example `Sandbox` is
-    preferred over `Sbx`, particularly for exported names.
-*   Omit [types and type-like words] from most variable names.
-    *   For a number, `userCount` is a better name than `numUsers` or
-        `usersInt`.
-    *   For a slice, `users` is a better name than `userSlice`.
-    *   It is acceptable to include a type-like qualifier if there are two
-        versions of a value in scope, for example you might have an input stored
-        in `ageString` and use `age` for the parsed value.
-*   Omit words that are clear from the [surrounding context]. For example, in
-    the implementation of a `UserCount` method, a local variable called
-    `userCount` is probably redundant; `count`, `users`, or even `c` are just as
-    readable.
+*   先考虑 `count` 或 `options` 等单个单词的名称。
+*   可以添加单词来区分相似的名称，例如 `userCount` 和 `projectCount`。
+*   不要单纯为了少打字而省略字母。例如，`Sandbox` 优于 `Sbx`，尤其是导出的名称。
+*   大多数变量名应省去[类型及类似类型的词][types and type-like words]。
+    *   表示数量时，`userCount` 比 `numUsers` 或 `usersInt` 更好。
+    *   表示切片时，`users` 比 `userSlice` 更好。
+    *   如果同一作用域中某个值有两个版本，可以加入类似类型的限定词。例如，将输入存入 `ageString`，用 `age` 表示解析后的值。
+*   省略根据[周围上下文][surrounding context]就能明确的词。例如，在 `UserCount` 方法的实现中，把局部变量命名为 `userCount` 可能多此一举。`count`、`users` 甚至 `c` 都同样易读。
 
 [types and type-like words]: #repetitive-with-type
 [surrounding context]: #repetitive-in-context
 
 <a id="v"></a>
 
-#### Single-letter variable names
+#### 单字母变量名
 
-Single-letter variable names can be a useful tool to minimize
-[repetition](#repetition), but can also make code needlessly opaque. Limit their
-use to instances where the full word is obvious and where it would be repetitive
-for it to appear in place of the single-letter variable.
+单字母变量名能有效减少[重复](#repetition)，但也可能无端增加代码的理解难度。只有在完整单词显而易见、写全反而会显得重复时，才使用单字母变量名。
 
-In general:
+一般可遵循以下原则。
 
-*   For a [method receiver variable], a one-letter or two-letter name is
-    preferred.
-*   Using familiar variable names for common types is often helpful:
-    *   `r` for an `io.Reader` or `*http.Request`
-    *   `w` for an `io.Writer` or `http.ResponseWriter`
-*   Single-letter identifiers are acceptable as integer loop variables,
-    particularly for indices (e.g., `i`) and coordinates (e.g., `x` and `y`).
-*   Abbreviations can be acceptable loop identifiers when the scope is short,
-    for example `for _, n := range nodes { ... }`.
+*   [方法接收者变量][method receiver variable]优先用一个或两个字母命名。
+*   对常见类型使用大家熟悉的变量名通常很有帮助。
+    *   用 `r` 表示 `io.Reader` 或 `*http.Request`
+    *   用 `w` 表示 `io.Writer` 或 `http.ResponseWriter`
+*   整数循环变量可用单字母标识符，尤其是索引（如 `i`）和坐标（如 `x` 和 `y`）。
+*   作用域较小时，循环变量的标识符可以用缩写，例如 `for _, n := range nodes { ... }`。
 
 [method receiver variable]: #receiver-names
 
 <a id="repetition"></a>
 
-### Repetition
+### 重复
 
 <!--
 Note to future editors:
@@ -390,47 +291,36 @@ Note to future editors:
 Do not use the term "stutter" to refer to cases when a name is repetitive.
 -->
 
-A piece of Go source code should avoid unnecessary repetition. One common source
-of this is repetitive names, which often include unnecessary words or repeat
-their context or type. Code itself can also be unnecessarily repetitive if the
-same or a similar code segment appears multiple times in close proximity.
+Go 源代码应避免不必要的重复。常见原因之一是名称重复，例如含有多余的词，或重复上下文或类型已经表达的信息。若相同或相似的代码段在相近位置多次出现，代码本身也可能存在不必要的重复。
 
-Repetitive naming can come in many forms, including:
+名称重复的形式有很多，包括以下几种。
 
 <a id="repetitive-with-package"></a>
 
-#### Package vs. exported symbol name
+#### 包名与导出的符号名重复
 
-When naming exported symbols, the name of the package is always visible outside
-your package, so redundant information between the two should be reduced or
-eliminated. If a package exports only one type and it is named after the package
-itself, the canonical name for the constructor is `New` if one is required.
+为导出符号命名时，要记住包外始终能看到包名，应减少或消除两者之间的冗余信息。如果包只导出一种类型，且该类型以包本身命名，那么需要构造函数时，其标准名称为 `New`。
 
-> **Examples:** Repetitive Name -> Better Name
+> **示例** 重复的名称 -> 更好的名称
 >
 > *   `widget.NewWidget` -> `widget.New`
 > *   `widget.NewWidgetWithName` -> `widget.NewWithName`
 > *   `db.LoadFromDatabase` -> `db.Load`
-> *   `goatteleportutil.CountGoatsTeleported` -> `gtutil.CountGoatsTeleported`
->     or `goatteleport.Count`
+> *   `goatteleportutil.CountGoatsTeleported` -> `gtutil.CountGoatsTeleported` 或 `goatteleport.Count`
 
 <a id="repetitive-with-type"></a>
 
-#### Variable name vs. type
+#### 变量名与类型重复
 
-The compiler always knows the type of a variable, and in most cases it is also
-clear to the reader what type a variable is by how it is used. It is only
-necessary to clarify the type of a variable if its value appears twice in the
-same scope.
+编译器始终知道变量的类型，大多数情况下读者也能从用法看出变量的类型。只有当同一个值在相同作用域中出现两次时，才有必要明确变量的类型。
 
-Repetitive Name               | Better Name
+重复的名称                    | 更好的名称
 ----------------------------- | ----------------------
 `var numUsers int`            | `var users int`
 `var nameString string`       | `var name string`
 `var primaryProject *Project` | `var primary *Project`
 
-If the value appears in multiple forms, this can be clarified either with an
-extra word like `raw` and `parsed` or with the underlying representation:
+如果同一个值有多种形式，可以加上 `raw` 和 `parsed` 之类的词来区分，也可以注明底层表示形式。
 
 <div class='goodcode'></div>
 
@@ -448,12 +338,9 @@ limit, err := strconv.Atoi(limitStr)
 
 <a id="repetitive-in-context"></a>
 
-#### External context vs. local names
+#### 局部名称与外部上下文重复
 
-Names that include information from their surrounding context often create extra
-noise without benefit. The package name, method name, type name, function name,
-import path, and even filename can all provide context that automatically
-qualifies all names within.
+名称中包含上下文已有的信息，往往只会增加干扰。包名、方法名、类型名、函数名、导入路径，甚至文件名都能提供上下文，自然地限定其中所有名称的含义。
 
 <div class='badcode'></div>
 
@@ -505,9 +392,7 @@ func Process(in *pb.FooProto) *Report {
 }
 ```
 
-Repetition should generally be evaluated in the context of the user of the
-symbol, rather than in isolation. For example, the following code has lots of
-names that may be fine in some circumstances, but redundant in context:
+判断名称是否重复时，通常应从符号使用者的角度结合上下文考虑，不宜孤立看待。例如，以下代码中的许多名称在某些情况下或许合适，但放在这里显得多余。
 
 <div class='badcode'></div>
 
@@ -522,8 +407,7 @@ func (db *DB) UserCount() (userCount int, err error) {
 }
 ```
 
-Instead, information about names that are clear from context or usage can often
-be omitted:
+通常可以省略根据上下文或用法就能明确的信息。
 
 <div class='goodcode'></div>
 
@@ -539,44 +423,30 @@ func (db *DB) UserCount() (int, error) {
 
 <a id="commentary"></a>
 
-## Commentary
+## 注释
 
-The conventions around commentary (which include what to comment, what style to
-use, how to provide runnable examples, etc.) are intended to support the
-experience of reading the documentation of a public API. See
-[Effective Go](http://golang.org/doc/effective_go.html#commentary) for more
-information.
+注释约定（包括给什么加注释、使用什么风格、如何提供可运行示例等）旨在改善公共 API 文档的阅读体验。详情见 [Effective Go](http://golang.org/doc/effective_go.html#commentary)。
 
-The best practices document's section on [documentation conventions] discusses
-this further.
+《最佳实践》中的[文档约定][documentation conventions]一节对此有进一步讨论。
 
-**Best Practice:** Use [doc preview] during development and code review to see
-whether the documentation and runnable examples are useful and are presented the
-way you expect them to be.
+**最佳实践** 开发和审查代码时使用[文档预览][doc preview]，检查文档和可运行示例是否有用，呈现方式是否符合预期。
 
-**Tip:** Godoc uses very little special formatting; lists and code snippets
-should usually be indented to avoid linewrapping. Apart from indentation,
-decoration should generally be avoided.
+**提示** Godoc 很少使用特殊格式。列表和代码片段通常应缩进，以免自动换行。除缩进外，一般应避免装饰性格式。
 
 [doc preview]: best-practices#documentation-preview
 [documentation conventions]:  best-practices#documentation-conventions
 
 <a id="comment-line-length"></a>
 
-### Comment line length
+### 注释行长
 
-There is no fixed [line length] for comments in Go.
+Go 注释没有固定的[行长][line length]限制。
 
 [line length]: guide#line-length
 
-Long comment lines should be wrapped to ensure that source is readable in tools
-which do not perform automatic wrapping of comment lines. If you are uncertain
-where to wrap, 80 or 100 columns are common choices. However, this is not a hard
-cut-off; there are situations where breaking a long literal text is harmful.
-There is no requirement for the specific column width at which wrapping occurs.
-Aim to be [consistent](guide#consistency) within a file.
+过长的注释行应手动换行，确保在不自动折行的工具中也能轻松阅读源代码。拿不准在哪里换行时，常见的选择是 80 列或 100 列。这并非硬性上限，有时拆开较长的原样文本反而有害。具体在哪一列换行没有规定，尽量在同一文件中保持[一致](guide#consistency)。
 
-See this [post from The Go Blog on documentation] for more on commentary.
+关于注释，另见 [Go 官方博客介绍文档的文章][post from The Go Blog on documentation]。
 
 [post from The Go Blog on documentation]: https://blog.golang.org/godoc-documenting-go-code
 
@@ -595,8 +465,7 @@ See this [post from The Go Blog on documentation] for more on commentary.
 // if it helps rather than hinders.
 ```
 
-Avoid comments that fit large amounts of text onto a single line, which is a
-poor reader experience.
+避免在一行注释里塞入大量文字，这会影响阅读体验。
 
 <div class='badcode'></div>
 
@@ -609,15 +478,11 @@ poor reader experience.
 
 <a id="doc-comments"></a>
 
-### Doc comments
+### 文档注释
 
 <a id="TOC-DocComments"></a>
 
-All top-level exported names must have doc comments, as should unexported type
-or function declarations with unobvious behavior or meaning. These comments
-should be [full sentences] that begin with the name of the object being
-described. An article ("a", "an", "the") can precede the name to make it read
-more naturally.
+所有顶层导出名称都必须有文档注释。行为或含义不明显的未导出类型或函数声明也应有文档注释。此类注释应写成以所描述对象的名称开头的[完整句子][full sentences]。为使行文更自然，可以在名称前加冠词（“a”“an”“the”）。
 
 <div class='goodcode'></div>
 
@@ -629,13 +494,11 @@ type Request struct { ...
 func Encode(w io.Writer, req *Request) { ...
 ```
 
-Doc comments appear in [Godoc](https://pkg.go.dev/) and are surfaced by IDEs,
-and therefore should be written for anyone using the package.
+文档注释会显示在 [Godoc](https://pkg.go.dev/) 和 IDE 中，因此应面向所有包使用者编写。
 
 [full sentences]: #comment-sentences
 
-A documentation comment applies to the following symbol, or the group of fields
-if it appears in a struct.
+文档注释适用于紧随其后的符号，在结构体内则适用于其后的一组字段。
 
 <div class='goodcode'></div>
 
@@ -655,29 +518,19 @@ type Options struct {
 }
 ```
 
-**Best Practice:** If you have doc comments for unexported code, follow the same
-custom as if it were exported (namely, starting the comment with the unexported
-name). This makes it easy to export it later by simply replacing the unexported
-name with the newly-exported one across both comments and code.
+**最佳实践** 为未导出的代码写文档注释时，遵循与导出代码相同的惯例（即以未导出的名称开头）。这样将来只需同时替换注释和代码中的名称，就可以轻松将其导出。
 
 <a id="comment-sentences"></a>
 
-### Comment sentences
+### 注释中的句子
 
 <a id="TOC-CommentSentences"></a>
 
-Comments that are complete sentences should be capitalized and punctuated like
-standard English sentences. (As an exception, it is okay to begin a sentence
-with an uncapitalized identifier name if it is otherwise clear. Such cases are
-probably best done only at the beginning of a paragraph.)
+以完整句子写成的注释应遵循标准英语句子的大小写和标点规则。（有一个例外，如果含义明确，句首可以用小写字母开头的标识符。这种写法最好只用于段首。）
 
-Comments that are sentence fragments have no such requirements for punctuation
-or capitalization.
+句子片段形式的注释没有这样的标点或大小写要求。
 
-[Documentation comments] should always be complete sentences, and as such should
-always be capitalized and punctuated. Simple end-of-line comments (especially
-for struct fields) can be simple phrases that assume the field name is the
-subject.
+[文档注释][Documentation comments]始终应写成完整的句子，因此始终须遵循大小写和标点规则。简单的行尾注释（尤其是结构体字段的注释）可以是简短的短语，默认以字段名为主语。
 
 <div class='goodcode'></div>
 
@@ -701,31 +554,25 @@ type Server struct {
 
 <a id="examples"></a>
 
-### Examples
+### 示例
 
 <a id="TOC-Examples"></a>
 
-Packages should clearly document their intended usage. Try to provide a
-[runnable example]; examples show up in Godoc. Runnable examples belong in the
-test file, not the production source file. See this example ([Godoc], [source]).
+包应清楚地记录预期用法。尽量提供[可运行示例][runnable example]，示例会显示在 Godoc 中。可运行示例应放在测试文件中，不要放到生产源文件里。参见这个例子（[Godoc]、[源码][source]）。
 
 [runnable example]: http://blog.golang.org/examples
 [Godoc]: https://pkg.go.dev/time#example-Duration
 [source]: https://cs.opensource.google/go/go/+/HEAD:src/time/example_test.go
 
-If it isn't feasible to provide a runnable example, example code can be provided
-within code comments. As with other code and command-line snippets in comments,
-it should follow standard formatting conventions.
+如果无法提供可运行示例，可以在代码注释中给出示例代码。与注释中的其他代码和命令行片段一样，它也应遵循标准格式约定。
 
 <a id="named-result-parameters"></a>
 
-### Named result parameters
+### 具名返回值
 
 <a id="TOC-NamedResultParameters"></a>
 
-When naming parameters, consider how function signatures appear in Godoc. The
-name of the function itself and the type of the result parameters are often
-sufficiently clear.
+为参数命名时，应考虑函数签名在 Godoc 中的呈现方式。函数名本身和返回值类型往往已足够清楚。
 
 <div class='goodcode'></div>
 
@@ -734,8 +581,7 @@ func (n *Node) Parent1() *Node
 func (n *Node) Parent2() (*Node, error)
 ```
 
-If a function returns two or more parameters of the same type, adding names can
-be useful.
+如果函数返回两个或更多同类型的值，为它们命名可能很有帮助。
 
 <div class='goodcode'></div>
 
@@ -743,8 +589,7 @@ be useful.
 func (n *Node) Children() (left, right *Node, err error)
 ```
 
-If the caller must take action on particular result parameters, naming them can
-help suggest what the action is:
+如果调用者必须对某个返回值采取行动，为其命名有助于提示该做什么。
 
 <div class='goodcode'></div>
 
@@ -757,12 +602,9 @@ help suggest what the action is:
 func WithTimeout(parent Context, d time.Duration) (ctx Context, cancel func())
 ```
 
-In the code above, cancellation is a particular action a caller must take.
-However, were the result parameters written as `(Context, func())` alone, it
-would be unclear what is meant by "cancel function".
+在上面的代码中，取消是调用者必须执行的特定操作。但如果返回值只写作 `(Context, func())`，就无法看出“取消函数”的含义。
 
-Don't use named result parameters when the names produce
-[unnecessary repetition](#repetitive-with-type).
+当名称造成[不必要的重复](#repetitive-with-type)时，不要使用具名返回值。
 
 <div class='badcode'></div>
 
@@ -771,25 +613,15 @@ func (n *Node) Parent1() (node *Node)
 func (n *Node) Parent2() (node *Node, err error)
 ```
 
-Don't name result parameters in order to avoid declaring a variable inside the
-function. This practice results in unnecessary API verbosity at the cost of
-minor implementation brevity.
+不要为了省去函数内部的变量声明而给返回值命名。这样只让实现略微简短，却使 API 无谓地冗长。
 
-[Naked returns] are acceptable only in a small function. Once it's a
-medium-sized function, be explicit with your returned values. Similarly, do not
-name result parameters just because it enables you to use naked returns.
-[Clarity](guide#clarity) is always more important than saving a few lines in
-your function.
+只有小函数才可以[裸返回][Naked returns]。函数达到中等规模后，应明确写出返回值。同样，不要仅仅为了使用裸返回就给返回值命名。[清晰性](guide#clarity)始终比在函数中省几行代码更重要。
 
-It is always acceptable to name a result parameter if its value must be changed
-in a deferred closure.
+如果必须在延迟执行的闭包中修改某个返回值，始终可以为其命名。
 
-> **Tip:** Types can often be clearer than names in function signatures.
-> [GoTip #38: Functions as Named Types] demonstrates this.
+> **提示** 在函数签名中，类型往往比名称更清晰。[Go 技巧第 38 期《将函数作为具名类型》][GoTip #38: Functions as Named Types]展示了这一点。
 >
-> In, [`WithTimeout`] above, the real code uses a [`CancelFunc`] instead of a
-> raw `func()` in the result parameter list and requires little effort to
-> document.
+> 上面的 [`WithTimeout`] 在实际代码的返回值列表中使用 [`CancelFunc`] 代替直接写出的 `func()`，文档也就很容易写清楚了。
 
 [Naked returns]: https://tour.golang.org/basics/7
 [GoTip #38: Functions as Named Types]: https://google.github.io/styleguide/go/index.html#gotip
@@ -798,12 +630,11 @@ in a deferred closure.
 
 <a id="package-comments"></a>
 
-### Package comments
+### 包注释
 
 <a id="TOC-PackageComments"></a>
 
-Package comments must appear immediately above the package clause with no blank
-line between the comment and the package name. Example:
+包注释必须紧挨着包声明的上方，注释与包名之间不能有空行。例如下文所示。
 
 <div class='goodcode'></div>
 
@@ -814,11 +645,9 @@ line between the comment and the package name. Example:
 package math
 ```
 
-There must be a single package comment per package. If a package is composed of
-multiple files, exactly one of the files should have a package comment.
+每个包必须有且只有一条包注释。如果包由多个文件组成，只应有一个文件包含包注释。
 
-Comments for `main` packages have a slightly different form, where the name of
-the `go_binary` rule in the BUILD file takes the place of the package name.
+`main` 包的注释形式略有不同，要用 BUILD 文件中 `go_binary` 规则的名称代替包名。
 
 <div class='goodcode'></div>
 
@@ -828,10 +657,7 @@ the `go_binary` rule in the BUILD file takes the place of the package name.
 package main
 ```
 
-Other styles of comment are fine as long as the name of the binary is exactly as
-written in the BUILD file. When the binary name is the first word, capitalizing
-it is required even though it does not strictly match the spelling of the
-command-line invocation.
+只要二进制文件的名称与 BUILD 文件中的写法完全一致，也可以使用其他注释风格。如果二进制文件名是第一个词，首字母必须大写，即使这样与命令行调用时的拼写并不完全一致。
 
 <div class='goodcode'></div>
 
@@ -844,19 +670,13 @@ command-line invocation.
 // Seed_generator ...
 ```
 
-Tips:
+提示
 
-*   Example command-line invocations and API usage can be useful documentation.
-    For Godoc formatting, indent the comment lines containing code.
+*   命令行调用示例和 API 用法示例可以成为有用的文档。为使 Godoc 格式正确，请缩进包含代码的注释行。
 
-*   If there is no obvious primary file or if the package comment is
-    extraordinarily long, it is acceptable to put the doc comment in a file
-    named `doc.go` with only the comment and the package clause.
+*   如果没有明显的主文件，或包注释特别长，可以把文档注释放在名为 `doc.go` 的文件中，文件只包含注释和包声明。
 
-*   Multiline comments can be used instead of multiple single-line comments.
-    This is primarily useful if the documentation contains sections which may be
-    useful to copy and paste from the source file, as with sample command-lines
-    (for binaries) and template examples.
+*   可以用多行注释代替多条单行注释。当文档中的某些部分适合直接从源文件复制粘贴时，这样做尤其有用，例如二进制程序的命令行示例和模板示例。
 
     <div class='goodcode'></div>
 
@@ -870,38 +690,25 @@ Tips:
     package template
     ```
 
-*   Comments intended for maintainers and that apply to the whole file are
-    typically placed after import declarations. These are not surfaced in Godoc
-    and are not subject to the rules above on package comments.
+*   供维护者阅读且适用于整个文件的注释通常放在导入声明之后。这些注释不会显示在 Godoc 中，也不受上述包注释规则的约束。
 
 <a id="imports"></a>
 
-## Imports
+## 导入
 
 <a id="TOC-Imports"></a>
 
 <a id="import-renaming"></a>
 
-### Import renaming
+### 导入时重命名
 
-Package imports shouldn't normally be renamed, but there are cases where they
-must be renamed or where a rename improves readability.
+通常不应在导入时重命名包，但有些情况下必须重命名，或重命名能提高可读性。
 
-Local names for imported packages must follow
-[the guidance around package naming](#package-names), including the prohibition
-on the use of underscores and capital letters. Try to be
-[consistent](guide#consistency) by always using the same local name for the same
-imported package.
+导入包的本地名称必须遵循[包命名指南](#package-names)，包括禁止使用下划线和大写字母。尽量始终对同一个导入包使用相同的本地名称，以保持[一致](guide#consistency)。
 
-An imported package *must* be renamed to avoid a name collision with other
-imports. (A corollary of this is that [good package names](#package-names)
-should not require renaming.) In the event of a name collision, prefer to rename
-the most local or project-specific import.
+为避免与其他导入的包重名，*必须*重命名导入的包。（由此可推知，[好的包名](#package-names)应当无须重命名。）出现名称冲突时，优先重命名最贴近本地代码或最具项目特性的包。
 
-Generated protocol buffer packages *must* be renamed to remove underscores from
-their names, and their local names must have a `pb` suffix. See
-[proto and stub best practices](best-practices#import-protos) for more
-information.
+对自动生成的 Protocol Buffer 包，*必须*重命名以去掉名称中的下划线，本地名称还必须加上 `pb` 后缀。详情见 [proto 和桩代码的最佳实践](best-practices#import-protos)。
 
 <div class='goodcode'></div>
 
@@ -911,10 +718,7 @@ import (
 )
 ```
 
-Lastly, an imported, non-autogenerated package *can* be renamed if it has an
-uninformative name (e.g. `util` or `v1`) Do this sparingly: do not rename the
-package if the code surrounding the use of the package conveys enough context.
-When possible, prefer refactoring the package itself with a more suitable name.
+最后，如果导入的包并非自动生成，且名称缺乏信息量（如 `util` 或 `v1`），*可以*重命名。应慎用这种做法。如果使用处周围的代码提供了足够的上下文，就不要重命名。条件允许时，优先重构包本身，改用更合适的名称。
 
 <div class='goodcode'></div>
 
@@ -925,27 +729,21 @@ import (
 )
 ```
 
-If you need to import a package whose name collides with a common local variable
-name that you want to use (e.g. `url`, `ssh`) and you wish to rename the
-package, the preferred way to do so is with the `pkg` suffix (e.g. `urlpkg`).
-Note that it is possible to shadow a package with a local variable; this rename
-is only necessary if the package still needs to be used when such a variable is
-in scope.
+如果需要导入的包与你想使用的常用局部变量名（如 `url`、`ssh`）冲突，而你想给包重命名，首选做法是添加 `pkg` 后缀（如 `urlpkg`）。注意，局部变量可以遮蔽包。只有在这个变量的作用域内仍需使用该包时，才有必要重命名。
 
 <a id="import-grouping"></a>
 
-### Import grouping
+### 导入分组
 
-Imports should be organized into the following groups, in order:
+导入应依次分为以下几组。
 
-1.  Standard library packages
+1.  标准库包
 
-1.  Other (project and vendored) packages
+1.  其他包（项目内的包和随项目一并存放的依赖包）
 
-1.  Protocol Buffer imports (e.g., `foopb "path/to/foo_go_proto"`)
+1.  Protocol Buffer 包（如 `foopb "path/to/foo_go_proto"`）
 
-1.  Import for [side-effects](https://go.dev/doc/effective_go#blank_import)
-    (e.g., `_ "path/to/package"`)
+1.  为[副作用](https://go.dev/doc/effective_go#blank_import)而导入的包（如 `_ "path/to/package"`）
 
 <div class='goodcode'></div>
 
@@ -970,50 +768,39 @@ import (
 
 <a id="import-blank"></a>
 
-### Import "blank" (`import _`)
+### 空白导入（`import _`）
 
 <a id="TOC-ImportBlank"></a>
 
-Packages that are imported only for their side effects (using the syntax
-`import _ "package"`) may only be imported in a main package, or in tests that
-require them.
+仅为副作用而导入的包（使用 `import _ "package"` 语法）只能在主包或需要这些包的测试中导入。
 
-Some examples of such packages include:
+这类包的例子包括以下几种。
 
 *   [time/tzdata](https://pkg.go.dev/time/tzdata)
 
-*   [image/jpeg](https://pkg.go.dev/image/jpeg) in image processing code
+*   图像处理代码中的 [image/jpeg](https://pkg.go.dev/image/jpeg)
 
-Avoid blank imports in library packages, even if the library indirectly depends
-on them. Constraining side-effect imports to the main package helps control
-dependencies, and makes it possible to write tests that rely on a different
-import without conflict or wasted build costs.
+即便库间接依赖这些包，也应避免在库包中使用空白导入。将为副作用而进行的导入限制在主包里，有助于控制依赖，也能让测试依赖其他导入包而不产生冲突或浪费构建资源。
 
-The following are the only exceptions to this rule:
+此规则仅有以下例外。
 
-*   You may use a blank import to bypass the check for disallowed imports in the
-    [nogo static checker].
+*   可以使用空白导入跳过 [nogo 静态检查器][nogo static checker]对禁止导入项的检查。
 
-*   You may use a blank import of the [embed](https://pkg.go.dev/embed) package
-    in a source file which uses the `//go:embed` compiler directive.
+*   在使用 `//go:embed` 编译器指令的源文件中，可以空白导入 [embed](https://pkg.go.dev/embed) 包。
 
-**Tip:** If you create a library package that indirectly depends on a
-side-effect import in production, document the intended usage.
+**提示** 如果创建的库包在生产环境中间接依赖某个为副作用而导入的包，请在文档中说明预期用法。
 
 [nogo static checker]: https://github.com/bazelbuild/rules_go/blob/master/go/nogo.rst
 
 <a id="import-dot"></a>
 
-### Import "dot" (`import .`)
+### 点导入（`import .`）
 
 <a id="TOC-ImportDot"></a>
 
-The `import .` form is a language feature that allows bringing identifiers
-exported from another package to the current package without qualification. See
-the [language spec](https://go.dev/ref/spec#Import_declarations) for more.
+`import .` 是一种语言特性，允许把另一个包导出的标识符引入当前包，使用时无须加限定符。详情参阅[语言规范](https://go.dev/ref/spec#Import_declarations)。
 
-Do **not** use this feature in the Google codebase; it makes it harder to tell
-where the functionality is coming from.
+在 Google 代码库中**不要**使用此特性，因为这会使功能的来源难以辨认。
 
 <div class='badcode'></div>
 
@@ -1043,16 +830,15 @@ var myThing = foo.Bar()
 
 <a id="errors"></a>
 
-## Errors
+## 错误
 
 <a id="returning-errors"></a>
 
-### Returning errors
+### 返回错误
 
 <a id="TOC-ReturningErrors"></a>
 
-Use `error` to signal that a function can fail. By convention, `error` is the
-last result parameter.
+使用 `error` 表示函数可能失败。按惯例，`error` 是最后一个返回值。
 
 <div class='goodcode'></div>
 
@@ -1060,11 +846,7 @@ last result parameter.
 func Good() error { /* ... */ }
 ```
 
-Returning a `nil` error is the idiomatic way to signal a successful operation
-that could otherwise fail. If a function returns an error, callers must treat
-all non-error return values as unspecified unless explicitly documented
-otherwise. Commonly, the non-error return values are their zero values, but this
-cannot be assumed.
+对于可能失败的操作，返回 `nil` 错误是表示成功的惯用方式。如果函数返回了错误，除非文档明确另有说明，调用者必须将所有非错误返回值视为未指定。非错误返回值通常是各自类型的零值，但不能做此假设。
 
 <div class='goodcode'></div>
 
@@ -1078,10 +860,7 @@ func GoodLookup() (*Result, error) {
 }
 ```
 
-Exported functions that return errors should return them using the `error` type.
-Concrete error types are susceptible to subtle bugs: a concrete `nil` pointer
-can get wrapped into an interface and thus become a non-nil value (see the
-[Go FAQ entry on the topic][nil error]).
+返回错误的导出函数应以 `error` 类型返回错误。具体错误类型容易引发隐蔽的缺陷。具体类型的 `nil` 指针包装成接口后，接口值就不是 nil 了（参阅 [Go 常见问题中的相关条目][nil error]）。
 
 <div class='badcode'></div>
 
@@ -1089,22 +868,17 @@ can get wrapped into an interface and thus become a non-nil value (see the
 func Bad() *os.PathError { /*...*/ }
 ```
 
-**Tip:** A function that takes a [`context.Context`] argument should usually
-return an `error` so that the caller can determine if the context was cancelled
-while the function was running.
+**提示** 接受 [`context.Context`] 参数的函数通常应返回 `error`，以便调用者判断上下文是否在函数运行期间被取消。
 
 [nil error]: https://golang.org/doc/faq#nil_error
 
 <a id="error-strings"></a>
 
-### Error strings
+### 错误字符串
 
 <a id="TOC-ErrorStrings"></a>
 
-Error strings should not be capitalized (unless beginning with an exported name,
-a proper noun or an acronym) and should not end with punctuation. This is
-because error strings usually appear within other context before being printed
-to the user.
+错误字符串的首字母不应大写（除非以导出名称、专有名词或首字母缩写开头），末尾也不应加标点。这是因为错误字符串通常会与其他上下文组合后再显示给用户。
 
 <div class='badcode'></div>
 
@@ -1118,10 +892,7 @@ err := fmt.Errorf("Something bad happened.")
 err := fmt.Errorf("something bad happened")
 ```
 
-On the other hand, the style for the full displayed message (logging, test
-failure, API response, or other UI) depends, but should typically be capitalized
-unless directly referring to an unexported identifier (such as in a
-[test failure](#identify-the-function)).
+完整显示消息的风格则视情况而定（如日志、测试失败信息、API 响应或其他用户界面），通常首字母应大写，除非直接引用未导出的标识符（如[测试失败信息](#identify-the-function)中）。
 
 <div class='goodcode'></div>
 
@@ -1135,24 +906,19 @@ t.Fatalf("Connection failed: %v", err)
 
 <a id="handle-errors"></a>
 
-### Handle errors
+### 处理错误
 
 <a id="TOC-HandleErrors"></a>
 
-Code that encounters an error should make a deliberate choice about how to
-handle it. It is not usually appropriate to discard errors using `_` variables.
-If a function returns an error, do one of the following:
+代码遇到错误时，应有意识地选择处理方式。通常不宜用 `_` 变量丢弃错误。如果函数返回错误，请采用以下一种做法。
 
-*   Handle and address the error immediately.
-*   Return the error to the caller.
-*   In exceptional situations, call [`log.Fatal`] or (if absolutely necessary)
-    `panic`.
+*   立即处理并解决错误。
+*   将错误返回给调用者。
+*   在异常情况下调用 [`log.Fatal`]，或在万不得已时调用 `panic`。
 
-**Note:** `log.Fatalf` is not the standard library log. See [#logging].
+**注意** 这里的 `log.Fatalf` 来自标准库之外的日志包。详见[日志记录](#logging)。
 
-In the rare circumstance where it is appropriate to ignore or discard an error
-(for example a call to [`(*bytes.Buffer).Write`] that is documented to never
-fail), an accompanying comment should explain why this is safe.
+在极少数适合忽略或丢弃错误的情况下（如调用文档明确声明永不失败的 [`(*bytes.Buffer).Write`]），应加注释解释为何这样做是安全的。
 
 <div class='goodcode'></div>
 
@@ -1162,21 +928,17 @@ var b *bytes.Buffer
 n, _ := b.Write(p) // never returns a non-nil error
 ```
 
-For more discussion and examples of error handling, see
-[Effective Go](http://golang.org/doc/effective_go.html#errors) and
-[best practices](best-practices.md#error-handling).
+有关错误处理的更多讨论和示例，见 [Effective Go](http://golang.org/doc/effective_go.html#errors) 和[最佳实践](best-practices.md#error-handling)。
 
 [`(*bytes.Buffer).Write`]: https://pkg.go.dev/bytes#Buffer.Write
 
 <a id="in-band-errors"></a>
 
-### In-band errors
+### 带内错误
 
 <a id="TOC-In-Band-Errors"></a>
 
-In C and similar languages, it is common for functions to return values like -1,
-null, or the empty string to signal errors or missing results. This is known as
-in-band error handling.
+在 C 等语言中，函数常返回 -1、空指针或空字符串之类的值来表示错误或缺少结果。这种做法称为带内错误处理。
 
 <div class='badcode'></div>
 
@@ -1185,8 +947,7 @@ in-band error handling.
 func Lookup(key string) int
 ```
 
-Failing to check for an in-band error value can lead to bugs and can attribute
-errors to the wrong function.
+漏查带内错误值可能引入缺陷，也可能让人误判问题出在哪个函数中。
 
 <div class='badcode'></div>
 
@@ -1196,12 +957,7 @@ errors to the wrong function.
 return Parse(Lookup(missingKey))
 ```
 
-Go's support for multiple return values provides a better solution (see the
-[Effective Go section on multiple returns]). Instead of requiring clients to
-check for an in-band error value, a function should return an additional value
-to indicate whether its other return values are valid. This return value may be
-an error or a boolean when no explanation is needed, and should be the final
-return value.
+Go 支持多个返回值，因而有更好的解决办法（参阅 [Effective Go 中关于多个返回值的一节][Effective Go section on multiple returns]）。函数应额外返回一个值，表明其他返回值是否有效，免去调用者检查带内错误值的麻烦。这个值可以是错误，无须说明原因时也可以是布尔值，并且应放在返回值列表末尾。
 
 <div class='goodcode'></div>
 
@@ -1210,10 +966,9 @@ return value.
 func Lookup(key string) (value string, ok bool)
 ```
 
-This API prevents the caller from incorrectly writing `Parse(Lookup(key))` which
-causes a compile-time error, since `Lookup(key)` has 2 outputs.
+这个 API 能防止调用者误写成 `Parse(Lookup(key))`。由于 `Lookup(key)` 有两个输出，这样写会在编译时报错。
 
-Returning errors in this way encourages more robust and explicit error handling:
+以这种方式返回错误，有助于让错误处理更加健壮、明确。
 
 <div class='goodcode'></div>
 
@@ -1225,26 +980,19 @@ if !ok {
 return Parse(value)
 ```
 
-Some standard library functions, like those in package `strings`, return in-band
-error values. This greatly simplifies string-manipulation code at the cost of
-requiring more diligence from the programmer. In general, Go code in the Google
-codebase should return additional values for errors.
+一些标准库函数（如 `strings` 包中的函数）会返回带内错误值。这大大简化了字符串处理代码，代价是程序员必须更加细心。一般来说，Google 代码库中的 Go 代码应通过额外的返回值表示错误。
 
 [Effective Go section on multiple returns]: http://golang.org/doc/effective_go.html#multiple-returns
 
 <a id="indent-error-flow"></a>
 
-### Indent error flow
+### 缩进错误处理流程
 
 <a id="TOC-IndentErrorFlow"></a>
 
-Handle errors before proceeding with the rest of your code. This improves the
-readability of the code by enabling the reader to find the normal path quickly.
-This same logic applies to any block which tests a condition then ends in a
-terminal condition (e.g., `return`, `panic`, `log.Fatal`).
+先处理错误，再执行后续代码。这样读者能很快找到正常执行路径，提高了代码的可读性。同样的道理适用于任何检查条件后以终止操作（如 `return`、`panic`、`log.Fatal`）结束的代码块。
 
-Code that runs if the terminal condition is not met should appear after the `if`
-block, and should not be indented in an `else` clause.
+未满足终止条件时运行的代码应放在 `if` 块之后，不应缩进到 `else` 子句内。
 
 <div class='goodcode'></div>
 
@@ -1266,10 +1014,7 @@ if err != nil {
 }
 ```
 
-> **Tip:** If you are using a variable for more than a few lines of code, it is
-> generally not worth using the `if`-with-initializer style. In these cases, it
-> is usually better to move the declaration out and use a standard `if`
-> statement:
+> **提示** 如果变量的使用范围超过几行代码，通常不值得采用带初始化语句的 `if` 写法。此时一般最好把声明移到外面，使用常规的 `if` 语句。
 >
 > <div class='goodcode'></div>
 >
@@ -1295,37 +1040,29 @@ if err != nil {
 > }
 > ```
 
-See [Go Tip #1: Line of Sight] and
-[TotT: Reduce Code Complexity by Reducing Nesting](https://testing.googleblog.com/2017/06/code-health-reduce-nesting-reduce.html)
-for more details.
+详情见 [Go 技巧第 1 期《视线》][Go Tip #1: Line of Sight]和 [TotT 之减少嵌套以降低代码复杂度](https://testing.googleblog.com/2017/06/code-health-reduce-nesting-reduce.html)。
 
 [Go Tip #1: Line of Sight]: https://google.github.io/styleguide/go/index.html#gotip
 
 <a id="language"></a>
 
-## Language
+## 语言
 
 <a id="literal-formatting"></a>
 
-### Literal formatting
+### 字面量格式
 
-Go has an exceptionally powerful [composite literal syntax], with which it is
-possible to express deeply-nested, complicated values in a single expression.
-Where possible, this literal syntax should be used instead of building values
-field-by-field. The `gofmt` formatting for literals is generally quite good, but
-there are some additional rules for keeping these literals readable and
-maintainable.
+Go 的[复合字面量语法][composite literal syntax]非常强大，能在一个表达式中表示嵌套很深的复杂值。应尽量使用这种字面量语法，避免逐字段构造值。`gofmt` 对字面量的格式化通常很出色，但为了让字面量易读、易维护，还需要遵循一些额外规则。
 
 [composite literal syntax]: https://golang.org/ref/spec#Composite_literals
 
 <a id="literal-field-names"></a>
 
-#### Field names
+#### 字段名
 
-Struct literals must specify **field names** for types defined outside the
-current package.
+对当前包之外定义的类型，结构体字面量必须指定**字段名**。
 
-*   Include field names for types from other packages.
+*   对其他包中的类型，写明字段名。
 
     <div class='goodcode'></div>
 
@@ -1338,10 +1075,7 @@ current package.
     }
     ```
 
-    The position of fields in a struct and the full set of fields (both of which
-    are necessary to get right when field names are omitted) are not usually
-    considered to be part of a struct's public API; specifying the field name is
-    needed to avoid unnecessary coupling.
+    结构体中各字段的位置和完整字段集合通常都不属于结构体的公共 API，而省略字段名时两者都必须完全正确。为避免不必要的耦合，必须指定字段名。
 
     <div class='badcode'></div>
 
@@ -1349,7 +1083,7 @@ current package.
     r := csv.Reader{',', '#', 4, false, false, false, false}
     ```
 
-*   For package-local types, field names are optional.
+*   对包内定义的类型，字段名是可选的。
 
     <div class='goodcode'></div>
 
@@ -1358,9 +1092,7 @@ current package.
     also := internalType{4, 2}
     ```
 
-    Field names should still be used if it makes the code clearer, and it is
-    very common to do so. For example, a struct with a large number of fields
-    should almost always be initialized with field names.
+    如果写出字段名能让代码更清晰，仍应写出，这种做法很常见。例如，字段很多的结构体在初始化时几乎总应写出字段名。
 
     <div class='goodcode'></div>
 
@@ -1375,17 +1107,11 @@ current package.
 
 <a id="literal-matching-braces"></a>
 
-#### Matching braces
+#### 花括号对齐
 
-The closing half of a brace pair should always appear on a line with the same
-amount of indentation as the opening brace. One-line literals necessarily have
-this property. When the literal spans multiple lines, maintaining this property
-keeps the brace matching for literals the same as brace matching for common Go
-syntactic constructs like functions and `if` statements.
+右花括号所在行的缩进始终应与配对的左花括号所在行相同。单行字面量自然符合这一要求。字面量跨多行时，遵循这一要求可以让字面量中的花括号与函数和 `if` 语句等常见 Go 语法结构中的花括号以相同方式配对。
 
-The most common mistake in this area is putting the closing brace on the same
-line as a value in a multi-line struct literal. In these cases, the line should
-end with a comma and the closing brace should appear on the next line.
+这里最常见的错误是将多行结构体字面量的右花括号和某个值写在同一行。这种情况下，应在该值之后用逗号结束本行，将右花括号放在下一行。
 
 <div class='goodcode'></div>
 
@@ -1421,14 +1147,12 @@ bad := []*Type{
 
 <a id="literal-cuddled-braces"></a>
 
-#### Cuddled braces
+#### 花括号紧邻
 
-Dropping whitespace between braces (aka "cuddling" them) for slice and array
-literals is only permitted when both of the following are true.
+对于切片和数组字面量，只有同时满足以下两个条件时，才允许去掉花括号之间的空白，让它们紧挨在一起。
 
-*   The [indentation matches](#literal-matching-braces)
-*   The inner values are also literals or proto builders (i.e. not a variable or
-    other expression)
+*   [缩进对齐](#literal-matching-braces)
+*   内层的值也是字面量或 proto 构建器（不能是变量或其他表达式）
 
 <div class='goodcode'></div>
 
@@ -1484,13 +1208,9 @@ bad := []*Type{
 
 <a id="literal-repeated-type-names"></a>
 
-#### Repeated type names
+#### 重复的类型名
 
-Repeated type names may be omitted from slice and map literals. This can be
-helpful in reducing clutter. A reasonable occasion for repeating the type names
-explicitly is when dealing with a complex type that is not common in your
-project, when the repetitive type names are on lines that are far apart and can
-remind the reader of the context.
+切片和映射字面量中可以省去重复的类型名，有助于减少杂乱。在处理项目中不常见的复杂类型时，如果重复出现的类型名相隔很远，能提醒读者注意上下文，就有理由明确地重复写出类型名。
 
 <div class='goodcode'></div>
 
@@ -1528,19 +1248,15 @@ repetitive := map[Type1]*Type2{
 }
 ```
 
-**Tip:** If you want to remove repetitive type names in struct literals, you can
-run `gofmt -s`.
+**提示** 想去掉结构体字面量中重复的类型名，可以运行 `gofmt -s`。
 
 <a id="literal-zero-value-fields"></a>
 
-#### Zero-value fields
+#### 零值字段
 
-[Zero-value] fields may be omitted from struct literals when clarity is not lost
-as a result.
+只要不影响清晰性，就可以在结构体字面量中省略取[零值][Zero-value]的字段。
 
-Well-designed APIs often employ zero-value construction for enhanced
-readability. For example, omitting the three zero-value fields from the
-following struct draws attention to the only option that is being specified.
+设计良好的 API 经常借助零值构造来提高可读性。例如，在下面的结构体中省略三个零值字段，就能突出唯一明确指定的选项。
 
 [Zero-value]: https://golang.org/ref/spec#The_zero_value
 
@@ -1582,17 +1298,11 @@ ldb := leveldb.Open("/my/table", &db.Options{
 })
 ```
 
-Structs within table-driven tests often benefit from [explicit field names],
-especially when the test struct is not trivial. This allows the author to omit
-the zero-valued fields entirely when the fields in question are not related to
-the test case. For example, successful test cases should omit any error-related
-or failure-related fields. In cases where the zero value is necessary to
-understand the test case, such as testing for zero or `nil` inputs, the field
-names should be specified.
+表驱动测试中的结构体通常适合[明确写出字段名][explicit field names]，尤其是在测试结构体较为复杂时。这样一来，与测试用例无关的零值字段就可以完全省略。例如，成功用例应省略所有与错误或失败相关的字段。如果零值是理解测试用例的关键，例如测试零或 `nil` 输入时，就应写明字段名。
 
 [explicit field names]: #literal-field-names
 
-**Concise**
+**简洁写法**
 
 ```go
 tests := []struct {
@@ -1611,7 +1321,7 @@ tests := []struct {
 }
 ```
 
-**Explicit**
+**明确写法**
 
 ```go
 tests := []struct {
@@ -1641,11 +1351,9 @@ tests := []struct {
 
 <a id="nil-slices"></a>
 
-### Nil slices
+### nil 切片
 
-For most purposes, there is no functional difference between `nil` and the empty
-slice. Built-in functions like `len` and `cap` behave as expected on `nil`
-slices.
+大多数情况下，`nil` 与空切片在功能上没有区别。`len` 和 `cap` 等内置函数对 `nil` 切片的行为符合预期。
 
 <div class='goodcode'></div>
 
@@ -1663,9 +1371,7 @@ s = append(s, 42)
 fmt.Println(s)      // [42]
 ```
 
-If you declare an empty slice as a local variable (especially if it can be the
-source of a return value), prefer the nil initialization to reduce the risk of
-bugs by callers.
+将空切片声明为局部变量时（尤其是它可能用作返回值时），优先初始化为 nil，以降低调用方引入缺陷的风险。
 
 <div class='goodcode'></div>
 
@@ -1679,8 +1385,7 @@ var t []string
 t := []string{}
 ```
 
-Do not create APIs that force their clients to make distinctions between nil and
-the empty slice.
+设计 API 时，不要强迫调用方区分 nil 和空切片。
 
 <div class='goodcode'></div>
 
@@ -1699,12 +1404,9 @@ func Ping(hosts []string) ([]string, error) { ... }
 func Ping(hosts []string) []string { ... }
 ```
 
-When designing interfaces, avoid making a distinction between a `nil` slice and
-a non-`nil`, zero-length slice, as this can lead to subtle programming errors.
-This is typically accomplished by using `len` to check for emptiness, rather
-than `== nil`.
+设计接口时，应避免区分 `nil` 切片和非 `nil` 的零长度切片，因为这会引发隐蔽的编程错误。通常用 `len` 而非 `== nil` 判断是否为空即可。
 
-This implementation accepts both `nil` and zero-length slices as "empty":
+以下实现将 `nil` 和零长度切片都视为“空”。
 
 <div class='goodcode'></div>
 
@@ -1718,7 +1420,7 @@ func describeInts(prefix string, s []int) {
 }
 ```
 
-Instead of relying on the distinction as a part of the API:
+避免像下面这样把两者的区别作为 API 的一部分。
 
 <div class='badcode'></div>
 
@@ -1738,17 +1440,15 @@ func describeInts(prefix string, s []int) {
 describeInts("Here are some ints:", maybeInts())
 ```
 
-See [in-band errors] for further discussion.
+进一步讨论见[带内错误][in-band errors]。
 
 [in-band errors]: #in-band-errors
 
 <a id="indentation-confusion"></a>
 
-### Indentation confusion
+### 缩进混淆
 
-Avoid introducing a line break if it would align the rest of the line with an
-indented code block. If this is unavoidable, leave a space to separate the code
-in the block from the wrapped line.
+如果换行会让本行剩余部分与缩进后的代码块对齐，请避免换行。实在无法避免时，请留出空行，将代码块中的代码与折行部分隔开。
 
 <div class='badcode'></div>
 
@@ -1760,23 +1460,19 @@ if longCondition1 && longCondition2 &&
 }
 ```
 
-See the following sections for specific guidelines and examples:
+具体准则和示例参见以下各节。
 
-*   [Function formatting](#func-formatting)
-*   [Conditionals and loops](#conditional-formatting)
-*   [Literal formatting](#literal-formatting)
+*   [函数格式](#func-formatting)
+*   [条件语句和循环](#conditional-formatting)
+*   [字面量格式](#literal-formatting)
 
 <a id="func-formatting"></a>
 
-### Function formatting
+### 函数格式
 
-The signature of a function or method declaration should remain on a single line
-to avoid [indentation confusion](#indentation-confusion).
+函数或方法声明的签名应写在同一行，避免[缩进混淆](#indentation-confusion)。
 
-Function argument lists can make some of the longest lines in a Go source file.
-However, they precede a change in indentation, and therefore it is difficult to
-break the line in a way that does not make subsequent lines look like part of
-the function body in a confusing way:
+函数参数列表所在的行可能是 Go 源文件中最长的几行之一。然而，紧随其后的代码会改变缩进，因此一旦拆行，就很难避免让读者误以为后面的几行属于函数体。
 
 <div class='badcode'></div>
 
@@ -1788,10 +1484,9 @@ func (r *SomeType) SomeLongFunctionName(foo1, foo2, foo3 string,
 }
 ```
 
-See [best practices](best-practices#funcargs) for a few options for shortening
-the call sites of functions that would otherwise have many arguments.
+对于参数原本很多的函数，如何缩短调用处的代码，参见[最佳实践](best-practices#funcargs)中的几种方案。
 
-Lines can often be shortened by factoring out local variables.
+通常可以通过提取局部变量来缩短代码行。
 
 <div class='goodcode'></div>
 
@@ -1800,8 +1495,7 @@ local := helper(some, parameters, here)
 good := foo.Call(list, of, parameters, local)
 ```
 
-Similarly, function and method calls should not be separated based solely on
-line length.
+同样，函数和方法调用也不应仅因行长而拆行。
 
 <div class='goodcode'></div>
 
@@ -1816,9 +1510,7 @@ bad := foo.Call(long, list, of, parameters,
     with, arbitrary, line, breaks)
 ```
 
-Avoid adding inline comments to specific function arguments where possible.
-Instead, use an [option struct](best-practices#option-structure) or add more
-detail to the function documentation.
+尽量避免给某个函数实参加行内注释。可以使用[选项结构体](best-practices#option-structure)，或在函数文档中补充细节。
 
 <div class='goodcode'></div>
 
@@ -1835,9 +1527,7 @@ bad := server.New(
 )
 ```
 
-If the API cannot be changed or if the local call is unusual (whether or not the
-call is too long), it is always permissible to add line breaks if it aids in
-understanding the call.
+如果无法更改 API，或者此处的调用方式不寻常，无论调用行是否过长，只要有助于理解就可以换行。
 
 <div class='goodcode'></div>
 
@@ -1853,14 +1543,9 @@ canvas.RenderHeptagon(fillColor,
 )
 ```
 
-Note that the lines in the above example are not wrapped at a specific column
-boundary but are grouped based on vertex coordinates and color.
+注意，上例并未在特定列处换行，而是按顶点坐标和颜色分组。
 
-Long string literals within functions should not be broken for the sake of line
-length. For functions that include such strings, a line break can be added after
-the string format, and the arguments can be provided on the next or subsequent
-lines. The decision about where the line breaks should go is best made based on
-semantic groupings of inputs, rather than based purely on line length.
+不要为了控制行长而拆开函数内的长字符串字面量。函数包含此类字符串时，可以在格式字符串后换行，把参数放在随后的一行或多行。最好根据输入的语义分组来决定换行位置，避免仅按行长决定。
 
 <div class='goodcode'></div>
 
@@ -1881,10 +1566,9 @@ log.Warningf("Database key (%q, %d, %q) incompatible in"+
 
 <a id="conditional-formatting"></a>
 
-### Conditionals and loops
+### 条件语句和循环
 
-An `if` statement should not be line broken; multi-line `if` clauses can lead to
-[indentation confusion](#indentation-confusion).
+不应将 `if` 语句拆行。多行 `if` 条件可能引起[缩进混淆](#indentation-confusion)。
 
 <div class='badcode'></div>
 
@@ -1897,8 +1581,7 @@ if db.CurrentStatusIs(db.InTransaction) &&
 }
 ```
 
-If the short-circuit behavior is not required, the boolean operands can be
-extracted directly:
+如果无须短路求值，可以直接提取布尔操作数。
 
 <div class='goodcode'></div>
 
@@ -1910,8 +1593,7 @@ if inTransaction && keysMatch {
 }
 ```
 
-There may also be other locals that can be extracted, especially if the
-conditional is already repetitive:
+还可以提取其他局部变量，尤其是在条件中已有重复内容时。
 
 <div class='goodcode'></div>
 
@@ -1930,9 +1612,7 @@ if db.UserIsAdmin(user.GetUniqueUserID()) || db.UserHasPermission(user.GetUnique
 }
 ```
 
-`if` statements that contain closures or multi-line struct literals should
-ensure that the [braces match](#literal-matching-braces) to avoid
-[indentation confusion](#indentation-confusion).
+`if` 语句包含闭包或多行结构体字面量时，应确保[花括号对齐](#literal-matching-braces)，避免[缩进混淆](#indentation-confusion)。
 
 <div class='goodcode'></div>
 
@@ -1955,9 +1635,7 @@ if _, err := client.Update(ctx, &userpb.UserUpdateRequest{
 }
 ```
 
-Similarly, don't try inserting artificial linebreaks into `for` statements. You
-can always let the line simply be long if there is no elegant way to refactor
-it:
+同样，不要刻意在 `for` 语句中插入换行符。如果没有优雅的重构方法，保留长行也无妨。
 
 <div class='goodcode'></div>
 
@@ -1967,7 +1645,7 @@ for i, max := 0, collection.Size(); i < max && !collection.HasPendingWriters(); 
 }
 ```
 
-Often, though, there is:
+不过，往往可以找到这样的重构方法。
 
 <div class='goodcode'></div>
 
@@ -1980,7 +1658,7 @@ for i, max := 0, collection.Size(); i < max; i++ {
 }
 ```
 
-`switch` and `case` statements should also remain on a single line.
+`switch` 和 `case` 语句也应分别写在一行内。
 
 <div class='goodcode'></div>
 
@@ -2011,8 +1689,7 @@ default:
 }
 ```
 
-If the line is excessively long, indent all cases and separate them with a blank
-line to avoid [indentation confusion](#indentation-confusion):
+如果行太长，请将所有分支条件都缩进，并用空行分隔，避免[缩进混淆](#indentation-confusion)。
 
 <div class='goodcode'></div>
 
@@ -2032,8 +1709,7 @@ default:
 }
 ```
 
-In conditionals comparing a variable to a constant, place the variable value on
-the left hand side of the equality operator:
+在比较变量与常量的条件中，将变量值放在相等运算符的左边。
 
 <div class='goodcode'></div>
 
@@ -2043,8 +1719,7 @@ if result == "foo" {
 }
 ```
 
-Instead of the less clear phrasing where the constant comes first
-(["Yoda style conditionals"](https://en.wikipedia.org/wiki/Yoda_conditions)):
+避免把常量放在前面，这种写法不够清晰（称为[“尤达式条件语句”](https://en.wikipedia.org/wiki/Yoda_conditions)）。
 
 <div class='badcode'></div>
 
@@ -2056,21 +1731,15 @@ if "foo" == result {
 
 <a id="copying"></a>
 
-### Copying
+### 复制
 
 <a id="TOC-Copying"></a>
 
-To avoid unexpected aliasing and similar bugs, be careful when copying a struct
-from another package. For example, synchronization objects such as `sync.Mutex`
-must not be copied.
+复制其他包中的结构体时要小心，避免意外的别名引用等缺陷。例如，`sync.Mutex` 等同步对象不得复制。
 
-The `bytes.Buffer` type contains a `[]byte` slice and, as an optimization for
-small strings, a small byte array to which the slice may refer. If you copy a
-`Buffer`, the slice in the copy may alias the array in the original, causing
-subsequent method calls to have surprising effects.
+`bytes.Buffer` 类型包含一个 `[]byte` 切片，另有一个小型字节数组，用于优化短字符串，切片可能指向它。如果复制 `Buffer`，副本中的切片可能仍引用原对象中的数组，导致后续方法调用产生意想不到的效果。
 
-In general, do not copy a value of type `T` if its methods are associated with
-the pointer type, `*T`.
+通常，如果类型 `T` 的方法关联的是指针类型 `*T`，就不要复制该类型的值。
 
 <div class='badcode'></div>
 
@@ -2079,11 +1748,9 @@ b1 := bytes.Buffer{}
 b2 := b1
 ```
 
-Invoking a method that takes a value receiver can hide the copy. When you author
-an API, you should generally take and return pointer types if your structs
-contain fields that should not be copied.
+调用接收者为值的方法时，复制可能在不知不觉中发生。编写 API 时，如果结构体中含有不应复制的字段，通常应使用指针类型作为参数和返回值。
 
-These are acceptable:
+以下写法可以接受。
 
 <div class='goodcode'></div>
 
@@ -2100,7 +1767,7 @@ func (r *Record) Process(...) {...}
 func Consumer(r *Record) {...}
 ```
 
-But these are usually wrong:
+以下写法通常有误。
 
 <div class='badcode'></div>
 
@@ -2116,47 +1783,34 @@ func (r Record) Process(...) {...} // Makes a copy of r.buf
 func Consumer(r Record) {...} // Makes a copy of r.buf
 ```
 
-This guidance also applies to copying `sync.Mutex`.
+此建议也适用于复制 `sync.Mutex` 的情况。
 
 <a id="dont-panic"></a>
 
-### Don't panic
+### 避免 panic
 
 <a id="TOC-Don-t-Panic"></a>
 
-Do not use `panic` for normal error handling. Instead, use `error` and multiple
-return values. See the [Effective Go section on errors].
+不要用 `panic` 进行常规错误处理。应使用 `error` 和多个返回值。详见 [Effective Go 中关于错误的一节][Effective Go section on errors]。
 
-Within `package main` and initialization code, consider [`log.Exit`] for errors
-that should terminate the program (e.g., invalid configuration), as in many of
-these cases a stack trace will not help the reader. Please note that
-[`log.Exit`] calls [`os.Exit`] and any deferred functions will not be run.
+在 `package main` 和初始化代码中，遇到应终止程序的错误（如配置无效）时，可以考虑使用 [`log.Exit`]，因为许多此类情况下堆栈跟踪对读者没有帮助。请注意，[`log.Exit`] 会调用 [`os.Exit`]，所有延迟执行的函数都不会运行。
 
-For errors that indicate "impossible" conditions, namely bugs that should always
-be caught during code review and/or testing, a function may reasonably return an
-error or call [`log.Fatal`].
+对于表示出现“不可能”情况的错误，也就是本该在代码审查或测试时就发现的缺陷，函数返回错误或调用 [`log.Fatal`] 都是合理的。
 
-Also see [when panic is acceptable](best-practices.md#when-to-panic).
+另见[何时可以使用 panic](best-practices.md#when-to-panic)。
 
-**Note:** `log.Fatalf` is not the standard library log. See [#logging].
+**注意** 这里的 `log.Fatalf` 来自标准库之外的日志包。详见[日志记录](#logging)。
 
 [Effective Go section on errors]: http://golang.org/doc/effective_go.html#errors
 [`os.Exit`]: https://pkg.go.dev/os#Exit
 
 <a id="must-functions"></a>
 
-### Must functions
+### Must 函数
 
-Setup helper functions that stop the program on failure follow the naming
-convention `MustXYZ` (or `mustXYZ`). In general, they should only be called
-early on program startup, not on things like user input where normal Go error
-handling is preferred.
+失败时会终止程序的初始化辅助函数遵循 `MustXYZ`（或 `mustXYZ`）的命名约定。一般只应在程序启动初期调用这些函数，处理用户输入等情况时应优先采用常规的 Go 错误处理方式。
 
-This often comes up for functions called to initialize package-level variables
-exclusively at
-[package initialization time](https://golang.org/ref/spec#Package_initialization)
-(e.g. [template.Must](https://golang.org/pkg/text/template/#Must) and
-[regexp.MustCompile](https://golang.org/pkg/regexp/#MustCompile)).
+常见例子是仅在[包初始化时](https://golang.org/ref/spec#Package_initialization)调用、用于初始化包级变量的函数（如 [template.Must](https://golang.org/pkg/text/template/#Must) 和 [regexp.MustCompile](https://golang.org/pkg/regexp/#MustCompile)）。
 
 <div class='goodcode'></div>
 
@@ -2174,10 +1828,7 @@ func MustParse(version string) *Version {
 var DefaultVersion = MustParse("1.2.3")
 ```
 
-The same convention may be used in test helpers that only stop the current test
-(using `t.Fatal`). Such helpers are often convenient in creating test values,
-for example in struct fields of [table driven tests](#table-driven-tests), as
-functions that return errors cannot be directly assigned to a struct field.
+只终止当前测试（使用 `t.Fatal`）的测试辅助函数也可以遵循同样的约定。由于返回错误的函数调用不能直接赋给结构体字段，此类辅助函数在创建测试值时往往很方便，例如设置[表驱动测试](#table-driven-tests)的结构体字段。
 
 <div class='goodcode'></div>
 
@@ -2207,22 +1858,11 @@ func TestCreateObject(t *testing.T) {
 }
 ```
 
-In both of these cases, the value of this pattern is that the helpers can be
-called in a "value" context. These helpers should not be called in places where
-it's difficult to ensure an error would be caught or in a context where an error
-should be [checked](#handle-errors) (e.g., in many request handlers). For
-constant inputs, this allows tests to easily ensure that the `Must` arguments
-are well-formed, and for non-constant inputs it permits tests to validate that
-errors are [properly handled or propagated](best-practices#error-handling).
+在这两种情况下，这种模式的价值在于可以在需要“值”的地方调用辅助函数。如果很难确保错误会被捕获，或者应当[检查](#handle-errors)错误（如许多请求处理程序中），就不应调用这些辅助函数。对于常量输入，这样便于测试确认 `Must` 的参数格式正确。对于非常量输入，测试可以验证错误是否得到[正确处理或传递](best-practices#error-handling)。
 
-Where `Must` functions are used in a test, they should generally be
-[marked as a test helper](#mark-test-helpers) and call `t.Fatal` on error (see
-[error handling in test helpers](best-practices#test-helper-error-handling) for
-more considerations of using that).
+在测试中使用 `Must` 函数时，一般应将其[标记为测试辅助函数](#mark-test-helpers)，并在出错时调用 `t.Fatal`（其他注意事项见[测试辅助函数中的错误处理](best-practices#test-helper-error-handling)）。
 
-They should not be used when
-[ordinary error handling](best-practices#error-handling) is possible (including
-with some refactoring):
+只要能进行[常规错误处理](best-practices#error-handling)（包括经少量重构后可以做到的情况），就不应使用这类函数。
 
 <div class='badcode'></div>
 
@@ -2236,19 +1876,15 @@ func Version(o *servicepb.Object) (*version.Version, error) {
 
 <a id="goroutine-lifetimes"></a>
 
-### Goroutine lifetimes
+### goroutine 的生命周期
 
 <a id="TOC-GoroutineLifetimes"></a>
 
-When you spawn goroutines, make it clear when or whether they exit.
+启动 goroutine 时，要明确它是否会退出，以及何时退出。
 
-Goroutines can leak by blocking on channel sends or receives. The garbage
-collector will not terminate a goroutine blocked on a channel even if no other
-goroutine has a reference to the channel.
+goroutine 可能因阻塞在通道的发送或接收操作上而泄漏。即使其他 goroutine 都不再引用该通道，垃圾回收器也不会终止阻塞在通道上的 goroutine。
 
-Even when goroutines do not leak, leaving them in-flight when they are no longer
-needed can cause other subtle and hard-to-diagnose problems. Sending on a
-channel that has been closed causes a panic.
+即使没有发生泄漏，让已不再需要的 goroutine 继续运行，也可能引发其他隐蔽且难以诊断的问题。向已关闭的通道发送数据会引发 panic。
 
 <div class='badcode'></div>
 
@@ -2259,18 +1895,11 @@ close(ch)
 ch <- 13 // panic
 ```
 
-Modifying still-in-use inputs "after the result isn't needed" can lead to data
-races. Leaving goroutines in-flight for arbitrarily long can lead to
-unpredictable memory usage.
+在“不再需要结果”后修改仍在使用的输入可能导致数据竞争。让 goroutine 无限期运行会使内存用量难以预测。
 
-Concurrent code should be written such that the goroutine lifetimes are obvious.
-Typically this will mean keeping synchronization-related code constrained within
-the scope of a function and factoring out the logic into
-[synchronous functions]. If the concurrency is still not obvious, it is
-important to document when and why the goroutines exit.
+编写并发代码时应使 goroutine 的生命周期一目了然。通常需要把与同步有关的代码限制在一个函数的作用域内，并将逻辑提取到[同步函数][synchronous functions]中。如果并发行为仍不明显，务必在文档中说明 goroutine 何时退出以及为何退出。
 
-Code that follows best practices around context usage often helps make this
-clear. It is conventionally managed with a [`context.Context`]:
+遵循上下文使用方面的最佳实践通常有助于说明这一点。按惯例，生命周期由 [`context.Context`] 管理。
 
 <div class='goodcode'></div>
 
@@ -2291,13 +1920,9 @@ func (w *Worker) Run(ctx context.Context) error {
 }
 ```
 
-There are other variants of the above that use raw signal channels like
-`chan struct{}`, synchronized variables,
-[condition variables][rethinking-slides], and more. The important part is that
-the goroutine's end is evident for subsequent maintainers.
+上述做法还有其他变体，例如直接用 `chan struct{}` 这样的通道传递信号，或者使用同步变量、[条件变量][rethinking-slides]等。重要的是让后来的维护者清楚 goroutine 何时结束。
 
-In contrast, the following code is careless about when its spawned goroutines
-finish:
+相比之下，以下代码没有认真考虑所启动的 goroutine 何时完成。
 
 <div class='badcode'></div>
 
@@ -2313,23 +1938,20 @@ func (w *Worker) Run() {
 }
 ```
 
-This code may look OK, but there are several underlying problems:
+这段代码看起来可能没问题，实际却潜藏着几个问题。
 
-*   The code probably has undefined behavior in production, and the program may
-    not terminate cleanly, even if the operating system releases the resources.
+*   在生产环境中，代码的行为很可能未定义。即便操作系统释放了资源，程序也可能无法正常终止。
 
-*   The code is difficult to test meaningfully due to the code's indeterminate
-    lifecycle.
+*   由于生命周期不确定，难以对这段代码进行有意义的测试。
 
-*   The code may leak resources as described above.
+*   代码可能会出现上述资源泄漏问题。
 
-See also:
+另请参阅以下资料。
 
-*   [Never start a goroutine without knowing how it will stop][cheney-stop]
-*   Rethinking Classical Concurrency Patterns: [slides][rethinking-slides],
-    [video][rethinking-video]
-*   [When Go programs end]
-*   [Documentation Conventions: Contexts]
+*   [不知道 goroutine 如何停止，就不要启动它][cheney-stop]
+*   重新思考经典并发模式（[幻灯片][rethinking-slides]、[视频][rethinking-video]）
+*   [Go 程序何时结束][When Go programs end]
+*   [文档约定中的上下文][Documentation Conventions: Contexts]
 
 [synchronous functions]: #synchronous-functions
 [cheney-stop]: https://dave.cheney.net/2016/12/22/never-start-a-goroutine-without-knowing-how-it-will-stop
@@ -2340,50 +1962,25 @@ See also:
 
 <a id="interfaces"></a>
 
-### Interfaces
+### 接口
 
 <a id="TOC-Interfaces"></a>
 
-Avoid creating interfaces until a [real need](guide#simplicity) exists. Focus on
-the required behavior rather than just abstract named patterns like "service" or
-"repository" and the like.
+等到有[实际需要](guide#simplicity)时再创建接口。关注需要的行为，避免仅仅套用“服务”“仓库”等抽象模式的名称。
 
-*   Do not wrap RPC clients in new manual interfaces just for the sake of
-    abstraction or testing.
-    [Use real transports](best-practices#use-real-transports) instead
-    ([testing RPC]).
+*   不要仅仅为了抽象或测试，就手写新接口包装 RPC 客户端。应[使用真实的传输层](best-practices#use-real-transports)（参阅 [RPC 测试][testing RPC]）。
 
-*   Do not define back doors or export [test double] implementations of an
-    interface solely for testing. Prefer testing via the [public API] of the
-    real implementation instead.
+*   不要专为测试定义后门或导出接口的[测试替身][test double]实现。优先通过真实实现的[公共 API][public API] 测试。
 
-*   When testing with the real implementation is impractical, it's acceptable to
-    provide test-specific configurations or test doubles. These testing
-    facilities should be placed within a dedicated package (e.g., like
-    [spannertest]).
+*   如果使用真实实现测试不切实际，可以提供测试专用配置或测试替身。这些测试设施应放在专用包中（如 [spannertest]）。
 
-Design interfaces to be small for easier implementation and composition
-([GoTip #78: Minimal Viable Interfaces]). Document interfaces appropriately
-including their contract, edge cases, and expected errors. Keep interface types
-unexported if they are only used internally within a package.
+把接口设计得小一些，便于实现和组合（[Go 技巧第 78 期《最小可用接口》][GoTip #78: Minimal Viable Interfaces]）。为接口编写适当的文档，包括契约、边界情况和预期错误。只在包内使用的接口类型应保持未导出状态。
 
-The consumer of the interface should define it (not the package implementing the
-interface), ensuring it includes only the methods they actually use. The
-producer package may export the interface if the interface is the product (a
-common protocol) to prevent interface redefinition bloat.
+接口应由使用方定义，不应由实现它的包定义，以确保只包含实际用到的方法。如果接口本身就是产品（一种通用协议），提供方的包可以导出接口，以免重复定义过多接口。
 
-There is an adage: Functions should take interfaces as arguments but return
-concrete types ([GoTip #49: Accept Interfaces, Return Concrete Types]).
-Returning concrete types allows the caller to have access to every public method
-and field of that specific implementation, not just the subset of methods
-defined in a pre-chosen interface. The caller can still pass that concrete
-result into any other function that expects an interface. Sometimes returning an
-interface is acceptable for encapsulation (e.g., `error` interface), and certain
-constructs like command, chaining, factory, and
-[strategy](https://en.wikipedia.org/wiki/Strategy_pattern) patterns.
+有句格言，函数应接受接口作为参数，返回具体类型（[Go 技巧第 49 期《接受接口，返回具体类型》][GoTip #49: Accept Interfaces, Return Concrete Types]）。返回具体类型能让调用者访问该实现的所有公共方法和字段，无须局限于预先选定的接口所定义的少数方法。调用者仍能把具体结果传给其他接受相应接口的函数。有时为了封装（如 `error` 接口）或实现命令、链式调用、工厂、[策略](https://en.wikipedia.org/wiki/Strategy_pattern)等模式，也可以返回接口。
 
-Deeper discussion on interfaces exists in the
-[Best Practices' section on interfaces](best-practices#interfaces).
+关于接口的深入讨论，请参阅[《最佳实践》中的接口一节](best-practices#interfaces)。
 
 [GoTip #78: Minimal Viable Interfaces]: https://google.github.io/styleguide/go/index.html#gotip
 [GoTip #49: Accept Interfaces, Return Concrete Types]: https://google.github.io/styleguide/go/index.html#gotip
@@ -2394,45 +1991,27 @@ Deeper discussion on interfaces exists in the
 
 <a id="generics"></a>
 
-### Generics
+### 泛型
 
-Generics (formally called "[Type Parameters]") are allowed where they fulfill
-your business requirements. In many applications, a conventional approach using
-existing language features (slices, maps, interfaces, and so on) works just as
-well without the added complexity, so be wary of premature use. See the
-discussion on [least mechanism](guide#least-mechanism).
+业务需要时可以使用泛型（正式名称为“[类型参数][Type Parameters]”）。许多场景下，使用现有语言特性（切片、映射、接口等）的常规做法同样有效，也不会增加复杂性，因此要当心过早使用泛型。参阅[尽量少用复杂机制](guide#least-mechanism)的讨论。
 
-When introducing an exported API that uses generics, make sure it is suitably
-documented. It's highly encouraged to include motivating runnable [examples].
+引入使用泛型的导出 API 时，确保有恰当的文档。强烈建议附上能说明使用动机的可运行[示例][examples]。
 
-Do not use generics just because you are implementing an algorithm or data
-structure that does not care about the type of its member elements. If there is
-only one type being instantiated in practice, start by making your code work on
-that type without using generics at all. Adding polymorphism later will be
-straightforward compared to removing abstraction that is found to be
-unnecessary.
+不要仅仅因为要实现的算法或数据结构不关心元素类型，就使用泛型。如果实际只会实例化一种类型，一开始就针对这种类型编写代码，完全不必使用泛型。日后再添加多态，比移除后来发现并无必要的抽象容易得多。
 
-Do not use generics to invent domain-specific languages (DSLs). In particular,
-refrain from introducing error-handling frameworks that might put a significant
-burden on readers. Instead prefer established [error handling](#errors)
-practices. For testing, be especially wary of introducing
-[assertion libraries](#assert) or frameworks that result in less useful
-[test failures](#useful-test-failures).
+不要用泛型发明领域特定语言（DSL）。尤其要避免引入可能给读者造成沉重负担的错误处理框架。优先采用成熟的[错误处理](#errors)做法。在测试中尤其要警惕引入[断言库](#assert)或框架，以免[测试失败信息](#useful-test-failures)变得不那么有用。
 
-In general:
+一般可遵循以下原则。
 
-*   [Write code, don't design types]. From a GopherCon talk by Robert Griesemer
-    and Ian Lance Taylor.
-*   If you have several types that share a useful unifying interface, consider
-    modeling the solution using that interface. Generics may not be needed.
-*   Otherwise, instead of relying on the `any` type and excessive
-    [type switching](https://tour.golang.org/methods/16), consider generics.
+*   [写代码，别忙着设计类型][Write code, don't design types]。摘自 Robert Griesemer 和 Ian Lance Taylor 在 GopherCon 上的演讲。
+*   如果多个类型共有一个实用的统一接口，考虑用这个接口为解决方案建模。也许无须使用泛型。
+*   否则，与其依赖 `any` 类型和大量的[类型分支](https://tour.golang.org/methods/16)，可以考虑使用泛型。
 
-See also:
+另请参阅以下资料。
 
-*   [Using Generics in Go], talk by Ian Lance Taylor
+*   Ian Lance Taylor 的演讲[《在 Go 中使用泛型》][Using Generics in Go]
 
-*   [Generics tutorial] on Go's webpage
+*   Go 网站上的[泛型教程][Generics tutorial]
 
 [Generics tutorial]: https://go.dev/doc/tutorial/generics
 [Type Parameters]: https://go.dev/design/43651-type-parameters
@@ -2441,45 +2020,30 @@ See also:
 
 <a id="pass-values"></a>
 
-### Pass values
+### 按值传递
 
 <a id="TOC-PassValues"></a>
 
-Do not pass pointers as function arguments just to save a few bytes. If a
-function reads its argument `x` only as `*x` throughout, then the argument
-shouldn't be a pointer. Common instances of this include passing a pointer to a
-string (`*string`) or a pointer to an interface value (`*io.Reader`). In both
-cases, the value itself is a fixed size and can be passed directly.
+不要仅为了节省几个字节就把指针当作函数参数。如果函数始终只通过 `*x` 读取参数 `x`，该参数就不该是指针。常见例子包括传递字符串指针（`*string`）或接口值指针（`*io.Reader`）。两种情况下值本身的大小都固定，可以直接传递。
 
-This advice does not apply to large structs, or even small structs that may
-increase in size. In particular, protocol buffer messages should generally be
-handled by pointer rather than by value. The pointer type satisfies the
-`proto.Message` interface (accepted by `proto.Marshal`, `protocmp.Transform`,
-etc.), and protocol buffer messages can be quite large and often grow larger
-over time.
+此建议不适用于大型结构体，也不适用于可能变大的小型结构体。尤其是 Protocol Buffer 消息，通常应通过指针处理，避免按值传递。指针类型满足 `proto.Message` 接口（`proto.Marshal`、`protocmp.Transform` 等接受该接口），而且 Protocol Buffer 消息可能相当大，往往还会随时间推移而变大。
 
 <a id="receiver-type"></a>
 
-### Receiver type
+### 接收者类型
 
 <a id="TOC-ReceiverType"></a>
 
-A [method receiver] can be passed either as a value or a pointer, just as if it
-were a regular function parameter. The choice between the two is based on which
-[method set(s)] the method should be a part of.
+[方法接收者][method receiver]与普通函数参数一样，可以传值，也可以传指针。选择取决于该方法应属于哪些[方法集][method set(s)]。
 
 [method receiver]: https://golang.org/ref/spec#Method_declarations
 [method set(s)]: https://golang.org/ref/spec#Method_sets
 
-**Correctness wins over speed or simplicity.** There are cases where you must
-use a pointer value. In other cases, pick pointers for large types or as
-future-proofing if you don't have a good sense of how the code will grow, and
-use values for simple [plain old data].
+**正确性优先于速度和简单性。** 有些情况必须使用指针。其他情况下，大型类型应选指针，如果不清楚代码将来如何发展，也可用指针为将来留出余地。对于简单的[普通数据][plain old data]，使用值即可。
 
-The list below spells out each case in further detail:
+下面逐项说明具体情况。
 
-*   If the receiver is a slice and the method doesn't reslice or reallocate the
-    slice, use a value rather than a pointer.
+*   如果接收者是切片，且方法既不会重新切片也不会重新分配切片，请使用值，避免使用指针。
 
     <div class='goodcode'></div>
 
@@ -2489,7 +2053,7 @@ The list below spells out each case in further detail:
     func (b Buffer) Len() int { return len(b) }
     ```
 
-*   If the method needs to mutate the receiver, the receiver must be a pointer.
+*   如果方法需要修改接收者本身，接收者必须是指针。
 
     <div class='goodcode'></div>
 
@@ -2504,9 +2068,7 @@ The list below spells out each case in further detail:
     func (q *Queue) Push(x Item) { *q = append([]Item{x}, *q...) }
     ```
 
-*   If the receiver is a struct containing fields that
-    [cannot safely be copied](#copying), use a pointer receiver. Common examples
-    are [`sync.Mutex`] and other synchronization types.
+*   如果接收者是结构体，且含有[无法安全复制](#copying)的字段，请使用指针接收者。常见例子有 [`sync.Mutex`] 和其他同步类型。
 
     <div class='goodcode'></div>
 
@@ -2523,21 +2085,13 @@ The list below spells out each case in further detail:
     }
     ```
 
-    **Tip:** Check the type's [Godoc] for information about whether it is safe
-    or unsafe to copy.
+    **提示** 查看类型的 [Godoc]，了解能否安全地复制该类型。
 
-*   If the receiver is a "large" struct or array, a pointer receiver may be more
-    efficient. Passing a struct is equivalent to passing all of its fields or
-    elements as arguments to the method. If that seems too large to
-    [pass by value](#pass-values), a pointer is a good choice.
+*   如果接收者是“大型”结构体或数组，使用指针接收者可能效率更高。传递结构体相当于将其所有字段或元素作为参数传给方法。如果感觉太大，不适合[按值传递](#pass-values)，指针就是个好选择。
 
-*   For methods that will call or run concurrently with other functions that
-    modify the receiver, use a value if those modifications should not be
-    visible to your method; otherwise use a pointer.
+*   如果方法会调用修改接收者的其他函数，或与这些函数并发运行，而这些修改应对本方法不可见，就使用值，否则使用指针。
 
-*   If the receiver is a struct or array, any of whose elements is a pointer to
-    something that may be mutated, prefer a pointer receiver to make the
-    intention of mutability clear to the reader.
+*   如果接收者是结构体或数组，且其中任一元素是指向可变对象的指针，优先使用指针接收者，让读者明确知道对象可能被修改。
 
     <div class='goodcode'></div>
 
@@ -2551,8 +2105,7 @@ The list below spells out each case in further detail:
     }
     ```
 
-*   If the receiver is a [built-in type], such as an integer or a string, that
-    does not need to be modified, use a value.
+*   如果接收者是整数或字符串等[内置类型][built-in type]，且无须修改，请使用值。
 
     <div class='goodcode'></div>
 
@@ -2562,8 +2115,7 @@ The list below spells out each case in further detail:
     func (u User) String() { return string(u) }
     ```
 
-*   If the receiver is a map, function, or channel, use a value rather than a
-    pointer.
+*   如果接收者是映射、函数或通道，请使用值，避免使用指针。
 
     <div class='goodcode'></div>
 
@@ -2574,9 +2126,7 @@ The list below spells out each case in further detail:
     func (h Header) Add(key, value string) { /* omitted */ }
     ```
 
-*   If the receiver is a "small" array or struct that is naturally a value type
-    with no mutable fields and no pointers, a value receiver is usually the
-    right choice.
+*   如果接收者是“小型”数组或结构体，天然适合作为值类型，且没有可变字段和指针，值接收者通常是正确选择。
 
     <div class='goodcode'></div>
 
@@ -2587,18 +2137,11 @@ The list below spells out each case in further detail:
     func (t Time) Add(d Duration) Time { /* omitted */ }
     ```
 
-*   When in doubt, use a pointer receiver.
+*   拿不准时使用指针接收者。
 
-As a general guideline, prefer to make the methods for a type either all pointer
-methods or all value methods.
+一般来说，同一类型的方法最好统一使用指针接收者或统一使用值接收者。
 
-**Note:** There is a lot of misinformation about whether passing a value or a
-pointer to a function can affect performance. The compiler can choose to pass
-pointers to values on the stack as well as copying values on the stack, but
-these considerations should not outweigh the readability and correctness of the
-code in most circumstances. When the performance does matter, it is important to
-profile both approaches with a realistic benchmark before deciding that one
-approach outperforms the other.
+**注意** 关于向函数传值或传指针是否会影响性能，存在很多误传。编译器可以选择传递指向栈上值的指针，也可以在栈上复制值，但多数情况下，这类考量不应比代码的可读性和正确性更重要。如果性能确实重要，务必先用符合实际的基准测试分析两种做法的性能，再判断哪一种更快。
 
 [plain old data]: https://en.wikipedia.org/wiki/Passive_data_structure
 [`sync.Mutex`]: https://pkg.go.dev/sync#Mutex
@@ -2606,15 +2149,11 @@ approach outperforms the other.
 
 <a id="switch-break"></a>
 
-### `switch` and `break`
+### `switch` 和 `break`
 
 <a id="TOC-SwitchBreak"></a>
 
-Do not use `break` statements without target labels at the ends of `switch`
-clauses; they are redundant. Unlike in C and Java, `switch` clauses in Go
-automatically break, and a `fallthrough` statement is needed to achieve the
-C-style behavior. Use a comment rather than `break` if you want to clarify the
-purpose of an empty clause.
+不要在 `switch` 分支末尾使用不带目标标签的 `break` 语句，那是多余的。与 C 和 Java 不同，Go 中的 `switch` 分支会自动跳出，需要用 `fallthrough` 语句才能实现 C 风格的行为。如果想说明空分支的用途，请使用注释，无须写 `break`。
 
 <div class='goodcode'></div>
 
@@ -2643,8 +2182,7 @@ default:
 }
 ```
 
-> **Note:** If a `switch` clause is within a `for` loop, using `break` within
-> `switch` does not exit the enclosing `for` loop.
+> **注意** 如果 `switch` 分支位于 `for` 循环中，在 `switch` 内使用 `break` 不会退出外层的 `for` 循环。
 >
 > ```go
 > for {
@@ -2655,7 +2193,7 @@ default:
 > }
 > ```
 >
-> To escape the enclosing loop, use a label on the `for` statement:
+> 要跳出外层循环，应给 `for` 语句加标签。
 >
 > ```go
 > loop:
@@ -2669,49 +2207,37 @@ default:
 
 <a id="synchronous-functions"></a>
 
-### Synchronous functions
+### 同步函数
 
 <a id="TOC-SynchronousFunctions"></a>
 
-Synchronous functions return their results directly and finish any callbacks or
-channel operations before returning. Prefer synchronous functions over
-asynchronous functions.
+同步函数直接返回结果，并在返回前完成所有回调或通道操作。优先使用同步函数。
 
-Synchronous functions keep goroutines localized within a call. This helps to
-reason about their lifetimes, and avoid leaks and data races. Synchronous
-functions are also easier to test, since the caller can pass an input and check
-the output without the need for polling or synchronization.
+同步函数将 goroutine 限制在一次调用内，有助于推断其生命周期，避免泄漏和数据竞争。同步函数也更容易测试，因为调用者只需传入输入并检查输出，无须轮询或同步。
 
-If necessary, the caller can add concurrency by calling the function in a
-separate goroutine. However, it is quite difficult (sometimes impossible) to
-remove unnecessary concurrency at the caller side.
+必要时，调用者可以在独立的 goroutine 中调用函数来引入并发。然而，要在调用方消除不必要的并发却相当困难，有时甚至不可能。
 
-See also:
+另请参阅以下资料。
 
-*   "Rethinking Classical Concurrency Patterns", talk by Bryan Mills:
-    [slides][rethinking-slides], [video][rethinking-video]
+*   Bryan Mills 的演讲《重新思考经典并发模式》（[幻灯片][rethinking-slides]、[视频][rethinking-video]）
 
 <a id="type-aliases"></a>
 
-### Type aliases
+### 类型别名
 
 <a id="TOC-TypeAliases"></a>
 
-Use a *type definition*, `type T1 T2`, to define a new type. Use a
-[*type alias*], `type T1 = T2`, to refer to an existing type without defining a
-new type. Type aliases are rare; their primary use is to aid migrating packages
-to new source code locations. Don't use type aliasing when it is not needed.
+使用*类型定义* `type T1 T2` 定义新类型。使用[*类型别名*][*type alias*] `type T1 = T2` 引用现有类型，无须定义新类型。类型别名很少使用，主要用于协助将包迁移到新的源码位置。没有必要时不要使用类型别名。
 
 [*type alias*]: http://golang.org/ref/spec#Type_declarations
 
 <a id="use-percent-q"></a>
 
-### Use %q
+### 使用 %q
 
 <a id="TOC-UsePercentQ"></a>
 
-Go's format functions (`fmt.Printf` etc.) have a `%q` verb which prints strings
-inside double-quotation marks.
+Go 的格式化函数（如 `fmt.Printf`）有一个 `%q` 格式动词，可将字符串放在双引号内输出。
 
 <div class='goodcode'></div>
 
@@ -2719,7 +2245,7 @@ inside double-quotation marks.
 fmt.Printf("value %q looks like English text", someText)
 ```
 
-Prefer using `%q` over doing the equivalent manually, using `%s`:
+优先使用 `%q`，避免用 `%s` 手工实现相同效果。
 
 <div class='badcode'></div>
 
@@ -2729,36 +2255,25 @@ fmt.Printf("value \"%s\" looks like English text", someText)
 fmt.Printf("value '%s' looks like English text", someText)
 ```
 
-Using `%q` is recommended in output intended for humans where the input value
-could possibly be empty or contain control characters. It can be very hard to
-notice a silent empty string, but `""` stands out clearly as such.
+对于供人阅读的输出，如果输入值可能为空或包含控制字符，建议使用 `%q`。直接输出空字符串可能让人很难察觉，而 `""` 一眼就能看出是空字符串。
 
 <a id="use-any"></a>
 
-### Use any
+### 使用 any
 
-Go 1.18 introduces an `any` type as an [alias] to `interface{}`. Because it is
-an alias, `any` is equivalent to `interface{}` in many situations and in others
-it is easily interchangeable via an explicit conversion. Prefer to use `any` in
-new code.
+Go 1.18 引入了 `any` 类型，作为 `interface{}` 的[别名][alias]。正因为是别名，`any` 与 `interface{}` 在许多情况下等价，其余情况下通过显式转换也很容易互换。新代码优先使用 `any`。
 
 [alias]: https://go.googlesource.com/proposal/+/master/design/18130-type-alias.md
 
-## Common libraries
+## 常用库
 
 <a id="flags"></a>
 
-### Flags
+### 命令行标志
 
 <a id="TOC-Flags"></a>
 
-Go programs in the Google codebase use an internal variant of the
-[standard `flag` package]. It has a similar interface but interoperates well
-with internal Google systems. Flag names in Go binaries should prefer to use
-underscores to separate words, though the variables that hold a flag's value
-should follow the standard Go name style ([mixed caps]). Specifically, the flag
-name should be in snake case, and the variable name should be the equivalent
-name in camel case.
+Google 代码库中的 Go 程序使用[标准 `flag` 包]的内部变体。它具有类似的接口，并且能与 Google 内部系统良好地互操作。Go 二进制程序中的标志名应优先使用下划线分隔单词，而保存标志值的变量应遵循 Go 的标准命名风格（[混合大小写][mixed caps]）。具体来说，标志名应使用蛇形命名法，变量名应使用对应的驼峰写法。
 
 <div class='goodcode'></div>
 
@@ -2776,127 +2291,83 @@ var (
 )
 ```
 
-Flags must only be defined in `package main` or equivalent.
+标志只能定义在 `package main` 或等价的位置。
 
-General-purpose packages should be configured using Go APIs, not by punching
-through to the command-line interface; don't let importing a library export new
-flags as a side effect. That is, prefer explicit function arguments or struct
-field assignment or much less frequently and under the strictest of scrutiny
-exported global variables. In the extremely rare case that it is necessary to
-break this rule, the flag name must clearly indicate the package that it
-configures.
+通用包应通过 Go API 配置，避免直接介入命令行接口。不要让导入库附带导出新标志的副作用。也就是说，优先显式传入函数参数或给结构体字段赋值。极少数情况下，经过最严格的审查后，也可以使用导出的全局变量。万一确有必要打破这条规则，标志名称必须明确指出它配置的是哪个包。
 
-If your flags are global variables, place them in their own `var` group,
-following the imports section.
+如果标志是全局变量，请在导入部分之后将其单独放在一组 `var` 声明中。
 
-There is additional discussion around best practices for creating [complex CLIs]
-with subcommands.
+关于创建带子命令的[复杂命令行界面][complex CLIs]，另有更多最佳实践讨论。
 
-See also:
+另请参阅以下资料。
 
-*   [Tip of the Week #45: Avoid Flags, Especially in Library Code][totw-45]
-*   [Go Tip #10: Configuration Structs and Flags](https://google.github.io/styleguide/go/index.html#gotip)
-*   [Go Tip #80: Dependency Injection Principles](https://google.github.io/styleguide/go/index.html#gotip)
+*   [每周技巧第 45 期《避免使用标志，尤其是在库代码中》][totw-45]
+*   [Go 技巧第 10 期《配置结构体与标志》](https://google.github.io/styleguide/go/index.html#gotip)
+*   [Go 技巧第 80 期《依赖注入原则》](https://google.github.io/styleguide/go/index.html#gotip)
 
-[standard `flag` package]: https://golang.org/pkg/flag/
+[标准 `flag` 包]: https://golang.org/pkg/flag/
 [mixed caps]: guide#mixed-caps
 [complex CLIs]: best-practices#complex-clis
 [totw-45]: https://abseil.io/tips/45
 
 <a id="logging"></a>
 
-### Logging
+### 日志记录
 
-Go programs in the Google codebase use a variant of the standard [`log`]
-package. It has a similar but more powerful interface and interoperates well
-with internal Google systems. An open source version of this library is
-available as [package `glog`], and open source Google projects may use that, but
-this guide refers to it as `log` throughout.
+Google 代码库中的 Go 程序使用标准 [`log`] 包的变体。它的接口相似但功能更强，也能与 Google 内部系统良好地互操作。该库的开源版本是 [`glog` 包]，Google 的开源项目可以使用它。本指南统一称之为 `log`。
 
-**Note:** For abnormal program exits, this library uses `log.Fatal` to abort
-with a stacktrace, and `log.Exit` to stop without one. There is no `log.Panic`
-function as in the standard library.
+**注意** 程序异常退出时，该库用 `log.Fatal` 终止程序并输出堆栈跟踪，用 `log.Exit` 终止程序且不输出堆栈跟踪。它没有标准库中的 `log.Panic` 函数。
 
-**Tip:** `log.Info(v)` is equivalent `log.Infof("%v", v)`, and the same goes for
-other logging levels. Prefer the non-formatting version when you have no
-formatting to do.
+**提示** `log.Info(v)` 等价于 `log.Infof("%v", v)`，其他日志级别也同样如此。无须格式化时，优先使用不带格式化的版本。
 
-See also:
+另请参阅以下资料。
 
-*   Best practices on [logging errors](best-practices#error-logging) and
-    [custom verbosity levels](best-practices#vlog)
-*   When and how to use the log package to
-    [stop the program](best-practices#checks-and-panics)
+*   [记录错误日志](best-practices#error-logging)和[自定义日志详细程度](best-practices#vlog)的最佳实践
+*   何时以及如何用日志包[终止程序](best-practices#checks-and-panics)
 
 [`log`]: https://pkg.go.dev/log
 [`log/slog`]: https://pkg.go.dev/log/slog
-[package `glog`]: https://pkg.go.dev/github.com/golang/glog
+[`glog` 包]: https://pkg.go.dev/github.com/golang/glog
 [`log.Exit`]: https://pkg.go.dev/github.com/golang/glog#Exit
 [`log.Fatal`]: https://pkg.go.dev/github.com/golang/glog#Fatal
 
 <a id="contexts"></a>
 
-### Contexts
+### 上下文
 
 <a id="TOC-Contexts"></a>
 
-Values of the [`context.Context`] type carry security credentials, tracing
-information, deadlines, and cancellation signals across API and process
-boundaries. Unlike C++ and Java, which in the Google codebase use thread-local
-storage, Go programs pass contexts explicitly along the entire function call
-chain from incoming RPCs and HTTP requests to outgoing requests.
+[`context.Context`] 类型的值跨 API 和进程边界传递安全凭据、跟踪信息、截止时间和取消信号。在 Google 代码库中，C++ 和 Java 使用线程局部存储，Go 程序则从传入的 RPC 和 HTTP 请求到传出的请求，沿整条函数调用链显式传递上下文。
 
 [`context.Context`]: https://pkg.go.dev/context
 
-When passed to a function or method, [`context.Context`] is always the first
-parameter.
+传给函数或方法时，[`context.Context`] 始终是第一个参数。
 
 ```go
 func F(ctx context.Context /* other arguments */) {}
 ```
 
-Exceptions are:
+例外情况如下。
 
-*   In an HTTP handler, where the context comes from
-    [`req.Context()`](https://pkg.go.dev/net/http#Request.Context).
-*   In streaming RPC methods, where the context comes from the stream.
+*   HTTP 处理程序从 [`req.Context()`](https://pkg.go.dev/net/http#Request.Context) 获取上下文。
+*   流式 RPC 方法从流中获取上下文。
 
-    Code using gRPC streaming accesses a context from a `Context()` method in
-    the generated server type, which implements `grpc.ServerStream`. See
-    [gRPC Generated Code documentation](https://grpc.io/docs/languages/go/generated-code/).
+    使用 gRPC 流的代码通过生成的服务器类型的 `Context()` 方法获取上下文，该类型实现了 `grpc.ServerStream`。参阅 [gRPC 生成代码文档](https://grpc.io/docs/languages/go/generated-code/)。
 
-*   In test functions (e.g. `TestXXX`, `BenchmarkXXX`, `FuzzXXX`), where the
-    context comes from
-    [`(testing.TB).Context()`](https://pkg.go.dev/testing#TB.Context).
+*   测试函数（如 `TestXXX`、`BenchmarkXXX`、`FuzzXXX`）从 [`(testing.TB).Context()`](https://pkg.go.dev/testing#TB.Context) 获取上下文。
 
-*   In other entrypoint functions (see below for examples of such functions),
-    use [`context.Background()`].
+*   其他入口函数（示例如下）使用 [`context.Background()`]。
 
-    *   In binary targets: `main`
-    *   In general purpose code and libraries: `init`
+    *   二进制构建目标中的 `main`
+    *   通用代码和库中的 `init`
 
-> **Note**: It is very rare for code in the middle of a callchain to require
-> creating a base context of its own using [`context.Background()`]. Always
-> prefer taking a context from your caller, unless it's the wrong context.
+> **注意** 调用链中间的代码极少需要用 [`context.Background()`] 自行创建基础上下文。除非调用者的上下文不适用，否则始终优先接受调用者传入的上下文。
 >
-> You may come across server libraries (the implementation of Stubby, gRPC, or
-> HTTP in Google's server framework for Go) that construct a fresh context
-> object per request. These contexts are immediately filled with information
-> from the incoming request, so that when passed to the request handler, the
-> context's attached values have been propagated to it across the network
-> boundary from the client caller. Moreover, these contexts' lifetimes are
-> scoped to that of the request: when the request is finished, the context is
-> cancelled.
+> 你可能会遇到为每个请求构造新上下文对象的服务器库（如 Google 的 Go 服务器框架中 Stubby、gRPC 或 HTTP 的实现）。这些上下文会立即填入传入请求的信息，因此，传给请求处理程序时，上下文附带的值已经从客户端调用者跨网络边界传递过来。此外，这些上下文的生命周期仅限于请求存续期间。请求结束时，上下文就会被取消。
 >
-> Unless you are implementing a server framework, you shouldn't create contexts
-> with [`context.Background()`] in library code. Instead, prefer using context
-> detachment, which is mentioned below, if there is an existing context
-> available. If you think you do need [`context.Background()`] outside of
-> entrypoint functions, discuss it with the Google Go style mailing list before
-> committing to an implementation.
+> 除非正在实现服务器框架，否则不应在库代码中用 [`context.Background()`] 创建上下文。如果已有上下文可用，优先使用下文提到的上下文分离机制。如果认为确实需要在入口函数之外使用 [`context.Background()`]，请先在 Google Go 风格邮件列表中讨论，再确定实现方案。
 
-The convention that [`context.Context`] comes first in functions also applies to
-test helpers.
+将 [`context.Context`] 放在函数首个参数位置的约定也适用于测试辅助函数。
 
 <div class='goodcode'></div>
 
@@ -2904,62 +2375,36 @@ test helpers.
 func readTestFile(ctx context.Context, t *testing.T, path string) string {}
 ```
 
-Do not add a context member to a struct type. Instead, add a context parameter
-to each method on the type that needs to pass it along. The one exception is for
-methods whose signature must match an interface in the standard library or in a
-third party library outside Google's control. Such cases are very rare, and
-should be discussed with the Google Go style mailing list before implementation
-and readability review.
+不要给结构体类型添加上下文成员。对于类型上需要继续传递上下文的每个方法，应分别添加上下文参数。唯一的例外是方法签名必须匹配标准库接口或 Google 无法控制的第三方库接口。这种情况极少见，应在实现和可读性审查之前先到 Google Go 风格邮件列表中讨论。
 
-In tests, prefer to use the innermost [`(testing.TB).Context()`] over
-[`context.Background()`] to provide the initial [`context.Context`] used by the
-test or subtest. Helper functions, environment or test double setup, and other
-functions called from the test function body that require a context should have
-one explicitly passed.
+在测试中，优先使用最内层的 [`(testing.TB).Context()`] 代替 [`context.Background()`]，为测试或子测试提供初始的 [`context.Context`]。对于辅助函数、环境或测试替身的设置函数，以及测试函数体调用的其他需要上下文的函数，都应显式传入上下文。
 
-**Note:** Contexts from `(testing.TB).Context()` are canceled before cleanup
-functions passed to [`(testing.TB).Cleanup`] are run. During cleanup, either use
-[`context.Background()`] or retain values from the test's context using
-[`context.WithoutCancel`].
+**注意** 在运行传给 [`(testing.TB).Cleanup`] 的清理函数之前，来自 `(testing.TB).Context()` 的上下文就会被取消。清理期间可使用 [`context.Background()`]，或用 [`context.WithoutCancel`] 保留测试上下文中的值。
 
 [`context.WithoutCancel`]: https://pkg.go.dev/context#WithoutCancel
 [`(testing.TB).Cleanup`]: https://pkg.go.dev/testing#TB.Cleanup
 [`(testing.TB).Context()`]: https://pkg.go.dev/testing#TB.Context
 
-Code in the Google codebase that must spawn background operations which can run
-after the parent context has been cancelled can use an internal package for
-detachment. Follow [issue #40221](https://github.com/golang/go/issues/40221) for
-discussions on an open source alternative.
+在 Google 代码库中，如果必须启动能在父上下文取消后继续运行的后台操作，可以使用内部包实现上下文分离。关于开源替代方案的讨论，参阅[议题 #40221](https://github.com/golang/go/issues/40221)。
 
-Since contexts are immutable, it is fine to pass the same context to multiple
-calls that share the same deadline, cancellation signal, credentials, parent
-trace, and so on.
+由于上下文不可变，同一上下文可以传给多个共享截止时间、取消信号、凭据、父级跟踪信息等的调用。
 
-See also:
+另请参阅以下资料。
 
-*   [Contexts and structs]
+*   [上下文与结构体][Contexts and structs]
 
 [`context.Background()`]: https://pkg.go.dev/context/#Background
 [Contexts and structs]: https://go.dev/blog/context-and-structs
 
 <a id="custom-contexts"></a>
 
-#### Custom contexts
+#### 自定义上下文
 
-Do not create custom context types or use interfaces other than
-[`context.Context`] in function signatures. There are no exceptions to this
-rule.
+不要创建自定义上下文类型，也不要在函数签名中使用 [`context.Context`] 之外的接口表示上下文。这条规则没有例外。
 
-Imagine if every team had a custom context. Every function call from package `p`
-to package `q` would have to determine how to convert a `p.Context` to a
-`q.Context`, for all pairs of packages `p` and `q`. This is impractical and
-error-prone for humans, and it makes automated refactorings that add context
-parameters nearly impossible.
+设想每个团队都有自定义上下文。对于任意两个包 `p` 和 `q`，从包 `p` 调用包 `q` 的每个函数时，都必须确定如何把 `p.Context` 转换为 `q.Context`。手动处理既不切实际又容易出错，而且几乎不可能通过自动重构添加上下文参数。
 
-If you have application data to pass around, put it in a parameter, in the
-receiver, in globals, or in a `Context` value if it truly belongs there.
-Creating your own context type is not acceptable since it undermines the ability
-of the Go team to make Go programs work properly in production.
+如果需要传递应用数据，请放在参数、接收者或全局变量中，确实适合放入上下文时也可以放在 `Context` 值中。不能创建自己的上下文类型，否则会妨碍 Go 团队确保 Go 程序在生产环境中正常运行。
 
 <a id="crypto-rand"></a>
 
@@ -2967,10 +2412,7 @@ of the Go team to make Go programs work properly in production.
 
 <a id="TOC-CryptoRand"></a>
 
-Do not use package `math/rand` to generate keys, even throwaway ones. If
-unseeded, the generator is completely predictable. Seeded with
-`time.Nanoseconds()`, there are just a few bits of entropy. Instead, use
-`crypto/rand`'s Reader, and if you need text, print to hexadecimal or base64.
+不要用 `math/rand` 包生成密钥，即使是一次性密钥也不行。不设置种子时，生成器完全可预测。使用 `time.Nanoseconds()` 作为种子时，也只有几比特的熵。应使用 `crypto/rand` 的 Reader，如果需要文本形式，就以十六进制或 base64 输出。
 
 <div class='goodcode'></div>
 
@@ -2995,36 +2437,32 @@ func Key() string {
 }
 ```
 
-**Note:** `log.Fatalf` is not the standard library log. See [#logging].
+**注意** 这里的 `log.Fatalf` 来自标准库之外的日志包。详见[日志记录](#logging)。
 
 <a id="useful-test-failures"></a>
 
-## Useful test failures
+## 有用的测试失败信息
 
 <a id="TOC-UsefulTestFailures"></a>
 
-It should be possible to diagnose a test's failure without reading the test's
-source. Tests should fail with helpful messages detailing:
+应当无须阅读测试源码就能诊断测试失败的原因。测试失败时，应输出有用的消息，详细说明以下内容。
 
-*   What caused the failure
-*   What inputs resulted in an error
-*   The actual result
-*   What was expected
+*   失败原因
+*   引发错误的输入
+*   实际结果
+*   预期结果
 
-Specific conventions for achieving this goal are outlined below.
+下面介绍实现这一目标的具体约定。
 
 <a id="assert"></a>
 
-### Assertion libraries
+### 断言库
 
 <a id="TOC-Assert"></a>
 
-Do not create "assertion libraries" as helpers for testing.
+不要创建“断言库”来辅助测试。
 
-Assertion libraries are libraries that attempt to combine the validation and
-production of failure messages within a test (though the same pitfalls can apply
-to other test helpers as well). For more on the distinction between test helpers
-and assertion libraries, see [best practices](best-practices#test-functions).
+断言库试图把测试中的验证和失败消息生成合在一起（其他测试辅助函数也可能有相同的问题）。关于测试辅助函数和断言库的区别，参阅[最佳实践](best-practices#test-functions)。
 
 <div class='badcode'></div>
 
@@ -3037,9 +2475,7 @@ assert.IntEq(t, "obj.Comments", obj.Comments, 2)
 assert.StringNotEq(t, "obj.Body", obj.Body, "")
 ```
 
-Assertion libraries tend to either stop the test early (if `assert` calls
-`t.Fatalf` or `panic`) or omit relevant information about what the test got
-right:
+断言库往往会提前终止测试（如果 `assert` 调用 `t.Fatalf` 或 `panic`），或者遗漏测试中正确结果的相关信息。
 
 <div class='badcode'></div>
 
@@ -3059,17 +2495,9 @@ func StringEq(t *testing.T, name, got, want string) {
 }
 ```
 
-Complex assertion functions often do not provide [useful failure messages] and
-context that exists within the test function. Too many assertion functions and
-libraries lead to a fragmented developer experience: which assertion library
-should I use, what style of output format should it emit, etc.? Fragmentation
-produces unnecessary confusion, especially for library maintainers and authors
-of large-scale changes, who are responsible for fixing potential downstream
-breakages. Instead of creating a domain-specific language for testing, use Go
-itself.
+复杂的断言函数往往无法提供[有用的失败消息][useful failure messages]，也无法提供测试函数内已有的上下文。断言函数和库过多会使开发体验支离破碎。该用哪个断言库？应该采用什么输出格式？这种分散的做法造成了不必要的困惑，尤其会影响库维护者和大规模变更的作者，因为他们负责修复可能引起的下游故障。请直接使用 Go，无须为测试创建领域特定语言。
 
-Assertion libraries often factor out comparisons and equality checks. Prefer
-using standard libraries such as [`cmp`] and [`fmt`] instead:
+断言库经常会提取比较和相等性检查逻辑。优先使用 [`cmp`] 和 [`fmt`] 等标准库。
 
 <div class='goodcode'></div>
 
@@ -3086,9 +2514,7 @@ if !cmp.Equal(got, want) {
 }
 ```
 
-For more domain-specific comparison helpers, prefer returning a value or an
-error that can be used in the test's failure message instead of passing
-`*testing.T` and calling its error reporting methods:
+对于领域专用的比较辅助函数，优先返回可用于测试失败消息的值或错误，避免传入 `*testing.T` 并调用它的错误报告方法。
 
 <div class='goodcode'></div>
 
@@ -3104,16 +2530,14 @@ func TestBlogPost_VeritableRant(t *testing.T) {
 }
 ```
 
-**Best Practice:** Were `postLength` non-trivial, it would make sense to test it
-directly, independently of any tests that use it.
+**最佳实践** 如果 `postLength` 的逻辑较复杂，就值得单独对它进行直接测试，独立于所有使用它的测试。
 
-See also:
+另请参阅以下资料。
 
-*   [Equality comparison and diffs](#types-of-equality)
-*   [Print diffs](#print-diffs)
-*   For more on the distinction between test helpers and assertion helpers, see
-    [best practices](best-practices#test-functions)
-*   [Go FAQ] section on [testing frameworks] and their opinionated absence
+*   [相等性比较和差异](#types-of-equality)
+*   [输出差异](#print-diffs)
+*   关于测试辅助函数和断言辅助函数的区别，参阅[最佳实践](best-practices#test-functions)
+*   [Go 常见问题][Go FAQ]中关于[测试框架][testing frameworks]以及有意不提供这类框架的一节
 
 [useful failure messages]: #useful-test-failures
 [`fmt`]: https://golang.org/pkg/fmt/
@@ -3123,63 +2547,37 @@ See also:
 
 <a id="identify-the-function"></a>
 
-### Identify the function
+### 指明函数
 
-In most tests, failure messages should include the name of the function that
-failed, even though it seems obvious from the name of the test function.
-Specifically, your failure message should be `YourFunc(%v) = %v, want %v`
-instead of just `got %v, want %v`.
+在大多数测试中，即便从测试函数名似乎就能明显看出哪个函数失败，失败消息也应包含该函数名。具体来说，失败消息应写作 `YourFunc(%v) = %v, want %v`，不要只写 `got %v, want %v`。
 
 <a id="identify-the-input"></a>
 
-### Identify the input
+### 指明输入
 
-In most tests, failure messages should include the function inputs if they are
-short. If the relevant properties of the inputs are not obvious (for example,
-because the inputs are large or opaque), you should name your test cases with a
-description of what's being tested and print the description as part of your
-error message.
+大多数测试中，如果函数输入较短，失败消息应包含这些输入。如果输入的相关属性不明显（例如输入过大或难以理解），应以测试内容的描述来命名测试用例，并将描述作为错误消息的一部分输出。
 
 <a id="got-before-want"></a>
 
-### Got before want
+### 先写 got，再写 want
 
-Test outputs should include the actual value that the function returned before
-printing the value that was expected. A standard format for printing test
-outputs is `YourFunc(%v) = %v, want %v`. Where you would write "actual" and
-"expected", prefer using the words "got" and "want", respectively.
+测试输出应先给出函数的实际返回值，再输出预期值。标准输出格式为 `YourFunc(%v) = %v, want %v`。原本可能用“actual”和“expected”的地方，优先分别用“got”和“want”。
 
-For diffs, directionality is less apparent, and as such it is important to
-include a key to aid in interpreting the failure. See the
-[section on printing diffs]. Whichever diff order you use in your failure
-messages, you should explicitly indicate it as a part of the failure message,
-because existing code is inconsistent about the ordering.
+差异的方向不太直观，因此务必附上图例，便于理解失败原因。参见[输出差异一节][section on printing diffs]。由于现有代码的顺序并不一致，无论你采用哪种顺序，都应在失败消息中明确说明。
 
 [section on printing diffs]: #print-diffs
 
 <a id="compare-full-structures"></a>
 
-### Full structure comparisons
+### 比较完整结构
 
-If your function returns a struct (or any data type with multiple fields such as
-slices, arrays, and maps), avoid writing test code that performs a hand-coded
-field-by-field comparison of the struct. Instead, construct the data that you're
-expecting your function to return, and compare directly using a
-[deep comparison].
+如果函数返回结构体（或切片、数组、映射等包含多个字段或元素的数据类型），避免在测试中手写逐字段比较结构体的代码。应构造出期望函数返回的数据，直接进行[深度比较][deep comparison]。
 
-**Note:** This does not apply if your data contains irrelevant fields that
-obscure the intention of the test.
+**注意** 如果数据中有无关字段会掩盖测试意图，则此建议不适用。
 
-If your struct needs to be compared for approximate (or equivalent kind of
-semantic) equality or it contains fields that cannot be compared for equality
-(e.g., if one of the fields is an `io.Reader`), tweaking a [`cmp.Diff`] or
-[`cmp.Equal`] comparison with [`cmpopts`] options such as
-[`cmpopts.IgnoreInterfaces`] may meet your needs
-([example](https://play.golang.org/p/vrCUNVfxsvF)).
+如果需要比较结构体是否近似相等（或在某种语义上等价），或结构体包含无法比较相等性的字段（如某个字段是 `io.Reader`），可以尝试用 [`cmpopts.IgnoreInterfaces`] 等 [`cmpopts`] 选项调整 [`cmp.Diff`] 或 [`cmp.Equal`] 的比较方式（[示例](https://play.golang.org/p/vrCUNVfxsvF)）。
 
-If your function returns multiple return values, you don't need to wrap those in
-a struct before comparing them. Just compare the return values individually and
-print them.
+如果函数有多个返回值，比较之前无须把它们封装到结构体中。逐个比较并输出返回值即可。
 
 <div class='goodcode'></div>
 
@@ -3205,34 +2603,21 @@ if tail != `Fran & Freddie's Diner"` {
 
 <a id="compare-stable-results"></a>
 
-### Compare stable results
+### 比较稳定的结果
 
-Avoid comparing results that may depend on output stability of a package that
-you do not own. Instead, the test should compare on semantically relevant
-information that is stable and resistant to changes in dependencies. For
-functionality that returns a formatted string or serialized bytes, it is
-generally not safe to assume that the output is stable.
+避免比较那些可能依赖于你无权维护的包的输出稳定性的结果。测试应比较与语义相关、稳定且不易受依赖项变化影响的信息。对于返回格式化字符串或序列化字节的功能，通常不能假设其输出稳定。
 
-For example, [`json.Marshal`] can change (and has changed in the past) the
-specific bytes that it emits. Tests that perform string equality on the JSON
-string may break if the `json` package changes how it serializes the bytes.
-Instead, a more robust test would parse the contents of the JSON string and
-ensure that it is semantically equivalent to some expected data structure.
+例如，[`json.Marshal`] 输出的具体字节可能发生变化（过去也确实变过）。如果 `json` 包改变字节序列化方式，直接比较 JSON 字符串是否相等的测试可能会失败。更健壮的做法是解析 JSON 字符串的内容，确认它在语义上等价于预期的数据结构。
 
 [`json.Marshal`]: https://golang.org/pkg/encoding/json/#Marshal
 
 <a id="keep-going"></a>
 
-### Keep going
+### 继续执行
 
-Tests should keep going for as long as possible, even after a failure, in order
-to print out all of the failed checks in a single run. This way, a developer who
-is fixing the failing test doesn't have to re-run the test after fixing each bug
-to find the next bug.
+即使发生失败，测试也应尽量继续运行，以便一次输出所有未通过的检查。这样，修复失败测试的开发者就无须每修好一个缺陷都重跑测试来找下一个缺陷。
 
-Prefer calling `t.Error` over `t.Fatal` for reporting a mismatch. When comparing
-several different properties of a function's output, use `t.Error` for each of
-those comparisons.
+报告不匹配时，优先调用 `t.Error`，少用 `t.Fatal`。比较函数输出的多个不同属性时，每项比较都应使用 `t.Error`。
 
 <div class='goodcode'></div>
 
@@ -3249,10 +2634,7 @@ if diff := cmp.Diff(wantVariance, gotVariance); diff != "" {
 }
 ```
 
-Calling `t.Fatal` is primarily useful for reporting an unexpected condition
-(such as an error or output mismatch) when subsequent failures would be
-meaningless or even mislead the investigator. Note how the code below calls
-`t.Fatalf` and *then* `t.Errorf`:
+当后续失败已毫无意义，甚至可能误导排查人员时，调用 `t.Fatal` 尤其适合用来报告意外情况（如错误或输出不匹配）。注意以下代码先调用 `t.Fatalf`，*然后*调用 `t.Errorf`。
 
 <div class='goodcode'></div>
 
@@ -3271,26 +2653,17 @@ if gotDecoded != input {
 }
 ```
 
-For table-driven test, consider using subtests and use `t.Fatal` rather than
-`t.Error` and `continue`. See also
-[GoTip #25: Subtests: Making Your Tests Lean](https://google.github.io/styleguide/go/index.html#gotip).
+对于表驱动测试，考虑采用子测试，并用 `t.Fatal` 代替 `t.Error` 加 `continue`。另见 [Go 技巧第 25 期《用子测试精简测试》](https://google.github.io/styleguide/go/index.html#gotip)。
 
-**Best practice:** For more discussion about when `t.Fatal` should be used, see
-[best practices](best-practices#t-fatal).
+**最佳实践** 关于何时应使用 `t.Fatal` 的更多讨论，见[最佳实践](best-practices#t-fatal)。
 
 <a id="types-of-equality"></a>
 
-### Equality comparison and diffs
+### 相等性比较和差异
 
-The `==` operator evaluates equality using [language-defined comparisons].
-Scalar values (numbers, booleans, etc) are compared based on their values, but
-only some structs and interfaces can be compared in this way. Pointers are
-compared based on whether they point to the same variable, rather than based on
-the equality of the values to which they point.
+`==` 运算符使用[语言定义的比较规则][language-defined comparisons]判断相等性。标量（数值、布尔值等）按值比较，但只有部分结构体和接口可以这样比较。指针比较的是是否指向同一个变量，不比较所指向的值是否相等。
 
-The [`cmp`] package can compare more complex data structures not appropriately
-handled by `==`, such as slices. Use [`cmp.Equal`] for equality comparison and
-[`cmp.Diff`] to obtain a human-readable diff between objects.
+[`cmp`] 包可以比较 `==` 无法妥善处理的复杂数据结构，如切片。用 [`cmp.Equal`] 比较相等性，用 [`cmp.Diff`] 获取便于人阅读的对象差异。
 
 <div class='goodcode'></div>
 
@@ -3306,9 +2679,7 @@ if !cmp.Equal(got, want) {
 }
 ```
 
-As a general-purpose comparison library, `cmp` may not know how to compare
-certain types. For example, it can only compare protocol buffer messages if
-passed the [`protocmp.Transform`] option.
+作为通用比较库，`cmp` 可能不知道如何比较某些类型。例如，只有传入 [`protocmp.Transform`] 选项时，才能比较 Protocol Buffer 消息。
 
 <!-- The order of want and got here is deliberate. See comment in #print-diffs. -->
 
@@ -3320,9 +2691,7 @@ if diff := cmp.Diff(want, got, protocmp.Transform()); diff != "" {
 }
 ```
 
-Although the `cmp` package is not part of the Go standard library, it is
-maintained by the Go team and should produce stable equality results over time.
-It is user-configurable and should serve most comparison needs.
+虽然 `cmp` 包不在 Go 标准库中，但由 Go 团队维护，相等性比较结果应能长期保持稳定。用户可以自行配置，应能满足大多数比较需求。
 
 [language-defined comparisons]: http://golang.org/ref/spec#Comparison_operators
 [`cmp`]: https://pkg.go.dev/github.com/google/go-cmp/cmp
@@ -3330,95 +2699,55 @@ It is user-configurable and should serve most comparison needs.
 [`cmp.Diff`]: https://pkg.go.dev/github.com/google/go-cmp/cmp#Diff
 [`protocmp.Transform`]: https://pkg.go.dev/google.golang.org/protobuf/testing/protocmp#Transform
 
-Existing code may make use of the following older libraries, and may continue
-using them for consistency:
+现有代码可能使用以下较早的库，为保持一致性也可以继续使用。
 
-*   [`pretty`] produces aesthetically pleasing difference reports. However, it
-    quite deliberately considers values that have the same visual representation
-    as equal. In particular, `pretty` does not catch differences between nil
-    slices and empty ones, is not sensitive to different interface
-    implementations with identical fields, and it is possible to use a nested
-    map as the basis for comparison with a struct value. It also serializes the
-    entire value into a string before producing a diff, and as such is not a
-    good choice for comparing large values. By default, it compares unexported
-    fields, which makes it sensitive to changes in implementation details in
-    your dependencies. For this reason, it is not appropriate to use `pretty` on
-    protobuf messages.
+*   [`pretty`] 能生成美观的差异报告。不过，它刻意将显示形式相同的值视为相等。具体来说，`pretty` 不会识别 nil 切片和空切片之间的差别，无法区分字段相同的不同接口实现，甚至可以用嵌套映射作为与结构体值比较的基准。它还会先把整个值序列化为字符串再生成差异，因此不适合比较大型值。默认情况下，它会比较未导出字段，因而容易受到依赖项实现细节变化的影响。正因如此，`pretty` 不适合用于 protobuf 消息。
 
 [`pretty`]: https://pkg.go.dev/github.com/kylelemons/godebug/pretty
 
-Prefer using `cmp` for new code, and it is worth considering updating older code
-to use `cmp` where and when it is practical to do so.
+新代码优先使用 `cmp`。条件允许时，也值得考虑将旧代码更新为使用 `cmp`。
 
-Older code may use the standard library `reflect.DeepEqual` function to compare
-complex structures. `reflect.DeepEqual` should not be used for checking
-equality, as it is sensitive to changes in unexported fields and other
-implementation details. Code that is using `reflect.DeepEqual` should be updated
-to one of the above libraries.
+旧代码可能用标准库的 `reflect.DeepEqual` 函数比较复杂结构。不要使用 `reflect.DeepEqual` 检查相等性，因为未导出字段等实现细节的变化会影响它。正在使用 `reflect.DeepEqual` 的代码应改用上述库之一。
 
-**Note:** The `cmp` package is designed for testing, rather than production use.
-As such, it may panic when it suspects that a comparison is performed
-incorrectly to provide instruction to users on how to improve the test to be
-less brittle. Given cmp's propensity towards panicking, it makes it unsuitable
-for code that is used in production as a spurious panic may be fatal.
+**注意** `cmp` 包是为测试设计的，不适合生产环境。当它怀疑比较方式有误时，可能引发 panic，指导用户如何改进测试，使之不那么脆弱。由于 cmp 容易引发 panic，而意外的 panic 可能造成致命后果，因此不适合生产代码。
 
 <a id="level-of-detail"></a>
 
-### Level of detail
+### 详细程度
 
-The conventional failure message, which is suitable for most Go tests, is
-`YourFunc(%v) = %v, want %v`. However, there are cases that may call for more or
-less detail:
+常规的失败消息是 `YourFunc(%v) = %v, want %v`，适用于大多数 Go 测试。但有些情况下可能需要增减细节。
 
-*   Tests performing complex interactions should describe the interactions too.
-    For example, if the same `YourFunc` is called several times, identify which
-    call failed the test. If it's important to know any extra state of the
-    system, include that in the failure output (or at least in the logs).
-*   If the data is a complex struct with significant boilerplate, it is
-    acceptable to describe only the important parts in the message, but do not
-    overly obscure the data.
-*   Setup failures do not require the same level of detail. If a test helper
-    populates a Spanner table but Spanner was down, you probably don't need to
-    include which test input you were going to store in the database.
-    `t.Fatalf("Setup: Failed to set up test database: %s", err)` is usually
-    helpful enough to resolve the issue.
+*   执行复杂交互的测试还应描述交互。例如，如果多次调用同一个 `YourFunc`，应指明哪一次调用导致测试失败。如果还需要了解系统的其他状态，应将其写入失败输出（至少要记入日志）。
+*   如果数据是包含大量样板内容的复杂结构体，可以在消息中仅描述重要部分，但不要过度隐藏数据。
+*   准备工作失败时无须同样详细。例如，测试辅助函数要填充 Spanner 表，但 Spanner 服务不可用，可能就无须列出原本要存入数据库的测试输入。`t.Fatalf("Setup: Failed to set up test database: %s", err)` 通常已足以帮助解决问题。
 
-**Tip:** Make your failure mode trigger during development. Review what the
-failure message looks like and whether a maintainer can effectively deal with
-the failure.
+**提示** 在开发时主动触发失败，查看失败消息的呈现方式，判断维护者能否据此有效处理失败。
 
-There are some techniques for reproducing test inputs and outputs clearly:
+以下技巧有助于清楚展示测试输入和输出。
 
-*   When printing string data, [`%q` is often useful](#use-percent-q) to
-    emphasize that the value is important and to more easily spot bad values.
-*   When printing (small) structs, `%+v` can be more useful than `%v`.
-*   When validation of larger values fails, [printing a diff](#print-diffs) can
-    make it easier to understand the failure.
+*   输出字符串数据时，[使用 `%q` 往往很有帮助](#use-percent-q)，可以突出重要值，更容易发现异常值。
+*   输出（小型）结构体时，`%+v` 可能比 `%v` 更有用。
+*   验证较大的值失败时，[输出差异](#print-diffs)有助于理解失败原因。
 
 <a id="print-diffs"></a>
 
-### Print diffs
+### 输出差异
 
-If your function returns large output then it can be hard for someone reading
-the failure message to find the differences when your test fails. Instead of
-printing both the returned value and the wanted value, make a diff.
+如果函数输出很大，测试失败时读者可能很难从消息中找出不同之处。这时应生成差异，避免同时输出返回值和预期值。
 
-To compute diffs for such values, `cmp.Diff` is preferred, particularly for new
-tests and new code, but other tools may be used. See [types of equality] for
-guidance regarding the strengths and weaknesses of each function.
+计算这类值的差异时，首选 `cmp.Diff`，尤其是在新测试和新代码中，但也可以使用其他工具。各函数的优缺点见[相等性比较的类型][types of equality]。
 
 *   [`cmp.Diff`]
 
 *   [`pretty.Compare`]
 
-You can use the [`diff`] package to compare multi-line strings or lists of
-strings. You can use this as a building block for other kinds of diffs.
+可以使用 [`diff`] 包比较多行字符串或字符串列表，也可以将其作为生成其他类型差异的基础。
 
 [types of equality]: #types-of-equality
 [`diff`]: https://pkg.go.dev/github.com/kylelemons/godebug/diff
 [`pretty.Compare`]: https://pkg.go.dev/github.com/kylelemons/godebug/pretty#Compare
 
-Add some text to your failure message explaining the direction of the diff.
+在失败消息中加上文字说明差异方向。
 
 <!--
 The reversed order of want and got in these examples is intentional, as this is
@@ -3429,55 +2758,23 @@ order to use is also intentional, as there is no consensus which is
 
 -->
 
-*   Something like `diff (-want +got)` is good when you're using the `cmp`,
-    `pretty`, and `diff` packages (if you pass `(want, got)` to the function),
-    because the `-` and `+` that you add to your format string will match the
-    `-` and `+` that actually appear at the beginning of the diff lines. If you
-    pass `(got, want)` to your function, the correct key would be `(-got +want)`
-    instead.
+*   使用 `cmp`、`pretty` 和 `diff` 包时（如果传给函数的是 `(want, got)`），可以写成 `diff (-want +got)`，因为格式字符串中的 `-` 和 `+` 正好与差异行开头实际出现的 `-` 和 `+` 对应。如果传入函数的是 `(got, want)`，正确的图例就应为 `(-got +want)`。
 
-*   The `messagediff` package uses a different output format, so the message
-    `diff (want -> got)` is appropriate when you're using it (if you pass
-    `(want, got)` to the function), because the direction of the arrow will
-    match the direction of the arrow in the "modified" lines.
+*   `messagediff` 包的输出格式有所不同，使用它时（如果传给函数的是 `(want, got)`），适合写成 `diff (want -> got)`，因为箭头方向与“modified”行中的箭头方向一致。
 
-The diff will span multiple lines, so you should print a newline before you
-print the diff.
+差异会占据多行，因此输出差异前应先输出换行符。
 
 <a id="test-error-semantics"></a>
 
-### Test error semantics
+### 测试错误语义
 
-When a unit test performs string comparisons or uses a vanilla `cmp` to check
-that particular kinds of errors are returned for particular inputs, you may find
-that your tests are brittle if any of those error messages are reworded in the
-future. Since this has the potential to turn your unit test into a change
-detector (see [TotT: Change-Detector Tests Considered Harmful][tott-350] ),
-don't use string comparison to check what type of error your function returns.
-However, it is permissible to use string comparisons to check that error
-messages coming from the package under test satisfy certain properties, for
-example, that it includes the parameter name.
+如果单元测试通过字符串比较或未经配置的 `cmp` 来检查特定输入是否返回特定类型的错误，日后一旦有错误消息修改措辞，测试就可能失效。由于这可能让单元测试变成变更检测器（见 [TotT 之检测变更的测试为何有害][tott-350]），不要用字符串比较来判断函数返回的错误类型。不过，可以用字符串比较检查被测包的错误消息是否具备某些属性，例如是否包含参数名。
 
-Error values in Go typically have a component intended for human eyes and a
-component intended for semantic control flow. Tests should seek to only test
-semantic information that can be reliably observed, rather than display
-information that is intended for human debugging, as this is often subject to
-future changes. For guidance on constructing errors with semantic meaning see
-[best-practices regarding errors](best-practices#error-handling). If an error
-with insufficient semantic information is coming from a dependency outside your
-control, consider filing a bug against the owner to help improve the API, rather
-than relying on parsing the error message.
+Go 中的错误值通常一部分供人阅读，另一部分用于按语义控制流程。测试应尽量只验证能够可靠观察到的语义信息，避免验证供人调试的显示信息，因为后者将来常会变动。关于如何构造带语义的错误，参阅[错误处理最佳实践](best-practices#error-handling)。如果错误来自无法控制的依赖项且语义信息不足，请考虑向其维护者提交缺陷报告，帮助改进 API，避免依赖对错误消息的解析。
 
-Within unit tests, it is common to only care whether an error occurred or not.
-If so, then it is sufficient to only test whether the error was non-nil when you
-expected an error. If you would like to test that the error semantically matches
-some other error, then consider using [`errors.Is`] or `cmp` with
-[`cmpopts.EquateErrors`].
+单元测试常常只关心有没有出错。这时，预期出错时只验证错误是否非 nil 就够了。如果要验证某个错误在语义上与另一个错误匹配，考虑使用 [`errors.Is`]，或配合 [`cmpopts.EquateErrors`] 使用 `cmp`。
 
-> **Note:** If a test uses [`cmpopts.EquateErrors`] but all of its `wantErr`
-> values are either `nil` or `cmpopts.AnyError`, then using `cmp` is
-> [unnecessary mechanism](guide#least-mechanism). Simplify the code by making
-> the want field a `bool`. You can then use a simple comparison with `!=`.
+> **注意** 如果测试使用了 [`cmpopts.EquateErrors`]，但所有 `wantErr` 的值都是 `nil` 或 `cmpopts.AnyError`，那么使用 `cmp` 就是[不必要的复杂机制](guide#least-mechanism)。把预期值字段改为 `bool` 即可简化代码，之后只需用 `!=` 做简单比较。
 >
 > <div class='goodcode'></div>
 >
@@ -3488,8 +2785,7 @@ some other error, then consider using [`errors.Is`] or `cmp` with
 > }
 > ```
 
-See also
-[GoTip #13: Designing Errors for Checking](https://google.github.io/styleguide/go/index.html#gotip).
+另见 [Go 技巧第 13 期《设计便于检查的错误》](https://google.github.io/styleguide/go/index.html#gotip)。
 
 [tott-350]: https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html
 [`cmpopts.EquateErrors`]: https://pkg.go.dev/github.com/google/go-cmp/cmp/cmpopts#EquateErrors
@@ -3497,45 +2793,23 @@ See also
 
 <a id="test-structure"></a>
 
-## Test structure
+## 测试结构
 
 <a id="subtests"></a>
 
-### Subtests
+### 子测试
 
-The standard Go testing library offers a facility to [define subtests]. This
-allows flexibility in setup and cleanup, controlling parallelism, and test
-filtering. Subtests can be useful (particularly for table-driven tests), but
-using them is not mandatory. Their use comes with some caveats, so employ them
-when you [need their power](guide#simplicity). See also the
-[Go blog post about subtests](https://blog.golang.org/subtests).
+Go 标准测试库提供了[定义子测试][define subtests]的机制，让准备和清理工作、并行度控制以及测试筛选更加灵活。子测试很有用（尤其是对表驱动测试），但并非必须使用。使用子测试有一些注意事项，因此只在[需要这些功能](guide#simplicity)时使用。另见 [Go 博客关于子测试的文章](https://blog.golang.org/subtests)。
 
-The most common place where subtests are used is in table-driven tests, where
-the top-level control structure is clear (one loop). Even in cases where
-separate cleanup or parallelism controls are not needed, the subtest structure
-permits test filtering. However, it requires the author to
-[pick a name](#subtest-names) that is both descriptive and easy to filter. Note
-that the subtest name is not a substitute for clear failure messages. Also, a
-simple test that only has one input does not need the extra machinery of
-subtests or of table-driven tests.
+子测试最常用于表驱动测试，这类测试的顶层控制结构很清晰（只有一个循环）。即便不需要单独清理或控制并行度，也可以借助子测试来筛选测试。不过，作者需要为子测试[取一个名字](#subtest-names)，既能说明测试内容，又便于筛选。注意，即使子测试名称表意明确，仍须提供清楚的失败消息。此外，只有一个输入的简单测试无须引入子测试或表驱动测试这样的额外机制。
 
-Avoid using a sequence of subtests as an aside in your test (the example below
-shows this). These so-called "run-on tests" don't play well with test sharding
-or filtering, and can obscure the control flow:
+避免像下例那样在测试中穿插一连串子测试。这种把多个测试串在一起的写法既不利于测试分片或筛选，也可能让控制流程难以理解。
 
-*   If these subtests are entirely unrelated, then they belong in separate test
-    functions.
-*   If they share common setup, but different logic, they can still go in
-    separate test functions. See best practices on [test setup scope] and
-    [amortizing test setup costs].
-*   If they are in fact identical in logic but have different inputs, then they
-    are a candidate for a [table-driven test](#table-driven-tests).
+*   如果这些子测试毫不相关，就应该分成独立的测试函数。
+*   如果它们的准备工作相同，但测试逻辑不同，仍然可以分成独立的测试函数。请参阅有关[测试准备代码的作用域][test setup scope]和[均摊测试准备成本][amortizing test setup costs]的最佳实践。
+*   如果它们的逻辑完全相同，只有输入不同，可以考虑使用[表驱动测试](#table-driven-tests)。
 
-Like all tests, subtests must not depend on the execution of other cases for
-their success or initial state, because they are expected to be able to be run
-individually with using `go test -run` flags or with Bazel [test filter]
-expressions. Sequential steps of a single test scenario that share state belong
-in one test body without `t.Run`.
+与所有测试一样，子测试能否通过以及它的初始状态都不得依赖于其他用例的执行，因为必须能用 `go test -run` 标志或 Bazel [测试筛选器][test filter]表达式单独运行每个子测试。同一测试场景中共享状态的连续步骤应放在同一个测试函数体内，无须调用 `t.Run`。
 
 <div class='badcode'></div>
 
@@ -3572,8 +2846,7 @@ func TestIntegration(t *testing.T) {
 }
 ```
 
-A better way to express the above test is simply to strip the `t.Run` wrappers,
-and make sure failure messages are informative.
+上述测试有个更好的写法。直接去掉外层的 `t.Run`，并确保失败消息提供充足的信息。
 
 <div class='goodcode'></div>
 
@@ -3599,8 +2872,7 @@ func TestIntegration(t *testing.T) {
 }
 ```
 
-If you need fine-grained control over cleanup or parallel execution, `t.Run` can
-be appropriate even if the subtests are not strongly related.
+如果需要精细控制清理工作或并行执行，即使子测试之间关联不大，也可以使用 `t.Run`。
 
 <div class='goodcode'></div>
 
@@ -3625,28 +2897,17 @@ func TestComplex(t *testing.T) {
 
 <a id="subtest-names"></a>
 
-#### Subtest names
+#### 子测试名称
 
-Name your subtest such that it is readable in test output and useful on the
-command line for users of test filtering. When you use `t.Run` to create a
-subtest, the first argument is used as a descriptive name for the test. To
-ensure that test results are legible to humans reading the logs, choose subtest
-names that will remain useful and readable after escaping. Think of subtest
-names more like a function identifier than a prose description.
+给子测试取名时，既要在测试输出中易读，也要方便用户在命令行中筛选测试。用 `t.Run` 创建子测试时，第一个参数用作测试的描述性名称。为了让查看日志的人读得懂测试结果，所选名称即使经过转义也应当有用且易读。可以把子测试名称看作函数标识符，避免写成一整句自然语言描述。
 
-The test runner replaces spaces with underscores, and escapes non-printing
-characters. To ensure accurate correlation between test logs and source code, it
-is recommended to avoid using these characters in subtest names.
+测试运行器会将空格替换为下划线，并转义不可打印的字符。为准确对应测试日志和源代码，建议避免在子测试名称中使用这些字符。
 
-If your test data benefits from a longer description, consider putting the
-description in a separate field (perhaps to be printed using `t.Log` or
-alongside failure messages).
+如果较长的说明有助于理解测试数据，可以考虑将其放入单独的字段（或许用 `t.Log` 输出，或与失败消息一起输出）。
 
-Subtests may be run individually using flags to the [Go test runner] or Bazel
-[test filter], so choose descriptive names that are also easy to type.
+通过给 [Go 测试运行器][Go test runner]传递标志或使用 Bazel [测试筛选器][test filter]，可以单独运行子测试，因此应选择既有描述性又便于输入的名称。
 
-> **Warning:** Slash characters are particularly unfriendly in subtest names,
-> since they have [special meaning for test filters].
+> **警告** 斜杠尤其不适合用于子测试名称，因为它在[测试筛选器中有特殊含义][special meaning for test filters]。
 >
 > > <div class='badcode'></div>
 >
@@ -3656,8 +2917,7 @@ Subtests may be run individually using flags to the [Go test runner] or Bazel
 > bazel test :mytest --test_filter="Time//New_York"   # Correct, but awkward.
 > ```
 
-To [identify the inputs] of the function, include them in the test's failure
-messages, where they won't be escaped by the test runner.
+要[指明函数输入][identify the inputs]，请将输入写入测试失败消息，这样测试运行器就不会转义它们。
 
 <div class='goodcode'></div>
 
@@ -3687,7 +2947,7 @@ func TestTranslate(t *testing.T) {
 }
 ```
 
-Here are a few examples of things to avoid:
+以下几个例子展示了应避免的做法。
 
 <div class='badcode'></div>
 
@@ -3698,8 +2958,7 @@ t.Run("check that there is no mention of scratched records or hovercrafts", ...)
 t.Run("AM/PM confusion", ...)
 ```
 
-See also
-[Go Tip #117: Subtest Names](https://google.github.io/styleguide/go/index.html#gotip).
+另见 [Go 技巧第 117 期《子测试名称》](https://google.github.io/styleguide/go/index.html#gotip)。
 
 [Go test runner]: https://golang.org/cmd/go/#hdr-Testing_flags
 [identify the inputs]: #identify-the-input
@@ -3707,23 +2966,17 @@ See also
 
 <a id="table-driven-tests"></a>
 
-### Table-driven tests
+### 表驱动测试
 
-Use table-driven tests when many different test cases can be tested using
-similar testing logic.
+许多不同的测试用例可以使用相似逻辑进行测试时，请采用表驱动测试。
 
-*   When testing whether the actual output of a function is equal to the
-    expected output. For example, the many [tests of `fmt.Sprintf`] or the
-    minimal snippet below.
-*   When testing whether the outputs of a function always conform to the same
-    set of invariants. For example, [tests for `net.Dial`].
+*   测试函数实际输出是否等于预期输出时。例如，众多 [`fmt.Sprintf` 的测试]或下方的精简代码片段。
+*   测试函数输出是否始终满足同一组不变量时。例如，[`net.Dial` 的测试]。
 
-[tests of `fmt.Sprintf`]: https://cs.opensource.google/go/go/+/master:src/fmt/fmt_test.go
-[tests for `net.Dial`]: https://cs.opensource.google/go/go/+/master:src/net/dial_test.go;l=318;drc=5b606a9d2b7649532fe25794fa6b99bd24e7697c
+[`fmt.Sprintf` 的测试]: https://cs.opensource.google/go/go/+/master:src/fmt/fmt_test.go
+[`net.Dial` 的测试]: https://cs.opensource.google/go/go/+/master:src/net/dial_test.go;l=318;drc=5b606a9d2b7649532fe25794fa6b99bd24e7697c
 
-Here is the minimal structure of a table-driven test. If needed, you may use
-different names or add extra facilities such as subtests or setup and cleanup
-functions. Always keep [useful test failures](#useful-test-failures) in mind.
+下面是表驱动测试的最小结构。可以按需使用不同的名称，或增加子测试、准备函数和清理函数等设施。始终记得提供[有用的测试失败信息](#useful-test-failures)。
 
 <div class='goodcode'></div>
 
@@ -3758,22 +3011,13 @@ func TestCompare(t *testing.T) {
 }
 ```
 
-**Note**: The failure messages in this example above fulfill the guidance to
-[identify the function](#identify-the-function) and
-[identify the input](#identify-the-input). There's no need to
-[identify the row numerically](#table-tests-identifying-the-row).
+**注意** 上例的失败消息符合[指明函数](#identify-the-function)和[指明输入](#identify-the-input)的要求。无须[用数字标识行](#table-tests-identifying-the-row)。
 
-When some test cases need to be checked using different logic from other test
-cases, it is appropriate to write multiple test functions, as explained in
-[GoTip #50: Disjoint Table Tests].
+如果某些测试用例的检查逻辑与其他用例不同，适合编写多个测试函数，详见 [Go 技巧第 50 期《拆分表驱动测试》][GoTip #50: Disjoint Table Tests]。
 
-When the additional test cases are simple (e.g., basic error checking) and don't
-introduce conditionalized code flow in the table test's loop body, it's
-permissible to include that case in the existing test, though be careful using
-logic like this. What starts simple today can organically grow into something
-unmaintainable.
+如果新增测试用例很简单（例如基本的错误检查），而且不会在表驱动测试的循环体内引入条件分支，可以将其纳入已有测试，但要谨慎使用这种逻辑。今天看似简单的代码可能在不断扩充中变得难以维护。
 
-For example:
+例如下文所示。
 
 ```go
 func TestDivide(t *testing.T) {
@@ -3817,20 +3061,9 @@ func TestDivide(t *testing.T) {
 }
 ```
 
-More complicated logic in your test code, like complex error checking based on
-conditional differences in test setup (often based on table test input
-parameters), can be [difficult to understand](guide#maintainability) when each
-entry in a table has specialized logic based on the inputs. If test cases have
-different logic but identical setup, it's usually better to avoid the
-table-driven machinery. Instead, refactor the shared setup to a test helper and
-call it from multiple test functions. See best practices on [test setup scope]
-and [amortizing test setup costs].
+如果表中每一项都要根据输入执行专门的逻辑，较复杂的测试代码就可能[难以理解](guide#maintainability)。例如，测试的准备工作往往取决于表中用例的输入参数，而不同的准备条件又可能需要不同的错误检查逻辑。如果各测试用例的逻辑不同，但准备工作相同，通常最好不用表驱动测试。可以把共同的准备工作提取到一个测试辅助函数中，再从多个测试函数中调用它。请参阅有关[测试准备代码的作用域][test setup scope]和[均摊测试准备成本][amortizing test setup costs]的最佳实践。
 
-You can combine table-driven tests with multiple test functions. For example,
-when testing that a function's output exactly matches the expected output and
-that the function returns a non-nil error for an invalid input, then writing two
-separate table-driven test functions is the best approach: one for normal
-non-error outputs, and one for error outputs.
+表驱动测试可以和多个测试函数结合使用。例如，既要验证正常输出与预期完全一致，又要验证函数对无效输入返回非 nil 错误，最佳做法是编写两个独立的表驱动测试函数，一个检查正常无错的输出，另一个检查错误输出。
 
 [GoTip #50: Disjoint Table Tests]: https://google.github.io/styleguide/go/index.html#gotip
 [test setup scope]: best-practices#t-common-setup-scope
@@ -3838,11 +3071,9 @@ non-error outputs, and one for error outputs.
 
 <a id="table-tests-data-driven"></a>
 
-#### Data-driven test cases
+#### 数据驱动的测试用例
 
-Table test rows can sometimes become complicated, with the row values dictating
-conditional behavior inside the test case. The extra clarity from the
-duplication between the test cases is necessary for readability.
+表驱动测试中的行有时会变得复杂，行中的值决定了用例内部的条件分支。此时，为了可读性，需要在测试用例之间保留一些重复代码，使意图更清晰。
 
 <div class='goodcode'></div>
 
@@ -3893,9 +3124,7 @@ func TestDecodeWithFake(t *testing.T) {
 }
 ```
 
-In the counterexample below, note how hard it is to distinguish between which
-type of `Codex` is used per test case in the case setup. (The highlighted parts
-run afoul of the advice from [TotT: Data Driven Traps!][tott-97] .)
+在下面的反例中，请注意，仅从用例准备代码很难分辨每个用例使用哪种 `Codex`。（突出显示的部分违背了 [TotT 之数据驱动的陷阱][tott-97] 中的建议。）
 
 <div class='badcode'></div>
 
@@ -3945,11 +3174,9 @@ func TestDecode(t *testing.T) {
 
 <a id="table-tests-identifying-the-row"></a>
 
-#### Identifying the row
+#### 标识行
 
-Do not use the index of the test in the test table as a substitute for naming
-your tests or printing the inputs. Nobody wants to go through your test table
-and count the entries in order to figure out which test case is failing.
+不要用测试在表中的索引代替测试名称或输入信息。没人愿意从头数表中的条目，才能找出哪个测试用例失败。
 
 <div class='badcode'></div>
 
@@ -3967,30 +3194,20 @@ for i, d := range tests {
 }
 ```
 
-Add a test description to your test struct and print it along failure messages.
-When using subtests, your subtest name should be effective in identifying the
-row.
+为测试结构体添加测试说明，并与失败消息一起输出。使用子测试时，子测试名应能有效标识所在行。
 
-**Important:** Even though `t.Run` scopes the output and execution, you must
-always [identify the input]. The table test row names must follow the
-[subtest naming] guidance.
+**重要** 即使 `t.Run` 限定了输出和执行的范围，也必须始终[指明输入][identify the input]。表驱动测试的行名必须遵循[子测试命名][subtest naming]准则。
 
 [identify the input]: #identify-the-input
 [subtest naming]: #subtest-names
 
 <a id="mark-test-helpers"></a>
 
-### Test helpers
+### 测试辅助函数
 
-A test helper is a function that performs a setup or cleanup task. All failures
-that occur in test helpers are expected to be failures of the environment (not
-from the code under test) — for example when a test database cannot be started
-because there are no more free ports on this machine.
+测试辅助函数是执行准备或清理工作的函数。其中发生的所有失败都应源于环境，与被测代码无关。例如，机器上没有可用端口，导致测试数据库无法启动。
 
-If you pass a `*testing.T`, call [`t.Helper`] to attribute failures in the test
-helper to the line where the helper is called. This parameter should come after
-a [context](#contexts) parameter, if present, and before any remaining
-parameters.
+如果传入 `*testing.T`，请调用 [`t.Helper`]，将辅助函数中的失败定位到调用它的那一行。如果有[上下文](#contexts)参数，此参数应紧随其后，并放在其余参数之前。
 
 <div class='goodcode'></div>
 
@@ -4012,36 +3229,31 @@ func readFile(t *testing.T, filename string) string {
 }
 ```
 
-Do not use this pattern when it obscures the connection between a test failure
-and the conditions that led to it. Specifically, the guidance about
-[assert libraries](#assert) still applies, and [`t.Helper`] should not be used
-to implement such libraries.
+如果这种模式会掩盖测试失败与引发失败的条件之间的联系，就不要使用。特别是，[断言库](#assert)方面的建议仍然适用，不应使用 [`t.Helper`] 实现这类库。
 
-**Tip:** For more on the distinction between test helpers and assertion helpers,
-see [best practices](best-practices#test-functions).
+**提示** 关于测试辅助函数和断言辅助函数的区别，参阅[最佳实践](best-practices#test-functions)。
 
-Although the above refers to `*testing.T`, much of the advice stays the same for
-benchmark and fuzz helpers.
+虽然上文谈的是 `*testing.T`，但许多建议也适用于基准测试和模糊测试辅助函数。
 
 [`t.Helper`]: https://pkg.go.dev/testing#T.Helper
 
 <a id="test-package"></a>
 
-### Test package
+### 测试包
 
 <a id="TOC-TestPackage"></a>
 
 <a id="test-same-package"></a>
 
-#### Tests in the same package
+#### 同一包中的测试
 
-Tests may be defined in the same package as the code being tested.
+测试可以定义在被测代码所在的包中。
 
-To write a test in the same package:
+要在同一个包中编写测试，请遵循以下做法。
 
-*   Place the tests in a `foo_test.go` file
-*   Use `package foo` for the test file
-*   Do not explicitly import the package to be tested
+*   把测试放入 `foo_test.go` 文件
+*   测试文件使用 `package foo`
+*   不显式导入被测包
 
 <div class='goodcode'></div>
 
@@ -4065,24 +3277,18 @@ go_test(
 )
 ```
 
-A test in the same package can access unexported identifiers in the package.
-This may enable better test coverage and more concise tests. Be aware that any
-[examples] declared in the test will not have the package names that a user will
-need in their code.
+同一包中的测试能访问包内未导出的标识符，有助于提高测试覆盖率和精简测试。请注意，这类测试中声明的[示例][examples]不会包含用户在自己代码中需要写出的包名。
 
 [`library`]: https://github.com/bazelbuild/rules_go/blob/master/docs/go/core/rules.md#go_library
 [examples]: #examples
 
 <a id="test-different-package"></a>
 
-#### Tests in a different package
+#### 不同包中的测试
 
-It is not always appropriate or even possible to define a test in the same
-package as the code being tested. In these cases, use a package name with the
-`_test` suffix. This is an exception to the "no underscores" rule to
-[package names](#package-names). For example:
+把测试定义在被测代码所在的包中并非总是合适，有时甚至不可行。此时请使用带 `_test` 后缀的包名。这是[包名](#package-names)“不得使用下划线”规则的例外。例如以下情况。
 
-*   If an integration test does not have an obvious library that it belongs to
+*   某个集成测试没有明显归属的库
 
     <div class='goodcode'></div>
 
@@ -4092,7 +3298,7 @@ package as the code being tested. In these cases, use a package name with the
     import "testing"
     ```
 
-*   If defining the tests in the same package results in circular dependencies
+*   把测试定义在同一包中会产生循环依赖
 
     <div class='goodcode'></div>
 
@@ -4107,57 +3313,39 @@ package as the code being tested. In these cases, use a package name with the
 
 <a id="use-package-testing"></a>
 
-### Use package `testing`
+### 使用 `testing` 包
 
-The Go standard library provides the [`testing` package]. This is the only
-testing framework permitted for Go code in the Google codebase. In particular,
-[assertion libraries](#assert) and third-party testing frameworks are not
-allowed.
+Go 标准库提供了 [`testing` 包]。这是 Google 代码库中 Go 代码唯一允许使用的测试框架。特别要注意，不允许使用[断言库](#assert)和第三方测试框架。
 
-The `testing` package provides a minimal but complete set of functionality for
-writing good tests:
+`testing` 包提供了一套精简而完整的功能，足以编写良好的测试。
 
-*   Top-level tests
-*   Benchmarks
-*   [Runnable examples](https://blog.golang.org/examples)
-*   Subtests
-*   Logging
-*   Failures and fatal failures
+*   顶层测试
+*   基准测试
+*   [可运行示例](https://blog.golang.org/examples)
+*   子测试
+*   日志记录
+*   普通失败和致命失败
 
-These are designed to work cohesively with core language features like
-[composite literal] and [if-with-initializer] syntax to enable test authors to
-write [clear, readable, and maintainable tests].
+这些功能在设计时就考虑了与[复合字面量][composite literal]和[带初始化语句的 if][if-with-initializer] 等核心语言特性的协同使用，让测试作者能够编写清晰、易读且便于维护的测试。
 
-[`testing` package]: https://pkg.go.dev/testing
+[`testing` 包]: https://pkg.go.dev/testing
 [composite literal]: https://go.dev/ref/spec#Composite_literals
 [if-with-initializer]: https://go.dev/ref/spec#If_statements
 
 <a id="non-decisions"></a>
 
-## Non-decisions
+## 尚无定论的问题
 
-A style guide cannot enumerate positive prescriptions for all matters, nor can
-it enumerate all matters about which it does not offer an opinion. That said,
-here are a few things where the readability community has previously debated and
-has not achieved consensus about.
+风格指南无法就所有事项逐一作出明确规定，也无法穷举所有不表态的事项。不过，以下是可读性社区曾经讨论过但尚未达成共识的几个问题。
 
-*   **Local variable initialization with zero value**. `var i int` and `i := 0`
-    are equivalent. See also [initialization best practices].
-*   **Empty composite literal vs. `new` or `make`**. `&File{}` and `new(File)`
-    are equivalent. So are `map[string]bool{}` and `make(map[string]bool)`. See
-    also [composite declaration best practices].
-*   **`got`, `want` argument ordering in `cmp.Diff` calls**. Be locally
-    consistent, and [include a legend](#print-diffs) in your failure message.
-*   **`errors.New` vs `fmt.Errorf` on non-formatted strings**.
-    `errors.New("foo")` and `fmt.Errorf("foo")` may be used interchangeably.
+*   **用零值初始化局部变量**。`var i int` 与 `i := 0` 等价。另见[初始化最佳实践][initialization best practices]。
+*   **空复合字面量与 `new` 或 `make` 的选择**。`&File{}` 与 `new(File)` 等价。`map[string]bool{}` 与 `make(map[string]bool)` 也等价。另见[复合类型声明最佳实践][composite declaration best practices]。
+*   **调用 `cmp.Diff` 时 `got` 和 `want` 参数的顺序**。保持局部一致性，在失败消息中[附上图例](#print-diffs)。
+*   **不含格式化的字符串用 `errors.New` 还是 `fmt.Errorf`**。`errors.New("foo")` 与 `fmt.Errorf("foo")` 可以互换使用。
 
-If there are special circumstances where they come up again, the readability
-mentor might make an optional comment, but in general the author is free to pick
-the style they prefer in the given situation.
+如果由于特殊情况再次遇到这些问题，可读性导师可能会提出非强制性的意见，但一般情况下作者可按具体情形自由选择喜欢的风格。
 
-Naturally, if anything not covered by the style guide does need more discussion,
-authors are welcome to ask -- either in the specific review, or on internal
-message boards.
+当然，如果风格指南未涉及的事项确实需要更多讨论，欢迎作者在具体审查中或内部留言板上提问。
 
 [composite declaration best practices]: https://google.github.io/styleguide/go/best-practices#vardeclcomposite
 [initialization best practices]: https://google.github.io/styleguide/go/best-practices#vardeclinitialization

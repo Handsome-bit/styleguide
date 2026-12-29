@@ -1,202 +1,104 @@
-# Google Common Lisp Effective Programming
+# Google Common Lisp 高效编程指南
 
-## Introduction
+## 引言
 
-This document is intended as a supplement to the
-[Lisp Style Guide](lispguide.md). It is intended to cover things not related to
-style, but that are important to new Lisp Programmers. The three main topics
-covered include common optimization techniques, as well as common pitfalls for
-new Lisp programmers.
+本文是 [Lisp 风格指南](lispguide.md)的补充，介绍一些与风格无关、但对 Lisp 编程新手很重要的内容。文中讨论的三大主题包括常用优化技巧以及 Lisp 新手常遇到的陷阱。
 
 <!-- mdformat off -->
 * TOC
 {:toc}
 <!-- mdformat on -->
 
-## Optimization
+## 优化
 
-### Using Libraries
+<a id="using-libraries"></a>
 
--   Prefer using existing libraries to re-implementing.
--   You may re-implement a library when:
+### 使用库
 
-    -   there is a well-documented performance need, or
-    -   you require specialized functionality that existing libraries do not
-        provide.
+-   优先使用现有库，避免重新实现。
+-   以下情况可以重新实现一个库。
 
--   You MUST NOT start a new library unless you established that none is already
-    available that can be fixed or completed into becoming what you need. That's
-    a rule against the NIH syndrome ("Not Invented Here"), which is particularly
-    strong amongst Lisp hackers.
+    -   有充分的文档说明性能方面的需求，或者
+    -   需要现有库无法提供的专门功能。
 
--   Whichever library, old or new, you pick, you MUST get permission to
-    incorporate third-party code into the code base. You must discuss the use of
-    such library in the appropriate mailing-list, and have your code reviewed by
-    people knowledgeable in the domain and/or the Lisp library ecosystem (if
-    any). Please be ready to argue why this particular solution makes sense as
-    compared to other available libraries.
+-   除非已经确认没有任何现成的库能通过修复或补全来满足需求，否则绝对不能新建一个库。这条规则是为了抵制 NIH（“Not Invented Here”，排斥非自研方案）综合征，这种倾向在 Lisp 高手中尤其明显。
 
--   Some libraries are distributed under licenses not compatible with the
-    software you're writing, and must not be considered available for use. Be
-    aware of these issues, or consult with people who are.
+-   无论选用新库还是现有库，将第三方代码纳入代码库前都必须获得许可。必须在适当的邮件列表中讨论该库的使用，并请熟悉相关领域或 Lisp 库生态系统（如有）的人审查代码。请准备好说明，与其他可用库相比，为什么选择这个方案是合理的。
 
-### Avoid Allocation
+-   某些库的分发许可证与你正在编写的软件不兼容，不能把这些库视为可用的选择。要了解这些问题，或咨询了解情况的人。
 
--   Make sure objects are no longer reachable after they're no longer needed.
--   Don't `CONS` unnecessarily.
+### 避免内存分配
 
-In a language with automatic storage management (such as Lisp or Java), the
-colloquial phrase "memory leak" refers to situation where storage that is not
-actually needed nevertheless does not get deallocated, because it is still
-reachable.
+-   确保不再需要的对象变得不可达。
+-   不要无谓地使用 `CONS`。
 
-You should be careful that when you create objects, you don't leave them
-reachable after they are no longer needed!
+在具备自动存储管理的语言（如 Lisp 或 Java）中，人们常说的“内存泄漏”指的是存储空间实际上已不再需要，却因为仍然可达而没有被释放。
 
-Here's a particular trap-for-the-unwary in Common Lisp. If you make an array
-with a fill pointer, and put objects in it, and then set the fill pointer back
-to zero, those objects won't be garbage collected: the Common Lisp spec says
-that it's still OK to refer to the array entries past the end of the fill
-pointer. Note this also means that `VECTOR-POP` does not remove the element
-returned from the underlying array's storage.
+创建对象时要小心，确保用完后不再保留对它们的引用！
 
-Don't cons (i.e., allocate) unnecessarily. Garbage collection is not magic.
-Excessive allocation is usually a performance problem.
+Common Lisp 中有一个特别容易让人中招的陷阱。如果创建一个带填充指针的数组，放入一些对象，再把填充指针重置为零，这些对象并不会被垃圾回收。Common Lisp 规范允许继续引用填充指针之后的数组项。注意，这也意味着 `VECTOR-POP` 不会从底层数组的存储空间中删除它所返回的元素。
 
-### Unsafe Operations
+不要无谓地 cons（即分配内存）。垃圾回收并非万能，过度分配通常会造成性能问题。
 
--   Don't define or use unsafe operations unless:
-    -   The code has been profiled and there is a need for them.
-    -   There is documentation indicating why it is safe to use them.
+<a id="unsafe-operations"></a>
 
-Common Lisp implementations often provide backdoors to compute some operations
-faster in an unsafe way. For instance, some libraries provide arithmetic
-operations that are designed to be used with fixnums only, and yield the correct
-result faster if provided proper arguments. The downside is that the result of
-such operations is incorrect in case of overflow, and can have undefined
-behavior when called with anything but fixnums.
+### 不安全操作
 
-For instance, QPX, and QRes (in QUUX), define fixnum-optimized operators
-prefixed with `I`, e.g. `I+`, `I-`, `I*`, `I=`, `I<`, `I>`, etc.
+-   除非符合以下条件，否则不要定义或使用不安全操作。
+    -   已经对代码做过性能分析，确实需要这些操作。
+    -   有文档说明为什么使用它们是安全的。
 
-More generally, unsafe operations will yield the correct result faster than
-would the equivalent safe operation if the arguments satisfy some invariant such
-as being of the correct type and small enough; however if the arguments fail to
-satisfy the required invariants, then the operation may have undefined behavior,
-such as crashing the software, or, which is sometimes worse, silently giving
-wrong answers. Depending on whether the software is piloting an aircraft or
-other life-critical device, or whether it is accounting for large amounts money,
-such undefined behavior can kill or bankrupt people. Yet proper speed can
-sometimes make the difference between software that's unusably slow and software
-that does its job, or between software that is a net loss and software that can
-yield a profit.
+Common Lisp 实现经常提供一些捷径，可以用不安全的方式加速某些计算。例如，有些库提供只为定长整数（fixnum）设计的算术操作，传入适当参数时可以更快得到正确结果。缺点是发生溢出时计算结果会出错，传入定长整数以外的参数还可能导致未定义行为。
 
-You must not define or use unsafe operations without both profiling results
-indicating the need for this optimization, and careful documentation explaining
-why it is safe to use them. Unsafe operations should be restricted to internal
-functions; you should carefully documented how unsafe it is to use these
-functions with the wrong arguments. You should only use unsafe operations inside
-functions internal to a package and you should document the use of the
-declarations, since calling the functions with arguments of the wrong type can
-lead to undefined behavior. Use `check-type` in functions exported from a
-package to sanitize input arguments, so that internal functions are never passed
-illegal values.
+例如，QPX 和 QUUX 中的 QRes 定义了以 `I` 为前缀、针对定长整数优化的运算符，如 `I+`、`I-`、`I*`、`I=`、`I<`、`I>` 等。
 
-On some compilers, new unsafe operations can usually be defined by combining
-type declarations with an `OPTIMIZE` declaration that has sufficiently high
-`SPEED` and low `SAFETY`. In addition to providing more speed for production
-code, such declarations may more helpful than `check-type` assertions for
-finding bugs at compile-time, on compilers that have type inference. These
-compilers may interpret those declarations as assertions if you switch to safer
-and slower optimize settings; this is good to locate a dynamic error in your
-code during development, but is not to be used for production code since it
-defeats the purpose of declarations as a performance trick.
+更一般地说，如果参数满足某些不变量（如类型正确且数值足够小），不安全操作就能比等价的安全操作更快地给出正确结果。但如果参数不满足所需的不变量，操作就可能产生未定义行为，例如让软件崩溃，或悄无声息地给出错误结果，后者有时更糟。如果软件用于驾驶飞机、操控其他人命攸关的设备，或核算巨额资金，这类未定义行为可能使人丧命或破产。然而，有时速度够不够快，决定了软件是慢到无法使用还是能完成任务，是造成净亏损还是能带来利润。
+
+只有在性能分析结果表明确有必要做这项优化，并且有详尽文档解释其使用为何安全时，才可以定义或使用不安全操作。不安全操作应限于内部函数，而且应详细说明传入错误参数时使用这些函数的风险。只能在包内部的函数中使用不安全操作，并应在文档中说明相关声明的用法，因为用类型错误的参数调用函数可能产生未定义行为。在包导出的函数中使用 `check-type` 检验输入参数，确保不会把非法值传给内部函数。
+
+在某些编译器上，通常可以将类型声明与 `OPTIMIZE` 声明结合，把 `SPEED` 设得足够高、`SAFETY` 设得足够低，从而定义新的不安全操作。除了能提高生产代码的速度，这些声明在有类型推断的编译器上还可能比 `check-type` 断言更有利于在编译时发现缺陷。如果切换到更安全、速度更慢的优化设置，这些编译器可能会把声明解释为断言。这有助于在开发期间定位代码中的动态错误，但不应用于生产代码，因为那样会违背以声明提高性能的初衷。
 
 ### DYNAMIC-EXTENT
 
--   Treat `DYNAMIC-EXTENT` as an unsafe operation, profile any code using it and
-    document why it's safe.
--   Have confidence the underlying code won't change to falsify your
-    assumptions/documentation.
+-   将 `DYNAMIC-EXTENT` 视为不安全操作，对使用它的所有代码做性能分析，并在文档中说明为什么这样做是安全的。
+-   要有把握确认底层代码不会发生使假设或文档失效的变化。
 
-`DYNAMIC-EXTENT` declarations are a particular case of
-[unsafe operations](#unsafe-operations).
+`DYNAMIC-EXTENT` 声明是[不安全操作](#unsafe-operations)的一种特例。
 
-The purpose of a `DYNAMIC-EXTENT` declaration is to improve performance by
-reducing garbage collection in cases where it appears to be obvious that an
-object's lifetime is within the "dynamic extent" of a function. That means the
-object is created at some point after the function is called, and the object is
-always inaccessible after the function exits by any means.
+如果很容易看出某个对象的生命周期处在函数的“动态生存期”内，就可以通过 `DYNAMIC-EXTENT` 声明减少垃圾回收，提高性能。这意味着该对象是在调用函数之后的某个时刻创建的，无论函数如何退出，退出后都无法再访问该对象。
 
-By declaring a variable or a local function `DYNAMIC-EXTENT`, the programmer
-*asserts* to Lisp that any object that is ever a value of that variable or the
-closure that is the definition of the function has a lifetime within the dynamic
-extent of the (innermost) function that declares the variable.
+将变量或局部函数声明为 `DYNAMIC-EXTENT`，就是向 Lisp *断言*，凡是曾经作为该变量的值的对象，或定义该局部函数的闭包，其生命周期都处在声明该变量的（最内层）函数的动态生存期内。
 
-The Lisp implementation is then free to use that information to make the program
-faster. Typically, Lisp implementations can take advantage of this knowledge to
-stack-allocate:
+随后，Lisp 实现可以自行利用这些信息加快程序运行。通常，Lisp 实现可以借此在栈上分配以下对象。
 
--   The lists created to store `&REST` parameters.
--   Lists, vectors and structures allocated within a function.
--   Closures.
+-   为存放 `&REST` 参数而创建的列表。
+-   在函数中分配的列表、向量和结构体。
+-   闭包。
 
-If the assertion is wrong, i.e. if the programmer's claim is not true, the
-results can be *catastrophic*: Lisp can terminate any time after the function
-returns, or it can hang forever, or — worst of all — it can produce incorrect
-results without any runtime error!
+如果断言错误，即程序员声称的情况并不成立，后果可能是*灾难性的*。Lisp 可能在函数返回后的任何时刻终止，可能永远挂起，最糟的是，可能在没有任何运行时错误的情况下产生错误结果！
 
-Even if the assertion is correct, future changes to the function might introduce
-a violation of the assertion. This increases the danger.
+即便断言目前正确，日后修改函数也可能违反断言，这进一步增加了风险。
 
-In most cases, such objects are ephemeral. Modern Lisp implementations use
-generational garbage collectors, which are quite efficient under these
-circumstances.
+大多数情况下，这类对象的寿命很短。现代 Lisp 实现使用分代垃圾回收器，在这种情况下效率相当高。
 
-Therefore, `DYNAMIC-EXTENT` declarations should be used sparingly. You must only
-use them if:
+因此，应慎用 `DYNAMIC-EXTENT` 声明。只有满足以下条件时才能使用。
 
-1.  There is some good reason to think that the overall effect on performance is
-    noticeable, and
-2.  It is absolutely clear that the assertion is true.
-3.  It is quite unlikely that the code will be changed in ways that cause the
-    declaration to become false.
+1.  有充分理由认为对整体性能的影响明显，并且
+2.  断言正确无疑。
+3.  将来极不可能因修改代码而导致声明不再成立。
 
-Point (1) is a special case of the principle of avoiding premature optimization.
-An optimization like this only matters if such objects are allocated at a very
-high rate, e.g. "inside an inner loop".
+第（1）点是避免过早优化原则的一个特例。只有在分配这类对象的频率非常高时（例如“在内层循环里”），这样的优化才有意义。
 
-Note that is relatively easy to ascertain that a function will not escape the
-dynamic extent of the current call frame by analyzing where the function is
-called and what other functions it is passed to; therefore, you should somewhat
-wary of declaring a function `DYNAMIC-EXTENT`, but this is not a high-stress
-declaration. On the other hand, it is much harder to ascertain that none of the
-objects ever bound or assigned to that variable and none of their sub-objects
-will escape the dynamic extent of the current call frame, and that they still
-won't in any future modification of a function. Therefore, you should be
-extremely wary of declaring a variable `DYNAMIC-EXTENT`.
+注意，通过分析函数在哪里调用、作为参数传给了哪些其他函数，相对容易确定它不会逃逸出当前调用栈帧的动态生存期。因此，将函数声明为 `DYNAMIC-EXTENT` 时应当有所警惕，但无须过度紧张。另一方面，要确定曾经与某变量绑定或赋给该变量的所有对象及其子对象都不会逃逸出当前调用栈帧的动态生存期，而且将来无论怎样修改函数也仍然如此，就困难得多。因此，将变量声明为 `DYNAMIC-EXTENT` 时要格外谨慎。
 
-It's usually hard to predict the effect of such optimization on performance.
-When writing a function or macro that is part of a library of reusable code,
-there's no a priori way to know how often the code will run. Ideally, tools
-would be available to discover the availability and suitability of using such an
-optimization based on running simulations and test cases, but in practice this
-isn't as easy as it ought to be. It's a tradeoff. If you're very, very sure that
-the assertion is true (that any object bound to the variable and any of its
-sub-objects are only used within the dynamic extent of the specified scope), and
-it's not obvious how much time will be saved and it's not easy to measure, then
-it may be better to put in the declaration than to leave it out. (Ideally it
-would be easier to make such measurements than it actually is.)
+这类优化对性能的影响通常很难预测。编写可复用代码库中的函数或宏时，事先无法知道这段代码会以多高的频率运行。理想情况下，应该可以通过工具运行模拟和测试用例，查明是否能够且适合进行这类优化，但实际操作远没有应有的那么容易。这里需要权衡。如果你非常、非常确定断言成立（即所有绑定到该变量的对象及其子对象都只在指定作用域的动态生存期内使用），又看不出能节省多少时间，也不容易测量，那么加上这条声明可能比省略它更好。（理想情况下，完成这种测量应该比实际更容易。）
 
-### REDUCE vs APPLY
+### REDUCE 与 APPLY
 
--   Prefer using `REDUCE` to `APPLY` on a `CONS`ed up list.
--   Prefer apply for readability and performance reasons.
+-   对于用 `CONS` 构造的列表，优先使用 `REDUCE`，少用 `APPLY`。
+-   出于可读性和性能考虑，优先使用 apply。
 
-You should use `REDUCE` instead of `APPLY` and a consed-up list, where the
-semantics of the first operator argument otherwise guarantees the same
-semantics. Of course, you must use `APPLY` if it does what you want and `REDUCE`
-doesn't. For instance:
+如果第一个参数所指定的运算符的语义能保证两种写法等价，就应该使用 `REDUCE`，避免先构造列表再使用 `APPLY`。当然，如果只有 `APPLY` 能满足需求而 `REDUCE` 不能，就必须使用前者。例如下文所示。
 
 <div class='badcode'></div>
 
@@ -212,148 +114,81 @@ doesn't. For instance:
 (reduce #'+ frobs :key #'acc :initial-value 0)
 ```
 
-This is preferable because it does not do extra consing, and does not risk going
-beyond `CALL-ARGUMENTS-LIMIT` on implementations where that limit is small,
-which could blow away the stack on long lists (we want to avoid gratuitous
-non-portability in our code).
+这种做法更好，因为它不会额外分配 cons 单元，也不会在 `CALL-ARGUMENTS-LIMIT` 较小的实现上冒超限风险。列表很长时，超过限制可能导致栈溢出（我们希望避免代码无谓地丧失可移植性）。
 
-However, you must be careful not to use `REDUCE` in ways that needlessly
-increase the complexity class of the computation. For instance,
-`(REDUCE 'STRCAT ...)` is *O(n\^2)* when an appropriate implementation is only
-*O(n)*. Moreover, `(REDUCE 'APPEND ...)` is also *O(n\^2)* unless you specify
-`:FROM-END T`. In such cases, you MUST NOT use `REDUCE`, and you MUST NOT use
-`(APPLY 'STRCAT ...)` or `(APPLY 'APPEND ...)` either. Instead you MUST use
-proper abstractions from a suitable library (that you may have to contribute to)
-that properly handles those cases without burdening users with implementation
-details. See for instance `UIOP:REDUCE/STRCAT`.
+不过，使用 `REDUCE` 时必须小心，避免无谓地提高计算复杂度的量级。例如，`(REDUCE 'STRCAT ...)` 的复杂度是 *O(n\^2)*，而合适的实现只需 *O(n)*。此外，除非指定 `:FROM-END T`，否则 `(REDUCE 'APPEND ...)` 也是 *O(n\^2)*。在这些情况下，绝不能使用 `REDUCE`，也绝不能使用 `(APPLY 'STRCAT ...)` 或 `(APPLY 'APPEND ...)`。必须使用合适的库（可能需要你参与完善）提供的恰当抽象，妥善处理这些情况，又不让用户为实现细节操心。例如可参考 `UIOP:REDUCE/STRCAT`。
 
-### NCONC and MAPCAN
+### NCONC 和 MAPCAN
 
--   Don't use `NCONC` or `MAPCAN`.
-    -   Also don't use the `NCONC` feature of a loop.
-    -   Prefer `APPEND` instead, or better data structures.
-    -   Make an exception for low-level performance-cricitcal code.
+-   不要使用 `NCONC` 或 `MAPCAN`。
+    -   也不要使用循环中的 `NCONC` 功能。
+    -   优先使用 `APPEND`，或采用更好的数据结构。
+    -   对性能至关重要的底层代码可以例外。
 
-You should almost never use `NCONC`. You should use `APPEND` when you don't
-depend on any side-effect. You should use `ALEXANDRIA:APPENDF` when you need to
-update a variable. You should probably not depend on games being played with the
-`CDR` of the current `CONS` cell (which some might argue is suggested but not
-guaranteed by the specification); if you do, you must include a prominent
-comment explaining the use of `NCONC`; and you should probably reconsider your
-data representation strategy.
+几乎永远都不应使用 `NCONC`。不依赖副作用时，应使用 `APPEND`。需要更新变量时，应使用 `ALEXANDRIA:APPENDF`。一般不应依赖对当前 `CONS` 单元的 `CDR` 做手脚的技巧（有人可能会说规范暗示了这种行为，但并未保证）。如果确实依赖这种做法，必须用醒目的注释解释为什么使用 `NCONC`，而且最好重新考虑你的数据表示策略。
 
-By extension, you should avoid `MAPCAN` or the `NCONC` feature of `LOOP`. You
-should instead respectively use `ALEXANDRIA:MAPPEND` and the `APPEND` feature of
-`LOOP`.
+同理，应避免 `MAPCAN` 和 `LOOP` 中的 `NCONC` 功能，分别改用 `ALEXANDRIA:MAPPEND` 和 `LOOP` 中的 `APPEND` 功能。
 
-`NCONC` is very seldom a good idea, since its time complexity class is no better
-than `APPEND`, its space complexity class also is no better than `APPEND` in the
-common case where no one else is sharing the side-effected list, and its bug
-complexity class is way higher than `APPEND`.
+很少有理由使用 `NCONC`，因为它的时间复杂度量级并不优于 `APPEND`，在没有其他代码共享被修改列表的常见情况下，空间复杂度量级也不优于 `APPEND`，引发的缺陷却可能比使用 `APPEND` 时复杂得多。
 
-If the small performance hit due to `APPEND` vs. `NCONC` is a limiting factor in
-your program, you have a big problem and are probably using the wrong data
-structure: you should be using sequences with constant-time append (see
-Okasaki's book, and add them to lisp-interface-library), or more simply you
-should be accumulating data in a tree that will get flattened once in linear
-time after the accumulation phase is complete.
+如果 `APPEND` 相比 `NCONC` 的那点性能损耗就成了程序的瓶颈，说明问题很严重，很可能选错了数据结构。应使用能在常数时间内追加元素的序列（参阅 Okasaki 的书，并把这些序列加入 lisp-interface-library），或采用更简单的方法，先把数据累积到一棵树中，等累积完成后再用线性时间一次性展平。
 
-You may only use `NCONC`, `MAPCAN` or the `NCONC` feature of `LOOP` in low-level
-functions where performance matters, where the use of lists as a data structure
-has been vetted because these lists are known to be short, and when the function
-or expression the result of which are accumulated explicitly promises in its
-contract that it only returns fresh lists (in particular, it can't be a constant
-quote or backquote expression). Even then, the use of such primitives must be
-rare, and accompanied by justifying documentation.
+只有在对性能要求高的底层函数中，且已经确认列表很短、适合作为数据结构，负责产生累积结果的函数或表达式也在契约中明确保证只返回新建的列表时，才可以使用 `NCONC`、`MAPCAN` 或 `LOOP` 的 `NCONC` 功能（尤其不能使用常量引用或反引用表达式）。即便如此，也必须极少使用这些原语，并附文档说明理由。
 
-## Pitfalls
+## 常见陷阱
 
-### Format Conditional Directives
+### 格式化条件指令
 
--   Be careful when using the `FORMAT` conditional directive. The parameters are
-    easy to forget.
+-   使用 `FORMAT` 条件指令要小心，其参数很容易忘记。
 
-No parameters, e.g. `"~[Siamese~;Manx~;Persian~] Cat"` \
-Take one format argument, which should be an integer. Use it to choose a clause.
-Clause numbers are zero-based. If the number is out of range, just print
-nothing. You can provide a default value by putting a `":"` in front of the last
-`";"`. E.g. in `"~[Siamese~;Manx~;Persian~:;Alley~] Cat"`, an out-of-range arg
-prints `"Alley"`.
+无参数，例如 `"~[Siamese~;Manx~;Persian~] Cat"` \
+取一个格式化实参，应为整数，用它选择子句。子句从零开始编号。如果编号越界，就什么都不输出。可以在最后一个 `";"` 前加上 `":"` 来提供默认值。例如，在 `"~[Siamese~;Manx~;Persian~:;Alley~] Cat"` 中，越界实参会输出 `"Alley"`。
 
-`:` parameter, e.g. `"~:[Siamese~;Manx~]"` \
-Take one format argument. If it's `NIL`, use the first clause, otherwise use the
-second clause.
+`:` 参数，例如 `"~:[Siamese~;Manx~]"` \
+取一个格式化实参。如果是 `NIL`，使用第一个子句，否则使用第二个。
 
-`@` parameter, e.g. `"~@[Siamese ~a~]"` \
-If the next format argument is true, use the choice, but do NOT take the
-argument. If it's false, take one format argument and print nothing. (Normally
-the clause uses the format argument.)
+`@` 参数，例如 `"~@[Siamese ~a~]"` \
+如果下一个格式化实参为真，使用相应子句，但不要取走实参。如果为假，取走一个格式化实参，什么都不输出。（通常子句本身会使用这个格式化实参。）
 
-`#` parameter, e.g. `"~#[ none~; ~s~; ~s and ~s~]"` \
-Use the number of arguments to format as the number to choose a clause. The same
-as no parameters in all other ways. Here's the full hairy example:
-`"Items:~#[ none~; ~S~; ~S and ~S~:;~@{~#[~; and~] ~S~^ ,~}~]."`
+`#` 参数，例如 `"~#[ none~; ~s~; ~s and ~s~]"` \
+以待格式化的实参数量作为选择子句的编号，其他方面与无参数时相同。下面是一个完整而复杂的例子。`"Items:~#[ none~; ~S~; ~S and ~S~:;~@{~#[~; and~] ~S~^ ,~}~]."`
 
-### Comparison Operators
+<a id="comparison-operators"></a>
 
--   You should the appropriate predicates when comparing objects.
--   Also see the notes for
-    [Comparison Operators](lispguide.md#comparison-operators) in the style guide
-    for style rules.
+### 比较运算符
 
-Lisp provides four general equality predicates: `EQ`, `EQL`, `EQUAL`, and
-`EQUALP`, which subtly vary in semantics. Additionally, Lisp provides the
-type-specific predicates `=`, `CHAR=`, `CHAR-EQUAL`, `STRING=`, and
-`STRING-EQUAL`. Know the distinction!
+-   比较对象时应使用合适的谓词。
+-   关于风格规则，另见风格指南中[比较运算符](lispguide.md#comparison-operators)一节的说明。
 
-You should use `EQL` to compare objects and symbols for *identity*.
+Lisp 提供四个通用的相等性谓词，分别是 `EQ`、`EQL`、`EQUAL` 和 `EQUALP`，它们在语义上有细微差别。此外，Lisp 还提供类型专用的谓词 `=`、`CHAR=`、`CHAR-EQUAL`、`STRING=` 和 `STRING-EQUAL`。务必了解它们的区别！
 
-You must not use `EQ` to compare numbers or characters. Two numbers or
-characters that are `EQL` are not required by Common Lisp to be `EQ`.
+应使用 `EQL` 比较对象和符号的*同一性*。
 
-You should use `CHAR=` for case-dependent character comparisons, and
-`CHAR-EQUAL` for case-ignoring character comparisons.
+绝不能用 `EQ` 比较数字或字符。对于 `EQL` 为真的两个数字或字符，Common Lisp 并不要求 `EQ` 也为真。
 
-You should use `STRING=` for case-dependent string comparisons, and
-`STRING-EQUAL` for case-ignoring string comparisons.
+区分大小写比较字符时，使用 `CHAR=`。忽略大小写时，使用 `CHAR-EQUAL`。
 
-A common mistake when using `SEARCH` on strings is to provide `STRING=` or
-`STRING-EQUAL` as the `:TEST` function. The `:TEST` function is given two
-sequence elements to compare. If the sequences are strings, the `:TEST` function
-is called on two characters, so the correct tests are `CHAR=` or `CHAR-EQUAL`.
-If you use `STRING=` or `STRING-EQUAL`, the result is what you expect, but in
-some Lisp implementations it's much slower. CCL (at least as of 8/2008) creates
-a one-character string upon each comparison, for example, which is very
-expensive.
+区分大小写比较字符串时，使用 `STRING=`。忽略大小写时，使用 `STRING-EQUAL`。
 
-You must not use exact comparison on floating point numbers, since the vague
-nature of floating point arithmetic can produce little "errors" in numeric
-value. You should compare absolute values to a threshold.
+对字符串使用 `SEARCH` 时，常见的错误是用 `STRING=` 或 `STRING-EQUAL` 作为 `:TEST` 函数。传给 `:TEST` 函数的是两个待比较的序列元素。如果序列是字符串，调用 `:TEST` 时传入的就是两个字符，因此正确的测试函数是 `CHAR=` 或 `CHAR-EQUAL`。如果使用 `STRING=` 或 `STRING-EQUAL`，结果虽然符合预期，但在某些 Lisp 实现中会慢得多。例如，CCL（至少截至 2008 年 8 月）每次比较都会创建一个仅含一个字符的字符串，开销很大。
 
-You must use `=` to compare numbers, unless you really mean for `0`, `0.0` and
-`-0.0` to compare unequal, in which case you should use `EQL`. Then again, you
-must not usually use exact comparison on floating point numbers.
+不要对浮点数进行精确比较，因为浮点运算的不精确性会使数值产生微小“误差”。应将差值的绝对值与阈值比较。
 
-Monetary amounts should be using decimal (rational) numbers to avoid the
-complexities and rounding errors of floating-point arithmetic. Libraries such as
-[wu-decimal](https://web.archive.org/web/20210423223211/https://wukix.com/lisp-decimals)
-([source](https://github.com/Wukix/wu-decimal)) may help you; once again, if
-this library is not satisfactory, see above about
-[Using Libraries](#using-libraries).
+比较数字必须使用 `=`，除非确实希望将 `0`、`0.0` 和 `-0.0` 视为不相等，此时应使用 `EQL`。不过还是那句话，通常不要对浮点数进行精确比较。
 
-### Case and Ecase
+金额应使用十进制数（有理数）表示，以避免浮点运算的复杂性和舍入误差。[wu-decimal](https://web.archive.org/web/20210423223211/https://wukix.com/lisp-decimals)（[源码](https://github.com/Wukix/wu-decimal)）等库或许能帮上忙。如果这个库不合适，请再次参阅上文的[使用库](#using-libraries)。
 
--   Use `CASE` and `ECASE` for numbers, characters, and symbols only.
--   Don't use gratuitous single quotes.
--   Use `OTHERWISE` and not `T`.
+<a id="case-and-ecase"></a>
 
-You should only use `CASE` and `ECASE` to compare numbers, characters or symbols
-(including booleans and keywords). Indeed, `CASE` uses `EQL` for comparisons, so
-strings, pathnames and structures may not compare the way you expect, and `1`
-will differ from `1.0`.
+### CASE 和 ECASE
 
-You must not use gratuitous single quotes in `CASE` forms. This is a common
-error:
+-   只对数字、字符和符号使用 `CASE` 和 `ECASE`。
+-   不要加多余的单引号。
+-   使用 `OTHERWISE`，不要用 `T`。
+
+只应使用 `CASE` 和 `ECASE` 比较数字、字符或符号（包括布尔值和关键字）。因为 `CASE` 使用 `EQL` 进行比较，字符串、路径名和结构体的比较方式可能不合预期，而且 `1` 和 `1.0` 会被视为不同。
+
+在 `CASE` 形式中绝不能加多余的单引号。下面是一个常见错误。
 
 <div class='badcode'></div>
 
@@ -371,17 +206,11 @@ error:
   ((baz) :baz)) ; Better: same reason
 ```
 
-`'BAR` there is `(QUOTE BAR)`, meaning this leg of the case will be executed if
-`X` is `QUOTE`... and ditto for the second leg (though `QUOTE` will be caught by
-the first clause). This is unlikely to be what you really want.
+这里的 `'BAR` 即 `(QUOTE BAR)`，意味着当 `X` 为 `QUOTE` 时就会执行该分支……第二个分支也是如此（尽管 `QUOTE` 会被第一个子句匹配）。这恐怕并非你真正想要的行为。
 
-In `CASE` forms, you must use `otherwise` instead of `t` when you mean "execute
-this clause if the others fail". You must use `((t) ...)` when you mean "match
-the symbol T" rather than "match anything". You must also use `((nil) ...)` when
-you mean "match the symbol NIL" rather than "match nothing".
+在 `CASE` 形式中，要表示“如果其他子句均未匹配就执行此子句”，必须使用 `otherwise`，不能用 `t`。要表示“匹配符号 T”而非“匹配任意值”，必须使用 `((t) ...)`。同样，要表示“匹配符号 NIL”而非“不匹配任何值”，必须使用 `((nil) ...)`。
 
-Therefore, if you want to map booleans `NIL` and `T` to respective symbols
-`:BAR` and `:QUUX`, you should avoid the former way and do it the latter way:
+因此，如果想把布尔值 `NIL` 和 `T` 分别映射到符号 `:BAR` 和 `:QUUX`，应避免前一种写法，采用后一种写法。
 
 <div class='badcode'></div>
 
@@ -399,15 +228,11 @@ Therefore, if you want to map booleans `NIL` and `T` to respective symbols
   ((t) :quux)) ; Better: matches T
 ```
 
-### Defining Constants
+### 定义常量
 
--   You must use proper defining forms for constant values.
+-   必须用合适的定义形式定义常量值。
 
-The Lisp system we primarily use, SBCL, is very picky and signals a condition
-whenever a constant is redefined to a value not `EQL` to its previous setting.
-You must not use `DEFCONSTANT` when defining variables that are not numbers,
-characters, or symbols (including booleans and keywords). Instead, consistently
-use whichever alternative is recommended for your project.
+我们主要使用的 Lisp 系统 SBCL 非常挑剔，只要常量重新定义后的值与原值不满足 `EQL`，它就会发出条件信号。定义取值为数字、字符或符号（包括布尔值和关键字）以外类型的变量时，绝不能使用 `DEFCONSTANT`。应统一采用所在项目推荐的替代方案。
 
 <div class='badcode'></div>
 
@@ -417,9 +242,7 @@ use whichever alternative is recommended for your project.
 (defconstant +valid-colors+ '(red green blue))
 ```
 
-Open-Source libraries may use `ALEXANDRIA:DEFINE-CONSTANT` for constants other
-than numbers, characters and symbols (including booleans and keywords). You may
-use the `:TEST` keyword argument to specify an equality predicate.
+开源库可以使用 `ALEXANDRIA:DEFINE-CONSTANT` 定义数字、字符和符号（包括布尔值和关键字）以外的常量。可以通过 `:TEST` 关键字参数指定相等性谓词。
 
 <div class='goodcode'></div>
 
@@ -430,131 +253,50 @@ use the `:TEST` keyword argument to specify an equality predicate.
 (alexandria:define-constant +valid-colors+ '(red green blue))
 ```
 
-Note that with optimizing implementations, such as SBCL or CMUCL, defining
-constants this way precludes any later redefinition short of `UNINTERN`ing the
-symbol and recompiling all its clients. This may make it "interesting" to debug
-things at the REPL or to deploy live code upgrades. If there is a chance that
-your "constants" are not going to be constant over the lifetime of your server
-processes after taking into consideration scheduled and unscheduled code
-patches, you should consider using `DEFPARAMETER` or `DEFVAR` instead, or
-possibly a variant of `DEFINE-CONSTANT` that builds upon some future library
-implementing global lexicals rather than `DEFCONSTANT`. You may keep the
-`+plus+` convention in these cases to document the intent of the parameter as a
-constant.
+注意，在 SBCL 或 CMUCL 等会进行优化的实现中，以这种方式定义常量后，除非对符号执行 `UNINTERN` 并重新编译所有使用它的代码，否则无法重新定义。这可能让在 REPL 中调试或在线部署代码升级变得颇为“有趣”。考虑计划内和计划外的代码补丁后，如果你的“常量”在服务器进程的生命周期内可能发生变化，应考虑改用 `DEFPARAMETER` 或 `DEFVAR`，或者使用某种 `DEFINE-CONSTANT` 变体，基于将来某个实现全局词法变量的库，而非 `DEFCONSTANT`。这些情况下，可以保留 `+plus+` 命名约定，表明该参数旨在用作常量。
 
-Also note that `LOAD-TIME-VALUE` may help you avoid the need for defined
-constants.
+还要注意，`LOAD-TIME-VALUE` 或许能让你无须定义常量。
 
 ### EVAL-WHEN
 
--   When using `EVAL-WHEN`, you should almost always use all of
-    `(:compile-toplevel :load-toplevel :execute)`.
+-   使用 `EVAL-WHEN` 时，几乎总应包含 `(:compile-toplevel :load-toplevel :execute)` 中的全部选项。
 
-Lisp evaluation happens at several times, some of them interleaved. Be aware of
-them when writing macros.
-[EVAL-WHEN considered harmful to your mental health](https://fare.livejournal.com/146698.html).
+Lisp 在多个阶段求值，有些阶段彼此交错。编写宏时要留意这些求值时机。参阅 [EVAL-WHEN 有害心理健康](https://fare.livejournal.com/146698.html)。
 
-In summary of the article linked above, unless you're doing truly advanced
-macrology, the only valid combination in an `EVAL-WHEN` is to include all of
-`(eval-when (:compile-toplevel :load-toplevel :execute) ...)`
+概括上述文章的观点，除非你在进行真正高级的宏编程，否则 `EVAL-WHEN` 唯一有效的组合是完整写出 `(eval-when (:compile-toplevel :load-toplevel :execute) ...)`。
 
-You must use `(eval-when (:compile-toplevel :load-toplevel :execute) ...)`
-whenever you define functions, types, classes, constants, variables, etc., that
-are going to be used in macros.
+每当定义将在宏中使用的函数、类型、类、常量、变量等时，都必须使用 `(eval-when (:compile-toplevel :load-toplevel :execute) ...)`。
 
-It is usually an error to omit the `:execute`, because it prevents `LOAD`ing the
-source rather than the fasl. It is usually an error to omit the `:load-toplevel`
-(except to modify e.g. readtables and compile-time settings), because it
-prevents `LOAD`ing future files or interactively compiling code that depends on
-the effects that happen at compile-time, unless the current file was
-`COMPILE-FILE`d within the same Lisp session.
+省略 `:execute` 通常是错误的，因为这会使你无法用 `LOAD` 加载源文件来代替 fasl 文件。省略 `:load-toplevel` 通常也是错误的（修改读取表、编译时设置等情况除外），因为除非在同一 Lisp 会话中对当前文件执行过 `COMPILE-FILE`，否则将无法用 `LOAD` 加载后续文件，或交互式编译依赖编译期效果的代码。
 
-Regarding variables, note that because macros may or may not be expanded in the
-same process that runs the expanded code, you must not depend on compile-time
-and runtime effects being either visible or invisible at the other time. There
-are still valid uses of variables in macros:
+关于变量，请注意，展开宏和运行展开后代码的可能是同一进程，也可能不是。因此，不可依赖编译期和运行期的效果在另一阶段一定可见或一定不可见。不过，宏中仍有合理使用变量的方式。
 
--   Some variables may hold dictionaries for some new kind of definition and
-    other meta-data. If such meta-data is to be visible at runtime and/or in
-    other files, you must make sure that the macro expands into code that will
-    register the definitions to those meta-data structures at load-time, in
-    addition to effecting the registration at compile-time. Typically, your
-    top-level definitions expand to code that does the registration. if your
-    code doesn't expand at the top-level, you can sometimes use
-    `LOAD-TIME-VALUE` for good effect. In extreme cases, you may have to use
-    `ASDF-FINALIZERS:EVAL-AT-TOPLEVEL`.
--   Some variables may hold temporary data that is only used at compile-time in
-    the same file, and can be cleaned up at the end of the file's compilation.
-    Predefined such variables would include `*readtable*` or compiler-internal
-    variables holding the current optimization settings. You can often manage
-    existing and new such variables using the `:AROUND-COMPILE` hooks of `ASDF`.
+-   有些变量可以存放某种新定义形式的字典或其他元数据。如果这些元数据需要在运行时或其他文件中可见，必须确保宏除了在编译时执行注册，还要展开为能在加载时把定义注册到这些元数据结构中的代码。通常，顶层定义会展开为执行注册的代码。如果代码不在顶层展开，有时可以利用 `LOAD-TIME-VALUE` 达到不错的效果。极端情况下，可能不得不使用 `ASDF-FINALIZERS:EVAL-AT-TOPLEVEL`。
+-   有些变量可以存放仅在同一文件编译时使用的临时数据，文件编译结束后即可清理。预定义的此类变量包括 `*readtable*` 或保存当前优化设置的编译器内部变量。通常可以使用 `ASDF` 的 `:AROUND-COMPILE` 钩子管理现有和新增的此类变量。
 
-### Pathnames
+### 路径名
 
--   Common Lisp pathnames are tricky. Be aware of pitfalls. Use `UIOP`.
+-   Common Lisp 的路径名相当棘手。留意陷阱，使用 `UIOP`。
 
-It is surprisingly hard to properly deal with pathnames in Common Lisp.
+在 Common Lisp 中正确处理路径名出乎意料地困难。
 
-`ASDF 3` comes with a portability library `UIOP` that makes it *much* easier to
-deal with pathnames portably — and correctly — in Common Lisp. You should use it
-when appropriate.
+借助 `ASDF 3` 附带的可移植性库 `UIOP`，在 Common Lisp 中正确处理路径名并保持代码的可移植性就容易*多了*。请酌情使用。
 
-First, be aware of the discrepancies between the syntax of Common Lisp
-pathnames, which depends on which implementation and operating system you are
-using, and the native syntax of pathnames on your operating system. The Lisp
-syntax may involve quoting of special characters such as `#\.` and `#\*`, etc.,
-in addition to the quoting of `#\\ ` and `#\"` within strings. By contrast, your
-operating system's other system programming languages (shell, C, scripting
-languages) may only have one layer of quoting, into strings. Use
-`UIOP:NATIVE-NAMESTRING` and `UIOP:PARSE-NATIVE-NAMESTRING` to convert between
-Lisp and OS representations of pathnames (on good implementations such as SBCL
-and CCL, these functions work well, but on other implementations, they may fall
-back to `NAMESTRING` and `PARSE-NAMESTRING` and not escape wildcard characters
-properly).
+首先，要注意 Common Lisp 的路径名语法与操作系统原生路径名语法之间的差异。前者取决于所用的实现和操作系统。在 Lisp 语法中，除了字符串内的 `#\\ ` 和 `#\"` 需要转义外，`#\.` 和 `#\*` 等特殊字符可能也要转义。相比之下，操作系统的其他系统编程语言（shell、C、脚本语言）可能只需转义一层，即写入字符串时的转义。使用 `UIOP:NATIVE-NAMESTRING` 和 `UIOP:PARSE-NATIVE-NAMESTRING` 在路径名的 Lisp 表示和操作系统表示之间转换（在 SBCL 和 CCL 等优秀实现中，这些函数运行良好，但在其他实现中可能退回使用 `NAMESTRING` 和 `PARSE-NAMESTRING`，无法正确转义通配符）。
 
-Second, when using `MERGE-PATHNAMES`, be wary of the treatment of the `HOST`
-component, which matters a lot on non-Unix platforms (and even on some Unix
-implementations). You probably should be using `UIOP:MERGE-PATHNAMES*` or
-`UIOP:SUBPATHNAME` instead of `MERGE-PATHNAMES`, especially if your expectations
-for relative pathnames are informed by the way they work in Unix or Windows;
-otherwise you might hit weird bugs whereby on some implementations, merging a
-relative pathnames with an absolute pathname results in overriding the absolute
-pathname's host and replacing it with the host from the value of
-`*DEFAULT-PATHNAME-DEFAULTS*` at the time the relative pathname was created.
+其次，使用 `MERGE-PATHNAMES` 时，要留意对 `HOST` 组件的处理方式。这在非 Unix 平台上非常重要，在某些 Unix 实现中也是如此。最好用 `UIOP:MERGE-PATHNAMES*` 或 `UIOP:SUBPATHNAME` 代替 `MERGE-PATHNAMES`，尤其是当你对相对路径名的预期来自 Unix 或 Windows 的使用经验时。否则可能遇到古怪的缺陷。在某些实现中，将相对路径名与绝对路径名合并时，绝对路径名的主机会被覆盖，取而代之的是创建相对路径名时 `*DEFAULT-PATHNAME-DEFAULTS*` 值中的主机。
 
-Third, be aware that `DIRECTORY` is not portable across implementations in how
-it handles wildcards, sub-directories, symlinks, etc. There again, `UIOP`
-provides several common abstractions to deal with pathnames, but only does so
-good a job. For a complete portable solution, use IOLib — though its Windows
-support lags behind.
+第三，要注意 `DIRECTORY` 在处理通配符、子目录、符号链接等方面无法跨实现移植。`UIOP` 在这方面也提供了若干处理路径名的通用抽象，但能力有限。如果要获得完整的可移植方案，请使用 IOLib，不过它对 Windows 的支持相对滞后。
 
-`LOGICAL-PATHNAME`s are not a portable abstraction, and should not be used in
-portable code. Many implementations have bugs in them, when they are supported
-at all. SBCL implements them very well, but strictly enforces the limitations on
-characters allowed by the standard, which restricts their applicability. Other
-implementations allow arbitrary characters in such pathnames, but in doing so
-are not being conformant, and are still incompatible with each other in many
-ways. You should use other pathname abstractions, such as
-`ASDF:SYSTEM-RELATIVE-PATHNAME` or the underlying `UIOP:SUBPATHNAME` and
-`UIOP:PARSE-UNIX-NAMESTRING`.
+`LOGICAL-PATHNAME` 并非可移植的抽象，不应在可移植代码中使用。很多实现即使支持它，也存在缺陷。SBCL 对它的实现很出色，但严格执行标准对允许字符的限制，因而限制了适用范围。其他实现允许这类路径名使用任意字符，却也因此不符合标准，彼此之间仍有许多不兼容之处。应使用其他路径名抽象，例如 `ASDF:SYSTEM-RELATIVE-PATHNAME` 或其底层的 `UIOP:SUBPATHNAME` 和 `UIOP:PARSE-UNIX-NAMESTRING`。
 
-Finally, be aware that paths may change between the time you build the Lisp
-image for your application, and the time you run the application from its image.
-You should be careful to reset your image to forget irrelevant build-time paths
-and reinitialize any search path from current environment variables. `ASDF` for
-instance requires you to reset its paths with `UIOP:CLEAR-CONFIGURATION`. `UIOP`
-provides hooks to call functions before an image is dumped, from which to reset
-or `makunbound` relevant variables.
+最后要注意，从为应用构建 Lisp 镜像到从镜像运行应用，期间路径可能发生变化。应仔细重置镜像，让它忘掉不再相关的构建期路径，并根据当前环境变量重新初始化所有搜索路径。例如，`ASDF` 要求使用 `UIOP:CLEAR-CONFIGURATION` 重置路径。`UIOP` 提供了在转储镜像前调用函数的钩子，可以在其中重置相关变量或对其执行 `makunbound`。
 
 ### SATISFIES
 
--   You must be careful when using a `SATISFIES` clause in a type specifier.
+-   在类型说明符中使用 `SATISFIES` 子句时必须谨慎。
 
-Most Common Lisp implementations can't optimize based on a `SATISFIES` type, but
-many of them offer simple optimizations based on a type of the form
-`(AND FOO (SATISFIES BAR-P))` where the first term of the `AND` clause describes
-the structure of the object without any `SATISFIES` and the second term is the
-`SATISFIES`.
+大多数 Common Lisp 实现无法根据 `SATISFIES` 类型进行优化，但许多实现能针对 `(AND FOO (SATISFIES BAR-P))` 形式的类型做简单优化，其中 `AND` 子句的第一项描述对象的结构，不含任何 `SATISFIES`，第二项则是 `SATISFIES`。
 
 <div class='badcode'></div>
 
@@ -570,18 +312,9 @@ the structure of the object without any `SATISFIES` and the second term is the
 (deftype prime-number () (and integer (satisfies prime-number-p))
 ```
 
-However, `AND` in the `DEFTYPE` language isn't a left-to-right short-circuit
-operator as in the expression language; it is a symmetrical connector that
-allows for reordering subterms and doesn't guarantee short-circuiting.
-Therefore, in the above example, you cannot rely on the test for `INTEGER`ness
-to protect the function `PRIME-NUMBER-P` from being supplied non-integer
-arguments to test for being of instances of the type. Implementations may, and
-some *will*, invoke `SATISFIES`-specified function at compile-time to test
-various relevant objects.
+然而，`DEFTYPE` 语言中的 `AND` 与表达式语言里从左到右的短路运算符不同。它是对称的连接符，允许对子项重新排序，且不保证短路求值。因此，在上例中，不能指望用 `INTEGER` 类型检查阻止非整数参数传给 `PRIME-NUMBER-P`，供其检查是否属于该类型。实现可以在编译时调用 `SATISFIES` 指定的函数来测试各种相关对象，有些实现也*确实会*这样做。
 
-That is why any function specified in a `SATISFIES` clause MUST accept objects
-of any type as argument to the function, and MUST be defined within an
-`EVAL-WHEN` (as well as any variable it uses or function it calls):
+正因如此，`SATISFIES` 子句指定的任何函数都必须接受任意类型的对象作为参数，而且必须在 `EVAL-WHEN` 内定义（它所使用的变量和调用的函数也一样）。
 
 <div class='badcode'></div>
 
@@ -608,24 +341,14 @@ of any type as argument to the function, and MUST be defined within an
             (big-prime-number-p m))))))
 ```
 
-In particular, the above means that the
-[example](https://www.lispworks.com/documentation/HyperSpec/Body/t_satisf.htm)
-used in the Common Lisp Standard is erroneous: `(and integer (satisfies evenp))`
-is *not* a safe, conformant type specifier to use, because `EVENP` will throw an
-error rather than return `NIL` when passed a non-integer as an argument.
+具体来说，这意味着 Common Lisp 标准中的[示例](https://www.lispworks.com/documentation/HyperSpec/Body/t_satisf.htm)有误。`(and integer (satisfies evenp))` *并非*安全且符合标准的类型说明符，因为传入非整数作为参数时，`EVENP` 会抛出错误，无法返回 `NIL`。
 
-Finally, there is a catch when your `DEFTYPE` code expands to a `SATISFIES` with
-a dynamically generated function:
+最后，如果 `DEFTYPE` 代码展开为使用动态生成函数的 `SATISFIES`，还有一个陷阱。
 
--   You cannot control when implementations will or will not expand a `DEFTYPE`.
--   The expansion itself cannot contain a function definition or any code in the
-    expression language.
--   You cannot control when the expansion is used, it may happen in a different
-    process that didn't expand the definition.
+-   无法控制实现何时会或不会展开 `DEFTYPE`。
+-   展开结果本身不能包含函数定义或任何表达式语言代码。
+-   无法控制展开结果何时使用，甚至可能在另一个未曾展开该定义的进程中使用。
 
-Therefore, you cannot merely create the function as a side-effect of expansion
-using `EVAL` at type-expansion time. The solution is to use
-`ASDF-FINALIZERS:EVAL-AT-TOPLEVEL` instead. See the very last point in the
-discussion about [EVAL](lispguide.md#eval).
+因此，不能只在类型展开时调用 `EVAL`，靠展开过程的副作用来创建函数。解决办法是改用 `ASDF-FINALIZERS:EVAL-AT-TOPLEVEL`。请参阅 [EVAL](lispguide.md#eval) 一节的最后一点。
 
-Common Lisp is hard to satisfy.
+要让 Common Lisp“满意”可真不容易。
