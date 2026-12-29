@@ -43,7 +43,7 @@ function CreateTOC(tocElement) {
   toc.appendChild(tocHeading);
   tocHeading.className = 'ignoreLink';
   tocHeading.id = 'toc';
-  var tocText = document.createTextNode('Table of Contents');
+  var tocText = document.createTextNode('目录');
   tocHeading.appendChild(tocText);
 
   // Add table and tbody
@@ -245,9 +245,9 @@ function hasClass(element, cls) {
 function LinkifyHeader(header, fileName, sizePixels) {
   var link = document.createElement('a');
   link.href = '#' + header.id;
-  link.setAttribute('alt', 'link to ' + header.id);
+  link.setAttribute('aria-label', '链接到' + header.textContent);
   link.innerHTML =
-      '<img src="include/' + fileName + '"' +
+      '<img alt="" src="include/' + fileName + '"' +
       ' width=' + sizePixels +
       ' height=' + sizePixels +
       ' style="float:left;position:relative;bottom:5px;">';
